@@ -355,7 +355,7 @@ ME_HS = [
      ['PCHS'], ['Pirates'], {}),
     ('me-hs-greater-houlton-christian', 'Greater Houlton Christian Academy', 'Houlton', None,
      ['Greater Houlton Christian Academy', 'Greater Houlton Christian', 'Greater Houlton', 'GrtrHltn',
-      'Greater Houlton Christian Acad'], ['GHCA'], [], {}),
+      'Greater Houlton Christian Acad', 'Gtr. Houlton CA'], ['GHCA'], [], {}),
     ('me-hs-hyde', 'Hyde School', 'Bath', None, ['Hyde', 'Hyde School'], [], [], {}),
     # --- Other Maine secondary schools seen in results (no current MPA XC/track listing) ---
     ('me-hs-st-dominic', 'St. Dominic Academy', 'Auburn', None,
@@ -597,7 +597,8 @@ COOPS = [
          labels=['Old Town/Penobscot Valley'], evidence=['MPA OT 2025-26 B "Old Town/Penobscot Valley (G)"']),
     dict(id='coop-ot-lisbon-oak-hill', label='Lisbon/Oak Hill (outdoor track)', host='me-hs-lisbon',
          members=['me-hs-lisbon', 'me-hs-oak-hill'], seasons=['Outdoor', 'Indoor'], genders=['Boys', 'Girls'],
-         years=[2019, None], labels=['Lisbon/Oak Hill', 'Lisb/OH', 'Lisbon/Oak H', 'Lisbon-Oak Hill'],
+         years=[2019, None], labels=['Lisbon/Oak Hill', 'Lisb/OH', 'Lisbon/Oak H', 'Lisbon-Oak Hill',
+                 'Lisbon/Oak Hill Schools'],   # (the Class C 2019 relays; its individuals print 'Lisb/OakHill')
          evidence=['MPA OT 2025-26 C "Lisbon/Oak Hill"']),
     dict(id='coop-limestone-mssm', label='Limestone/MSSM', host='me-hs-mssm',
          members=['me-hs-limestone', 'me-hs-mssm'], seasons=['XC', 'Indoor', 'Outdoor'], genders=['Boys', 'Girls'],
