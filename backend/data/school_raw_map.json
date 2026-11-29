@@ -1,10 +1,10 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082196,
-"code": 260099,
+"exact/alias": 2082192,
+"code": 260095,
 "truncation": 123443,
-"athlete-continuity": 53708,
+"athlete-continuity": 53707,
 "mascot": 28829,
 "bare name + level context": 28071,
 "manual (file rule)": 21672,
@@ -149,10 +149,10 @@
 "how": "exact/alias"
 },
 "York": {
-"rows": 21028,
+"rows": 21027,
 "seasons": {
 "Indoor": 11562,
-"Outdoor": 7146,
+"Outdoor": 7145,
 "XC": 2320
 },
 "years": [
@@ -162,7 +162,7 @@
 "id": "me-hs-york",
 "method": "exact",
 "by_id": {
-"me-hs-york": 20727,
+"me-hs-york": 20726,
 "me-ms-york": 301
 },
 "context_dependent": true,
@@ -371,9 +371,9 @@
 "how": "exact/alias"
 },
 "Noble": {
-"rows": 16725,
+"rows": 16724,
 "seasons": {
-"Outdoor": 7671,
+"Outdoor": 7670,
 "XC": 665,
 "Indoor": 8389
 },
@@ -384,7 +384,7 @@
 "id": "me-hs-noble",
 "method": "exact",
 "by_id": {
-"me-hs-noble": 16383,
+"me-hs-noble": 16382,
 "me-ms-noble": 342
 },
 "context_dependent": true,
@@ -1079,9 +1079,9 @@
 "how": "exact/alias"
 },
 "MCI": {
-"rows": 10224,
+"rows": 10223,
 "seasons": {
-"Outdoor": 7409,
+"Outdoor": 7408,
 "Indoor": 2254,
 "XC": 561
 },
@@ -1494,9 +1494,9 @@
 "how": "exact/alias"
 },
 "Leavitt": {
-"rows": 8497,
+"rows": 8496,
 "seasons": {
-"Outdoor": 5535,
+"Outdoor": 5534,
 "XC": 2312,
 "Indoor": 650
 },
@@ -6875,9 +6875,9 @@
 "how": "exact/alias"
 },
 "LJHS": {
-"rows": 1607,
+"rows": 1606,
 "seasons": {
-"Outdoor": 1578,
+"Outdoor": 1577,
 "XC": 29
 },
 "years": [
@@ -10634,29 +10634,6 @@
 },
 "how": "athlete-continuity"
 },
-"WELLS": {
-"rows": 689,
-"seasons": {
-"Outdoor": 646,
-"XC": 43
-},
-"years": [
-2008,
-2019
-],
-"id": "me-hs-wells",
-"method": "exact",
-"by_id": {
-"me-hs-wells": 677,
-"me-ms-wells": 12
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-wells",
-"ms": "me-ms-wells"
-},
-"how": "exact/alias"
-},
 "Cheverus/Way": {
 "rows": 689,
 "seasons": {
@@ -10670,6 +10647,29 @@
 "id": "coop-cheverus-waynflete",
 "method": "exact",
 "how": "co-op label"
+},
+"WELLS": {
+"rows": 688,
+"seasons": {
+"Outdoor": 645,
+"XC": 43
+},
+"years": [
+2008,
+2019
+],
+"id": "me-hs-wells",
+"method": "exact",
+"by_id": {
+"me-hs-wells": 676,
+"me-ms-wells": 12
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-wells",
+"ms": "me-ms-wells"
+},
+"how": "exact/alias"
 },
 "PHS": {
 "rows": 686,
@@ -11492,34 +11492,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Bucks": {
-"rows": 593,
-"seasons": {
-"XC": 11,
-"Outdoor": 582
-},
-"years": [
-2003,
-2021
-],
-"id": "me-ms-bucksport",
-"method": "truncation+athletes",
-"by_id": {
-"me-ms-bucksport": 370,
-"me-hs-buckfield": 212,
-"me-hs-bucksport": 11
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-bucksport",
-"ms": "me-ms-bucksport"
-},
-"by_season": {
-"XC": "me-hs-bucksport",
-"Outdoor": "me-ms-bucksport"
-},
-"how": "truncation"
-},
 "PIMS": {
 "rows": 593,
 "seasons": {
@@ -11561,6 +11533,34 @@
 "id": "me-hs-penquis",
 "method": "exact",
 "how": "exact/alias"
+},
+"Bucks": {
+"rows": 592,
+"seasons": {
+"XC": 11,
+"Outdoor": 581
+},
+"years": [
+2003,
+2021
+],
+"id": "me-ms-bucksport",
+"method": "truncation+athletes",
+"by_id": {
+"me-ms-bucksport": 370,
+"me-hs-buckfield": 211,
+"me-hs-bucksport": 11
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-bucksport",
+"ms": "me-ms-bucksport"
+},
+"by_season": {
+"XC": "me-hs-bucksport",
+"Outdoor": "me-ms-bucksport"
+},
+"how": "truncation"
 },
 "WSC": {
 "rows": 590,
@@ -13415,20 +13415,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"NOKO": {
-"rows": 417,
-"seasons": {
-"Indoor": 134,
-"Outdoor": 283
-},
-"years": [
-2019,
-2021
-],
-"id": "me-hs-nokomis",
-"method": "code",
-"how": "code"
-},
 "LF": {
 "rows": 416,
 "seasons": {
@@ -13470,6 +13456,20 @@
 "id": "x-unattached",
 "method": "exact+lead-num",
 "how": "exact/alias"
+},
+"NOKO": {
+"rows": 416,
+"seasons": {
+"Indoor": 134,
+"Outdoor": 282
+},
+"years": [
+2019,
+2021
+],
+"id": "me-hs-nokomis",
+"method": "code",
+"how": "code"
 },
 "Indians": {
 "rows": 413,
@@ -21779,19 +21779,6 @@
 "method": "code+athletes",
 "how": "code"
 },
-"MVJHT": {
-"rows": 149,
-"seasons": {
-"Outdoor": 149
-},
-"years": [
-2019,
-2019
-],
-"id": "me-ms-mt-view",
-"method": "code",
-"how": "code"
-},
 "Hawks-Hermon": {
 "rows": 149,
 "seasons": {
@@ -21833,6 +21820,19 @@
 "id": null,
 "method": "unresolved",
 "how": "unresolved"
+},
+"MVJHT": {
+"rows": 148,
+"seasons": {
+"Outdoor": 148
+},
+"years": [
+2019,
+2019
+],
+"id": "me-ms-mt-view",
+"method": "code",
+"how": "code"
 },
 "Skowhegan Area H": {
 "rows": 147,
