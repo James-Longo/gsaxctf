@@ -1932,6 +1932,9 @@ FILE_RULES = [
     # while its MS individuals are 'MDI' (MDI elementary schools, legs Burr, Watson, Laurendeau).
     # (2018 too: PVC MS 5/7 and Doughty relays; legs Adams, McAtee, Lary, Flagg are the Nokomis MS individuals)
     (['Warrior Track Club'], 'Outdoor', (2018, 2019), r'.', 'me-ms-rsu19'),
+    # 2017-18 Outdoor sheets (Wells, WMC, GNG, Poland) print Maine Coast Waldorf as 'MCW' (Max Waldron); unresolved
+    # it sat in a raw 'MCW' team folder
+    (['MCW'], 'Outdoor', (2017, 2018), r'.', 'me-hs-maine-coast-waldorf'),
     # 2018 Eastern Maine MS sheets print the individuals as 'WTC' (Doughty, PVC MS 5/7, Ellsworth MS): same team as
     # their 'Warrior Track Club' relays (legs Adams, McAtee); unresolved they fell to the legacy Nokomis MS folder
     (['WTC'], 'Outdoor', (2018, 2018), r'.', 'me-ms-rsu19'),
