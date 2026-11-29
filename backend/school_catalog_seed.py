@@ -915,7 +915,7 @@ ME_MS = [
     ('me-ms-oxford-hills', 'Oxford Hills Middle School', 'South Paris', None,
      ['Oxford Hills Middle School', 'Oxford Hills MS', 'Oxford Hills Middle'], ['OHMS'], [], {}),
     ('me-ms-telstar', 'Telstar Middle School', 'Bethel', None, ['Telstar Middle School', 'Telstar MS', 'Telstar Middle'], [], [], {}),
-    ('me-ms-dirigo', 'Dirigo Middle School', 'Dixfield', None, ['Dirigo Middle School', 'Dirigo MS', 'Dirigo Middle'], ['DMS'], [], {}),
+    ('me-ms-dirigo', 'Dirigo Middle School', 'Dixfield', None, ['Dirigo Middle School', 'Dirigo MS', 'Dirigo Middle', 'TW Kelly Dirigo Middle School'], ['DMS'], [], {}),
     ('me-ms-mountain-valley', 'Mountain Valley Middle School', 'Mexico', None,
      ['Mountain Valley Middle School', 'Mountain Valley MS', 'Mt Valley MS', 'Mt. Valley MS', 'Mountain Valley Middle'], [], [], {}),
     ('me-ms-molly-ockett', 'Molly Ockett Middle School', 'Fryeburg', None, ['Molly Ockett Middle School', 'Molly Ockett'], [], [], {}),
