@@ -1930,7 +1930,11 @@ FILE_RULES = [
     # 2019 Eastern Maine MS meets: the relays print the long name 'Warrior Track Club' (legs are the
     # 'Warriors' individuals: Yang, Vardaros, Connolly, Cookson); MDI relays print 'Mount Desert Island'
     # while its MS individuals are 'MDI' (MDI elementary schools, legs Burr, Watson, Laurendeau).
-    (['Warrior Track Club'], 'Outdoor', (2019, 2019), r'.', 'me-ms-rsu19'),
+    # (2018 too: PVC MS 5/7 and Doughty relays; legs Adams, McAtee, Lary, Flagg are the Nokomis MS individuals)
+    (['Warrior Track Club'], 'Outdoor', (2018, 2019), r'.', 'me-ms-rsu19'),
+    # 2018 Eastern Maine MS sheets print the individuals as 'WTC' (Doughty, PVC MS 5/7, Ellsworth MS): same team as
+    # their 'Warrior Track Club' relays (legs Adams, McAtee); unresolved they fell to the legacy Nokomis MS folder
+    (['WTC'], 'Outdoor', (2018, 2018), r'.', 'me-ms-rsu19'),
     # Waterville Relays 5/7/2019: 'Xc2018' / 'Waterville XC 2018' is Waterville's 3x1600 team (Keya Amundsen)
     (['Xc2018', 'Waterville XC 2018'], 'Outdoor', (2019, 2019), r'^WTV-Relay-Results$', 'me-hs-waterville'),
     (['Mount Desert Island'], 'Outdoor', (2019, 2019), r'^(ellsworthms|Almquist-|MDI-MS$)', 'me-ms-mdi-elementary'),

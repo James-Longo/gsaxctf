@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082122,
+"exact/alias": 2082064,
 "code": 260095,
 "truncation": 123441,
-"athlete-continuity": 53709,
+"athlete-continuity": 53464,
 "mascot": 28829,
 "bare name + level context": 28071,
-"manual (file rule)": 21672,
-"unresolved": 17092,
+"manual (file rule)": 21978,
+"unresolved": 17089,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3473,
@@ -23,15 +23,15 @@
 },
 "methods_by_strings": {
 "exact/alias": 4185,
-"unresolved": 2007,
+"unresolved": 2006,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 701,
 "debris": 629,
 "truncation": 539,
-"athlete-continuity": 467,
+"athlete-continuity": 466,
 "spelling (fuzzy)": 287,
-"manual (file rule)": 261,
+"manual (file rule)": 262,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11737,
+"distinct_strings": 11736,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -917,11 +917,11 @@
 "how": "exact/alias"
 },
 "Windham High School": {
-"rows": 11130,
+"rows": 11133,
 "seasons": {
 "Indoor": 2854,
 "XC": 3378,
-"Outdoor": 4898
+"Outdoor": 4901
 },
 "years": [
 2003,
@@ -1409,13 +1409,18 @@
 "method": "exact",
 "by_id": {
 "me-hs-nokomis": 7788,
-"me-ms-nokomis": 949
+"me-ms-nokomis": 901,
+"me-ms-rsu19": 48
 },
 "context_dependent": true,
 "by_level": {
 "hs": "me-hs-nokomis",
 "ms": "me-ms-nokomis"
 },
+"flags": [
+"athletes contradict name match (me-ms-nokomis -> me-ms-rsu19, 12/12)",
+"athletes contradict name match (me-ms-nokomis -> me-ms-rsu19, 18/19)"
+],
 "how": "exact/alias"
 },
 "GNG": {
@@ -10987,17 +10992,17 @@
 2018
 ],
 "id": "club-warrior-tc",
-"method": "athlete-continuity",
+"method": "manual (file rule)",
 "by_id": {
 "club-warrior-tc": 333,
-"me-ms-nokomis": 293,
+"me-ms-rsu19": 293,
 "me-hs-westbrook": 20
 },
 "context_dependent": true,
 "flags": [
 "athletes disagree with file rule (club-warrior-tc -> me-ms-nokomis, 4/27)"
 ],
-"how": "athlete-continuity"
+"how": "manual (file rule)"
 },
 "BEHS": {
 "rows": 646,
@@ -21144,8 +21149,8 @@
 "id": "club-warrior-tc",
 "method": "exact",
 "by_id": {
-"club-warrior-tc": 141,
-"me-ms-rsu19": 18
+"club-warrior-tc": 128,
+"me-ms-rsu19": 31
 },
 "context_dependent": true,
 "how": "exact/alias"
@@ -95178,19 +95183,6 @@
 "id": "oos-ma-the-governor-s-academy",
 "method": "exact",
 "how": "exact/alias"
-},
-"Lady Ealges T&F Team": {
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2018,
-2018
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "Mtn Valley MS": {
 "rows": 3,
@@ -211914,9 +211906,9 @@
 "Mdi": "me-ms-mdi-elementary",
 "Milford": "me-ms-lewis-libby",
 "Mount Desert": "me-ms-mdi-elementary",
-"Nokomis": "me-ms-nokomis",
+"Nokomis": "me-ms-rsu19",
 "Piscataquis": "me-ms-piscataquis",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-rsu19"
 },
 "2018/Outdoor/Almquist-girls": {
 "Bangor Christian": "me-ms-bangor-christian",
@@ -211930,9 +211922,9 @@
 "Mdi": "me-ms-mdi-elementary",
 "Milford": "me-ms-lewis-libby",
 "Mount Desert": "me-ms-mdi-elementary",
-"Nokomis": "me-ms-nokomis",
+"Nokomis": "me-ms-rsu19",
 "Piscataquis": "me-ms-piscataquis",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-rsu19"
 },
 "2018/Outdoor/Aloha-relays": {
 "Southern Mai": "col-usm",
@@ -212165,15 +212157,15 @@
 },
 "2018/Outdoor/Doughty-boys": {
 "Bangor Christian": "me-ms-bangor-christian",
-"WTC": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"WTC": "me-ms-rsu19",
+"Warrior Track Club": "me-ms-rsu19"
 },
 "2018/Outdoor/Doughty-girls": {
 "Bangor Christian": "me-ms-bangor-christian",
 "Bangor Christian Schools": "me-ms-bangor-christian",
 "Central": "me-ms-central",
-"WTC": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"WTC": "me-ms-rsu19",
+"Warrior Track Club": "me-ms-rsu19"
 },
 "2018/Outdoor/Ellsowrth-MS-boys": {
 "Blue Hill": "me-ms-blue-hill",
@@ -212181,8 +212173,8 @@
 "Milford": "me-ms-lewis-libby",
 "Mount Desert Island": "me-hs-mdi",
 "SMS": "me-ms-sedomocha",
-"WTC": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"WTC": "me-ms-rsu19",
+"Warrior Track Club": "me-ms-rsu19"
 },
 "2018/Outdoor/Ellsworth-MS-boys": {
 "Bucksport": "me-ms-bucksport",
@@ -212195,8 +212187,8 @@
 "Milford": "me-ms-lewis-libby",
 "Mount Desert Island": "me-hs-mdi",
 "SMS": "me-ms-sedomocha",
-"WTC": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"WTC": "me-ms-rsu19",
+"Warrior Track Club": "me-ms-rsu19"
 },
 "2018/Outdoor/Ellsworth-MS-girls-1": {
 "Bucksport": "me-ms-bucksport",
@@ -212514,8 +212506,8 @@
 },
 "2018/Outdoor/Results-Boys-5.7.18-1": {
 "SMS": "me-ms-sedomocha",
-"WTC": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"WTC": "me-ms-rsu19",
+"Warrior Track Club": "me-ms-rsu19"
 },
 "2018/Outdoor/Results-Girls-5.11.18": {
 "Central": "me-hs-central",
@@ -212527,8 +212519,8 @@
 },
 "2018/Outdoor/Results-Girls-5.7.18-1": {
 "SMS": "me-ms-sedomocha",
-"WTC": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"WTC": "me-ms-rsu19",
+"Warrior Track Club": "me-ms-rsu19"
 },
 "2018/Outdoor/ResultsBE": {
 "Biddeford": "me-hs-biddeford",
@@ -236953,10 +236945,6 @@
 },
 "LUT": null,
 "La Salle Academy": "oos-ri-la-salle-academy",
-"Lady Ealges TF Team": {
-"id": null,
-"basis": "name only (no joined rows)"
-},
 "Lake Region High School": "me-hs-lake-region",
 "Lake Region Middle School": "me-ms-lake-region",
 "Lakers Track Club": {
@@ -248486,20 +248474,6 @@
 "rows": 3,
 "seasons": {
 "Indoor": 3
-},
-"years": [
-2018,
-2018
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Lady Ealges T&F Team",
-"rows": 3,
-"seasons": {
-"Outdoor": 3
 },
 "years": [
 2018,
