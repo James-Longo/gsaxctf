@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082124,
+"exact/alias": 2082122,
 "code": 260095,
 "truncation": 123441,
-"athlete-continuity": 53705,
+"athlete-continuity": 53709,
 "mascot": 28829,
 "bare name + level context": 28071,
 "manual (file rule)": 21672,
-"unresolved": 17096,
+"unresolved": 17092,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3473,
@@ -1356,9 +1356,9 @@
 "how": "exact/alias"
 },
 "Massabesic": {
-"rows": 8783,
+"rows": 8782,
 "seasons": {
-"Outdoor": 3162,
+"Outdoor": 3161,
 "XC": 2444,
 "Indoor": 3177
 },
@@ -1369,7 +1369,7 @@
 "id": "me-hs-massabesic",
 "method": "exact",
 "by_id": {
-"me-hs-massabesic": 8396,
+"me-hs-massabesic": 8395,
 "me-ms-massabesic": 387
 },
 "context_dependent": true,
@@ -2159,10 +2159,10 @@
 "how": "exact/alias"
 },
 "Westbrook High School": {
-"rows": 6463,
+"rows": 6462,
 "seasons": {
 "Indoor": 2484,
-"Outdoor": 3120,
+"Outdoor": 3119,
 "XC": 859
 },
 "years": [
@@ -2172,7 +2172,7 @@
 "id": "me-hs-westbrook",
 "method": "exact",
 "by_id": {
-"me-hs-westbrook": 6294,
+"me-hs-westbrook": 6293,
 "me-ms-westbrook": 169
 },
 "context_dependent": true,
@@ -12383,36 +12383,6 @@
 },
 "how": "exact/alias"
 },
-"G": {
-"rows": 500,
-"seasons": {
-"XC": 332,
-"Outdoor": 168
-},
-"years": [
-2003,
-2019
-],
-"id": "me-hs-gorham",
-"method": "athlete-continuity",
-"by_id": {
-"me-hs-gorham": 175,
-"me-hs-greely": 88,
-"me-ms-gardiner": 65,
-"me-ms-gorham": 47,
-"me-hs-gray-ng": 47,
-"None": 46,
-"me-hs-gardiner": 24,
-"me-hs-greenville": 8
-},
-"context_dependent": true,
-"unresolved_rows": 46,
-"by_season": {
-"XC": "me-hs-gorham",
-"Outdoor": "me-ms-gardiner"
-},
-"how": "athlete-continuity"
-},
 "ASCS": {
 "rows": 497,
 "seasons": {
@@ -12451,6 +12421,36 @@
 "athletes contradict name match (x-unknown -> me-hs-presque-isle, 3/3)"
 ],
 "how": "exact/alias"
+},
+"G": {
+"rows": 496,
+"seasons": {
+"XC": 332,
+"Outdoor": 164
+},
+"years": [
+2003,
+2019
+],
+"id": "me-hs-gorham",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-gorham": 175,
+"me-hs-greely": 88,
+"me-ms-gardiner": 65,
+"me-ms-gorham": 47,
+"me-hs-gray-ng": 47,
+"None": 42,
+"me-hs-gardiner": 24,
+"me-hs-greenville": 8
+},
+"context_dependent": true,
+"unresolved_rows": 42,
+"by_season": {
+"XC": "me-hs-gorham",
+"Outdoor": "me-ms-gardiner"
+},
+"how": "athlete-continuity"
 },
 "Schenck High School": {
 "rows": 494,
@@ -41186,6 +41186,25 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
+"Gld": {
+"rows": 32,
+"seasons": {
+"Outdoor": 32
+},
+"years": [
+2012,
+2018
+],
+"id": "me-hs-gould",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-gould": 18,
+"None": 14
+},
+"context_dependent": true,
+"unresolved_rows": 14,
+"how": "athlete-continuity"
+},
 "Windham/Raymond": {
 "rows": 32,
 "seasons": {
@@ -43332,25 +43351,6 @@
 "id": "oos-auto-ct-ridgefield",
 "method": "exact",
 "how": "state-tagged (auto entry)"
-},
-"Gld": {
-"rows": 28,
-"seasons": {
-"Outdoor": 28
-},
-"years": [
-2012,
-2018
-],
-"id": "me-hs-gould",
-"method": "athlete-continuity",
-"by_id": {
-"None": 14,
-"me-hs-gould": 14
-},
-"context_dependent": true,
-"unresolved_rows": 14,
-"how": "athlete-continuity"
 },
 "Thetford Aca": {
 "rows": 28,
@@ -213501,7 +213501,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2018/Outdoor/telstarboys_may14": {
-"G": null,
+"Gld": "me-hs-gould",
 "MA": "me-hs-mt-abram",
 "MV": "me-hs-mountain-valley",
 "Mad": "me-hs-madison",
