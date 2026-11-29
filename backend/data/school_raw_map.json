@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082367,
+"exact/alias": 2082373,
 "code": 260099,
 "truncation": 123443,
 "athlete-continuity": 53708,
 "mascot": 28829,
 "bare name + level context": 28072,
-"manual (file rule)": 21669,
-"unresolved": 17105,
+"manual (file rule)": 21672,
+"unresolved": 17096,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3477,
@@ -22,8 +22,8 @@
 "co-op label -> host (co-op not active)": 183
 },
 "methods_by_strings": {
-"exact/alias": 4184,
-"unresolved": 2009,
+"exact/alias": 4185,
+"unresolved": 2007,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 701,
@@ -31,7 +31,7 @@
 "truncation": 539,
 "athlete-continuity": 467,
 "spelling (fuzzy)": 288,
-"manual (file rule)": 260,
+"manual (file rule)": 261,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -76270,9 +76270,9 @@
 2018,
 2018
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-washburn",
+"method": "exact",
+"how": "exact/alias"
 },
 "Castleton University": {
 "rows": 6,
@@ -92932,9 +92932,13 @@
 2013,
 2013
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-washburn",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-washburn": 3
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Troy Howard Middle School 'C'": {
 "rows": 3,
@@ -194674,7 +194678,8 @@
 "Vikings": null
 },
 "2013/Outdoor/aroostookmschamps": {
-"Car": "me-ms-caribou"
+"Car": "me-ms-caribou",
+"Washburn Middle": "me-hs-washburn"
 },
 "2013/Outdoor/bangorboys_may3": {
 "Brewer": "me-hs-brewer",
@@ -237368,10 +237373,6 @@
 "T": null,
 "TOOL": null,
 "TORRES": null,
-"TW Kelly Dirigo Middle School": {
-"id": "me-ms-dirigo",
-"basis": "name only (no joined rows)"
-},
 "Team RUN": null,
 "Telstar High School": "me-hs-telstar",
 "Telstar Middle School": "me-ms-telstar",
@@ -237422,7 +237423,7 @@
 "Warrior Track Club": "club-warrior-tc",
 "Warsaw Middle School": "me-ms-warsaw",
 "Washburn District High School": "me-hs-washburn",
-"Washburn HIgh School": null,
+"Washburn HIgh School": "me-hs-washburn",
 "Washington Academy": "me-hs-washington-academy",
 "Watershed School": "me-hs-watershed",
 "Waterville Junior High School": "me-ms-waterville",
@@ -244080,20 +244081,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Washburn Dist HS",
-"rows": 6,
-"seasons": {
-"Outdoor": 6
-},
-"years": [
-2018,
-2018
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "St John's Prep",
 "rows": 6,
 "seasons": {
@@ -247669,20 +247656,6 @@
 "years": [
 2012,
 2012
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Washburn Middle",
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2013,
-2013
 ],
 "id": null,
 "method": "unresolved",

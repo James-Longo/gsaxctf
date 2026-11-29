@@ -251,7 +251,9 @@ ME_HS = [
      ['DIS', 'DISHS', 'STN', 'STNS'], ['Mariners'], {}),
     ('me-hs-shead', 'Shead High School', 'Eastport', 'Shead', ['Shead', 'Shead HS'], [], ['Tigers'], {}),
     ('me-hs-washburn', 'Washburn District High School', 'Washburn', 'Washburn',
-     ['Washburn', 'Washburn District', 'Washburn HS', 'Washburn High School'], ['WDHS'], ['Beavers'], {}),
+     ['Washburn', 'Washburn District', 'Washburn HS', 'Washburn High School',
+      'Washburn HIgh School', 'Washburn Dist HS'],   # (the typo: 2016 Results-BOYS/GIRLS; Class C states 2018)
+     ['WDHS'], ['Beavers'], {}),
     ('me-hs-wisdom', 'Wisdom Middle/High School', 'St. Agatha', 'Wisdom', ['Wisdom', 'Wisdom HS'], [], ['Pioneers'], {}),
     ('me-hs-jonesport-beals', 'Jonesport-Beals High School', 'Jonesport', 'Jonesport-Beals',
      ['Jonesport-Beals', 'Jonesport Beals', 'Jones-Beals', 'Jonesport-Beals HS', 'J-Beals'], ['JBHS'], ['Royals'], {}),
@@ -1932,6 +1934,9 @@ FILE_RULES = [
     # Waterville Relays 5/7/2019: 'Xc2018' / 'Waterville XC 2018' is Waterville's 3x1600 team (Keya Amundsen)
     (['Xc2018', 'Waterville XC 2018'], 'Outdoor', (2019, 2019), r'^WTV-Relay-Results$', 'me-hs-waterville'),
     (['Mount Desert Island'], 'Outdoor', (2019, 2019), r'^(ellsworthms|Almquist-|MDI-MS$)', 'me-ms-mdi-elementary'),
+    # Aroostook MS championships 2013: 'Washburn Middle' (Tori Koch, Washburn District in 2013 XC and 2014 Outdoor;
+    # no separate Washburn middle school in the catalog) had fallen to a typo folder 'Washburn HIgh School'
+    (['Washburn Middle'], 'Outdoor', (2013, 2013), r'^aroostookmschamps$', 'me-hs-washburn'),
     # 'Tigers'
     (['Tigers', 'TIGERS'], None, (2004, 2016), r'.', 'me-hs-biddeford'),
     (['Tigers', 'TIGERS'], 'Outdoor', (2017, 2017), r'KVAC-B|Gardiner|Results-girls-7|Resultsboys-2', 'me-hs-gardiner'),
