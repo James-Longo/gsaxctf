@@ -247,7 +247,8 @@ ME_HS = [
      ['Maine School of Science and Mathematics', 'Maine School of Science & Math', 'Maine School of Science'],
      ['MSSM'], [], {}),
     ('me-hs-deer-isle', 'Deer Isle-Stonington High School', 'Deer Isle', 'Deer Isle-Stonington',
-     ['Deer Isle-Stonington', 'Deer Isle Stonington', 'Deer Isle', 'DI Stonington', 'DI- Stonington', 'DI-Stonington'],
+     ['Deer Isle-Stonington', 'Deer Isle Stonington', 'Deer Isle', 'DI Stonington', 'DI- Stonington', 'DI-Stonington',
+      'Deer Isl-Ston', 'Deer Isle-Stone'],   # Brendan Penfold's 2016/2018 distance rows sat in raw folders
      ['DIS', 'DISHS', 'STN', 'STNS'], ['Mariners'], {}),
     ('me-hs-shead', 'Shead High School', 'Eastport', 'Shead', ['Shead', 'Shead HS'], [], ['Tigers'], {}),
     ('me-hs-washburn', 'Washburn District High School', 'Washburn', 'Washburn',
@@ -1938,6 +1939,8 @@ FILE_RULES = [
     # Capital Area League MS meet 5/29/2018 (Cony): 'MTV' is Mtn Valley MS (its relays print 'Mtn Valley MS'); the 58
     # individual rows were dropped as an unidentified school
     (['MTV'], 'Outdoor', (2018, 2018), r'^Results_CAL_05_29_18', 'me-ms-mountain-valley'),
+    # Wiscasset MS meet 5/2/2018 ('Results'): the 'Boothbay' relays are the BRES middle-school team (its individuals)
+    (['Boothbay'], 'Outdoor', (2018, 2018), r'^Results$', 'me-ms-boothbay'),
     # Brunswick's own team-manager relay entries ('BHS Spring Track 2017/2018') beside the 'Br17' individuals (KVAC
     # 5/4/2018 and 2017 meets); unresolved they sat in a raw 'Bhs_Spring_Track' folder
     (['Bhs Spring Track 2017', 'BHS Spring Track 2017', 'Bhs Spring Track 2018'], 'Outdoor', (2017, 2018), r'.', 'me-hs-brunswick'),
