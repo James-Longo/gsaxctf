@@ -316,6 +316,7 @@ ME_HS = [
      ['Forest Hills', 'Forest Hills HS'], [], ['Tigers'], {}),
     ('me-hs-maine-coast-waldorf', 'Maine Coast Waldorf School', 'Freeport', 'Maine Coast Waldorf',
      ['Maine Coast Waldorf', 'Maine Coast Waldorf School', 'Maine Coast', 'Maine Coast HS', 'Maine Coast Wald',
+      'MECoast Waldorf',   # 2018 Class C state sheet (Max Waldron's 1600); unresolved it sat in a raw folder
       'Merriconeag Waldorf', 'Merriconeag Waldorf School', 'Merriconeag', 'Maine Coast Waldorf High School',
       'Maine Coast Waldorf HS', 'Merriconeag Waldorf HS'], ['MCWS'], [],
      {'notes': 'Named Merriconeag Waldorf School until 2018.'}),
