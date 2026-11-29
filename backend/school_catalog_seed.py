@@ -1938,6 +1938,8 @@ FILE_RULES = [
     # Waterville Relays 5/7/2019: 'Xc2018' / 'Waterville XC 2018' is Waterville's 3x1600 team (Keya Amundsen)
     (['Xc2018', 'Waterville XC 2018'], 'Outdoor', (2019, 2019), r'^WTV-Relay-Results$', 'me-hs-waterville'),
     (['Mount Desert Island'], 'Outdoor', (2019, 2019), r'^(ellsworthms|Almquist-|MDI-MS$)', 'me-ms-mdi-elementary'),
+    # (2018 MS meets the same: Ellsworth MS 5/14 relays 53.90/56.67, MDI MS meet 5/8)
+    (['Mount Desert Island'], 'Outdoor', (2018, 2018), r'^(Ellsworth-MS|Ellsowrth-MS|(boys|girls)_results_mdi_middleschool)', 'me-ms-mdi-elementary'),
     # Aroostook MS championships 2013: 'Washburn Middle' (Tori Koch, Washburn District in 2013 XC and 2014 Outdoor;
     # no separate Washburn middle school in the catalog) had fallen to a typo folder 'Washburn HIgh School'
     (['Washburn Middle'], 'Outdoor', (2013, 2013), r'^aroostookmschamps$', 'me-hs-washburn'),
