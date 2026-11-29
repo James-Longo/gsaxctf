@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082050,
-"code": 260095,
+"exact/alias": 2082046,
+"code": 260094,
 "truncation": 123441,
-"athlete-continuity": 53464,
+"athlete-continuity": 53463,
 "mascot": 28829,
 "bare name + level context": 28071,
-"manual (file rule)": 22003,
+"manual (file rule)": 22079,
 "unresolved": 17078,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
@@ -15,7 +15,7 @@
 "file-expansion": 2325,
 "debris-salvage": 1708,
 "debris": 923,
-"ambiguous": 838,
+"ambiguous": 762,
 "later-hs": 597,
 "company": 430,
 "blank": 185,
@@ -31,11 +31,11 @@
 "truncation": 539,
 "athlete-continuity": 466,
 "spelling (fuzzy)": 287,
-"manual (file rule)": 262,
+"manual (file rule)": 265,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
-"ambiguous": 28,
+"ambiguous": 25,
 "file-expansion": 12,
 "later-hs": 2
 },
@@ -251,10 +251,10 @@
 "how": "exact/alias"
 },
 "Lewiston": {
-"rows": 17730,
+"rows": 17729,
 "seasons": {
 "Indoor": 5762,
-"Outdoor": 8993,
+"Outdoor": 8992,
 "XC": 2975
 },
 "years": [
@@ -264,7 +264,7 @@
 "id": "me-hs-lewiston",
 "method": "exact",
 "by_id": {
-"me-hs-lewiston": 16893,
+"me-hs-lewiston": 16892,
 "me-ms-lewiston": 837
 },
 "context_dependent": true,
@@ -453,10 +453,10 @@
 "how": "exact/alias"
 },
 "MTA": {
-"rows": 16297,
+"rows": 16296,
 "seasons": {
 "Indoor": 7026,
-"Outdoor": 7773,
+"Outdoor": 7772,
 "XC": 1498
 },
 "years": [
@@ -466,7 +466,7 @@
 "id": "me-hs-mt-ararat",
 "method": "code",
 "by_id": {
-"me-hs-mt-ararat": 14507,
+"me-hs-mt-ararat": 14506,
 "me-ms-mt-ararat": 1190,
 "me-hs-mt-abram": 600
 },
@@ -1499,9 +1499,9 @@
 "how": "exact/alias"
 },
 "Leavitt": {
-"rows": 8496,
+"rows": 8493,
 "seasons": {
-"Outdoor": 5534,
+"Outdoor": 5531,
 "XC": 2312,
 "Indoor": 650
 },
@@ -17208,19 +17208,6 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
-"Br17": {
-"rows": 253,
-"seasons": {
-"Outdoor": 253
-},
-"years": [
-2017,
-2018
-],
-"id": "me-hs-brunswick",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
-},
 "Caribou High school": {
 "rows": 252,
 "seasons": {
@@ -17249,6 +17236,19 @@
 "id": "me-ms-whittier",
 "method": "exact",
 "how": "exact/alias"
+},
+"Br17": {
+"rows": 252,
+"seasons": {
+"Outdoor": 252
+},
+"years": [
+2017,
+2018
+],
+"id": "me-hs-brunswick",
+"method": "athlete-continuity",
+"how": "athlete-continuity"
 },
 "SAC": {
 "rows": 251,
@@ -17502,10 +17502,11 @@
 "by_id": {
 "me-hs-mt-view": 115,
 "me-hs-mountain-valley": 68,
-"None": 59
+"me-ms-mountain-valley": 58,
+"None": 1
 },
 "context_dependent": true,
-"unresolved_rows": 59,
+"unresolved_rows": 1,
 "flags": [
 "athletes contradict name match (me-hs-mountain-valley -> me-hs-mt-view, 3/3)",
 "athletes contradict name match (me-hs-mountain-valley -> me-hs-mt-view, 4/5)",
@@ -66510,14 +66511,13 @@
 2017,
 2017
 ],
-"id": null,
-"method": "code+season-words",
-"candidates": [
-"me-hs-biddeford",
-"me-hs-brunswick",
-"me-hs-bucksport"
-],
-"how": "ambiguous"
+"id": "me-hs-brunswick",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-brunswick": 9
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "W. Warwick,": {
 "rows": 9,
@@ -72470,14 +72470,13 @@
 2018,
 2018
 ],
-"id": null,
-"method": "code+season-words",
-"candidates": [
-"me-hs-biddeford",
-"me-hs-brunswick",
-"me-hs-bucksport"
-],
-"how": "ambiguous"
+"id": "me-hs-brunswick",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-brunswick": 7
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Southern Maine (A)": {
 "rows": 7,
@@ -106937,14 +106936,13 @@
 2017,
 2017
 ],
-"id": null,
-"method": "code+season-words",
-"candidates": [
-"me-hs-biddeford",
-"me-hs-brunswick",
-"me-hs-bucksport"
-],
-"how": "ambiguous"
+"id": "me-hs-brunswick",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-brunswick": 2
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Dr. Lewis Libby School": {
 "rows": 2,
@@ -207386,6 +207384,7 @@
 "Presque Isle": "me-hs-presque-isle"
 },
 "2017/Outdoor/2017-freshman-championship": {
+"BHS Spring Track 2017": "me-hs-brunswick",
 "Lisbon": "me-hs-lisbon",
 "Nokomis": "me-hs-nokomis",
 "Scarborough": "me-hs-scarborough",
@@ -208135,9 +208134,11 @@
 "Oxford Hills Vikings": "me-ms-oxford-hills"
 },
 "2017/Outdoor/Results5-18meet": {
+"Bhs Spring Track 2017": "me-hs-brunswick",
 "MTA": "me-hs-mt-ararat"
 },
 "2017/Outdoor/Results5-8zmskrup": {
+"Bhs Spring Track 2017": "me-hs-brunswick",
 "MTA": "me-hs-mt-ararat",
 "Oxford Hills": "me-hs-oxford-hills"
 },
@@ -212839,7 +212840,7 @@
 "LIS": "me-ms-lisbon",
 "MCS": "me-ms-maranacook",
 "MON": "me-ms-monmouth",
-"MTV": null,
+"MTV": "me-ms-mountain-valley",
 "WIND": "me-ms-windsor",
 "Windsor": "me-ms-windsor",
 "Winthrop": "me-ms-winthrop"
@@ -213206,6 +213207,7 @@
 "Piscataquis Comm": "me-ms-piscataquis"
 },
 "2018/Outdoor/forwtvresults": {
+"Bhs Spring Track 2018": "me-hs-brunswick",
 "Buckfield": "me-hs-buckfield",
 "Lewiston": "me-hs-lewiston",
 "Lisbon": "me-hs-lisbon",
@@ -237008,7 +237010,6 @@
 "MCDONA": null,
 "MCELW": null,
 "MCS": null,
-"MCW": "me-hs-maine-coast-waldorf",
 "MDI Elementary Schools combined": "me-ms-mdi-elementary",
 "ME CoastWald": null,
 "ME GirlsAcad": null,
@@ -242271,25 +242272,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Bhs Spring Track 2017",
-"rows": 9,
-"seasons": {
-"Outdoor": 9
-},
-"years": [
-2017,
-2017
-],
-"id": null,
-"method": "code+season-words",
-"candidates": [
-"me-hs-biddeford",
-"me-hs-brunswick",
-"me-hs-bucksport"
-],
-"how": "ambiguous"
-},
-{
 "raw": "Essex, VT",
 "rows": 9,
 "seasons": {
@@ -243339,25 +243321,6 @@
 "id": null,
 "method": "unresolved",
 "how": "unresolved"
-},
-{
-"raw": "Bhs Spring Track 2018",
-"rows": 7,
-"seasons": {
-"Outdoor": 7
-},
-"years": [
-2018,
-2018
-],
-"id": null,
-"method": "code+season-words",
-"candidates": [
-"me-hs-biddeford",
-"me-hs-brunswick",
-"me-hs-bucksport"
-],
-"how": "ambiguous"
 },
 {
 "raw": "Southeastern",
@@ -252124,25 +252087,6 @@
 "id": null,
 "method": "unresolved",
 "how": "unresolved"
-},
-{
-"raw": "BHS Spring Track 2017",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2017,
-2017
-],
-"id": null,
-"method": "code+season-words",
-"candidates": [
-"me-hs-biddeford",
-"me-hs-brunswick",
-"me-hs-bucksport"
-],
-"how": "ambiguous"
 },
 {
 "raw": "Dr. Lewis Libby School",

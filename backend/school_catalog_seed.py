@@ -1935,6 +1935,12 @@ FILE_RULES = [
     # 2017-18 Outdoor sheets (Wells, WMC, GNG, Poland) print Maine Coast Waldorf as 'MCW' (Max Waldron); unresolved
     # it sat in a raw 'MCW' team folder
     (['MCW'], 'Outdoor', (2017, 2018), r'.', 'me-hs-maine-coast-waldorf'),
+    # Capital Area League MS meet 5/29/2018 (Cony): 'MTV' is Mtn Valley MS (its relays print 'Mtn Valley MS'); the 58
+    # individual rows were dropped as an unidentified school
+    (['MTV'], 'Outdoor', (2018, 2018), r'^Results_CAL_05_29_18', 'me-ms-mountain-valley'),
+    # Brunswick's own team-manager relay entries ('BHS Spring Track 2017/2018') beside the 'Br17' individuals (KVAC
+    # 5/4/2018 and 2017 meets); unresolved they sat in a raw 'Bhs_Spring_Track' folder
+    (['Bhs Spring Track 2017', 'BHS Spring Track 2017', 'Bhs Spring Track 2018'], 'Outdoor', (2017, 2018), r'.', 'me-hs-brunswick'),
     # 2018 Eastern Maine MS sheets print the individuals as 'WTC' (Doughty, PVC MS 5/7, Ellsworth MS): same team as
     # their 'Warrior Track Club' relays (legs Adams, McAtee); unresolved they fell to the legacy Nokomis MS folder
     (['WTC'], 'Outdoor', (2018, 2018), r'.', 'me-ms-rsu19'),
