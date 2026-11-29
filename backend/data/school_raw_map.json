@@ -1,7 +1,7 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082191,
+"exact/alias": 2082192,
 "code": 260095,
 "truncation": 123443,
 "athlete-continuity": 53707,
@@ -11,7 +11,7 @@
 "unresolved": 17096,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
-"spelling (fuzzy)": 3474,
+"spelling (fuzzy)": 3473,
 "file-expansion": 2325,
 "debris-salvage": 1708,
 "debris": 923,
@@ -30,7 +30,7 @@
 "debris": 629,
 "truncation": 539,
 "athlete-continuity": 467,
-"spelling (fuzzy)": 288,
+"spelling (fuzzy)": 287,
 "manual (file rule)": 261,
 "co-op label": 79,
 "bare name + level context": 78,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11738,
+"distinct_strings": 11737,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -26778,6 +26778,20 @@
 "method": "unresolved",
 "how": "unresolved"
 },
+"Woodland School": {
+"rows": 92,
+"seasons": {
+"XC": 36,
+"Outdoor": 56
+},
+"years": [
+2017,
+2019
+],
+"id": "me-ms-woodland",
+"method": "exact",
+"how": "exact/alias"
+},
 "SearsMiddle": {
 "rows": 92,
 "seasons": {
@@ -26874,20 +26888,6 @@
 2020
 ],
 "id": "col-salve-regina",
-"method": "exact",
-"how": "exact/alias"
-},
-"Woodland School": {
-"rows": 91,
-"seasons": {
-"XC": 36,
-"Outdoor": 55
-},
-"years": [
-2017,
-2019
-],
-"id": "me-ms-woodland",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -154389,19 +154389,6 @@
 },
 "context_dependent": true,
 "how": "manual (file rule)"
-},
-"oodland School 'A'": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2019,
-2019
-],
-"id": "me-ms-orland",
-"method": "fuzzy",
-"how": "spelling (fuzzy)"
 },
 "alley Rivers Middle School 'A'": {
 "rows": 1,
