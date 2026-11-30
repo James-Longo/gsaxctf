@@ -2,13 +2,13 @@
 "_meta": {
 "methods_by_rows": {
 "exact/alias": 2082018,
-"code": 260091,
+"code": 260092,
 "truncation": 123441,
-"athlete-continuity": 53462,
+"athlete-continuity": 53454,
 "mascot": 28829,
 "bare name + level context": 28071,
-"manual (file rule)": 22083,
-"unresolved": 17071,
+"manual (file rule)": 22095,
+"unresolved": 17067,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3474,
@@ -29,9 +29,9 @@
 "code": 701,
 "debris": 629,
 "truncation": 539,
-"athlete-continuity": 466,
+"athlete-continuity": 465,
 "spelling (fuzzy)": 288,
-"manual (file rule)": 265,
+"manual (file rule)": 266,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -8311,9 +8311,9 @@
 "how": "exact/alias"
 },
 "M": {
-"rows": 1192,
+"rows": 1191,
 "seasons": {
-"Outdoor": 457,
+"Outdoor": 456,
 "XC": 735
 },
 "years": [
@@ -8325,7 +8325,7 @@
 "by_id": {
 "me-hs-massabesic": 247,
 "me-hs-marshwood": 219,
-"None": 211,
+"None": 210,
 "me-hs-monmouth": 123,
 "me-hs-maine-coast-waldorf": 89,
 "me-ms-monmouth": 87,
@@ -8337,7 +8337,7 @@
 "me-hs-madawaska": 4
 },
 "context_dependent": true,
-"unresolved_rows": 211,
+"unresolved_rows": 210,
 "how": "athlete-continuity"
 },
 "W": {
@@ -10173,10 +10173,10 @@
 "how": "exact/alias"
 },
 "B": {
-"rows": 783,
+"rows": 782,
 "seasons": {
 "Indoor": 16,
-"Outdoor": 357,
+"Outdoor": 356,
 "XC": 410
 },
 "years": [
@@ -10189,7 +10189,7 @@
 "me-hs-biddeford": 258,
 "None": 215,
 "me-ms-biddeford": 119,
-"me-hs-boothbay": 92,
+"me-hs-boothbay": 91,
 "me-hs-bonny-eagle": 40,
 "me-hs-brunswick": 33,
 "me-hs-bangor": 26
@@ -10813,10 +10813,10 @@
 "how": "exact/alias"
 },
 "Mad": {
-"rows": 669,
+"rows": 671,
 "seasons": {
 "XC": 99,
-"Outdoor": 570
+"Outdoor": 572
 },
 "years": [
 2003,
@@ -10825,7 +10825,7 @@
 "id": "me-hs-madison",
 "method": "code+athletes",
 "by_id": {
-"me-hs-madison": 605,
+"me-hs-madison": 607,
 "me-hs-madawaska": 64
 },
 "context_dependent": true,
@@ -13235,6 +13235,28 @@
 },
 "how": "exact/alias"
 },
+"MtA": {
+"rows": 426,
+"seasons": {
+"Outdoor": 426
+},
+"years": [
+2011,
+2017
+],
+"id": "me-hs-mt-ararat",
+"method": "code",
+"by_id": {
+"me-hs-mt-ararat": 316,
+"me-hs-mt-abram": 110
+},
+"context_dependent": true,
+"flags": [
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 6/17)",
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 9/22)"
+],
+"how": "code"
+},
 "Nya MS": {
 "rows": 426,
 "seasons": {
@@ -13262,28 +13284,6 @@
 "id": "me-hs-gould",
 "method": "exact",
 "how": "exact/alias"
-},
-"MtA": {
-"rows": 424,
-"seasons": {
-"Outdoor": 424
-},
-"years": [
-2011,
-2017
-],
-"id": "me-hs-mt-ararat",
-"method": "code",
-"by_id": {
-"me-hs-mt-ararat": 316,
-"me-hs-mt-abram": 108
-},
-"context_dependent": true,
-"flags": [
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 6/17)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 9/22)"
-],
-"how": "code"
 },
 "Hawks Track Club": {
 "rows": 423,
@@ -20510,20 +20510,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"MtV": {
-"rows": 170,
-"seasons": {
-"Outdoor": 168,
-"XC": 2
-},
-"years": [
-2011,
-2017
-],
-"id": "me-hs-mountain-valley",
-"method": "code+athletes",
-"how": "code"
-},
 "Hd-Hs": {
 "rows": 170,
 "seasons": {
@@ -20549,6 +20535,20 @@
 "id": "me-hs-scarborough",
 "method": "exact+comma-tail",
 "how": "exact/alias"
+},
+"MtV": {
+"rows": 169,
+"seasons": {
+"Outdoor": 167,
+"XC": 2
+},
+"years": [
+2011,
+2017
+],
+"id": "me-hs-mountain-valley",
+"method": "code+athletes",
+"how": "code"
 },
 "Nichols": {
 "rows": 169,
@@ -41204,14 +41204,14 @@
 2018
 ],
 "id": "me-hs-gould",
-"method": "athlete-continuity",
+"method": "manual (file rule)",
 "by_id": {
-"me-hs-gould": 18,
-"None": 14
+"me-hs-gould": 21,
+"None": 11
 },
 "context_dependent": true,
-"unresolved_rows": 14,
-"how": "athlete-continuity"
+"unresolved_rows": 11,
+"how": "manual (file rule)"
 },
 "Windham/Raymond": {
 "rows": 32,
@@ -207337,7 +207337,7 @@
 "Tel": "me-hs-telstar"
 },
 "2017/Outdoor/170502a_HS_Girls_Individual-Results": {
-"Gld": null,
+"Gld": "me-hs-gould",
 "Mad": "me-hs-madison",
 "MtA": "me-hs-mt-abram",
 "Tel": "me-hs-telstar"
@@ -208945,8 +208945,7 @@
 },
 "2017/Outdoor/telstargirls_may9": {
 "B": "me-hs-boothbay",
-"Gld": null,
-"M": null,
+"Gld": "me-hs-gould",
 "Mad": "me-hs-madison",
 "Tel": "me-hs-telstar",
 "W": "me-hs-winthrop"
@@ -236806,7 +236805,13 @@
 "Georges Valley High School": "me-hs-georges-valley",
 "Georgetown": null,
 "Glastonbury High School": "oos-ct-glastonbury-high-school",
-"Gld": null,
+"Gld": {
+"id": "me-hs-gould",
+"held": {
+"None": 11,
+"me-hs-gould": 3
+}
+},
 "Glenburn School": "me-ms-glenburn",
 "GorBE": null,
 "Gorham High School": "me-hs-gorham",
