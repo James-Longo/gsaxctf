@@ -265,7 +265,7 @@ ME_HS = [
     ('me-hs-madawaska', 'Madawaska Middle/High School', 'Madawaska', 'Madawaska',
      ['Madawaska', 'Madawaska HS', 'Madawaska High School'], ['MAD'], ['Owls'], {}),
     ('me-hs-schenck', 'Schenck High School', 'East Millinocket', 'Schenck',
-     ['Schenck', 'Schenck HS'], ['SCK'], ['Wolverines'], {}),
+     ['Schenck', 'Schenck HS'], ['SCK', 'SCHK'], ['Wolverines'], {}),
     ('me-hs-stearns', 'Stearns High School', 'Millinocket', 'Stearns',
      ['Stearns', 'Stearns HS', 'Stearns High'], ['STE'], ['Minutemen'], {}),
     ('me-hs-mattanawcook', 'Mattanawcook Academy', 'Lincoln', 'Mattanawcook',
