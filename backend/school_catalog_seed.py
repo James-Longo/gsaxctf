@@ -1938,6 +1938,9 @@ FILE_RULES = [
     # it sat in a raw 'MCW' team folder
     (['MCW'], 'Outdoor', (2017, 2018), r'.', 'me-hs-maine-coast-waldorf'),
     (['Gld'], 'Outdoor', (2017, 2017), r'^(telstar|170502)', 'me-hs-gould'),
+    (['Fort Kent Track + Field', "Fort Kent Track + Field 'B'"], 'Outdoor', (2017, 2017), r'^2017-caribou-invite-may-13$',
+     'me-hs-fort-kent'),                                                       # relays; individuals print 'Fort Kent'
+    (['KES'], 'Outdoor', (2017, 2017), r'^Resultswithscores$', 'oos-ns-king-s-edgehill-school'),   # Waterville Relays: relays print King's Edgehill
     (['CJH'], 'Outdoor', (2017, 2017), r'^ResultsLJHS2$', 'me-ms-carrabec'),     # sheet's score table: Carrabec Junior High
     (['CJH'], 'Outdoor', (2017, 2017), r'^ResultsWin2$', 'me-ms-cony'),          # Reny/Al Braihi: Cony in 2018
     (['Mount Desert Island Middle Sch'], 'Outdoor', (2017, 2017),     # legs Eason, Weir, Laurendeau: MDI elementary athletes

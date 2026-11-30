@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082029,
+"exact/alias": 2082023,
 "code": 260094,
 "truncation": 123441,
 "athlete-continuity": 53401,
 "mascot": 28829,
 "bare name + level context": 28071,
-"manual (file rule)": 22178,
-"unresolved": 17022,
+"manual (file rule)": 22198,
+"unresolved": 17006,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3477,
@@ -23,7 +23,7 @@
 },
 "methods_by_strings": {
 "exact/alias": 4190,
-"unresolved": 1998,
+"unresolved": 1996,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 701,
@@ -31,7 +31,7 @@
 "truncation": 539,
 "athlete-continuity": 464,
 "spelling (fuzzy)": 289,
-"manual (file rule)": 268,
+"manual (file rule)": 271,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11736,
+"distinct_strings": 11737,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -2764,10 +2764,10 @@
 "how": "exact/alias"
 },
 "Waterville High School": {
-"rows": 5251,
+"rows": 5248,
 "seasons": {
 "Indoor": 1726,
-"Outdoor": 3051,
+"Outdoor": 3048,
 "XC": 474
 },
 "years": [
@@ -29231,19 +29231,6 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
-"Mt. Blue Track and Field": {
-"rows": 75,
-"seasons": {
-"Outdoor": 75
-},
-"years": [
-2016,
-2021
-],
-"id": "me-hs-mt-blue",
-"method": "exact",
-"how": "exact/alias"
-},
 "Madison Midd": {
 "rows": 75,
 "seasons": {
@@ -29766,6 +29753,19 @@
 ],
 "id": "me-ms-winthrop",
 "method": "exact+level-context",
+"how": "exact/alias"
+},
+"Mt. Blue Track and Field": {
+"rows": 72,
+"seasons": {
+"Outdoor": 72
+},
+"years": [
+2016,
+2021
+],
+"id": "me-hs-mt-blue",
+"method": "exact",
 "how": "exact/alias"
 },
 "Classical": {
@@ -55218,9 +55218,15 @@
 2017,
 2017
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-fort-kent",
+"method": "manual (file rule)",
+"by_id": {
+"None": 10,
+"me-hs-fort-kent": 5
+},
+"context_dependent": true,
+"unresolved_rows": 10,
+"how": "manual (file rule)"
 },
 "Oceansiide": {
 "rows": 15,
@@ -58294,9 +58300,13 @@
 2017,
 2017
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "oos-ns-king-s-edgehill-school",
+"method": "manual (file rule)",
+"by_id": {
+"oos-ns-king-s-edgehill-school": 13
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Deer Isle-Stonin": {
 "rows": 13,
@@ -80530,9 +80540,15 @@
 2017,
 2017
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-fort-kent",
+"method": "manual (file rule)",
+"by_id": {
+"None": 3,
+"me-hs-fort-kent": 2
+},
+"context_dependent": true,
+"unresolved_rows": 3,
+"how": "manual (file rule)"
 },
 "Medomak Valley Track & Field": {
 "rows": 5,
@@ -86477,6 +86493,19 @@
 "how": "state-tagged (auto entry)"
 },
 "Messalonskee HS Oaklnd, ME": {
+"rows": 4,
+"seasons": {
+"Outdoor": 4
+},
+"years": [
+2017,
+2017
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+"Deering HS Portland, ME": {
 "rows": 4,
 "seasons": {
 "Outdoor": 4
@@ -107910,19 +107939,6 @@
 "method": "exact+comma-tail",
 "how": "state-tagged (auto entry)"
 },
-"3) Going, Malcolm 10": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2017,
-2017
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
 "Keene HS , NH": {
 "rows": 2,
 "seasons": {
@@ -107948,6 +107964,19 @@
 "id": "oos-auto-vt-burlington",
 "method": "exact+comma-tail",
 "how": "state-tagged (auto entry)"
+},
+"3) Going, Malcolm 10": {
+"rows": 2,
+"seasons": {
+"Outdoor": 2
+},
+"years": [
+2017,
+2017
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
 },
 "St. John's P- MA": {
 "rows": 2,
@@ -143273,19 +143302,6 @@
 "method": "exact+comma-tail",
 "how": "exact/alias"
 },
-"3) Sparrow, Grace 10": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2017,
-2017
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
 "Woburn HS - MA": {
 "rows": 1,
 "seasons": {
@@ -143389,6 +143405,19 @@
 "id": "oos-nh-alvirne-high-school",
 "method": "stem+state-tail",
 "how": "exact/alias"
+},
+"3) Sparrow, Grace 10": {
+"rows": 1,
+"seasons": {
+"Outdoor": 1
+},
+"years": [
+2017,
+2017
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
 },
 "Tantasqua - MA": {
 "rows": 1,
@@ -207375,6 +207404,8 @@
 },
 "2017/Outdoor/2017-aroostook-league-tf-championships-1": {
 "Fort Kent": "me-hs-fort-kent",
+"Fort Kent Track + Field": null,
+"Fort Kent Track + Field 'B'": null,
 "Limestone/MSSM": "coop-limestone-mssm",
 "Limestone/MSSM 'B'": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
@@ -207382,6 +207413,8 @@
 },
 "2017/Outdoor/2017-caribou-invite-may-13": {
 "Fort Kent": "me-hs-fort-kent",
+"Fort Kent Track + Field": "me-hs-fort-kent",
+"Fort Kent Track + Field 'B'": "me-hs-fort-kent",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Limestone/MSSM 'B'": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle"
@@ -208330,6 +208363,7 @@
 "Windham": "me-hs-windham"
 },
 "2017/Outdoor/Resultswithscores": {
+"KES": "oos-ns-king-s-edgehill-school",
 "MTA": "me-hs-mt-ararat",
 "OHS": "me-hs-oceanside",
 "Oceanside High School": "me-hs-oceanside",
@@ -208713,6 +208747,8 @@
 },
 "2017/Outdoor/caribou-meet-1-results": {
 "Fort Kent": "me-hs-fort-kent",
+"Fort Kent Track + Field": null,
+"Fort Kent Track + Field 'B'": null,
 "Presque Isle": "me-hs-presque-isle"
 },
 "2017/Outdoor/classaboys20": {
@@ -236733,14 +236769,6 @@
 "Dirigo High School": "me-hs-dirigo",
 "Dirigo Middle School": "me-ms-dirigo",
 "DirigoMountain Valley G": "me-hs-dirigo",
-"Dr Lewis Libby School": {
-"id": "me-ms-lewis-libby",
-"basis": "name only (no joined rows)"
-},
-"Dr Lewis S Libby School": {
-"id": null,
-"basis": "name only (no joined rows)"
-},
 "Dragons": null,
 "Durham Community School": "me-ms-durham",
 "DurhamFreeport combined RSU 5 MS team": "me-ms-durham-freeport",
@@ -236918,7 +236946,6 @@
 },
 "JordanSmall Middle School": "me-ms-jordan-small",
 "KERRIGAN": null,
-"KES": null,
 "KNIG": null,
 "Kaeden": {
 "id": null,
@@ -240563,20 +240590,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Fort Kent Track + Field",
-"rows": 15,
-"seasons": {
-"Outdoor": 15
-},
-"years": [
-2017,
-2017
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "Post",
 "rows": 15,
 "seasons": {
@@ -240936,20 +240949,6 @@
 "years": [
 2015,
 2015
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "KES",
-"rows": 13,
-"seasons": {
-"Outdoor": 13
-},
-"years": [
-2017,
-2017
 ],
 "id": null,
 "method": "unresolved",
@@ -244801,20 +244800,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Fort Kent Track + Field 'B'",
-"rows": 5,
-"seasons": {
-"Outdoor": 5
-},
-"years": [
-2017,
-2017
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "Concord, NH",
 "rows": 5,
 "seasons": {
@@ -246269,6 +246254,20 @@
 },
 {
 "raw": "Messalonskee HS Oaklnd, ME",
+"rows": 4,
+"seasons": {
+"Outdoor": 4
+},
+"years": [
+2017,
+2017
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+{
+"raw": "Deering HS Portland, ME",
 "rows": 4,
 "seasons": {
 "Outdoor": 4
