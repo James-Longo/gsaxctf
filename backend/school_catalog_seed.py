@@ -802,7 +802,7 @@ ME_MS = [
     ('me-ms-indian-island', 'Indian Island School', 'Indian Island', None,
      ['Indian Island School', 'Indian Island', 'Indian Islan', 'Indian Island MS', 'Indian I.'], [], [], {}),
     ('me-ms-lewis-libby', 'Lewis S. Libby School', 'Milford', None,
-     ['Lewis S. Libby School', 'Lewis Libby School', 'Lewis Libby', 'Milford', 'Milford MS', 'Milford Middle School',
+     ['Lewis S. Libby School', 'Lewis Libby School', 'Lewis Libby', 'Dr. Lewis Libby School', 'Dr Lewis Libby School', 'Milford', 'Milford MS', 'Milford Middle School',
       'Milford Middle', 'LewisLib/Milford'], ['MIL', 'MILF'], [],
      {'notes': "'Milford' in Maine MS meets is the Lewis Libby School, Milford ME (store wrongly has 'Milford HS')."}),
     ('me-ms-piscataquis', 'Piscataquis Community Middle School', 'Guilford', None,
