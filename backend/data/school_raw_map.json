@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082018,
+"exact/alias": 2082017,
 "code": 260092,
 "truncation": 123441,
-"athlete-continuity": 53454,
+"athlete-continuity": 53401,
 "mascot": 28829,
 "bare name + level context": 28071,
-"manual (file rule)": 22095,
-"unresolved": 17067,
+"manual (file rule)": 22166,
+"unresolved": 17049,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3474,
@@ -29,9 +29,9 @@
 "code": 701,
 "debris": 629,
 "truncation": 539,
-"athlete-continuity": 465,
+"athlete-continuity": 464,
 "spelling (fuzzy)": 288,
-"manual (file rule)": 266,
+"manual (file rule)": 267,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -30000,14 +30000,13 @@
 2017
 ],
 "id": "me-ms-cony",
-"method": "athlete-continuity",
+"method": "manual (file rule)",
 "by_id": {
 "me-ms-cony": 53,
-"None": 18
+"me-ms-carrabec": 18
 },
 "context_dependent": true,
-"unresolved_rows": 18,
-"how": "athlete-continuity"
+"how": "manual (file rule)"
 },
 "Skowhegan Mi": {
 "rows": 71,
@@ -37229,19 +37228,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Winthrop,Winthrop,": {
-"rows": 41,
-"seasons": {
-"Outdoor": 41
-},
-"years": [
-2011,
-2019
-],
-"id": "me-hs-winthrop",
-"method": "exact+comma-tail",
-"how": "exact/alias"
-},
 "Canton": {
 "rows": 41,
 "seasons": {
@@ -37621,6 +37607,19 @@
 2024
 ],
 "id": "me-hs-scarborough",
+"method": "exact+comma-tail",
+"how": "exact/alias"
+},
+"Winthrop,Winthrop,": {
+"rows": 40,
+"seasons": {
+"Outdoor": 40
+},
+"years": [
+2011,
+2019
+],
+"id": "me-hs-winthrop",
 "method": "exact+comma-tail",
 "how": "exact/alias"
 },
@@ -208189,7 +208188,7 @@
 "MVMS": "me-ms-mt-view"
 },
 "2017/Outdoor/ResultsLJHS2": {
-"CJH": null,
+"CJH": "me-ms-carrabec",
 "MESS": "me-ms-messalonskee"
 },
 "2017/Outdoor/ResultsMAMS5-16": {
@@ -236636,7 +236635,7 @@
 "Burrillville High School": "oos-ri-burrillville-high-school",
 "CADL": null,
 "CH": null,
-"CJH": null,
+"CJH": "me-ms-carrabec",
 "CORNE": null,
 "Cadence": {
 "id": null,

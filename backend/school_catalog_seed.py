@@ -1938,6 +1938,8 @@ FILE_RULES = [
     # it sat in a raw 'MCW' team folder
     (['MCW'], 'Outdoor', (2017, 2018), r'.', 'me-hs-maine-coast-waldorf'),
     (['Gld'], 'Outdoor', (2017, 2017), r'^(telstar|170502)', 'me-hs-gould'),
+    (['CJH'], 'Outdoor', (2017, 2017), r'^ResultsLJHS2$', 'me-ms-carrabec'),     # sheet's score table: Carrabec Junior High
+    (['CJH'], 'Outdoor', (2017, 2017), r'^ResultsWin2$', 'me-ms-cony'),          # Reny/Al Braihi: Cony in 2018
     # Capital Area League MS meet 5/29/2018 (Cony): 'MTV' is Mtn Valley MS (its relays print 'Mtn Valley MS'); the 58
     # individual rows were dropped as an unidentified school
     (['MTV'], 'Outdoor', (2018, 2018), r'^Results_CAL_05_29_18', 'me-ms-mountain-valley'),
