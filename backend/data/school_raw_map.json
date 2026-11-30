@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082017,
+"exact/alias": 2082027,
 "code": 260092,
 "truncation": 123441,
 "athlete-continuity": 53401,
 "mascot": 28829,
 "bare name + level context": 28071,
-"manual (file rule)": 22166,
-"unresolved": 17049,
+"manual (file rule)": 22178,
+"unresolved": 17027,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3474,
@@ -22,8 +22,8 @@
 "co-op label -> host (co-op not active)": 183
 },
 "methods_by_strings": {
-"exact/alias": 4188,
-"unresolved": 2002,
+"exact/alias": 4189,
+"unresolved": 2000,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 701,
@@ -31,7 +31,7 @@
 "truncation": 539,
 "athlete-continuity": 464,
 "spelling (fuzzy)": 288,
-"manual (file rule)": 267,
+"manual (file rule)": 268,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -60351,9 +60351,13 @@
 2017,
 2017
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-ms-mdi-elementary",
+"method": "manual (file rule)",
+"by_id": {
+"me-ms-mdi-elementary": 12
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Piscataquis Comm. Middle Sch.": {
 "rows": 12,
@@ -64371,9 +64375,9 @@
 2017,
 2017
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-blue-hill-harbor",
+"method": "exact",
+"how": "exact/alias"
 },
 "Thornton Ac., ME": {
 "rows": 10,
@@ -207452,13 +207456,15 @@
 "BCS": "me-ms-bangor-christian",
 "Blue Hill": "me-ms-blue-hill",
 "Bucks": "me-ms-bucksport",
-"MDI": "me-ms-mdi-elementary"
+"MDI": "me-ms-mdi-elementary",
+"Mount Desert Island Middle Sch": "me-ms-mdi-elementary"
 },
 "2017/Outdoor/Bucksport-MS-girls": {
 "BCS": "me-ms-bangor-christian",
 "Blue Hill": "me-ms-blue-hill",
 "Bucks": "me-ms-bucksport",
-"MDI": "me-ms-mdi-elementary"
+"MDI": "me-ms-mdi-elementary",
+"Mount Desert Island Middle Sch": "me-ms-mdi-elementary"
 },
 "2017/Outdoor/Bucksport-boys": {
 "Bangor Christian": "me-hs-bangor-christian",
@@ -208665,7 +208671,8 @@
 "Brewer": "me-ms-brewer",
 "Bucks": "me-ms-bucksport",
 "Central": "me-ms-central",
-"MDI": "me-ms-mdi-elementary"
+"MDI": "me-ms-mdi-elementary",
+"Mount Desert Island Middle Sch": "me-ms-mdi-elementary"
 },
 "2017/Outdoor/brewermsboys_may18": {
 "Blue Hill": "me-ms-blue-hill",
@@ -208673,6 +208680,7 @@
 "Bucks": "me-ms-bucksport",
 "Ellsworth": "me-ms-ellsworth",
 "MDI": "me-ms-mdi-elementary",
+"Mount Desert Island Middle Sch": "me-ms-mdi-elementary",
 "Nokomis": "me-ms-nokomis",
 "Warrior Track Club": "club-warrior-tc"
 },
@@ -208691,6 +208699,7 @@
 "Bucks": "me-ms-bucksport",
 "Ellsworth": "me-ms-ellsworth",
 "MDI": "me-ms-mdi-elementary",
+"Mount Desert Island Middle Sch": "me-ms-mdi-elementary",
 "Nokomis": "me-ms-nokomis",
 "Warrior Track Club": "club-warrior-tc"
 },
@@ -236577,7 +236586,6 @@
 "id": null,
 "basis": "name only (no joined rows)"
 },
-"BH Harbor": null,
 "BIZIER L": null,
 "BON": {
 "id": null,
@@ -236635,7 +236643,6 @@
 "Burrillville High School": "oos-ri-burrillville-high-school",
 "CADL": null,
 "CH": null,
-"CJH": "me-ms-carrabec",
 "CORNE": null,
 "Cadence": {
 "id": null,
@@ -237090,10 +237097,6 @@
 "Morse High School": "me-hs-morse",
 "Mount Desert Elementary School": "me-ms-mt-desert-elementary",
 "Mount Desert Island High School": "me-hs-mdi",
-"Mount Desert Island Middle Sch": {
-"id": null,
-"basis": "name only (no joined rows)"
-},
 "Mount Jefferson Junior High": "me-ms-mount-jefferson",
 "Mount Saint Charles Academy": "oos-ri-mount-saint-charles-academy",
 "Mount View High School": "me-hs-mt-view",
@@ -241228,20 +241231,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Mount Desert Island Middle Sch",
-"rows": 12,
-"seasons": {
-"Outdoor": 12
-},
-"years": [
-2017,
-2017
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "Brooklyn Heat",
 "rows": 11,
 "seasons": {
@@ -241859,20 +241848,6 @@
 "years": [
 2016,
 2016
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "BH Harbor",
-"rows": 10,
-"seasons": {
-"Outdoor": 10
-},
-"years": [
-2017,
-2017
 ],
 "id": null,
 "method": "unresolved",

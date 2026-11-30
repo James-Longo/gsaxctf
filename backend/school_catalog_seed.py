@@ -348,7 +348,7 @@ ME_HS = [
     ('me-hs-greenville', 'Greenville Consolidated School', 'Greenville', 'Greenville',
      ['Greenville', 'Greenville HS', 'Greenville High School', 'Greenville High'], ['GRNV'], ['Lakers'], {}),
     ('me-hs-blue-hill-harbor', 'Blue Hill Harbor School', 'Blue Hill', 'Blue Hill Harbor',
-     ['Blue Hill Harbor', 'Blue Hill Harbor School'], [], [], {}),
+     ['Blue Hill Harbor', 'Blue Hill Harbor School', 'BH Harbor'], [], [], {}),
     ('me-hs-vinalhaven', 'Vinalhaven School', 'Vinalhaven', 'Vinalhaven', ['Vinalhaven', 'Vinalhaven HS'], [], [], {}),
     ('me-hs-greater-portland-christian', 'Greater Portland Christian School', 'South Portland', 'Greater Portland',
      ['Greater Portland Christian', 'Greater Portland', 'Gr. Portland CS', 'Gr. Portland', 'Greater Portland Christian School'],
@@ -1940,6 +1940,8 @@ FILE_RULES = [
     (['Gld'], 'Outdoor', (2017, 2017), r'^(telstar|170502)', 'me-hs-gould'),
     (['CJH'], 'Outdoor', (2017, 2017), r'^ResultsLJHS2$', 'me-ms-carrabec'),     # sheet's score table: Carrabec Junior High
     (['CJH'], 'Outdoor', (2017, 2017), r'^ResultsWin2$', 'me-ms-cony'),          # Reny/Al Braihi: Cony in 2018
+    (['Mount Desert Island Middle Sch'], 'Outdoor', (2017, 2017),     # legs Eason, Weir, Laurendeau: MDI elementary athletes
+     r'^(Bucksport-MS-(boys|girls)|brewerms_may4|brewerms(boys|girls)_may18)$', 'me-ms-mdi-elementary'),
     # Capital Area League MS meet 5/29/2018 (Cony): 'MTV' is Mtn Valley MS (its relays print 'Mtn Valley MS'); the 58
     # individual rows were dropped as an unidentified school
     (['MTV'], 'Outdoor', (2018, 2018), r'^Results_CAL_05_29_18', 'me-ms-mountain-valley'),
