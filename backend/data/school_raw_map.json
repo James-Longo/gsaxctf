@@ -1,8 +1,8 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082022,
-"code": 260092,
+"exact/alias": 2082018,
+"code": 260091,
 "truncation": 123441,
 "athlete-continuity": 53462,
 "mascot": 28829,
@@ -371,9 +371,9 @@
 "how": "exact/alias"
 },
 "Noble": {
-"rows": 16724,
+"rows": 16723,
 "seasons": {
-"Outdoor": 7670,
+"Outdoor": 7669,
 "XC": 665,
 "Indoor": 8389
 },
@@ -384,7 +384,7 @@
 "id": "me-hs-noble",
 "method": "exact",
 "by_id": {
-"me-hs-noble": 16382,
+"me-hs-noble": 16381,
 "me-ms-noble": 342
 },
 "context_dependent": true,
@@ -757,10 +757,10 @@
 "how": "exact/alias"
 },
 "Windham": {
-"rows": 13931,
+"rows": 13930,
 "seasons": {
 "Indoor": 5768,
-"Outdoor": 6304,
+"Outdoor": 6303,
 "XC": 1859
 },
 "years": [
@@ -770,7 +770,7 @@
 "id": "me-hs-windham",
 "method": "exact",
 "by_id": {
-"me-hs-windham": 12753,
+"me-hs-windham": 12752,
 "me-ms-windham": 1148,
 "None": 30
 },
@@ -1053,10 +1053,10 @@
 "how": "exact/alias"
 },
 "Lake Region": {
-"rows": 10327,
+"rows": 10326,
 "seasons": {
 "Indoor": 3780,
-"Outdoor": 4906,
+"Outdoor": 4905,
 "XC": 1641
 },
 "years": [
@@ -1066,7 +1066,7 @@
 "id": "me-hs-lake-region",
 "method": "exact",
 "by_id": {
-"me-hs-lake-region": 9785,
+"me-hs-lake-region": 9784,
 "me-ms-lake-region": 541,
 "None": 1
 },
@@ -2740,10 +2740,10 @@
 "how": "exact/alias"
 },
 "Boothbay": {
-"rows": 5324,
+"rows": 5323,
 "seasons": {
 "Indoor": 52,
-"Outdoor": 3390,
+"Outdoor": 3389,
 "XC": 1882
 },
 "years": [
@@ -2753,7 +2753,7 @@
 "id": "me-hs-boothbay",
 "method": "exact",
 "by_id": {
-"me-hs-boothbay": 4160,
+"me-hs-boothbay": 4159,
 "me-ms-boothbay": 1164
 },
 "context_dependent": true,
@@ -22428,35 +22428,6 @@
 "method": "code+glued-gender",
 "how": "code"
 },
-"LIS": {
-"rows": 137,
-"seasons": {
-"Outdoor": 98,
-"Indoor": 32,
-"XC": 7
-},
-"years": [
-2011,
-2020
-],
-"id": "me-ms-lisbon",
-"method": "code+ms-race",
-"by_id": {
-"me-ms-lisbon": 85,
-"me-hs-lisbon": 52
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-lisbon",
-"ms": "me-ms-lisbon"
-},
-"by_season": {
-"Outdoor": "me-ms-lisbon",
-"Indoor": "me-hs-lisbon",
-"XC": "me-hs-lisbon"
-},
-"how": "code"
-},
 "LOR": {
 "rows": 137,
 "seasons": {
@@ -22499,6 +22470,35 @@
 "id": "oos-nh-exeter-high-school",
 "method": "exact",
 "how": "exact/alias"
+},
+"LIS": {
+"rows": 136,
+"seasons": {
+"Outdoor": 97,
+"Indoor": 32,
+"XC": 7
+},
+"years": [
+2011,
+2020
+],
+"id": "me-ms-lisbon",
+"method": "code+ms-race",
+"by_id": {
+"me-ms-lisbon": 84,
+"me-hs-lisbon": 52
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-lisbon",
+"ms": "me-ms-lisbon"
+},
+"by_season": {
+"Outdoor": "me-ms-lisbon",
+"Indoor": "me-hs-lisbon",
+"XC": "me-hs-lisbon"
+},
+"how": "code"
 },
 "UMass Dartmo": {
 "rows": 136,
