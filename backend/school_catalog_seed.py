@@ -1942,10 +1942,10 @@ FILE_RULES = [
      r'^(2017-caribou-invite-may-13|2017-aroostook-league-tf-championships-1|caribou-meet-1-results)$',
      'me-hs-fort-kent'),                                                       # relays; individuals print 'Fort Kent'
     (['KES'], 'Outdoor', (2017, 2017), r'^Resultswithscores$', 'oos-ns-king-s-edgehill-school'),   # Waterville Relays
-    (['Central-Charl.ME'], 'Outdoor', (2017, 2017), r'^Results6-10-2017-1$', 'me-hs-central'),   # NE: Overturf, Central (Corinth)
+    (['Central-Charl.ME'], 'Outdoor', (2017, 2017), r'^Results6-10-2017-1$', 'me-hs-central'),   # NE: Overturf, Central (Corinth): relays print King's Edgehill
     (['GrPortChr'], 'Outdoor', (2017, 2017), r'^(boys|girls)_class_c_state_track_6\.3\.17$', 'me-hs-greater-portland-christian'),
     (['GrtrHltnChr'], 'Outdoor', (2017, 2017), r'^(boys|girls)_class_c_state_track_6\.3\.17$', 'me-hs-greater-houlton-christian'),
-    (['ME GirlsAcad'], 'Outdoor', (2017, 2017), r'^(boys|girls)_class_c_state_track_6\.3\.17$', 'me-hs-mcauley'),: relays print King's Edgehill
+    (['ME GirlsAcad'], 'Outdoor', (2017, 2017), r'^(boys|girls)_class_c_state_track_6\.3\.17$', 'me-hs-mcauley'),   # MSSM rows stay with the Limestone/MSSM co-op
     (['CJH'], 'Outdoor', (2017, 2017), r'^ResultsLJHS2$', 'me-ms-carrabec'),     # sheet's score table: Carrabec Junior High
     (['CJH'], 'Outdoor', (2017, 2017), r'^ResultsWin2$', 'me-ms-cony'),          # Reny/Al Braihi: Cony in 2018
     (['Mount Desert Island Middle Sch'], 'Outdoor', (2017, 2017),     # legs Eason, Weir, Laurendeau: MDI elementary athletes
