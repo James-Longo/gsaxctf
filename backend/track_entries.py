@@ -959,6 +959,7 @@ TRYOUT_BY = {
     ('sprint', 'LJ'): (0.002, 0.048), ('sprint', 'SP'): (0.048, 0.093), ('sprint', 'TJ'): (0.009, 0.054),
     ('sprint', 'sprint'): (-0.005, 0.042)}
 FIELD_PAD = 0.5
+OWEN_APART = 0.05          # log units
 SCREEN = 14                # pairs searched in full after a one-move screen
 
 
@@ -1045,7 +1046,14 @@ def tryout_mark(fz, aid, g, ev, year, cutoff, champ_date):
     else:
         bias, sd = TRYOUT_BY.get((_group(ev), _group(best[4])), TRYOUT.get(ev, (0.0, 0.1)))
     cur = {sk[1]: v for sk, v, _ in fz.sources(aid, slots[0], cutoff) if sk[0] == 'I'}
-    return best[1] + bias, float(np.hypot(sd, tp.DRIFT * best[2])), best[3], best[4], owen_estimate(g, ev, cur)
+    ow = owen_estimate(g, ev, cur)
+    mark = best[1] + bias
+    if ow and abs(ow[0] - mark) > OWEN_APART:
+        # 2015-2026 try-outs where Owen's line and the conversion (bias applied)
+        # were 5%+ apart: spread 12% instead of 7%; 1.5% worse where Owen's was worse
+        sd = max(sd, 0.12)
+        mark += 0.015 if ow[0] > mark else 0.0
+    return mark, float(np.hypot(sd, tp.DRIFT * best[2])), best[3], best[4], ow
 
 
 def qualify(meet_id, team=TEAM, asof=None, out=sys.stdout, screen=SCREEN):
@@ -1182,10 +1190,8 @@ def qualify(meet_id, team=TEAM, asof=None, out=sys.stdout, screen=SCREEN):
         mk, sd, blk, src_ev, ow = info[(a, e)]
         old = sorted(base.events_of(a) - plan.events_of(a))
         ep = dict(entrant_points(f, plan, e)).get(a, 0.0)
-        # 2015-2026 try-outs: where Owen's line said 5-10% worse, the try-out
-        # landed 6% worse than the conversion (vs 0.5% where they agree)
         gap = abs(ow[0] - mk) if ow else 0.0
-        ow_txt = (f"; Owen's {tp.mark_str(ow[0], e)} from {ow[1]}" + (f' ({gap:.0%} apart: check)' if gap > 0.05 else '')
+        ow_txt = (f"; Owen's {tp.mark_str(ow[0], e)} from {ow[1]}" + (f' ({gap:.0%} apart: check)' if gap > OWEN_APART else '')
                   if ow else '')
         src = (' (predictor)' if blk is None else
                f" (from {src_ev}{'' if blk == (year, 'I') else f' {blk[1]} {blk[0]}'})")
