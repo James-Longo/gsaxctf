@@ -80,3 +80,53 @@ def test_drawn_rivals_score_only_when_entered():
     # r1 never enters: F is second behind r2, every simulated meet
     assert pts[:, m.tix['F']].mean() == pytest.approx(8)
     assert pts[:, m.tix['R']].mean() == pytest.approx(10)
+
+
+def _meet(event, means, pent, cur, teams, table=(10, 8, 6)):
+    import numpy as np
+    import pandas as pd
+    n = len(means)
+    rows = pd.DataFrame(dict(aid=[f'a{i}' for i in range(n)], team=teams, event=[event] * n, mean=means,
+                             scale=[0.001] * n, pent=pent, relay=[False] * n, cur_same_n=cur,
+                             sb=means, field_rank=list(range(1, n + 1))))
+    legs = pd.DataFrame(columns=['team', 'event', 'aid', 'pleg', 'leg_gap'])
+    return te.Meet('2027-Indoor-emitl-Small-Girls', rows, legs, None, np.zeros(10), np.zeros(10), sims=50,
+                   events=[event], table=list(table), limit={}, line={})
+
+
+def test_jump_below_the_opening_height_scores_nothing():
+    # a0 (focal) 3-10 = 46 in, a1 (rival) 4-06 = 54 in; the bar opens at 4-00 = 48 in
+    import math
+    m = _meet('High Jump', [-math.log(46), -math.log(54)], [1.0, 1.0], [1, 1], ['F', 'R'])
+    f = te.Field(m, 'F', 'drawn')
+    plan = te.Plan({'a0': {'High Jump'}})
+    assert f.total(plan)[:, m.tix['F']].mean() == 8          # second of two
+    m.opener['High Jump'] = -math.log(48)
+    f = te.Field(m, 'F', 'drawn')
+    assert f.total(plan)[:, m.tix['F']].mean() == 0          # no height
+
+
+def test_rivals_below_the_opening_height_still_score():
+    # rivals' marks come from finishers: one predicted under the opener is not a no-height
+    import math
+    m = _meet('High Jump', [-math.log(54), -math.log(46)], [1.0, 1.0], [1, 1], ['F', 'R'])
+    m.opener['High Jump'] = -math.log(48)
+    f = te.Field(m, 'F', 'drawn')
+    pts = f.total(te.Plan({'a0': {'High Jump'}}))
+    assert pts[:, m.tix['F']].mean() == 10
+    assert pts[:, m.tix['R']].mean() == 8
+
+
+def test_an_event_without_a_mark_this_season_opens_only_when_allowed():
+    m = _meet('2 Mile Run', [6.7, 6.6], [0.0, 1.0], [0, 2], ['F', 'R'])
+    assert not m.eligible('a0', '2 Mile Run')
+    m.extra_ok.add(('a0', '2 Mile Run'))
+    assert m.eligible('a0', '2 Mile Run')
+
+
+def test_entry_scale_fills_a_field_the_entry_model_runs_short():
+    m = _meet('800 Meter Run', [5.0, 5.1, 5.2], [0.0, 0.5, 0.5], [1, 1, 1], ['F', 'R', 'R'])
+    few = m.drawn()[:, 1:].sum(1).mean()
+    m.entry_scale = {'800 Meter Run': 2.0}
+    m._drawn = None
+    assert few < 1.6 and m.drawn()[:, 1:].sum(1).mean() == 2
