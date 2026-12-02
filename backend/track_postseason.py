@@ -105,11 +105,12 @@ def mark_str(p, event):
     """Log-scale value back to a printed mark."""
     if p is None or not math.isfinite(p):
         return ''
+    # round first: 83.9999 inches is 7-00.00, not 6-12.00
     if is_field(event):
-        inches = math.exp(-p)
+        inches = round(math.exp(-p), 2)
         ft = int(inches // 12)
         return f"{ft}-{inches - 12 * ft:05.2f}"
-    s = math.exp(p)
+    s = round(math.exp(p), 2)
     if s >= 60:
         m = int(s // 60)
         return f"{m}:{s - 60 * m:05.2f}"
