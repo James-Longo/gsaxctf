@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082013,
-"code": 260090,
+"exact/alias": 2082510,
+"code": 260093,
 "truncation": 123441,
 "athlete-continuity": 53398,
 "mascot": 28829,
 "bare name + level context": 28070,
-"manual (file rule)": 22221,
+"manual (file rule)": 22218,
 "unresolved": 16985,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
@@ -886,6 +886,21 @@
 ],
 "how": "exact/alias"
 },
+"Hampden Academy": {
+"rows": 11296,
+"seasons": {
+"Indoor": 1547,
+"Outdoor": 2898,
+"XC": 6851
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-hampden",
+"method": "exact",
+"how": "exact/alias"
+},
 "Cheverus": {
 "rows": 11275,
 "seasons": {
@@ -898,21 +913,6 @@
 2026
 ],
 "id": "me-hs-cheverus",
-"method": "exact",
-"how": "exact/alias"
-},
-"Hampden Academy": {
-"rows": 11167,
-"seasons": {
-"Indoor": 1418,
-"Outdoor": 2898,
-"XC": 6851
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-hampden",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -1340,6 +1340,21 @@
 ],
 "how": "exact/alias"
 },
+"Bangor High School": {
+"rows": 8901,
+"seasons": {
+"Indoor": 1504,
+"Outdoor": 2802,
+"XC": 4595
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-bangor",
+"method": "exact",
+"how": "exact/alias"
+},
 "Hampden Acad": {
 "rows": 8785,
 "seasons": {
@@ -1377,21 +1392,6 @@
 "hs": "me-hs-massabesic",
 "ms": "me-ms-massabesic"
 },
-"how": "exact/alias"
-},
-"Bangor High School": {
-"rows": 8774,
-"seasons": {
-"Indoor": 1377,
-"Outdoor": 2802,
-"XC": 4595
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-bangor",
-"method": "exact",
 "how": "exact/alias"
 },
 "Nokomis": {
@@ -1937,6 +1937,21 @@
 ],
 "how": "code"
 },
+"Orono High School": {
+"rows": 7089,
+"seasons": {
+"Indoor": 816,
+"Outdoor": 2809,
+"XC": 3464
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-orono",
+"method": "exact",
+"how": "exact/alias"
+},
 "YORK": {
 "rows": 7064,
 "seasons": {
@@ -1959,21 +1974,6 @@
 "hs": "me-hs-york",
 "ms": "me-ms-york"
 },
-"how": "exact/alias"
-},
-"Orono High School": {
-"rows": 7057,
-"seasons": {
-"Indoor": 784,
-"Outdoor": 2809,
-"XC": 3464
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-orono",
-"method": "exact",
 "how": "exact/alias"
 },
 "Scarborough Middle School": {
@@ -3390,6 +3390,30 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Bangor Christian": {
+"rows": 3957,
+"seasons": {
+"Indoor": 106,
+"Outdoor": 2996,
+"XC": 855
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-bangor-christian",
+"method": "exact",
+"by_id": {
+"me-hs-bangor-christian": 2573,
+"me-ms-bangor-christian": 1384
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-bangor-christian",
+"ms": "me-ms-bangor-christian"
+},
+"how": "exact/alias"
+},
 "Skowhegan Area High School": {
 "rows": 3939,
 "seasons": {
@@ -3403,30 +3427,6 @@
 ],
 "id": "me-hs-skowhegan",
 "method": "exact",
-"how": "exact/alias"
-},
-"Bangor Christian": {
-"rows": 3916,
-"seasons": {
-"Indoor": 65,
-"Outdoor": 2996,
-"XC": 855
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-bangor-christian",
-"method": "exact",
-"by_id": {
-"me-hs-bangor-christian": 2532,
-"me-ms-bangor-christian": 1384
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-bangor-christian",
-"ms": "me-ms-bangor-christian"
-},
 "how": "exact/alias"
 },
 "Oxford Hills High School": {
@@ -3557,15 +3557,15 @@
 "how": "code"
 },
 "Foxcroft Academy": {
-"rows": 3788,
+"rows": 3817,
 "seasons": {
-"Indoor": 393,
+"Indoor": 422,
 "Outdoor": 1761,
 "XC": 1634
 },
 "years": [
 2003,
-2026
+2027
 ],
 "id": "me-hs-foxcroft",
 "method": "exact",
@@ -4662,6 +4662,21 @@
 "method": "bare-name",
 "how": "bare name + level context"
 },
+"Central High School": {
+"rows": 2744,
+"seasons": {
+"Outdoor": 1615,
+"XC": 658,
+"Indoor": 471
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-central",
+"method": "exact",
+"how": "exact/alias"
+},
 "Greenville": {
 "rows": 2721,
 "seasons": {
@@ -4690,18 +4705,18 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Central High School": {
-"rows": 2699,
+"George Stevens Academy": {
+"rows": 2684,
 "seasons": {
-"Outdoor": 1615,
-"XC": 658,
-"Indoor": 426
+"Indoor": 344,
+"Outdoor": 1686,
+"XC": 654
 },
 "years": [
 2003,
-2026
+2027
 ],
-"id": "me-hs-central",
+"id": "me-hs-gsa",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -4824,21 +4839,6 @@
 2026
 ],
 "id": "me-ms-south-portland",
-"method": "exact",
-"how": "exact/alias"
-},
-"George Stevens Academy": {
-"rows": 2626,
-"seasons": {
-"Indoor": 286,
-"Outdoor": 1686,
-"XC": 654
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-gsa",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -9091,10 +9091,6 @@
 ],
 "id": "me-hs-mssm",
 "method": "code",
-"by_id": {
-"me-hs-mssm": 969
-},
-"context_dependent": true,
 "how": "code"
 },
 "Lynx": {
@@ -9404,6 +9400,26 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Sumner Memorial High School": {
+"rows": 919,
+"seasons": {
+"Outdoor": 369,
+"XC": 344,
+"Indoor": 206
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-sumner",
+"method": "exact",
+"by_id": {
+"me-hs-sumner": 918,
+"coop-it-sumner-narraguagus": 1
+},
+"context_dependent": true,
+"how": "exact/alias"
+},
 "Veazie": {
 "rows": 917,
 "seasons": {
@@ -9516,26 +9532,6 @@
 "id": "me-hs-winslow",
 "method": "athlete-continuity",
 "how": "athlete-continuity"
-},
-"Sumner Memorial High School": {
-"rows": 890,
-"seasons": {
-"Outdoor": 369,
-"XC": 344,
-"Indoor": 177
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-sumner",
-"method": "exact",
-"by_id": {
-"me-hs-sumner": 889,
-"coop-it-sumner-narraguagus": 1
-},
-"context_dependent": true,
-"how": "exact/alias"
 },
 "Valley Rivers MS": {
 "rows": 890,
@@ -11472,6 +11468,20 @@
 ],
 "how": "code"
 },
+"Penquis Valley High School": {
+"rows": 599,
+"seasons": {
+"Outdoor": 590,
+"Indoor": 9
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-penquis",
+"method": "exact",
+"how": "exact/alias"
+},
 "Holy Cross": {
 "rows": 598,
 "seasons": {
@@ -11526,20 +11536,6 @@
 2026
 ],
 "id": "me-hs-maine-coast-waldorf",
-"method": "exact",
-"how": "exact/alias"
-},
-"Penquis Valley High School": {
-"rows": 592,
-"seasons": {
-"Outdoor": 590,
-"Indoor": 2
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-penquis",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -208859,7 +208855,6 @@
 "Islesboro": "me-hs-islesboro",
 "Lisbon": "me-hs-lisbon",
 "ME GirlsAcad": "me-hs-mcauley",
-"MSSM": "me-hs-mssm",
 "Madison": "me-hs-madison",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -209119,13 +209114,11 @@
 "2017/XC/2017-alhs-boys-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2017/XC/2017-alhs-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2017/XC/2017-alms-xc-champs-boys": {
@@ -209159,13 +209152,11 @@
 "2017/XC/2017-chs-xc-boys-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2017/XC/2017-chs-xc-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2017/XC/2017-panther-2-miler-boys.txt": {
@@ -209223,8 +209214,7 @@
 },
 "2017/XC/2017HoultonRelayResults": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2017/XC/BEHS_XC_2017": {
 "Biddeford": "me-hs-biddeford",
@@ -209307,8 +209297,7 @@
 },
 "2017/XC/Cross-country-9_20_17-PDF-1": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2017/XC/DIII-men-results": {
 "Connecticut Col": "col-uconn",
@@ -209826,7 +209815,6 @@
 "Boothbay": "me-hs-boothbay",
 "Carrabec": "me-hs-carrabec",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
@@ -209841,7 +209829,6 @@
 "Bangor Chr": "me-hs-bangor-christian",
 "Boothbay": "me-hs-boothbay",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
@@ -210466,7 +210453,6 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Searsport": "me-hs-searsport"
 },
@@ -210476,7 +210462,6 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Mattanawcook": "me-hs-mattanawcook"
 },
 "2017/XC/orrington-boys.txt": {
@@ -210494,27 +210479,23 @@
 },
 "2017/XC/pi-invite-boys-jv-results": {
 "Ellsworth": "me-hs-ellsworth",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2017/XC/pi-invite-boys-varsity-results": {
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2017/XC/pi-invite-girls-jv-results": {
 "Ellsworth": "me-hs-ellsworth",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2017/XC/pi-invite-girls-varsity-results": {
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle"
 },
@@ -210830,13 +210811,11 @@
 },
 "2017/XC/washburn-boys-results-10-10-17": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2017/XC/washburn-girls-results-10-10-17": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2017/XC/watervillegirls_sept8": {
 "Brewer": "me-hs-brewer",
@@ -211905,13 +211884,11 @@
 "2018/Outdoor/2018-alhs-tf-meet-1": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2018/Outdoor/2018-alhs-tf-meet-1-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2018/Outdoor/2018-alms-tf-1-results": {
@@ -211956,14 +211933,12 @@
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
 "Greater Houlton Christian Acad": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2018/Outdoor/2018-aroostook-tf-championships-girls": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
 "Greater Houlton Christian Acad": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2018/Outdoor/2018AndyValleyResults": {
@@ -212406,7 +212381,6 @@
 "2018/Outdoor/MDI-boys": {
 "Central": "me-hs-central",
 "MDI": "me-hs-mdi",
-"MSSM": "me-hs-mssm",
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2018/Outdoor/MDI-boys-1": {
@@ -212421,7 +212395,6 @@
 "2018/Outdoor/MDI-girls-1": {
 "Central": "me-hs-central",
 "MDI": "me-hs-mdi",
-"MSSM": "me-hs-mssm",
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2018/Outdoor/MDI-girls-2": {
@@ -213118,7 +213091,6 @@
 "Fort Kent": "me-hs-fort-kent",
 "Hall-Dale": "me-hs-hall-dale",
 "Lisbon": "me-hs-lisbon",
-"MSSM": "me-hs-mssm",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
 "Monmouth": "me-hs-monmouth",
@@ -213316,7 +213288,6 @@
 "Fort Kent": "me-hs-fort-kent",
 "Hall-Dale": "me-hs-hall-dale",
 "Lisbon": "me-hs-lisbon",
-"MSSM": "me-hs-mssm",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
 "Monmouth": "me-hs-monmouth",
@@ -213665,36 +213636,30 @@
 "2018/XC/2018-aroostook-championship-boys-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MAD": "me-hs-madawaska",
-"MSSM": "me-hs-mssm"
+"MAD": "me-hs-madawaska"
 },
 "2018/XC/2018-aroostook-championship-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2018/XC/2018-pihs-xc": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MAD": "me-hs-madawaska",
-"MSSM": "me-hs-mssm"
+"MAD": "me-hs-madawaska"
 },
 "2018/XC/2018-pihs-xc-girls": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2018/XC/2018-washburn-xc-boys-results": {
 "EGHS": "me-hs-east-grand",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MAD": "me-hs-madawaska",
-"MSSM": "me-hs-mssm"
+"MAD": "me-hs-madawaska"
 },
 "2018/XC/2018-washburn-xc-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2018/XC/20180921_Seacoast_boys_results.txt": {
 "Bucksport": "me-hs-bucksport",
@@ -213722,8 +213687,7 @@
 },
 "2018/XC/2018HoultonRelayResults": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2018/XC/9_20_2018-CROSS-COUNTRY-@-RBMS-GIRLS": {
 "Brewer": "me-ms-brewer",
@@ -213789,13 +213753,11 @@
 },
 "2018/XC/Boys-2018-Fort-Kent-Cross-Country-Race-Sheet1-3": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2018/XC/Boys-9-18-Mad-Results": {
 "EastGrand": "me-hs-east-grand",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Mad": "me-hs-madawaska",
 "WIS": "me-hs-wisdom"
 },
@@ -213986,12 +213948,10 @@
 },
 "2018/XC/Girls-2018-Fort-Kent-Cross-Country-Race-Sheet1": {
 "Fort Kent": "me-hs-fort-kent",
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2018/XC/Girls-9-18-Mad-Results": {
-"GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm"
+"GHCA": "me-hs-greater-houlton-christian"
 },
 "2018/XC/Girls-9-Results.txt": {
 "Biddeford": "me-hs-biddeford",
@@ -214587,7 +214547,6 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
 "Lewiston": "me-hs-lewiston",
-"MSSM": "me-hs-mssm",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -214666,7 +214625,6 @@
 "2018/XC/caribou-invitational-jv-boys-results": {
 "Ellsworth": "me-hs-ellsworth",
 "MAD": "me-hs-madawaska",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town"
 },
 "2018/XC/caribou-invitational-jv-girls-results": {
@@ -214676,14 +214634,12 @@
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town"
 },
 "2018/XC/caribou-invitational-varsity-girls-results": {
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town"
 },
 "2018/XC/cariboumsboys_oct3": {
@@ -214762,7 +214718,6 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Searsport": "me-hs-searsport",
 "Sumner": "me-hs-sumner"
@@ -214773,7 +214728,6 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Searsport": "me-hs-searsport",
 "Sumner": "me-hs-sumner"
@@ -214846,7 +214800,6 @@
 "Bucksport": "me-hs-bucksport",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
-"MSSM": "me-hs-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "NYA": "me-hs-nya",
@@ -214859,7 +214812,6 @@
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
-"MSSM": "me-hs-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "Richmond": "me-hs-richmond",
@@ -216435,19 +216387,16 @@
 "2019/Outdoor/2019-aroostook-tf-championships-boys": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2019/Outdoor/2019-aroostook-tf-championships-girls": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2019/Outdoor/2019-last-chance-meet-revised": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2019/Outdoor/2019-results": {
@@ -216699,7 +216648,6 @@
 "Bangor Christian": "me-hs-bangor-christian",
 "Bangor Christian Schools": "me-hs-bangor-christian",
 "Car": "me-hs-caribou",
-"MSSM": "me-hs-mssm",
 "PCHS": "me-hs-piscataquis"
 },
 "2019/Outdoor/Hampden-boys-1": {
@@ -216712,7 +216660,6 @@
 "2019/Outdoor/Hampden-girls": {
 "Bangor Christian": "me-hs-bangor-christian",
 "Car": "me-hs-caribou",
-"MSSM": "me-hs-mssm",
 "PCHS": "me-hs-piscataquis"
 },
 "2019/Outdoor/Hampden-girls-1": {
@@ -217722,7 +217669,6 @@
 "Dirigo": "me-hs-dirigo",
 "Fort Kent": "me-hs-fort-kent",
 "Hall-Dale": "me-hs-hall-dale",
-"MSSM": "me-hs-mssm",
 "Madison": "me-hs-madison",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -217882,7 +217828,6 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "Hall-Dale": "me-hs-hall-dale",
-"MSSM": "me-hs-mssm",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
@@ -217940,7 +217885,6 @@
 "2019/Outdoor/pvc-meet-4-corrected": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle",
 "ort Kent Community HS": "me-hs-fort-kent"
 },
@@ -218203,18 +218147,10 @@
 "Unattached": "x-unattached"
 },
 "2019/XC/2019-aroostook-league-xc-championships-boys-results": {
-"MAD": "me-hs-madawaska",
-"MSSM": "me-hs-mssm"
-},
-"2019/XC/2019-aroostook-league-xc-championships-girls-results": {
-"MSSM": "me-hs-mssm"
+"MAD": "me-hs-madawaska"
 },
 "2019/XC/2019-chs-xc-boys-results": {
-"MAD": "me-hs-madawaska",
-"MSSM": "me-hs-mssm"
-},
-"2019/XC/2019-chs-xc-girls-results": {
-"MSSM": "me-hs-mssm"
+"MAD": "me-hs-madawaska"
 },
 "2019/XC/2019-pihs-invite-boys-jv-results": {
 "Ellsworth": "me-hs-ellsworth",
@@ -218224,7 +218160,6 @@
 "2019/XC/2019-pihs-invite-boys-varsity-results": {
 "Ellsworth": "me-hs-ellsworth",
 "MAD": "me-hs-madawaska",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town"
 },
 "2019/XC/2019-pihs-invite-girls-jv-results": {
@@ -218232,15 +218167,10 @@
 },
 "2019/XC/2019-pihs-invite-girls-varsity-results": {
 "Ellsworth": "me-hs-ellsworth",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town"
 },
 "2019/XC/2019-washburn-xc-boys-results": {
-"MAD": "me-hs-madawaska",
-"MSSM": "me-hs-mssm"
-},
-"2019/XC/2019-washburn-xc-girls-results": {
-"MSSM": "me-hs-mssm"
+"MAD": "me-hs-madawaska"
 },
 "2019/XC/20190927_Seacoast_Boys-JV-results.txt": {
 "Bucksport": "me-hs-bucksport",
@@ -218290,8 +218220,7 @@
 "Oxford Hills": "me-ms-oxford-hills"
 },
 "2019/XC/AroostookLeagueatHoulton2019": {
-"Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm"
+"Fort Kent": "me-hs-fort-kent"
 },
 "2019/XC/BHS-X-Country_HomeMeet_9.27.19-2": {
 "Thornton Academy": "me-hs-thornton"
@@ -219056,7 +218985,6 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "Islesboro School": "me-hs-islesboro",
-"MSSM": "me-hs-mssm",
 "Searsport": "me-hs-searsport",
 "Sumner": "me-hs-sumner"
 },
@@ -219073,7 +219001,6 @@
 "Bucksport": "me-hs-bucksport",
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm",
 "Searsport": "me-hs-searsport",
 "Sumner": "me-hs-sumner"
 },
@@ -219209,7 +219136,6 @@
 "2019/XC/classcboystate2019.txt": {
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm",
 "Monmouth Academy": "me-hs-monmouth",
 "NYA": "me-hs-nya",
 "Oak Hill": "me-hs-oak-hill",
@@ -219221,7 +219147,6 @@
 "Bangor Christian": "me-hs-bangor-christian",
 "Fort Kent": "me-hs-fort-kent",
 "Hall Dale": "me-hs-hall-dale",
-"MSSM": "me-hs-mssm",
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "NYA": "me-hs-nya",
@@ -221753,23 +221678,19 @@
 },
 "2021/Outdoor/2021-aroostook-league-tf-championships-boys-results": {
 "Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2021/Outdoor/2021-aroostook-league-tf-championships-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2021/Outdoor/2021-pvc-week-4-boys-results": {
 "Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2021/Outdoor/2021-pvc-week-4-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle"
 },
@@ -221961,7 +221882,6 @@
 "Fort Kent": "me-hs-fort-kent",
 "Hall-Dale": "me-hs-hall-dale",
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill",
-"MSSM": "me-hs-mssm",
 "Madison": "me-hs-madison",
 "Maranacook": "me-hs-maranacook",
 "Monmouth": "me-hs-monmouth",
@@ -222946,7 +222866,6 @@
 },
 "2021/XC/2021-caribou-invite-results": {
 "Ellsworth": "me-hs-ellsworth",
-"MSSM": "me-hs-mssm",
 "Old Town": "me-hs-old-town"
 },
 "2021/XC/2021-ccs-xc-boys-results": {
@@ -222958,9 +222877,6 @@
 "CCS": "me-ms-caribou",
 "GHCA": "me-ms-ghca",
 "Woodland": "me-ms-woodland"
-},
-"2021/XC/2021-pihs-xc-boys-results": {
-"MSSM": "me-hs-mssm"
 },
 "2021/XC/2021ALMS-GHCA": {
 "GHCA": "me-ms-ghca"
@@ -223034,7 +222950,6 @@
 },
 "2021/XC/County-XC-Championship-Girls": {
 "Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2021/XC/Dirigo-HS-10-6-21": {
@@ -223570,7 +223485,6 @@
 "Bangor Christian": "me-hs-bangor-christian",
 "Bucksport": "me-hs-bucksport",
 "CEN": "me-hs-central",
-"MSSM": "me-hs-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "PCHS": "me-hs-piscataquis",
 "Searsport": "me-hs-searsport",
@@ -223609,7 +223523,6 @@
 "Bucksport": "me-hs-bucksport",
 "CEN": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Searsport": "me-hs-searsport",
 "Sumner": "me-hs-sumner",
@@ -223709,7 +223622,6 @@
 "2021/XC/classcboys.txt": {
 "BHHS": "me-hs-blue-hill-harbor",
 "Bucksport": "me-hs-bucksport",
-"MSSM": "me-hs-mssm",
 "Maine Coast": "me-hs-maine-coast-waldorf",
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
@@ -224146,8 +224058,7 @@
 "Milford": "me-ms-lewis-libby"
 },
 "2021/XC/houltonresults83121": {
-"Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm"
+"Fort Kent": "me-hs-fort-kent"
 },
 "2021/XC/inland-boys.txt": {
 "Central": "me-ms-central",
@@ -233077,7 +232988,6 @@
 "Buckfield": "me-hs-buckfield",
 "Houlton/Hodg": "coop-houlton-hodgdon",
 "Islesboro Ce": "me-hs-islesboro",
-"MSSM": "me-hs-mssm",
 "Madison Area": "me-hs-madison",
 "Maranacook C": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -234590,7 +234500,6 @@
 "Bangor Christian": "me-hs-bangor-christian",
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
-"MSSM": "me-hs-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Sumner": "me-hs-sumner",
 "Winslow High School": "me-hs-winslow",
@@ -236124,7 +236033,6 @@
 "Lewiston": "me-hs-lewiston",
 "Lisbon/Oak Hill": "me-hs-lisbon",
 "MDI": "me-hs-mdi",
-"MSSM": "me-hs-mssm",
 "Madison": "me-hs-madison",
 "Maine Coast Waldorf": "me-hs-maine-coast-waldorf",
 "Maranacook": "me-hs-maranacook",
@@ -236183,7 +236091,6 @@
 "Lewiston": "me-hs-lewiston",
 "Lisbon/Oak Hill": "me-hs-lisbon",
 "MDI": "me-hs-mdi",
-"MSSM": "me-hs-mssm",
 "Madison": "me-hs-madison",
 "Maine Coast": "me-hs-maine-coast-waldorf",
 "Maranacook": "me-hs-maranacook",
@@ -236240,7 +236147,6 @@
 "Lewiston": "me-hs-lewiston",
 "Lisbon/Oak Hill": "me-hs-lisbon",
 "MDI": "me-hs-mdi",
-"MSSM": "me-hs-mssm",
 "Madison": "me-hs-madison",
 "Maine Coast Waldorf": "me-hs-maine-coast-waldorf",
 "Maranacook": "me-hs-maranacook",
@@ -236296,7 +236202,6 @@
 "Lewiston": "me-hs-lewiston",
 "Lisbon/Oak Hill": "me-hs-lisbon",
 "MDI": "me-hs-mdi",
-"MSSM": "me-hs-mssm",
 "Madison": "me-hs-madison",
 "Maine Coast": "me-hs-maine-coast-waldorf",
 "Maranacook": "me-hs-maranacook",
@@ -236536,9 +236441,6 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Waynflete School": "me-hs-waynflete"
 },
-"2026/XC/ms-presque-isle-xc-invitational-2026": {
-"MSSM": "me-hs-mssm"
-},
 "2026/XC/ms-pvc-xc-championship-2026": {
 "Bangor Christian Schools": "me-hs-bangor-christian",
 "Searsport District High School": "me-hs-searsport",
@@ -236696,6 +236598,10 @@
 "Scarborough": "me-hs-scarborough",
 "South Portla": "me-hs-south-portland",
 "Thornton Academy": "me-hs-thornton"
+},
+"2027/Indoor/ms-emitl-meet-1a-2027": {
+"Bangor Christian": "me-hs-bangor-christian",
+"Sumner Memorial High School": "me-hs-sumner"
 }
 },
 "store_teams": {
@@ -236944,7 +236850,6 @@
 "Gorham High School": "me-hs-gorham",
 "Gorham Middle School": "me-ms-gorham",
 "Gould Academy": "me-hs-gould",
-"GrPortChr": "me-hs-greater-portland-christian",
 "GrayNew Gloucester High School": "me-hs-gray-ng",
 "GrayNew Gloucester Middle School": "me-ms-gray-ng",
 "Great Salt Bay Community School": "me-ms-great-salt-bay",
@@ -236959,7 +236864,6 @@
 "id": null,
 "basis": "name only (no joined rows)"
 },
-"GrtrHltnChr": "me-hs-greater-houlton-christian",
 "HALEY": null,
 "HALLS LIS": null,
 "HOLT TEL": null,
@@ -237136,7 +237040,6 @@
 "MCELW": null,
 "MCS": null,
 "MDI Elementary Schools combined": "me-ms-mdi-elementary",
-"ME GirlsAcad": "me-hs-mcauley",
 "MTVA": null,
 "Machias Memorial High School": "me-hs-machias",
 "Madawaska MiddleHigh School": "me-hs-madawaska",

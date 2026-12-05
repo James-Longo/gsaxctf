@@ -55,6 +55,10 @@ SEASONS = (
     [{"year": str(y), "season": s,
       "url": f"https://sub5.com/youth-pages/{s.lower()}-track/{y}-{s.lower()}-results/"}
      for y in range(2022, 2027) for s in ("Indoor", "Outdoor")] +
+    # Indoor 2027 (winter 2026-27): sub5's page is not up yet (404 on 2026-12-05); the first
+    # meet came from MileSplit. URL follows the 2022-2026 pattern.
+    [{"year": "2027", "season": "Indoor",
+      "url": "https://sub5.com/youth-pages/indoor-track/2027-indoor-results/"}] +
     # Cross country: legacy FrontPage tree 2003-2013, WP pages 2015-2026.
     # sub5 has no 2014 XC page: its files were recovered from the Internet
     # Archive and MileSplit (archive_recovered.txt), so it has no index URL.
