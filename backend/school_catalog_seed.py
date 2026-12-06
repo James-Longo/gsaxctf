@@ -1939,6 +1939,8 @@ FILE_RULES = [
     (['MCW'], 'Outdoor', (2017, 2018), r'.', 'me-hs-maine-coast-waldorf'),
     # (Telstar-hosted sheets print Gould Academy as 'Gld': Matt Bennett, a Gould runner 2015-17, at 160517 2016)
     (['Gld'], 'Outdoor', (2016, 2017), r'^(telstar|170502|16\d{4}_)', 'me-hs-gould'),
+    # (and Mt. Abram as 'MtA': Talmage, Butterfield, Rebekah Howard are Mt. Abram on every other 2016 sheet; 190 rows sat under Mt. Ararat)
+    (['MtA'], 'Outdoor', (2016, 2016), r'^16\d{4}_', 'me-hs-mt-abram'),
     (['Fort Kent Track + Field', "Fort Kent Track + Field 'B'"], 'Outdoor', (2017, 2017),
      r'^(2017-caribou-invite-may-13|2017-aroostook-league-tf-championships-1|caribou-meet-1-results)$',
      'me-hs-fort-kent'),                                                       # relays; individuals print 'Fort Kent'
