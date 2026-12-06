@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082502,
-"code": 260093,
-"truncation": 123441,
-"athlete-continuity": 53397,
+"exact/alias": 2082948,
+"code": 260100,
+"truncation": 123569,
+"athlete-continuity": 53358,
 "mascot": 28828,
 "bare name + level context": 28070,
 "manual (file rule)": 22316,
-"unresolved": 16889,
+"unresolved": 16888,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3475,
@@ -23,13 +23,13 @@
 },
 "methods_by_strings": {
 "exact/alias": 4190,
-"unresolved": 1992,
+"unresolved": 1991,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 702,
 "debris": 625,
 "truncation": 539,
-"athlete-continuity": 462,
+"athlete-continuity": 460,
 "spelling (fuzzy)": 288,
 "manual (file rule)": 277,
 "co-op label": 79,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11733,
+"distinct_strings": 11730,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -556,10 +556,10 @@
 "how": "exact/alias"
 },
 "Bucksport": {
-"rows": 15559,
+"rows": 15562,
 "seasons": {
 "Indoor": 4344,
-"Outdoor": 9625,
+"Outdoor": 9628,
 "XC": 1590
 },
 "years": [
@@ -569,7 +569,7 @@
 "id": "me-hs-bucksport",
 "method": "exact",
 "by_id": {
-"me-hs-bucksport": 12746,
+"me-hs-bucksport": 12749,
 "me-ms-bucksport": 2813
 },
 "context_dependent": true,
@@ -842,6 +842,35 @@
 ],
 "how": "exact/alias"
 },
+"Waterville": {
+"rows": 11984,
+"seasons": {
+"Indoor": 2797,
+"Outdoor": 6346,
+"XC": 2841
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-waterville",
+"method": "exact",
+"by_id": {
+"me-hs-waterville": 9345,
+"me-ms-waterville": 2639
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-waterville",
+"ms": "me-ms-waterville"
+},
+"flags": [
+"athletes contradict name match (me-ms-waterville -> me-ms-warsaw, 18/26)",
+"athletes contradict name match (me-ms-waterville -> me-ms-warsaw, 30/34)",
+"file expansion: me-ms-warsaw -> me-ms-waterville"
+],
+"how": "exact/alias"
+},
 "Scarborough High School": {
 "rows": 11914,
 "seasons": {
@@ -855,35 +884,6 @@
 ],
 "id": "me-hs-scarborough",
 "method": "exact",
-"how": "exact/alias"
-},
-"Waterville": {
-"rows": 11878,
-"seasons": {
-"Indoor": 2797,
-"Outdoor": 6240,
-"XC": 2841
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-waterville",
-"method": "exact",
-"by_id": {
-"me-hs-waterville": 9239,
-"me-ms-waterville": 2639
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-waterville",
-"ms": "me-ms-waterville"
-},
-"flags": [
-"athletes contradict name match (me-ms-waterville -> me-ms-warsaw, 18/26)",
-"athletes contradict name match (me-ms-waterville -> me-ms-warsaw, 30/34)",
-"file expansion: me-ms-warsaw -> me-ms-waterville"
-],
 "how": "exact/alias"
 },
 "Hampden Academy": {
@@ -1450,6 +1450,21 @@
 ],
 "how": "code"
 },
+"Leavitt": {
+"rows": 8677,
+"seasons": {
+"Outdoor": 5715,
+"XC": 2312,
+"Indoor": 650
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-leavitt",
+"method": "exact",
+"how": "exact/alias"
+},
 "Wells": {
 "rows": 8531,
 "seasons": {
@@ -1496,21 +1511,6 @@
 "hs": "me-hs-yarmouth",
 "ms": "me-ms-harrison"
 },
-"how": "exact/alias"
-},
-"Leavitt": {
-"rows": 8492,
-"seasons": {
-"Outdoor": 5530,
-"XC": 2312,
-"Indoor": 650
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-leavitt",
-"method": "exact",
 "how": "exact/alias"
 },
 "Saco Middle School": {
@@ -1586,10 +1586,10 @@
 "how": "exact/alias"
 },
 "Sumner": {
-"rows": 7830,
+"rows": 7834,
 "seasons": {
 "Indoor": 3798,
-"Outdoor": 3113,
+"Outdoor": 3117,
 "XC": 919
 },
 "years": [
@@ -1599,7 +1599,7 @@
 "id": "me-hs-sumner",
 "method": "exact",
 "by_id": {
-"me-hs-sumner": 7780,
+"me-hs-sumner": 7784,
 "me-ms-sumner": 50
 },
 "context_dependent": true,
@@ -2110,6 +2110,30 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Mt. Blue": {
+"rows": 6517,
+"seasons": {
+"Indoor": 202,
+"Outdoor": 2437,
+"XC": 3878
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-mt-blue",
+"method": "exact",
+"by_id": {
+"me-hs-mt-blue": 5713,
+"me-ms-mt-blue": 804
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-mt-blue",
+"ms": "me-ms-mt-blue"
+},
+"how": "exact/alias"
+},
 "South Portla": {
 "rows": 6498,
 "seasons": {
@@ -2211,30 +2235,6 @@
 "flags": [
 "athletes contradict name match (me-ms-cony -> club-augusta-track, 2/2)"
 ],
-"how": "exact/alias"
-},
-"Mt. Blue": {
-"rows": 6422,
-"seasons": {
-"Indoor": 202,
-"Outdoor": 2342,
-"XC": 3878
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-mt-blue",
-"method": "exact",
-"by_id": {
-"me-hs-mt-blue": 5618,
-"me-ms-mt-blue": 804
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-mt-blue",
-"ms": "me-ms-mt-blue"
-},
 "how": "exact/alias"
 },
 "Dragons": {
@@ -3128,6 +3128,21 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"GSA": {
+"rows": 4524,
+"seasons": {
+"Indoor": 894,
+"Outdoor": 2917,
+"XC": 713
+},
+"years": [
+2003,
+2023
+],
+"id": "me-hs-gsa",
+"method": "code",
+"how": "code"
+},
 "Winthrop High School": {
 "rows": 4473,
 "seasons": {
@@ -3142,21 +3157,6 @@
 "id": "me-hs-winthrop",
 "method": "exact",
 "how": "exact/alias"
-},
-"GSA": {
-"rows": 4447,
-"seasons": {
-"Indoor": 894,
-"Outdoor": 2840,
-"XC": 713
-},
-"years": [
-2003,
-2023
-],
-"id": "me-hs-gsa",
-"method": "code",
-"how": "code"
 },
 "Scots": {
 "rows": 4426,
@@ -3921,6 +3921,33 @@
 "method": "stem",
 "how": "exact/alias"
 },
+"Searsport": {
+"rows": 3217,
+"seasons": {
+"Outdoor": 2504,
+"XC": 652,
+"Indoor": 61
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-searsport",
+"method": "exact",
+"by_id": {
+"me-hs-searsport": 3000,
+"me-ms-searsport": 217
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-searsport",
+"ms": "me-ms-searsport"
+},
+"flags": [
+"athletes contradict name match (me-ms-searsport -> me-hs-searsport, 1/1)"
+],
+"how": "exact/alias"
+},
 "Central High": {
 "rows": 3209,
 "seasons": {
@@ -4037,33 +4064,6 @@
 },
 "context_dependent": true,
 "how": "truncation"
-},
-"Searsport": {
-"rows": 3173,
-"seasons": {
-"Outdoor": 2460,
-"XC": 652,
-"Indoor": 61
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-searsport",
-"method": "exact",
-"by_id": {
-"me-hs-searsport": 2956,
-"me-ms-searsport": 217
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-searsport",
-"ms": "me-ms-searsport"
-},
-"flags": [
-"athletes contradict name match (me-ms-searsport -> me-hs-searsport, 1/1)"
-],
-"how": "exact/alias"
 },
 "Mt. Ararat High School": {
 "rows": 3156,
@@ -6222,9 +6222,9 @@
 "how": "exact/alias"
 },
 "Buckfield": {
-"rows": 1874,
+"rows": 1883,
 "seasons": {
-"Outdoor": 1866,
+"Outdoor": 1875,
 "Indoor": 8
 },
 "years": [
@@ -6234,7 +6234,7 @@
 "id": "me-hs-buckfield",
 "method": "exact",
 "by_id": {
-"me-hs-buckfield": 1870,
+"me-hs-buckfield": 1879,
 "me-ms-buckfield": 4
 },
 "context_dependent": true,
@@ -10739,6 +10739,27 @@
 ],
 "how": "exact/alias"
 },
+"Oxford": {
+"rows": 681,
+"seasons": {
+"Outdoor": 585,
+"XC": 96
+},
+"years": [
+2015,
+2026
+],
+"id": "me-hs-oxford-hills",
+"method": "truncation+athletes",
+"by_id": {
+"me-hs-oxford-hills": 675,
+"None": 5,
+"oos-auto-ct-oxford": 1
+},
+"context_dependent": true,
+"unresolved_rows": 5,
+"how": "truncation"
+},
 "FA": {
 "rows": 675,
 "seasons": {
@@ -11854,27 +11875,6 @@
 "id": "me-ms-scarborough",
 "method": "exact+season-words",
 "how": "exact/alias"
-},
-"Oxford": {
-"rows": 553,
-"seasons": {
-"Outdoor": 457,
-"XC": 96
-},
-"years": [
-2015,
-2026
-],
-"id": "me-hs-oxford-hills",
-"method": "truncation+athletes",
-"by_id": {
-"me-hs-oxford-hills": 547,
-"None": 5,
-"oos-auto-ct-oxford": 1
-},
-"context_dependent": true,
-"unresolved_rows": 5,
-"how": "truncation"
 },
 "Lawrence Junior High": {
 "rows": 550,
@@ -21065,21 +21065,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Gsa": {
-"rows": 161,
-"seasons": {
-"Indoor": 56,
-"XC": 6,
-"Outdoor": 99
-},
-"years": [
-2003,
-2016
-],
-"id": "me-hs-gsa",
-"method": "code",
-"how": "code"
-},
 "Searsport District High School": {
 "rows": 161,
 "seasons": {
@@ -26836,6 +26821,21 @@
 "id": "me-ms-upper-kennebec",
 "method": "exact",
 "how": "exact/alias"
+},
+"Gsa": {
+"rows": 91,
+"seasons": {
+"Indoor": 56,
+"XC": 6,
+"Outdoor": 29
+},
+"years": [
+2003,
+2007
+],
+"id": "me-hs-gsa",
+"method": "code",
+"how": "code"
 },
 "Granite Stat": {
 "rows": 91,
@@ -38957,19 +38957,6 @@
 "id": "col-rpi",
 "method": "exact",
 "how": "exact/alias"
-},
-"SRPT": {
-"rows": 37,
-"seasons": {
-"Outdoor": 37
-},
-"years": [
-2016,
-2016
-],
-"id": "me-hs-searsport",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
 },
 "02-Unattached": {
 "rows": 37,
@@ -106321,19 +106308,6 @@
 "method": "exact+lead-class",
 "how": "exact/alias"
 },
-"SPRT": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2016,
-2016
-],
-"id": "me-hs-searsport",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
-},
 "Kaitlyn Main": {
 "rows": 2,
 "seasons": {
@@ -140004,19 +139978,6 @@
 "id": null,
 "method": "debris",
 "how": "debris"
-},
-"Sear SRPT": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "Abbie Storer": {
 "rows": 1,
@@ -204328,6 +204289,12 @@
 "Thornton Academy": "me-hs-thornton",
 "Tigers": "me-hs-biddeford"
 },
+"2016/Outdoor/Results_pdf": {
+"Buckfield": "me-hs-buckfield",
+"Mt. Blue": "me-hs-mt-blue",
+"Oxford": "me-hs-oxford-hills",
+"Waterville": "me-hs-waterville"
+},
 "2016/Outdoor/Resultsbrewermiddlemay10": {
 "Brewer": "me-ms-brewer",
 "Hermon": "me-ms-hermon",
@@ -236675,7 +236642,6 @@
 "Caribou Middle School": "me-ms-caribou",
 "Carrabec Community School": "me-ms-carrabec",
 "Carrabec High School": "me-hs-carrabec",
-"Carrebec Community School": "me-ms-carrabec",
 "Carrie Ricker Middle School": "me-ms-carrie-ricker",
 "Cason": {
 "id": null,
@@ -237264,7 +237230,10 @@
 },
 "Seacoast Christian School": "me-hs-seacoast-christian",
 "Seacoast Christian School junior high": "me-ms-seacoast-christian",
-"Sear SRPT": null,
+"Sear SRPT": {
+"id": null,
+"basis": "name only (no joined rows)"
+},
 "Searsport District High School": "me-hs-searsport",
 "Searsport Middle School": "me-ms-searsport",
 "Sedgwick Elementary School": "me-ms-sedgwick",
@@ -266755,20 +266724,6 @@
 "id": null,
 "method": "debris",
 "how": "debris"
-},
-{
-"raw": "Sear SRPT",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 {
 "raw": "Abbie Storer",
