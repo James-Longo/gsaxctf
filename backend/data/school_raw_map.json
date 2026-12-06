@@ -1,7 +1,7 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2083630,
+"exact/alias": 2083646,
 "code": 259910,
 "truncation": 123568,
 "athlete-continuity": 53221,
@@ -44,10 +44,10 @@
 },
 "raw": {
 "Brewer": {
-"rows": 34654,
+"rows": 34656,
 "seasons": {
 "Indoor": 11241,
-"Outdoor": 21025,
+"Outdoor": 21027,
 "XC": 2388
 },
 "years": [
@@ -58,7 +58,7 @@
 "method": "exact",
 "by_id": {
 "me-hs-brewer": 28785,
-"me-ms-brewer": 5869
+"me-ms-brewer": 5871
 },
 "context_dependent": true,
 "by_level": {
@@ -843,10 +843,10 @@
 "how": "exact/alias"
 },
 "Waterville": {
-"rows": 11984,
+"rows": 11982,
 "seasons": {
 "Indoor": 2797,
-"Outdoor": 6346,
+"Outdoor": 6344,
 "XC": 2841
 },
 "years": [
@@ -856,7 +856,7 @@
 "id": "me-hs-waterville",
 "method": "exact",
 "by_id": {
-"me-hs-waterville": 9345,
+"me-hs-waterville": 9343,
 "me-ms-waterville": 2639
 },
 "context_dependent": true,
@@ -1836,9 +1836,9 @@
 "how": "exact/alias"
 },
 "Leavitt Area High School": {
-"rows": 7327,
+"rows": 7325,
 "seasons": {
-"Outdoor": 6290,
+"Outdoor": 6288,
 "XC": 416,
 "Indoor": 621
 },
@@ -2111,10 +2111,10 @@
 "how": "exact/alias"
 },
 "Mt. Blue": {
-"rows": 6517,
+"rows": 6530,
 "seasons": {
 "Indoor": 202,
-"Outdoor": 2437,
+"Outdoor": 2450,
 "XC": 3878
 },
 "years": [
@@ -2124,7 +2124,7 @@
 "id": "me-hs-mt-blue",
 "method": "exact",
 "by_id": {
-"me-hs-mt-blue": 5713,
+"me-hs-mt-blue": 5726,
 "me-ms-mt-blue": 804
 },
 "context_dependent": true,
@@ -3053,9 +3053,9 @@
 "how": "exact/alias"
 },
 "Lawrence High School": {
-"rows": 4572,
+"rows": 4570,
 "seasons": {
-"Outdoor": 3033,
+"Outdoor": 3031,
 "XC": 338,
 "Indoor": 1201
 },
@@ -4937,9 +4937,9 @@
 "how": "exact/alias"
 },
 "Spruce Mountain High School": {
-"rows": 2597,
+"rows": 2595,
 "seasons": {
-"Outdoor": 2441,
+"Outdoor": 2439,
 "XC": 156
 },
 "years": [
@@ -10113,9 +10113,9 @@
 "how": "exact/alias"
 },
 "Center Drive School": {
-"rows": 794,
+"rows": 796,
 "seasons": {
-"Outdoor": 115,
+"Outdoor": 117,
 "XC": 679
 },
 "years": [
@@ -10186,9 +10186,9 @@
 "how": "exact/alias"
 },
 "Ellsworth Middle School": {
-"rows": 780,
+"rows": 782,
 "seasons": {
-"Outdoor": 505,
+"Outdoor": 507,
 "XC": 275
 },
 "years": [
@@ -12591,6 +12591,20 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Bucksport Middle School": {
+"rows": 474,
+"seasons": {
+"Outdoor": 432,
+"XC": 42
+},
+"years": [
+2007,
+2021
+],
+"id": "me-ms-bucksport",
+"method": "exact",
+"how": "exact/alias"
+},
 "Oak Hill": {
 "rows": 473,
 "seasons": {
@@ -12616,20 +12630,6 @@
 "Outdoor": "me-hs-oak-hill",
 "XC": "me-ms-oak-hill"
 },
-"how": "exact/alias"
-},
-"Bucksport Middle School": {
-"rows": 472,
-"seasons": {
-"Outdoor": 430,
-"XC": 42
-},
-"years": [
-2007,
-2021
-],
-"id": "me-ms-bucksport",
-"method": "exact",
 "how": "exact/alias"
 },
 "FAIT": {
@@ -27506,6 +27506,19 @@
 "method": "exact+state-tail",
 "how": "exact/alias"
 },
+"Blue Hill Consolidated School": {
+"rows": 86,
+"seasons": {
+"Outdoor": 86
+},
+"years": [
+2013,
+2019
+],
+"id": "me-ms-blue-hill",
+"method": "exact",
+"how": "exact/alias"
+},
 "Cheverus ME": {
 "rows": 86,
 "seasons": {
@@ -27630,19 +27643,6 @@
 "id": "me-ms-st-james-biddeford",
 "method": "bare-name",
 "how": "bare name + level context"
-},
-"Blue Hill Consolidated School": {
-"rows": 85,
-"seasons": {
-"Outdoor": 85
-},
-"years": [
-2013,
-2019
-],
-"id": "me-ms-blue-hill",
-"method": "exact",
-"how": "exact/alias"
 },
 "Caravel Middle School": {
 "rows": 85,
@@ -60292,6 +60292,19 @@
 "method": "athlete-continuity",
 "how": "athlete-continuity"
 },
+"MDI Middle School": {
+"rows": 12,
+"seasons": {
+"Outdoor": 12
+},
+"years": [
+2016,
+2016
+],
+"id": "me-ms-mdi-elementary",
+"method": "stem",
+"how": "exact/alias"
+},
 "M El Cc": {
 "rows": 12,
 "seasons": {
@@ -64249,19 +64262,6 @@
 ],
 "id": "me-ms-hermon",
 "method": "exact+ms-race",
-"how": "exact/alias"
-},
-"MDI Middle School": {
-"rows": 10,
-"seasons": {
-"Outdoor": 10
-},
-"years": [
-2016,
-2016
-],
-"id": "me-ms-mdi-elementary",
-"method": "stem",
 "how": "exact/alias"
 },
 "YARMOUTH,YARMOUTY,": {
@@ -201647,6 +201647,7 @@
 "2016/Outdoor/Results.htm-Relays": {
 "Lawrence": "me-hs-lawrence",
 "MTA": "me-hs-mt-ararat",
+"Mt. Blue": "me-hs-mt-blue",
 "Skowhegan": "me-hs-skowhegan",
 "Spruce Mountain": "me-hs-spruce-mountain",
 "WTVL": "me-hs-waterville",
