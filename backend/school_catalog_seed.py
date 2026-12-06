@@ -1937,7 +1937,8 @@ FILE_RULES = [
     # 2017-18 Outdoor sheets (Wells, WMC, GNG, Poland) print Maine Coast Waldorf as 'MCW' (Max Waldron); unresolved
     # it sat in a raw 'MCW' team folder
     (['MCW'], 'Outdoor', (2017, 2018), r'.', 'me-hs-maine-coast-waldorf'),
-    (['Gld'], 'Outdoor', (2017, 2017), r'^(telstar|170502)', 'me-hs-gould'),
+    # (Telstar-hosted sheets print Gould Academy as 'Gld': Matt Bennett, a Gould runner 2015-17, at 160517 2016)
+    (['Gld'], 'Outdoor', (2016, 2017), r'^(telstar|170502|16\d{4}_)', 'me-hs-gould'),
     (['Fort Kent Track + Field', "Fort Kent Track + Field 'B'"], 'Outdoor', (2017, 2017),
      r'^(2017-caribou-invite-may-13|2017-aroostook-league-tf-championships-1|caribou-meet-1-results)$',
      'me-hs-fort-kent'),                                                       # relays; individuals print 'Fort Kent'
@@ -2577,6 +2578,9 @@ FILE_CODES = {
     # Warriors Track Club (the 2016 PVMS meet's team scores print 'Warriors Track Club'): the Nokomis-area club, kept
     # apart from Nokomis MS though the same children run for both
     ('Outdoor', 2016, 'PCMS-meet-boys'): {'War': 'club-warrior-tc'},
+    ('Outdoor', 2016, 'PCMS-meet-girls'): {'War': 'club-warrior-tc'},   # (o16a: 74 rows sat in a raw 'War' folder)
+    # (160426 boys: Duncan Forbes, Gould, printed 'G' in the 100)
+    ('Outdoor', 2016, '160426_HS_Boys-Individual-Results'): {'G': 'me-hs-gould', 'Gld': 'me-hs-gould'},
     ('Outdoor', 2010, 'foxcroftmiddlegirls_may13'): {'WTC': 'club-warrior-tc'},
     # 'Ma' Pierce at the 2006 TA invitational is Massabesic (the sheet's relays print 'Massabesic'), not Mattanawcook
     ('Outdoor', 2006, 'TAACIgirls'): {'Ma': 'me-hs-massabesic'},

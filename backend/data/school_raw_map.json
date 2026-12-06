@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2082501,
+"exact/alias": 2082502,
 "code": 260093,
 "truncation": 123441,
-"athlete-continuity": 53396,
+"athlete-continuity": 53397,
 "mascot": 28828,
 "bare name + level context": 28070,
-"manual (file rule)": 22218,
-"unresolved": 16985,
+"manual (file rule)": 22297,
+"unresolved": 16906,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3477,
@@ -10612,11 +10612,11 @@
 "how": "athlete-continuity"
 },
 "Win": {
-"rows": 691,
+"rows": 692,
 "seasons": {
 "XC": 98,
 "Indoor": 204,
-"Outdoor": 389
+"Outdoor": 390
 },
 "years": [
 2003,
@@ -10625,7 +10625,7 @@
 "id": "me-hs-winthrop",
 "method": "athlete-continuity",
 "by_id": {
-"me-hs-winthrop": 402,
+"me-hs-winthrop": 403,
 "me-hs-winslow": 253,
 "me-hs-windham": 33,
 "None": 3
@@ -12445,12 +12445,13 @@
 "me-ms-gardiner": 65,
 "me-ms-gorham": 47,
 "me-hs-gray-ng": 47,
-"None": 42,
+"None": 41,
 "me-hs-gardiner": 24,
-"me-hs-greenville": 8
+"me-hs-greenville": 8,
+"me-hs-gould": 1
 },
 "context_dependent": true,
-"unresolved_rows": 42,
+"unresolved_rows": 41,
 "by_season": {
 "XC": "me-hs-gorham",
 "Outdoor": "me-ms-gardiner"
@@ -13235,28 +13236,6 @@
 },
 "how": "exact/alias"
 },
-"MtA": {
-"rows": 426,
-"seasons": {
-"Outdoor": 426
-},
-"years": [
-2011,
-2017
-],
-"id": "me-hs-mt-ararat",
-"method": "code",
-"by_id": {
-"me-hs-mt-ararat": 316,
-"me-hs-mt-abram": 110
-},
-"context_dependent": true,
-"flags": [
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 6/17)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 9/22)"
-],
-"how": "code"
-},
 "Nya MS": {
 "rows": 426,
 "seasons": {
@@ -13284,6 +13263,28 @@
 "id": "me-hs-gould",
 "method": "exact",
 "how": "exact/alias"
+},
+"MtA": {
+"rows": 425,
+"seasons": {
+"Outdoor": 425
+},
+"years": [
+2011,
+2017
+],
+"id": "me-hs-mt-ararat",
+"method": "code",
+"by_id": {
+"me-hs-mt-ararat": 315,
+"me-hs-mt-abram": 110
+},
+"context_dependent": true,
+"flags": [
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 6/17)",
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 9/22)"
+],
+"how": "code"
 },
 "Hawks Track Club": {
 "rows": 423,
@@ -19979,9 +19980,9 @@
 "how": "exact/alias"
 },
 "Dir": {
-"rows": 183,
+"rows": 184,
 "seasons": {
-"Outdoor": 172,
+"Outdoor": 173,
 "XC": 11
 },
 "years": [
@@ -20005,6 +20006,23 @@
 "method": "code+season-words",
 "how": "code"
 },
+"Gould": {
+"rows": 182,
+"seasons": {
+"XC": 138,
+"Outdoor": 44
+},
+"years": [
+2003,
+2023
+],
+"id": "me-hs-gould",
+"method": "exact",
+"flags": [
+"athletes contradict name match (me-hs-gould -> me-hs-ar-gould, 3/4)"
+],
+"how": "exact/alias"
+},
 "Appleton Vil": {
 "rows": 182,
 "seasons": {
@@ -20016,23 +20034,6 @@
 ],
 "id": "me-ms-appleton",
 "method": "exact",
-"how": "exact/alias"
-},
-"Gould": {
-"rows": 181,
-"seasons": {
-"XC": 138,
-"Outdoor": 43
-},
-"years": [
-2003,
-2023
-],
-"id": "me-hs-gould",
-"method": "exact",
-"flags": [
-"athletes contradict name match (me-hs-gould -> me-hs-ar-gould, 3/4)"
-],
 "how": "exact/alias"
 },
 "CHRHS": {
@@ -24512,11 +24513,9 @@
 "id": "club-warrior-tc",
 "method": "manual (file rule)",
 "by_id": {
-"None": 74,
-"club-warrior-tc": 38
+"club-warrior-tc": 112
 },
 "context_dependent": true,
-"unresolved_rows": 74,
 "flags": [
 "athletes disagree with file rule (club-warrior-tc -> me-ms-nokomis, 4/17)"
 ],
@@ -27215,7 +27214,7 @@
 "id": "me-ms-rsu19",
 "method": "exact",
 "flags": [
-"athletes contradict name match (me-ms-rsu19 -> me-ms-nokomis, 9/38)"
+"athletes contradict name match (me-ms-rsu19 -> club-warrior-tc, 3/40)"
 ],
 "how": "exact/alias"
 },
@@ -41205,11 +41204,11 @@
 "id": "me-hs-gould",
 "method": "manual (file rule)",
 "by_id": {
-"me-hs-gould": 21,
-"None": 11
+"me-hs-gould": 25,
+"None": 7
 },
 "context_dependent": true,
-"unresolved_rows": 11,
+"unresolved_rows": 7,
 "how": "manual (file rule)"
 },
 "Windham/Raymond": {
@@ -203218,8 +203217,8 @@
 "York": "me-hs-york"
 },
 "2016/Outdoor/160426_HS_Boys-Individual-Results": {
-"G": null,
-"Gld": null,
+"G": "me-hs-gould",
+"Gld": "me-hs-gould",
 "MtA": "me-hs-mt-ararat",
 "Tel": "me-hs-telstar",
 "Win": "me-hs-winthrop"
@@ -203238,7 +203237,7 @@
 },
 "2016/Outdoor/160517_HS_Boys_Individual-Results": {
 "Car": "me-hs-carrabec",
-"Gld": null,
+"Gld": "me-hs-gould",
 "Mad": "me-hs-madison",
 "MtA": "me-hs-mt-ararat",
 "Tel": "me-hs-telstar"
@@ -203714,7 +203713,7 @@
 },
 "2016/Outdoor/PCMS-meet-girls": {
 "Milford": "me-ms-lewis-libby",
-"War": null
+"War": "club-warrior-tc"
 },
 "2016/Outdoor/Reed-Brook-boys": {
 "Bangor Christian": "me-ms-bangor-christian",
@@ -236844,7 +236843,13 @@
 "Georges Valley High School": "me-hs-georges-valley",
 "Georgetown": null,
 "Glastonbury High School": "oos-ct-glastonbury-high-school",
-"Gld": null,
+"Gld": {
+"id": "me-hs-gould",
+"held": {
+"None": 7,
+"me-hs-gould": 4
+}
+},
 "Glenburn School": "me-ms-glenburn",
 "GorBE": null,
 "Gorham High School": "me-hs-gorham",
@@ -237407,7 +237412,7 @@
 "Vineyard Christian": "me-hs-vineyard-christian",
 "WALLAC": null,
 "WAY": null,
-"War": null,
+"War": "club-warrior-tc",
 "Warrior Track Club": "club-warrior-tc",
 "Warsaw Middle School": "me-ms-warsaw",
 "Washburn District High School": "me-hs-washburn",
