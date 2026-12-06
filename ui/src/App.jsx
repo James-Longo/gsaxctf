@@ -730,7 +730,7 @@ function App() {
                   loadTeamData={loadTeamData} season={SPORTS[sport].season} runnerId={runnerId} athletes={allAthletes} meetLinks={meetLinks} />
               ) : (
                 <Suspense fallback={null}>
-                  <AthleteProfile performances={profilePerformances} selectedAthlete={selectedAthlete} />
+                  <AthleteProfile performances={profilePerformances} selectedAthlete={selectedAthlete} meetLinks={meetLinks} />
                 </Suspense>
               )}
             </>

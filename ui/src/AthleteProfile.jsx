@@ -44,7 +44,10 @@ function classOf(d, yearGrade) {
 // event (an indoor 200m is not an outdoor one; summer hurdles and implements
 // are youth sizes), the events run most recently first.
 // One runner at a time: All Athletes would load and chart every runner.
-const AthleteProfile = ({ performances, selectedAthlete }) => {
+const AthleteProfile = ({ performances, selectedAthlete, meetLinks }) => {
+    // a meet's source page, as the results list links it (summer rows carry their own)
+    const meetUrl = (p) => p.url || meetLinks?.[`${p.year}_${p.season}`]?.[p.meet_name];
+
     const eventGroups = useMemo(() => {
         if (!performances) return {};
 
@@ -257,7 +260,8 @@ const AthleteProfile = ({ performances, selectedAthlete }) => {
                                     strokeWidth={2}
                                     dot={(props) => props.payload.isHold
                                         ? <g key={props.key} />
-                                        : <circle key={props.key} cx={props.cx} cy={props.cy} r={4} fill={props.payload.color} stroke="#1a202c" strokeWidth={2} />}
+                                        : <circle key={props.key} cx={props.cx} cy={props.cy} r={4} fill={props.payload.color} stroke="#1a202c" strokeWidth={2}
+                                            {...(meetUrl(props.payload) ? { cursor: 'pointer', onClick: () => window.open(meetUrl(props.payload), '_blank', 'noopener') } : {})} />}
                                     activeDot={false}
                                     isAnimationActive={false}
                                 />
@@ -277,7 +281,9 @@ const AthleteProfile = ({ performances, selectedAthlete }) => {
                                         <td>{p.date.split('T')[0]}{p.grade ? <span className="xs-gr"> {gradeLabel(p.grade)}</span> : p.age ? <span className="xs-gr"> age {p.age}</span> : null}</td>
                                         <td>{p.mark}</td>
                                         <td className="pr-gain">{p.gain == null ? '' : formatGain(p.gain, group.isTime)}</td>
-                                        <td>{p.meet_name}</td>
+                                        <td>{meetUrl(p)
+                                            ? <a className="meet-link" href={meetUrl(p)} target="_blank" rel="noopener noreferrer">{p.meet_name}</a>
+                                            : p.meet_name}</td>
                                     </tr>
                                 ))}
                             </tbody>
