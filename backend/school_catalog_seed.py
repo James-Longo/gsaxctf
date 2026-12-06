@@ -259,7 +259,7 @@ ME_HS = [
     ('me-hs-jonesport-beals', 'Jonesport-Beals High School', 'Jonesport', 'Jonesport-Beals',
      ['Jonesport-Beals', 'Jonesport Beals', 'Jones-Beals', 'Jonesport-Beals HS', 'J-Beals'], ['JBHS'], ['Royals'], {}),
     ('me-hs-east-grand', 'East Grand School', 'Danforth', 'East Grand',
-     ['East Grand', 'East Grand HS', 'East Grand High School'], ['EG'], ['Lakers'], {}),
+     ['East Grand', 'East Grand HS', 'East Grand High School', 'E Grand'], ['EG'], ['Lakers'], {}),
     ('me-hs-islesboro', 'Islesboro Central School', 'Islesboro', 'Islesboro',
      ['Islesboro', 'Islesboro Central', 'Islesboro HS', 'Isleboro'], [], ['Eagles'], {}),
     ('me-hs-madawaska', 'Madawaska Middle/High School', 'Madawaska', 'Madawaska',
@@ -1997,6 +1997,8 @@ FILE_RULES = [
     (['Gardiner Middle Shool'], 'Outdoor', (2014, 2014), r'ms-cal-meet-2014', 'me-ms-gardiner'),   # 30 runners: Gardiner
     (['Warriors Track'], 'Outdoor', (2014, 2014), r'ms-pcms-middle-school-meet-2014', 'me-ms-rsu19'),   # Warrior TC / Nokomis runners
     (['Hawks 2014'], 'Outdoor', (2014, 2014), r'ms-pcms-middle-school-meet-2014', 'me-ms-hermon'),
+    # (Bucksport MS 4/27/2016 sheets: 'Hawks 2016' relays are Hermon MS, legs Smith/Holbrook/Staples/Pettengill; were under Marshwood MS)
+    (['Hawks 2016'], 'Outdoor', (2016, 2016), r'^Bucksport-MS-(boys|girls)-[Rr]esults-4-27-16$', 'me-ms-hermon'),
     (['Natalie Fournier'], 'Outdoor', (2014, 2014), r'ms-piscataquis-ms-meet-2014', 'me-ms-glenburn'),   # 40 runners: Glenburn (a coach's name in the team column)
     (['Bwms', 'Bruce Whittier MS'], 'Outdoor', (2014, 2014), r'ms-triple-c-outdoor-invitational-2014', 'me-ms-whittier'),   # Poland runners
     (['Molly Ockutt'], 'Outdoor', (2014, 2014), r'ms-triple-c-outdoor-invitational-2014', 'me-ms-molly-ockett'),   # Fryeburg runners
