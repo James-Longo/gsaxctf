@@ -7,14 +7,14 @@
 "athlete-continuity": 53397,
 "mascot": 28828,
 "bare name + level context": 28070,
-"manual (file rule)": 22297,
-"unresolved": 16906,
+"manual (file rule)": 22316,
+"unresolved": 16889,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
-"spelling (fuzzy)": 3477,
+"spelling (fuzzy)": 3475,
 "file-expansion": 2325,
 "debris-salvage": 1708,
-"debris": 923,
+"debris": 919,
 "ambiguous": 762,
 "later-hs": 597,
 "company": 430,
@@ -27,11 +27,11 @@
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 702,
-"debris": 629,
+"debris": 625,
 "truncation": 539,
-"athlete-continuity": 463,
-"spelling (fuzzy)": 289,
-"manual (file rule)": 275,
+"athlete-continuity": 462,
+"spelling (fuzzy)": 288,
+"manual (file rule)": 277,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11737,
+"distinct_strings": 11733,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -48631,15 +48631,18 @@
 2009,
 2016
 ],
-"id": "me-hs-carrabec",
-"method": "athlete-continuity",
+"id": "me-ms-carrabec",
+"method": "manual (file rule)",
 "by_id": {
-"None": 17,
+"me-ms-carrabec": 17,
 "me-hs-carrabec": 4
 },
 "context_dependent": true,
-"unresolved_rows": 17,
-"how": "athlete-continuity"
+"by_season": {
+"XC": "me-hs-carrabec",
+"Outdoor": "me-ms-carrabec"
+},
+"how": "manual (file rule)"
 },
 "Elhs Girls Outdoor 2010": {
 "rows": 21,
@@ -106731,8 +106734,12 @@
 2016
 ],
 "id": "me-ms-carrabec",
-"method": "fuzzy",
-"how": "spelling (fuzzy)"
+"method": "manual (file rule)",
+"by_id": {
+"me-ms-carrabec": 2
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Deer Isle-Stone": {
 "rows": 2,
@@ -141232,58 +141239,6 @@
 "id": "me-hs-mcauley",
 "method": "exact",
 "how": "exact/alias"
-},
-"Kenney, Thomas": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"Balser, Jared": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"Eldridge, Eagan": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"Simpson, Ben": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "debris",
-"how": "debris"
 },
 "BR16": {
 "rows": 1,
@@ -203689,7 +203644,8 @@
 "Skowhegan": "me-ms-skowhegan"
 },
 "2016/Outdoor/Mt-View-MS-boys-1": {
-"Carrebec": null,
+"Carrebec": "me-ms-carrabec",
+"Carrebec Community School": "me-ms-carrabec",
 "Messalonskee": "me-ms-messalonskee",
 "Mt View": "me-ms-mt-view",
 "Spruce Mount": "me-ms-spruce-mountain",
@@ -203701,7 +203657,8 @@
 "Skowhegan": "me-ms-skowhegan"
 },
 "2016/Outdoor/Mt-View-MS-girls-1": {
-"Carrebec": null,
+"Carrebec": "me-ms-carrabec",
+"Carrebec Community School": "me-ms-carrabec",
 "Messalonskee": "me-ms-messalonskee",
 "Mt View": "me-ms-mt-view",
 "Spruce Mount": "me-ms-spruce-mountain",
@@ -236718,7 +236675,7 @@
 "Caribou Middle School": "me-ms-caribou",
 "Carrabec Community School": "me-ms-carrabec",
 "Carrabec High School": "me-hs-carrabec",
-"Carrebec Community School": null,
+"Carrebec Community School": "me-ms-carrabec",
 "Carrie Ricker Middle School": "me-ms-carrie-ricker",
 "Cason": {
 "id": null,
@@ -236843,13 +236800,7 @@
 "Georges Valley High School": "me-hs-georges-valley",
 "Georgetown": null,
 "Glastonbury High School": "oos-ct-glastonbury-high-school",
-"Gld": {
-"id": "me-hs-gould",
-"held": {
-"None": 7,
-"me-hs-gould": 4
-}
-},
+"Gld": null,
 "Glenburn School": "me-ms-glenburn",
 "GorBE": null,
 "Gorham High School": "me-hs-gorham",
@@ -237412,7 +237363,6 @@
 "Vineyard Christian": "me-hs-vineyard-christian",
 "WALLAC": null,
 "WAY": null,
-"War": "club-warrior-tc",
 "Warrior Track Club": "club-warrior-tc",
 "Warsaw Middle School": "me-ms-warsaw",
 "Washburn District High School": "me-hs-washburn",
@@ -268093,62 +268043,6 @@
 "id": null,
 "method": "unresolved",
 "how": "unresolved"
-},
-{
-"raw": "Kenney, Thomas",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "Balser, Jared",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "Eldridge, Eagan",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "Simpson, Ben",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2016,
-2016
-],
-"id": null,
-"method": "debris",
-"how": "debris"
 },
 {
 "raw": "BR16",

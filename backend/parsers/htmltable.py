@@ -315,7 +315,9 @@ class HtmlTableParser(BaseParser):
             athlete = r[idx['athlete']].strip()
             team = r[idx['team']].strip() if 'team' in idx else ''
             ev_name = r[idx['event']].strip()
-            if not athlete or not ev_name:
+            relay_row = bool(re.search(r'relay|medley|4\s*x', ev_name, re.I))
+            # a relay with a team cell stands even when its legs cell is blank (Telstar sheets)
+            if not ev_name or not (athlete or (relay_row and team)):
                 continue
             a = r[min_i].strip() if min_i is not None and min_i < len(r) else ''
             b = r[sec_i].strip() if sec_i is not None and sec_i < len(r) else ''
@@ -327,8 +329,15 @@ class HtmlTableParser(BaseParser):
             ev = events.setdefault(key, {'event': key, 'gender': default_gender or 'Boys',
                                          'is_relay': is_relay, 'results': []})
             if is_relay:
+                legs = []
+                if team:   # with a team cell the athlete cell holds the legs: "A. Pazdziorko, N. Scott, ..."
+                    printed = re.sub(r'\(\s*alt.*?\)', '', athlete, flags=re.I)
+                    legs = [re.sub(r'\.(?=\S)', '. ', n).strip() for n in printed.split(',')]
+                    legs = [n for n in legs if re.search(r'[A-Za-z]{2}', n) and n.lower() != 'unk']
+                    if len(legs) < 3:   # one 'Last, First' name or 'Unk' (2018 sheets), not a leg list
+                        legs = []
                 ev['results'].append({'school': athlete if not team else team,
-                                      'result': mark, 'athletes': [], 'grade': '',
+                                      'result': mark, 'athletes': legs, 'grade': '',
                                       'type': 'Finals'})
             else:
                 ev['results'].append({'athlete': athlete, 'school': team,

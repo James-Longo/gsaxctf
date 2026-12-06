@@ -4506,6 +4506,21 @@ def test_relay_legs_printed_lower_are_recased_one_by_one():
     assert recase_legs('Shurtleff, miranda', known) == 'Shurtleff, miranda'  # surname-first: left as printed
 
 
+def test_labeled_table_relay_legs_and_blank_legs_cell():
+    """Telstar 2016 Place|Athlete|Team|Event sheets: the athlete cell of a relay holds its legs (alternate in
+    parentheses dropped); a relay with a blank legs cell was skipped; one 'Last, First' name is not a leg list."""
+    from backend.parsers.htmltable import HtmlTableParser
+    row = '<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>'
+    html = ('<html><body><table>' + row.format('Place', 'Athlete', 'Team', 'Event', 'Min/Ft', 'Sec/Inchs')
+            + row.format('1', 'A. Lee, N. Fox, K. Day, J.Cole (alt. B. Ray)', 'Win', '400 Relay', '', '48.7')
+            + row.format('2', '', 'Dir', '400 Relay', '', '50.6')
+            + row.format('3', 'Ames, Ben', 'Tel', '400 Relay', '', '52.1')
+            + '</table></body></html>')
+    ev = next(e for e in HtmlTableParser().parse(html, '', 'Outdoor')['events'] if e['is_relay'])
+    got = [(r['school'], r['athletes']) for r in ev['results']]
+    assert got == [('Win', ['A. Lee', 'N. Fox', 'K. Day', 'J. Cole']), ('Dir', []), ('Tel', [])], got
+
+
 def test_mojibake_names_are_decoded():
     """UTF-8 read as cp1252: 'Ta\u00e2\u20ac\u2122Laja Dunn' (Loranger 2025), 'Johan\u00c3\u00a9 Slate', 'Sylvester\u00c2\u00a0Larsen' (XC 2026)."""
     from backend.scraper_v2 import Sub5ScraperV2

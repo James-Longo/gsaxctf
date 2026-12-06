@@ -2578,6 +2578,8 @@ FILE_CODES = {
     # Warriors Track Club (the 2016 PVMS meet's team scores print 'Warriors Track Club'): the Nokomis-area club, kept
     # apart from Nokomis MS though the same children run for both
     ('Outdoor', 2016, 'PCMS-meet-boys'): {'War': 'club-warrior-tc'},
+    ('Outdoor', 2016, 'Mt-View-MS-boys-1'): {'Carrebec': 'me-ms-carrabec', 'Carrebec Community School': 'me-ms-carrabec'},   # (o16b: sheet's spelling, 11 rows)
+    ('Outdoor', 2016, 'Mt-View-MS-girls-1'): {'Carrebec': 'me-ms-carrabec', 'Carrebec Community School': 'me-ms-carrabec'},
     ('Outdoor', 2016, 'PCMS-meet-girls'): {'War': 'club-warrior-tc'},   # (o16a: 74 rows sat in a raw 'War' folder)
     # (160426 boys: Duncan Forbes, Gould, printed 'G' in the 100)
     ('Outdoor', 2016, '160426_HS_Boys-Individual-Results'): {'G': 'me-hs-gould', 'Gld': 'me-hs-gould'},
