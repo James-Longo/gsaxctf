@@ -703,7 +703,7 @@ ME_MS = [
     ('me-ms-durham-freeport', 'Durham/Freeport (combined RSU 5 MS team)', 'Freeport', None,
      ['Durham-Freeport', 'Freeport-Durham', 'Freeport-Durham FMS', 'Durham/Freeport'], [], [],
      {'kind': 'combined', 'members': ['me-ms-durham', 'me-ms-freeport']}),
-    ('me-ms-rsu19', 'RSU 19 middle-school team (Nokomis area)', 'Newport', None, ['RSU 19'], [], [],
+    ('me-ms-rsu19', 'RSU 19 middle-school team (Nokomis area)', 'Newport', None, ['RSU 19', 'RSU19'], [], [],
      {'kind': 'combined', 'notes': "'Warriors' in 2016/2019 Eastern Maine MS meets (medium confidence)."}),
     ('me-ms-whitefield', 'Whitefield Elementary School', 'Whitefield', None,
      ['Whitefield Elementary School', 'Whitefield MS', 'Whitefield School', 'Whitefield'], [], [], {}),
