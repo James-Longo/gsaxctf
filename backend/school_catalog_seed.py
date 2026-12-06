@@ -2578,7 +2578,7 @@ FILE_CODES = {
     # 2016/Outdoor/Results (middle-school meet): the sheet prints DUR apart from Freeport; its 24 runners are Durham
     # Community School in 2015/2016 XC (Durham kids run with Freeport MS indoors, RSU 5's combined team). Pinned
     # 2026-11-07 after the 2016 SMMSAC Indoor meets made the athlete-continuity reading ambiguous.
-    ('Outdoor', 2016, 'Results'): {'DUR': 'me-ms-durham'},
+    ('Outdoor', 2016, 'Results'): {'DUR': 'me-ms-durham', 'OOB': 'me-ms-loranger', 'Fryeburg': 'me-ms-molly-ockett'},   # o16g: OOB = Loranger, Fryeburg A relays = Molly Ockett (Triple C MS meet)
     # Warriors Track Club (the 2016 PVMS meet's team scores print 'Warriors Track Club'): the Nokomis-area club, kept
     # apart from Nokomis MS though the same children run for both
     ('Outdoor', 2016, 'PCMS-meet-boys'): {'War': 'club-warrior-tc'},
