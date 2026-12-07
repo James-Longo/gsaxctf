@@ -3074,6 +3074,7 @@ class Sub5ScraperV2:
                 low = re.sub(r'[-_.]+', ' ', re.sub(r'^ms-(?=[a-z0-9])', '', f"{filename} {meet_name}").lower())
                 low = re.sub(r'\bst\.? doms?\b', 'st dominic', low)   # "St. Doms" is a school, not an MS code
                 low = low.replace('nokomisms13may2024', 'nokomis13may2024')   # a high-school meet (grades 9-12)
+                low = low.replace('central maine junior high championship 2015', 'waterville freshmen invitational 2015')   # MileSplit's title; the Hy-Tek sheet and its runners are a freshman (high-school) meet
                 if re.search(r'\bms\b|\bjh\b|middle school|junior high|elementary|middle(?!ton|bury|sex|boro)|^jh|xcjh|juniorhigh|jh(?:xc|cc|boys|girls|champ|meet)|[a-z](?<!tea)(?<!ra)ms(\b|\d)', low):
                     meet_level = 'ms'
                 elif re.search(r'\bcollege\b|university|collegiate|gnac|nescac', low):

@@ -2012,8 +2012,8 @@ FILE_RULES = [
     (['Freeport'], 'XC', (2013, 2013), r'ms-triple-c-2013-cross-country-festival-meet-2013', 'me-ms-freeport'),
     (['Mount Desert'], 'XC', (2014, 2014), r'ms-parker-pruett-middle-school-xc-meet-2014', 'me-ms-mt-desert-elementary'),
     (['BRES'], 'Outdoor', (2015, 2015), r'ms-camden-rockport-ms-meet-2015', 'me-ms-boothbay'),   # Boothbay Region Elementary School
-    (['MCS'], 'Outdoor', (2015, 2015), r'ms-central-maine-junior-high-championship-2015', 'me-ms-maranacook'),   # Maranacook runners
-    (['OSHS'], 'Outdoor', (2015, 2015), r'ms-central-maine-junior-high-championship-2015', 'me-ms-oceanside'),   # Oceanside runners, junior-high meet
+    (['MCS'], 'Outdoor', (2015, 2015), r'ms-central-maine-junior-high-championship-2015', 'me-hs-maranacook'),   # Maranacook freshmen (the meet is the Waterville Freshmen Invitational)
+    (['OSHS'], 'Outdoor', (2015, 2015), r'ms-central-maine-junior-high-championship-2015', 'me-hs-oceanside'),   # Oceanside freshmen (Waterville Freshmen Invitational)
     # 2014 Wiscasset MS triangular: its title page names "Jefferson-Wiscasset-Ocean Side"
     (['JVS'], 'Outdoor', (2014, 2014), r'ms-wiscasset-middle-school-triangular-2014', 'me-ms-jefferson'),
     (['WMS'], 'Outdoor', (2014, 2014), r'ms-wiscasset-middle-school-triangular-2014', 'me-ms-wiscasset'),
@@ -2579,6 +2579,7 @@ FILE_CODES = {
     # Community School in 2015/2016 XC (Durham kids run with Freeport MS indoors, RSU 5's combined team). Pinned
     # 2026-11-07 after the 2016 SMMSAC Indoor meets made the athlete-continuity reading ambiguous.
     ('Outdoor', 2016, 'Results'): {'DUR': 'me-ms-durham', 'OOB': 'me-ms-loranger', 'Fryeburg': 'me-ms-molly-ockett'},   # o16g: OOB = Loranger, Fryeburg A relays = Molly Ockett (Triple C MS meet)
+    ('Outdoor', 2015, 'almquistboys15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15a: the club's relay, like its HTC individuals)
     ('Outdoor', 2014, 'ms-mvc-championship-2014'): {'Mount Ararat High School': 'me-hs-mt-abram'},   # MVC meets: MileSplit wrote out 'MtA' as Mount Ararat; these runners are Mt Abram on their other sheets
     ('Outdoor', 2015, 'ms-mvc-telstar-oak-hill-hall-dale-mt-abram-lisbon-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
     ('Outdoor', 2015, 'ms-agricultural-track-and-field-classic-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
