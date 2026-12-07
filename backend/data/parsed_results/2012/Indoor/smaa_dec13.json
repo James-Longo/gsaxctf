@@ -3208,7 +3208,7 @@
                 {
                     "athlete": "Houston, Elizabeth",
                     "school": "McAuley",
-                    "result": "7-06.00",
+                    "result": "7-00.00",
                     "grade": "",
                     "type": "Finals",
                     "place": 1,
@@ -6436,5 +6436,6 @@
         }
     ],
     "parser": "ColumnStrategyParser",
-    "team_rankings_source": "teamscores"
+    "team_rankings_source": "teamscores",
+    "notes": "2026-12-06: parser fix: a field finals printed bare after the seed (e.g. '10-02.50   10.50', inches or junk) is the finals, not the seed; the seed mark had been stored as the result | 2026-12-06: a vertical jump finals printed '5.00' under a '5-00.00' seed is 5-00 (placings fit); parser now reads it so"
 }

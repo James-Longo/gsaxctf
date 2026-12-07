@@ -4776,14 +4776,6 @@
                     "grade": "",
                     "type": "Finals",
                     "place": 39
-                },
-                {
-                    "athlete": "Howe, Morgan",
-                    "school": "Brhs",
-                    "result": "60-07",
-                    "grade": "",
-                    "type": "Finals",
-                    "place": 40
                 }
             ],
             "date": "2010-05-21",
@@ -11082,14 +11074,6 @@
                     "grade": "",
                     "type": "Finals",
                     "place": 39
-                },
-                {
-                    "athlete": "Howe, Morgan",
-                    "school": "Brhs",
-                    "result": "60-07",
-                    "grade": "",
-                    "type": "Finals",
-                    "place": 40
                 }
             ],
             "date": "2010-05-21",
@@ -12607,5 +12591,6 @@
     "meet_name": "Cony Under the Lights Meet",
     "venue": null,
     "team_rankings": [],
-    "parser": "ColumnStrategyParser"
+    "parser": "ColumnStrategyParser",
+    "notes": "2026-12-06: parser fix: a field finals printed bare after the seed (e.g. '10-02.50   10.50', inches or junk) is the finals, not the seed; the seed mark had been stored as the result | 2026-12-06: parser fix follow-up: a field finals printed as a bare decimal after the seed is a no-mark (inches/junk) and the row is dropped; seed is not the result"
 }

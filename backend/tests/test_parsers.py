@@ -4531,6 +4531,53 @@ def test_mojibake_names_are_decoded():
     assert s.normalize_athlete_name('Jos\u00e9 Dur\u00e1n') == 'Jos\u00e9 Dur\u00e1n'
 
 
+def test_walk_and_hurdle_relays_are_not_the_flat_relay():
+    """Walked and hurdled relays had merged with the flat ones, and a 2-2-4-8 medley with the distance medley."""
+    from backend.event_canon import canonical_event
+    assert canonical_event('Girls 4x800 Meter Relay RACEWALK', 'Girls') == ('Girls', '4x800 Meter Race Walk Relay')
+    assert canonical_event('3x300 Meter Relay 900 M HURDLE', 'Girls') == ('Girls', '3x300 Meter Hurdle Relay')
+    assert canonical_event('Distance Medley MDR-2-2-4-8', 'Boys') == ('Boys', '1600 Meter Sprint Medley Relay')
+    assert canonical_event('Distance Medley 8M-4F-12M-16', 'Mixed') == ('Mixed', 'Distance Medley Relay')
+    for n in ('4x800 Meter Race Walk Relay', '3x300 Meter Hurdle Relay', '1600 Meter Sprint Medley Relay', '4x400 Meter Relay'):
+        assert canonical_event(n, 'Boys') == ('Boys', n)
+
+
+# Seed/Finals sheet with a finals mark printed bare (10.5 in): it is the mark, not the seed
+BARE_FINALS = """\
+Event 27  Girls Long Jump
+================================================================================
+    Name                    Year School                  Seed     Finals  Points
+================================================================================
+  1 Grace Day                    John Bapst          14-07.00   15-00.00   10   
+  2 Vanessa Annan                John Bapst          11-06.75   13-04.00    8   
+ 14 Kira Swimm                   Dexter              10-02.50      10.50  
+"""
+
+
+def test_bare_finals_mark_is_not_replaced_by_seed():
+    res = Sub5ColumnParser('Results-girls-5.13.16.htm', text=BARE_FINALS).parse()
+    rows = res['events'][0]['results']
+    assert [r['result'] for r in rows[:2]] == ['15-00.00', '13-04.00']
+    assert all(r['result'] != '10-02.50' for r in rows), rows
+
+
+VERTICAL_BARE = """\
+Girls Pole Vault OPEN DIVISION
+=========================================================================
+    Name                    Year School                  Seed     Finals
+=========================================================================
+  1    14 Reinfelder, Paige      Yarmouth             7-00.00    7-06.00
+  2   190 Desjardins, Holly      PRHS                 5-00.00       5.00
+ --   183 Dubois, Hope           PRHS                 5-00.00         NH
+"""
+
+
+def test_vertical_bare_finals_is_feet():
+    res = Sub5ColumnParser('ResultsWMC1.htm', text=VERTICAL_BARE).parse()
+    rows = res['events'][0]['results']
+    assert [r['result'] for r in rows[:2]] == ['7-06.00', '5-00.00'], rows
+
+
 if __name__ == '__main__':
     qaqc._ensure_team_mapping()
     failed = 0
@@ -4545,14 +4592,3 @@ if __name__ == '__main__':
                 traceback.print_exc()
                 print('FAIL', name, e)
     sys.exit(1 if failed else 0)
-
-
-def test_walk_and_hurdle_relays_are_not_the_flat_relay():
-    """Walked and hurdled relays had merged with the flat ones, and a 2-2-4-8 medley with the distance medley."""
-    from backend.event_canon import canonical_event
-    assert canonical_event('Girls 4x800 Meter Relay RACEWALK', 'Girls') == ('Girls', '4x800 Meter Race Walk Relay')
-    assert canonical_event('3x300 Meter Relay 900 M HURDLE', 'Girls') == ('Girls', '3x300 Meter Hurdle Relay')
-    assert canonical_event('Distance Medley MDR-2-2-4-8', 'Boys') == ('Boys', '1600 Meter Sprint Medley Relay')
-    assert canonical_event('Distance Medley 8M-4F-12M-16', 'Mixed') == ('Mixed', 'Distance Medley Relay')
-    for n in ('4x800 Meter Race Walk Relay', '3x300 Meter Hurdle Relay', '1600 Meter Sprint Medley Relay', '4x400 Meter Relay'):
-        assert canonical_event(n, 'Boys') == ('Boys', n)

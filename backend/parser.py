@@ -2004,7 +2004,20 @@ class Sub5ColumnParser:
                             # column ("21-07.50    2.66", Results.htm-Relays
                             # "Boys Long Jump Relay B - LJ - IN"): the
                             # feet-inches mark, not the points
-                            if res_idx > 1 and re.fullmatch(r'\d{1,2}\.\d{1,2}', parts[res_idx]):
+                            # (but on a Seed/Finals sheet a finals mark printed
+                            # bare, "10-02.50   10.50" (10.5 in), ending under
+                            # the word "Finals", is the mark, not the seed;
+                            # points print further right. Results-girls-5.13.16
+                            # 2016 LJ)
+                            def _under_finals(tok):
+                                fm = re.search(r'\bSeed\b.*?\bFinals\b', hdr)
+                                if not fm or re.search(r'(?i)relay', ev.get('original_event_name') or ev.get('event_name') or ''):
+                                    return False
+                                f0 = hdr.find('Finals', fm.start())
+                                pos = line.rfind(tok)
+                                return pos >= 0 and f0 - 2 <= pos + len(tok) <= f0 + len('Finals') + 1
+                            if res_idx > 1 and re.fullmatch(r'\d{1,2}\.\d{1,2}', parts[res_idx]) \
+                                    and not _under_finals(parts[res_idx]):
                                 fi = [k for k in range(1, res_idx)
                                       if re.fullmatch(r'\d{1,3}-\d{1,2}(?:\.\d+)?', parts[k])]
                                 if fi:
@@ -2030,6 +2043,13 @@ class Sub5ColumnParser:
 
                             if res_idx != -1:
                                 res_val = parts[res_idx]
+                                # (a vertical jump's finals printed "5.00"
+                                # under a "5-00.00" seed is 5-00: placed
+                                # between the 5-06 and NH rows, WMC 2017)
+                                if re.fullmatch(r'\d{1,2}\.00', res_val) and _under_finals(res_val) and re.search(
+                                        r'(?i)high jump|pole vault', ev.get('original_event_name') or ev.get('event_name') or ''):
+                                    res_val = res_val.split('.')[0] + '-00.00'
+                                    parts[res_idx] = res_val
                                 # School/Name boundary depends on where the res_val is in the original line
                                 res_pos = line.find(res_val, name_idx + 1)
                                 res_end = res_pos + len(res_val) if res_pos >= 0 else -1

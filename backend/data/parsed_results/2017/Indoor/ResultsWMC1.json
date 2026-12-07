@@ -4282,5 +4282,5 @@
     "venue": null,
     "team_rankings": [],
     "parser": "ColumnStrategyParser",
-    "notes": "2026-11-17: names cut at the sheet's name-column width restored to the full form printed elsewhere at the same school (cut form only ever printed at the column cap)"
+    "notes": "2026-11-17: names cut at the sheet's name-column width restored to the full form printed elsewhere at the same school (cut form only ever printed at the column cap) | 2026-12-06: parser fix: a field finals printed bare after the seed (e.g. '10-02.50   10.50', inches or junk) is the finals, not the seed; the seed mark had been stored as the result | 2026-12-06: a vertical jump finals printed '5.00' under a '5-00.00' seed is 5-00 (placings fit); parser now reads it so"
 }
