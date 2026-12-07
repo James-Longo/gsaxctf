@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2083570,
+"exact/alias": 2083557,
 "code": 259887,
 "truncation": 123568,
-"athlete-continuity": 52814,
+"athlete-continuity": 52708,
 "mascot": 28828,
 "bare name + level context": 28171,
-"manual (file rule)": 22878,
+"manual (file rule)": 23006,
 "unresolved": 16467,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
@@ -15,7 +15,7 @@
 "file-expansion": 2325,
 "debris-salvage": 1708,
 "debris": 906,
-"ambiguous": 758,
+"ambiguous": 754,
 "later-hs": 597,
 "company": 430,
 "blank": 185,
@@ -659,9 +659,9 @@
 "how": "exact/alias"
 },
 "York High School": {
-"rows": 15265,
+"rows": 15267,
 "seasons": {
-"Outdoor": 5074,
+"Outdoor": 5076,
 "XC": 4002,
 "Indoor": 6189
 },
@@ -2740,6 +2740,11 @@
 ],
 "id": "me-hs-waterville",
 "method": "exact",
+"by_id": {
+"me-hs-waterville": 5240,
+"me-ms-waterville": 8
+},
+"context_dependent": true,
 "how": "exact/alias"
 },
 "Hall-Dale": {
@@ -2767,9 +2772,9 @@
 "how": "exact/alias"
 },
 "Belfast Area High School": {
-"rows": 5221,
+"rows": 5220,
 "seasons": {
-"Outdoor": 3605,
+"Outdoor": 3604,
 "XC": 332,
 "Indoor": 1284
 },
@@ -2812,11 +2817,11 @@
 "how": "truncation"
 },
 "Winslow High School": {
-"rows": 5008,
+"rows": 5009,
 "seasons": {
 "XC": 1745,
 "Indoor": 889,
-"Outdoor": 2374
+"Outdoor": 2375
 },
 "years": [
 2003,
@@ -2825,13 +2830,10 @@
 "id": "me-hs-winslow",
 "method": "exact",
 "by_id": {
-"me-hs-winslow": 4902,
-"me-ms-winslow": 106
+"me-hs-winslow": 4901,
+"me-ms-winslow": 108
 },
 "context_dependent": true,
-"flags": [
-"athletes contradict name match (me-hs-winslow -> me-ms-winslow, 46/48)"
-],
 "how": "exact/alias"
 },
 "Lisbon High School": {
@@ -2903,9 +2905,9 @@
 "how": "exact/alias"
 },
 "Maine Central Institute": {
-"rows": 4837,
+"rows": 4838,
 "seasons": {
-"Outdoor": 3409,
+"Outdoor": 3410,
 "XC": 270,
 "Indoor": 1158
 },
@@ -2987,11 +2989,11 @@
 "how": "exact/alias"
 },
 "Traip Academy": {
-"rows": 4669,
+"rows": 4668,
 "seasons": {
 "Indoor": 1539,
 "XC": 1263,
-"Outdoor": 1867
+"Outdoor": 1866
 },
 "years": [
 2003,
@@ -3029,6 +3031,11 @@
 ],
 "id": "me-hs-lawrence",
 "method": "exact",
+"by_id": {
+"me-hs-lawrence": 4570,
+"me-ms-lawrence": 8
+},
+"context_dependent": true,
 "how": "exact/alias"
 },
 "Fort Kent": {
@@ -3379,10 +3386,10 @@
 "how": "exact/alias"
 },
 "Skowhegan Area High School": {
-"rows": 3939,
+"rows": 3940,
 "seasons": {
 "Indoor": 898,
-"Outdoor": 2713,
+"Outdoor": 2714,
 "XC": 328
 },
 "years": [
@@ -4509,9 +4516,9 @@
 "how": "exact/alias"
 },
 "Hall-Dale High School": {
-"rows": 2827,
+"rows": 2829,
 "seasons": {
-"Outdoor": 2368,
+"Outdoor": 2370,
 "XC": 421,
 "Indoor": 38
 },
@@ -27838,15 +27845,12 @@
 2014,
 2014
 ],
-"id": "me-ms-rsu19",
+"id": "club-warrior-tc",
 "method": "manual (file rule)",
 "by_id": {
-"me-ms-rsu19": 83
+"club-warrior-tc": 83
 },
 "context_dependent": true,
-"flags": [
-"athletes disagree with file rule (me-ms-rsu19 -> club-warrior-tc, 27/27)"
-],
 "how": "manual (file rule)"
 },
 "Nutmeg Strid": {
@@ -52436,14 +52440,14 @@
 2014,
 2014
 ],
-"id": "me-ms-hermon",
+"id": "club-hermon-hawks-tc",
 "method": "manual (file rule)",
 "by_id": {
-"None": 13,
-"me-ms-hermon": 4
+"None": 9,
+"club-hermon-hawks-tc": 8
 },
 "context_dependent": true,
-"unresolved_rows": 13,
+"unresolved_rows": 9,
 "how": "manual (file rule)"
 },
 "Jonesport-Beals HS": {
@@ -159435,6 +159439,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -159606,6 +159611,7 @@
 "Cony High School": "me-hs-cony",
 "Gardiner": "me-hs-gardiner",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -159620,6 +159626,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -159633,6 +159640,7 @@
 "Cony High School": "me-hs-cony",
 "Gardiner": "me-hs-gardiner",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -159648,6 +159656,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -159767,7 +159776,8 @@
 "Mt. Blue": "me-hs-mt-blue",
 "Oxford Hills": "me-hs-oxford-hills",
 "Skowhegan": "me-hs-skowhegan",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2003/Outdoor/kvacb31may03": {
 "Camden": "me-hs-camden-hills",
@@ -160163,6 +160173,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
@@ -160171,6 +160182,7 @@
 "Searsport District High School": "me-hs-searsport",
 "Sumner Memorial High School": "me-hs-sumner",
 "Thornton Academy": "me-hs-thornton",
+"Waterville High School": "me-hs-waterville",
 "Waynflete School": "me-hs-waynflete",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -160638,6 +160650,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -160657,6 +160670,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -160675,6 +160689,7 @@
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Madison": "me-hs-madison",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
@@ -160725,6 +160740,7 @@
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Madison": "me-hs-madison",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mt. Desert": "me-hs-mdi",
@@ -160765,15 +160781,19 @@
 "Cony High School": "me-hs-cony",
 "Dragons": "me-hs-brunswick",
 "Hall Dale": "me-hs-hall-dale",
+"Lawrence High School": "me-hs-lawrence",
 "Lin Acad": "me-hs-lincoln-academy",
-"Rockland": "me-hs-rockland"
+"Rockland": "me-hs-rockland",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/Indoor/kvacgirls": {
 "Cony High School": "me-hs-cony",
 "Dragons": "me-hs-brunswick",
 "Hall Dale": "me-hs-hall-dale",
+"Lawrence High School": "me-hs-lawrence",
 "Lin Acad": "me-hs-lincoln-academy",
-"Rockland": "me-hs-rockland"
+"Rockland": "me-hs-rockland",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/Indoor/ne-dartmouth-relays-2004": {
 "Greely": "me-hs-greely",
@@ -160786,6 +160806,7 @@
 },
 "2004/Indoor/ne-interscholastic-indoor-2004": {
 "Freeport High School": "me-hs-freeport",
+"Lawrence High School": "me-hs-lawrence",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
 "Waynflete School": "me-hs-waynflete",
@@ -160834,6 +160855,7 @@
 "Scots": "me-hs-bonny-eagle",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "West": "me-hs-westbrook"
 },
 "2004/Indoor/usmrelaysgirls": {
@@ -160849,6 +160871,7 @@
 "South Portland": "me-hs-south-portland",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "West": "me-hs-westbrook"
 },
 "2004/Indoor/wmcboys": {
@@ -160958,6 +160981,7 @@
 "Gardiner": "me-hs-gardiner",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -160973,6 +160997,7 @@
 "South Portland": "me-hs-south-portland",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -160987,6 +161012,7 @@
 "Gardiner": "me-hs-gardiner",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -161002,6 +161028,7 @@
 "South Portland": "me-hs-south-portland",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -161122,7 +161149,9 @@
 "TA": "me-hs-thornton"
 },
 "2004/Outdoor/el14may04": {
-"Lawrence": "me-hs-lawrence"
+"Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/Outdoor/el22april04": {
 "Messalonskee": "me-hs-messalonskee"
@@ -161279,7 +161308,8 @@
 "Messalonskee High School": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue",
 "Mta": "me-hs-mt-ararat",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/Outdoor/kvacb04b": {
 "Camden Hills": "me-hs-camden-hills",
@@ -161356,6 +161386,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -161678,7 +161709,9 @@
 "PCHS": "me-hs-piscataquis"
 },
 "2004/XC/boy1": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Lawrence High School": "me-hs-lawrence",
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/XC/boys-mvc": {
 "Boothbay": "me-hs-boothbay",
@@ -161692,19 +161725,30 @@
 "Wiscasset": "me-hs-wiscasset"
 },
 "2004/XC/boys2": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Lawrence High School": "me-hs-lawrence",
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/XC/boys3": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/XC/boys4": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Lawrence High School": "me-hs-lawrence",
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
+},
+"2004/XC/boys5": {
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/XC/boys6": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/XC/boys7": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/XC/boysstatecombined04.txt": {
 "Camden Hills": "me-hs-camden-hills",
@@ -162179,7 +162223,8 @@
 "Mattanawcook": "me-hs-mattanawcook"
 },
 "2004/XC/girl1": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/XC/girls-mvc": {
 "Boothbay": "me-hs-boothbay",
@@ -162195,10 +162240,30 @@
 "Wiscasset": "me-hs-wiscasset"
 },
 "2004/XC/girls2": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Lawrence High School": "me-hs-lawrence",
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
+},
+"2004/XC/girls3": {
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
+},
+"2004/XC/girls4": {
+"Waterville High School": "me-hs-waterville"
+},
+"2004/XC/girls5": {
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
+},
+"2004/XC/girls6": {
+"Waterville High School": "me-hs-waterville"
+},
+"2004/XC/girls7": {
+"Waterville High School": "me-hs-waterville"
 },
 "2004/XC/girlsjv": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2004/XC/girlsstatecombined04.txt": {
 "Brunswick": "me-hs-brunswick",
@@ -162358,6 +162423,7 @@
 "St. Dominic Academy": "me-hs-st-dominic",
 "Sumner Memorial High School": "me-hs-sumner",
 "Thornton Academy": "me-hs-thornton",
+"Waterville High School": "me-hs-waterville",
 "Waynflete School": "me-hs-waynflete",
 "Westbrook High School": "me-hs-westbrook",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -162862,7 +162928,8 @@
 "North Yarmouth A": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2005/Indoor/classaboys": {
 "Biddeford": "me-hs-biddeford",
@@ -162881,6 +162948,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -162901,6 +162969,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -162920,6 +162989,7 @@
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lincoln": "me-hs-lincoln-academy",
 "Madison": "me-hs-madison",
 "Medomak": "me-hs-medomak",
@@ -162971,14 +163041,16 @@
 "MTA": "me-hs-mt-ararat",
 "Madison": "me-hs-madison",
 "Mt. View": "me-hs-mt-view",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2005/Indoor/kvac2a": {
 "Brhs": "me-hs-boothbay",
 "Bulldogs": "me-hs-lawrence",
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2005/Indoor/kvac2b": {
 "MTA": "me-hs-mt-ararat",
@@ -162993,7 +163065,8 @@
 "Brhs": "me-hs-boothbay",
 "MTA": "me-hs-mt-ararat",
 "MTB": "me-hs-mt-blue",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2005/Indoor/kvac4bb": {
 "Brunswick": "me-hs-brunswick",
@@ -163021,7 +163094,8 @@
 },
 "2005/Indoor/kvac5b": {
 "MTA": "me-hs-mt-ararat",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2005/Indoor/kvacchamps": {
 "Boothbay": "me-hs-boothbay",
@@ -163031,16 +163105,21 @@
 "Lawrence": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2005/Indoor/ne-brown-interscholastic-2004": {
 "Cony": "me-hs-cony",
 "Lisbon": "me-hs-lisbon",
 "Scarborough": "me-hs-scarborough"
 },
+"2005/Indoor/ne-dartmouth-relays-2005": {
+"Waterville High School": "me-hs-waterville"
+},
 "2005/Indoor/ne-interscholastic-indoor-2005": {
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Lawrence High School": "me-hs-lawrence",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -163165,6 +163244,7 @@
 "Scarboro": "me-hs-scarborough",
 "Unattached": "x-unattached",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "lewiston": "me-hs-lewiston"
 },
 "2005/Indoor/usmgirls": {
@@ -163177,7 +163257,8 @@
 "North Yarmouth Academy": "me-hs-nya",
 "Scarboro": "me-hs-scarborough",
 "Unattached": "x-unattached",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2005/Indoor/usmjump1.txt": {
 "Bidd": "me-hs-biddeford",
@@ -163457,6 +163538,7 @@
 "Gardiner": "me-hs-gardiner",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -163472,6 +163554,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -163651,6 +163734,7 @@
 "Gardiner": "me-hs-gardiner",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -163666,6 +163750,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Windham": "me-hs-windham"
 },
@@ -163687,7 +163772,8 @@
 "Lawrence": "me-hs-lawrence",
 "Mta": "me-hs-mt-ararat",
 "Oxford Hills": "me-hs-oxford-hills",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2005/Outdoor/kvacb": {
 "Maranacook": "me-hs-maranacook",
@@ -165276,6 +165362,7 @@
 "Cony": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Ararat": "me-hs-mt-ararat",
@@ -165296,6 +165383,7 @@
 "Cony": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
@@ -165333,6 +165421,7 @@
 "Sacopee": "me-hs-sacopee",
 "Sumner": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -165362,6 +165451,7 @@
 "Orono": "me-hs-orono",
 "Poland": "me-hs-poland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -165591,7 +165681,8 @@
 "Messalonskee": "me-hs-messalonskee",
 "North Yarmouth A": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2006/Indoor/collegestatewomen06": {
 "Maine": "col-umaine"
@@ -165814,6 +165905,7 @@
 },
 "2006/Indoor/ne-interscholastic-indoor-2006": {
 "Fryeburg Academy": "me-hs-fryeburg",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -166292,6 +166384,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -166321,6 +166414,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -166409,6 +166503,7 @@
 "2006/Outdoor/edwardlittle4_20": {
 "Eagles": "me-hs-messalonskee",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MTA": "me-hs-mt-ararat"
 },
 "2006/Outdoor/edwardlittle5_22boys": {
@@ -166447,6 +166542,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Rockland": "me-hs-rockland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -166473,6 +166569,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Rockland": "me-hs-rockland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -166574,6 +166671,7 @@
 "Mvhs": "me-hs-medomak",
 "Rockland": "me-hs-rockland",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2006/Outdoor/lawrence5_17": {
@@ -166581,6 +166679,7 @@
 },
 "2006/Outdoor/lawrence5_5": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. View": "me-hs-mt-view"
 },
 "2006/Outdoor/lewiston4_25boys": {
@@ -166741,7 +166840,9 @@
 "2006/Outdoor/skowhegan5_20": {
 "Eagles": "me-hs-messalonskee",
 "Lawrence": "me-hs-lawrence",
-"WTVL": "me-hs-waterville"
+"Lawrence High School": "me-hs-lawrence",
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2006/Outdoor/smaarelaysgirls": {
 "Biddeford": "me-hs-biddeford",
@@ -166859,6 +166960,7 @@
 },
 "2006/XC/JVRESULTS.txt": {
 "": null,
+"Lawrence High School": "me-hs-lawrence",
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2006/XC/MDI%20Individual%20relay%20results": {
@@ -167813,6 +167915,7 @@
 "St. Dominic Academy": "me-hs-st-dominic",
 "Sumner Memorial High School": "me-hs-sumner",
 "Thornton Academy": "me-hs-thornton",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2006/XC/mtararat9_15boys": {
@@ -168366,6 +168469,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "York": "me-hs-york"
 },
 "2007/Indoor/bowdoinfieldboys": {
@@ -168408,6 +168512,7 @@
 "Scarborough": "me-hs-scarborough",
 "Thornton": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "York": "me-hs-york"
 },
 "2007/Indoor/classaboys": {
@@ -168418,6 +168523,7 @@
 "Cony": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
@@ -168440,6 +168546,7 @@
 "Cony": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
@@ -168476,6 +168583,7 @@
 "Sumner": "me-hs-sumner",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -168506,6 +168614,7 @@
 "Poland": "me-hs-poland",
 "Rockland": "me-hs-rockland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -168719,6 +168828,7 @@
 "2007/Indoor/kvac1": {
 "Indoor": "me-hs-lincoln-academy",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "Rockland": "me-hs-rockland"
 },
@@ -168732,10 +168842,12 @@
 "LA": "me-hs-lincoln-academy",
 "MESS": "me-hs-messalonskee",
 "Mustangs": "me-hs-mt-view",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Indoor/kvac2b": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "Rockland": "me-hs-rockland"
 },
@@ -168745,7 +168857,8 @@
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
 "Mustangs": "me-hs-mt-view",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Indoor/kvac3a": {
 "Rockland": "me-hs-rockland",
@@ -168797,6 +168910,7 @@
 "Mt. View": "me-hs-mt-view",
 "Skowhegan": "me-hs-skowhegan",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow"
 },
 "2007/Indoor/kvac6a": {
@@ -168810,12 +168924,14 @@
 "Brhs": "me-hs-boothbay",
 "Mustangs": "me-hs-mt-view",
 "Rockland": "me-hs-rockland",
+"Waterville High School": "me-hs-waterville",
 "Win": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
 "2007/Indoor/kvacclassa": {
 "Cony": "me-hs-cony",
-"Lawrence": "me-hs-lawrence"
+"Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2007/Indoor/ne-dartmouth-relays-2007": {
 "Falmouth ME": "me-hs-falmouth",
@@ -168833,7 +168949,8 @@
 },
 "2007/Indoor/pent07boysresult.txt": {
 "Gorham": "me-hs-gorham",
-"Thornton Academy": "me-hs-thornton"
+"Thornton Academy": "me-hs-thornton",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Indoor/pent07girlsresult.txt": {
 "Messalonskee High School": "me-hs-messalonskee",
@@ -169029,6 +169146,7 @@
 "TA": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Westbrook": "me-hs-westbrook",
 "Windham": "me-hs-windham",
@@ -169140,10 +169258,12 @@
 },
 "2007/Outdoor/Boys%20results%20bangor%205-1-07": {
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow"
 },
 "2007/Outdoor/Girls%20results%20bangor%205-1-07": {
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow"
 },
 "2007/Outdoor/ResultsMEUSATF": {
@@ -169397,6 +169517,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -169423,6 +169544,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -169457,6 +169579,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Rockland": "me-hs-rockland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -169482,6 +169605,7 @@
 "Rockland": "me-hs-rockland",
 "Unknown": "x-unknown",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -169489,10 +169613,12 @@
 },
 "2007/Outdoor/communitycup5_21": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Outdoor/cony5_1": {
 "Cony High School": "me-hs-cony",
@@ -169508,10 +169634,12 @@
 },
 "2007/Outdoor/edwardlittle4_20": {
 "Lincoln": "me-hs-lincoln-academy",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Outdoor/edwardlittle5_11": {
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Outdoor/edwardlittle5_15": {
 "lewiston": "me-hs-lewiston"
@@ -169748,20 +169876,24 @@
 "Maranacook": "me-hs-maranacook",
 "Mustangs": "me-hs-mt-view",
 "Rockland": "me-hs-rockland",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Outdoor/lawrence5_14": {
-"Lawrence": "me-hs-lawrence"
+"Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2007/Outdoor/lawrence5_4": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mustangs": "me-hs-mt-view"
 },
 "2007/Outdoor/lewiston%20meet%202": {
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "lewiston": "me-hs-lewiston"
 },
 "2007/Outdoor/maranacook4_26": {
@@ -169774,14 +169906,16 @@
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
 "Oxford Hills": "me-hs-oxford-hills",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Outdoor/maranacookgirls5_4": {
 "Lewiston": "me-hs-lewiston",
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
 "Oxford Hills": "me-hs-oxford-hills",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Outdoor/mdi4_24": {
 "Bucksport": "me-hs-bucksport",
@@ -169831,6 +169965,7 @@
 "Cony High School": "me-hs-cony",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
@@ -170012,7 +170147,8 @@
 },
 "2007/Outdoor/watervillerelays": {
 "Lincoln": "me-hs-lincoln-academy",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2007/Outdoor/wellsboys4_30": {
 "CE": "me-hs-cape-elizabeth",
@@ -171046,6 +171182,7 @@
 "St. Dominic Academy": "me-hs-st-dominic",
 "Sumner Memorial High School": "me-hs-sumner",
 "Thornton Academy": "me-hs-thornton",
+"Waterville High School": "me-hs-waterville",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -171073,6 +171210,7 @@
 "L": "me-hs-lawrence"
 },
 "2007/XC/mtbluegirls9_4": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2007/XC/mtbluerelaysboysindividual": {
@@ -171817,6 +171955,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "York": "me-hs-york"
@@ -171853,6 +171992,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "York": "me-hs-york"
@@ -171861,7 +172001,8 @@
 "Lake Region": "me-hs-lake-region",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
-"Thornton Academy": "me-hs-thornton"
+"Thornton Academy": "me-hs-thornton",
+"Waterville High School": "me-hs-waterville"
 },
 "2008/Indoor/boys_bb_relays_1.5.08": {
 "Brewer": "me-hs-brewer",
@@ -171960,6 +172101,7 @@
 "Cony High School": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
@@ -171984,6 +172126,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Maranacook": "me-hs-maranacook",
 "Marshwood": "me-hs-marshwood",
@@ -172023,6 +172166,7 @@
 "Sumner": "me-hs-sumner",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -172052,6 +172196,7 @@
 "Poland": "me-hs-poland",
 "Rockland": "me-hs-rockland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -172269,6 +172414,7 @@
 "Cony": "me-hs-cony",
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lincoln": "me-hs-lincoln-academy",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Ararat": "me-hs-mt-ararat",
@@ -172281,10 +172427,12 @@
 },
 "2008/Indoor/kvacmeet10": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lincoln": "me-hs-lincoln-academy",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2008/Indoor/kvacmeet10_pdf": {
 "LEW": "me-hs-lewiston",
@@ -172296,6 +172444,7 @@
 "2008/Indoor/kvacmeet12": {
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MTA": "me-hs-mt-ararat",
 "Mount Blue": "me-hs-mt-blue",
 "Mustangs": "me-hs-mt-view",
@@ -172307,6 +172456,7 @@
 "2008/Indoor/kvacmeet2a": {
 "Cony": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Lincoln": "me-hs-lincoln-academy",
 "Mt Blue": "me-hs-mt-blue",
@@ -172314,6 +172464,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2008/Indoor/kvacmeet5": {
+"Lawrence High School": "me-hs-lawrence",
 "MTB": "me-hs-mt-blue"
 },
 "2008/Indoor/kvacmeet6": {
@@ -172325,6 +172476,7 @@
 "WTVL": "me-hs-waterville"
 },
 "2008/Indoor/kvacmeet7_jan11": {
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MTB": "me-hs-mt-blue",
 "WIN": "me-hs-winslow",
@@ -172356,6 +172508,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -172648,6 +172801,7 @@
 },
 "2008/Outdoor/David%20Whyte%20Memorial%20Relay%20Corrected": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Nokomis": "me-hs-nokomis",
 "Thornton": "me-hs-thornton",
@@ -172679,6 +172833,7 @@
 },
 "2008/Outdoor/Meet%201%20Lawrence": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "Nokomis": "me-hs-nokomis"
 },
@@ -172899,7 +173054,8 @@
 "2008/Outdoor/brewerboys_may13": {
 "Brewer": "me-hs-brewer",
 "Hermon": "me-hs-hermon",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2008/Outdoor/brewergirls4_25": {
 "Bangor Christian": "me-hs-bangor-christian",
@@ -172921,7 +173077,8 @@
 "2008/Outdoor/brewergirls_may13": {
 "Brewer": "me-hs-brewer",
 "Hermon": "me-hs-hermon",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2008/Outdoor/brewermiddleboys_may8": {
 "Brewer": "me-ms-brewer",
@@ -173048,6 +173205,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -173077,6 +173235,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -173117,6 +173276,7 @@
 "Poland": "me-hs-poland",
 "Rockland": "me-hs-rockland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -173146,6 +173306,7 @@
 "Poland": "me-hs-poland",
 "Rockland": "me-hs-rockland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -173155,9 +173316,11 @@
 },
 "2008/Outdoor/communitycup_may23": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2008/Outdoor/cony5_1": {
 "Cony High School": "me-hs-cony",
@@ -173340,6 +173503,7 @@
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -173353,6 +173517,7 @@
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -173364,13 +173529,16 @@
 "2008/Outdoor/lawrence_may16": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Nokomis": "me-hs-nokomis"
 },
 "2008/Outdoor/lawrence_may6": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Maranacook": "me-hs-maranacook",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2008/Outdoor/leavitt_may6": {
 "Brunswick": "me-hs-brunswick",
@@ -173600,6 +173768,7 @@
 },
 "2008/Outdoor/skowheganboys5_1": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "Skowhegan": "me-hs-skowhegan"
 },
@@ -173611,6 +173780,7 @@
 },
 "2008/Outdoor/skowhegangirls5_1": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "Skowhegan": "me-hs-skowhegan"
 },
@@ -173953,10 +174123,16 @@
 "Car": "me-ms-caribou",
 "Lime": "me-ms-limestone"
 },
+"2008/XC/bangorboys9_5": {
+"Lawrence High School": "me-hs-lawrence"
+},
 "2008/XC/bangorboysscores9_5": {
 "Brewer": "me-hs-brewer",
 "Lawrence": "me-hs-lawrence",
 "Waterville": "me-hs-waterville"
+},
+"2008/XC/bangorgirls9_5": {
+"Lawrence High School": "me-hs-lawrence"
 },
 "2008/XC/bangorgirlsscores9_5": {
 "Brewer": "me-hs-brewer",
@@ -174799,6 +174975,7 @@
 },
 "2008/XC/lalibeteresultsbyteam": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
 "Winslow High School": "me-hs-winslow"
@@ -174958,9 +175135,11 @@
 },
 "2008/XC/ms-laliberte-invitational-2008": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2008/XC/ms-pendale-invitational-2008": {
@@ -175011,6 +175190,7 @@
 "2008/XC/ne-xc-championship-2008": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Lawrence High School": "me-hs-lawrence",
 "Monmouth Academy": "me-hs-monmouth",
 "Waynflete School": "me-hs-waynflete"
 },
@@ -175544,6 +175724,7 @@
 "Rockland": "me-hs-rockland",
 "Searsport": "me-hs-searsport",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -175703,6 +175884,7 @@
 "Bucksport": "me-hs-bucksport",
 "Central": "me-hs-central",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "Winslow": "me-hs-winslow"
 },
@@ -175790,6 +175972,7 @@
 "Bucksport": "me-hs-bucksport",
 "Central": "me-hs-central",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "Winslow": "me-hs-winslow"
 },
@@ -175913,6 +176096,7 @@
 "2009/Indoor/kvac1": {
 "Gardiner": "me-hs-gardiner",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "Mt. View": "me-hs-mt-view",
 "Rockland": "me-hs-rockland",
@@ -175933,10 +176117,12 @@
 "2009/Indoor/kvac_jan17": {
 "CONY": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "MAR": "me-hs-maranacook",
 "Messalonskee": "me-hs-messalonskee",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2009/Indoor/kvac_jan23": {
 "CONY": "me-hs-cony",
@@ -175959,6 +176145,7 @@
 "Cony High School": "me-hs-cony",
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee"
 },
@@ -175970,6 +176157,7 @@
 "2009/Indoor/kvaccolby_jan23": {
 "CONY": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MAR": "me-hs-maranacook",
 "Mt. Blue": "me-hs-mt-blue",
 "Mt. View": "me-hs-mt-view",
@@ -175979,6 +176167,7 @@
 "2009/Indoor/kvacjan2": {
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Maine": "me-hs-mci",
 "Rockland": "me-hs-rockland",
@@ -176019,6 +176208,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "North Yarmouth Academy": "me-hs-nya",
 "Sumner Memorial High School": "me-hs-sumner",
 "Thornton Academy": "me-hs-thornton",
@@ -176121,6 +176311,7 @@
 "Cony High School": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Maranacook": "me-hs-maranacook",
 "Massabesic": "me-hs-massabesic",
@@ -176146,6 +176337,7 @@
 "Cony High School": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Maranacook": "me-hs-maranacook",
 "Marshwood": "me-hs-marshwood",
@@ -176187,6 +176379,7 @@
 "Sumner": "me-hs-sumner",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -176383,6 +176576,7 @@
 },
 "2009/Outdoor/Erskine_may14": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "WTVL": "me-hs-waterville"
@@ -176643,6 +176837,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -176672,6 +176867,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -176997,6 +177193,7 @@
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -177020,12 +177217,14 @@
 },
 "2009/Outdoor/lawrence_may11": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "WTVL": "me-hs-waterville"
 },
 "2009/Outdoor/lawrenceapril_17": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth": "me-hs-monmouth",
@@ -177421,7 +177620,8 @@
 "Mt View": "me-hs-mt-view",
 "Nokomis": "me-hs-nokomis",
 "Skowhegan": "me-hs-skowhegan",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2009/Outdoor/skowheganboys_may5": {
 "Nokomis": "me-hs-nokomis",
@@ -177433,7 +177633,8 @@
 "Mt View": "me-hs-mt-view",
 "Nokomis": "me-hs-nokomis",
 "Skowhegan": "me-hs-skowhegan",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2009/Outdoor/skowhegangirls_may5": {
 "Nokomis": "me-hs-nokomis",
@@ -177494,12 +177695,15 @@
 "Unknown": "x-unknown"
 },
 "2009/Outdoor/waterville_april30": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2009/Outdoor/watervillerelays": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Nokomis": "me-hs-nokomis",
 "WTVL": "me-hs-waterville",
@@ -178263,11 +178467,14 @@
 "2009/XC/lalibertejuniorvarsityresults": {
 "Cony High School": "me-hs-cony",
 "Oxford Hills Vikings": "me-hs-oxford-hills",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2009/XC/lalibertevarsityresults": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Oxford Hills Vikings": "me-hs-oxford-hills",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2009/XC/lawrenceboys_sept11": {
@@ -178388,6 +178595,12 @@
 "Waterville": "me-hs-waterville",
 "Winslow": "me-hs-winslow"
 },
+"2009/XC/medomakboys_sept18": {
+"Lawrence High School": "me-hs-lawrence"
+},
+"2009/XC/medomakgirls_sept18": {
+"Lawrence High School": "me-hs-lawrence"
+},
 "2009/XC/messalonskeeboys_sept17": {
 "Win": "me-hs-winslow"
 },
@@ -178405,6 +178618,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Islesboro Central School": "me-hs-islesboro",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -179088,6 +179302,7 @@
 "Cony": "me-hs-cony",
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue"
@@ -179206,6 +179421,7 @@
 "Scarborough": "me-hs-scarborough",
 "Thornton": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "York": "me-hs-york"
 },
 "2010/Indoor/bowdoinrelaysgirls": {
@@ -179225,6 +179441,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "York": "me-hs-york"
 },
 "2010/Indoor/boys_meet_2c_results_12.29.09": {
@@ -179255,6 +179472,7 @@
 "Rockland": "me-hs-rockland",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -179283,6 +179501,7 @@
 "Poland": "me-hs-poland",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -179299,6 +179518,7 @@
 "Cony High School": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Massabesic": "me-hs-massabesic",
 "Mt. Ararat": "me-hs-mt-ararat",
@@ -179322,6 +179542,7 @@
 "Cony High School": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Maranacook": "me-hs-maranacook",
 "Marshwood": "me-hs-marshwood",
@@ -179340,6 +179561,7 @@
 },
 "2010/Indoor/colby%20meet%201": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue",
@@ -179379,6 +179601,7 @@
 "Central": "me-hs-central",
 "Ellsworth": "me-hs-ellsworth",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue",
 "Old Town": "me-hs-old-town"
@@ -179389,6 +179612,7 @@
 "Central": "me-hs-central",
 "Ellsworth": "me-hs-ellsworth",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue",
@@ -179440,6 +179664,7 @@
 },
 "2010/Indoor/kvacm10": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue",
 "Mvhs": "me-hs-medomak",
@@ -179450,6 +179675,7 @@
 },
 "2010/Indoor/kvacmeet1": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -179491,6 +179717,7 @@
 "2010/Indoor/kvacmeet7": {
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MTA": "me-hs-mt-ararat",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue",
@@ -179698,6 +179925,7 @@
 "2010/Indoor/ne-interscholastic-indoor-2010": {
 "Cony High School": "me-hs-cony",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
@@ -180089,6 +180317,7 @@
 },
 "2010/Outdoor/Community%20Cup%20Championships%20results": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "WTVL": "me-hs-waterville"
@@ -180106,6 +180335,7 @@
 },
 "2010/Outdoor/Waterville%20Freshmen%20Invitational%20results": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "MESS": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue",
@@ -180368,6 +180598,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -180397,6 +180628,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -180497,10 +180729,12 @@
 "Westbrook": "me-hs-westbrook"
 },
 "2010/Outdoor/edwardlittleboys_may14": {
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2010/Outdoor/edwardlittlegirls_may14": {
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2010/Outdoor/el_april20": {
 "MTA": "me-hs-mt-ararat",
@@ -180572,7 +180806,8 @@
 "Warrior Track Club": "club-warrior-tc"
 },
 "2010/Outdoor/erskine_may4": {
-"Lawrence": "me-hs-lawrence"
+"Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2010/Outdoor/foxcroftboys_may11": {
 "HER": "me-hs-hermon",
@@ -180622,6 +180857,7 @@
 },
 "2010/Outdoor/gardiner_may13": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "OAK": null,
@@ -180708,6 +180944,7 @@
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -180724,6 +180961,7 @@
 },
 "2010/Outdoor/lawrence_april30": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis"
 },
 "2010/Outdoor/leavitt_april29": {
@@ -180737,6 +180975,7 @@
 },
 "2010/Outdoor/lewistonboys_april15": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Waterville": "me-hs-waterville"
 },
@@ -180749,6 +180988,7 @@
 },
 "2010/Outdoor/lewistongirls_april15": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Oak Hill": "me-hs-oak-hill",
 "Waterville": "me-hs-waterville"
@@ -180823,6 +181063,7 @@
 "2010/Outdoor/ne-interscholastic-outdoor-2010": {
 "Cony High School": "me-hs-cony",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
@@ -182190,12 +182431,14 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2010/XC/ms-kvac-bangor-waterville-mci-messalonskee-skowhegan-2010": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2010/XC/ms-kvac-lewiston-brunswick-cony-el-2010": {
 "Cony High School": "me-hs-cony"
 },
 "2010/XC/ms-kvac-lin-acad-el-law-camden-ersk-bel-medomak-2010": {
+"Lawrence High School": "me-hs-lawrence",
 "North Haven Community School": "me-hs-north-haven"
 },
 "2010/XC/ms-kvac-rock-camden-med-val-ersk-wins-maran-lincoln-academy-2010": {
@@ -182757,6 +183000,7 @@
 "Cony": "me-hs-cony",
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "MESS": "me-hs-messalonskee",
 "Mt. Blue": "me-hs-mt-blue"
@@ -182944,6 +183188,7 @@
 "Scarborough": "me-hs-scarborough",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "York": "me-hs-york"
 },
 "2011/Indoor/bowdoinrelaysboysfe": {
@@ -182975,6 +183220,7 @@
 "Scarborough": "me-hs-scarborough",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "York": "me-hs-york"
 },
 "2011/Indoor/bowdoinrelaysgirlsfe": {
@@ -183149,6 +183395,7 @@
 "Sumner": "me-hs-sumner",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -183179,6 +183426,7 @@
 "Rockland": "me-hs-rockland",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -183195,6 +183443,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -183220,6 +183469,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
@@ -183237,6 +183487,7 @@
 "2011/Indoor/colby3": {
 "Cony": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Mt. Blue": "me-hs-mt-blue",
 "WTVL": "me-hs-waterville",
@@ -183403,6 +183654,7 @@
 },
 "2011/Indoor/kvac2": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MTA": "me-hs-mt-ararat",
 "Mt. Blue": "me-hs-mt-blue",
 "WTVL": "me-hs-waterville"
@@ -183413,6 +183665,7 @@
 "2011/Indoor/kvac7": {
 "Indoor": "me-hs-skowhegan",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "Mvhs": "me-hs-medomak",
 "WTVL": "me-hs-waterville",
@@ -183444,6 +183697,7 @@
 "2011/Indoor/kvac_jan29": {
 "Indoor": "me-hs-skowhegan",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
 "WTVL": "me-hs-waterville",
 "Winslow": "me-hs-winslow"
@@ -183459,6 +183713,7 @@
 "Cony": "me-hs-cony",
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Mt. Blue": "me-hs-mt-blue"
 },
@@ -183745,6 +184000,7 @@
 },
 "2011/Outdoor/CommunityCupResults": {
 "Bulldogs": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "WTVL": "me-hs-waterville",
@@ -183795,6 +184051,7 @@
 },
 "2011/Outdoor/WatervilleFreshmenInvitationalResults": {
 "Bulldogs": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "MESS": "me-hs-messalonskee",
 "Maranacook": "me-hs-maranacook",
@@ -183966,12 +184223,14 @@
 "Mt. Ararat": "me-hs-mt-ararat",
 "North Haven": "me-hs-north-haven",
 "North Haven Community School": "me-hs-north-haven",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2011/Outdoor/camdengirls_april15": {
 "Camden Hills": "me-hs-camden-hills",
 "Mt. Ararat": "me-hs-mt-ararat",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2011/Outdoor/caribouboys_may23": {
 "Caribou": "me-hs-caribou",
@@ -184095,6 +184354,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -184124,6 +184384,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -184283,6 +184544,7 @@
 },
 "2011/Outdoor/erskine_may5": {
 "Bulldogs": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "WTVL": "me-hs-waterville"
 },
@@ -184470,10 +184732,12 @@
 },
 "2011/Outdoor/lawrence_april14": {
 "LEW": "me-hs-lewiston",
+"Lawrence High School": "me-hs-lawrence",
 "MTV": "me-hs-mt-view"
 },
 "2011/Outdoor/lawrence_may13": {
 "Bulldogs": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook"
 },
@@ -184652,6 +184916,7 @@
 "2011/Outdoor/mtararat_april29": {
 "Boothbay": "me-hs-boothbay",
 "Bulldogs": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
 "Messalonskee High School": "me-hs-messalonskee"
@@ -184679,6 +184944,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Islesboro Central School": "me-hs-islesboro",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
 "North Yarmouth Academy": "me-hs-nya",
@@ -186032,6 +186298,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2011/XC/mcigirls_sept23": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2011/XC/medomakboys_sept16.txt": {
@@ -186993,6 +187260,7 @@
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "York": "me-hs-york"
 },
 "2012/Indoor/bowdoinrelaysboysFE": {
@@ -187012,6 +187280,7 @@
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "York": "me-hs-york"
 },
 "2012/Indoor/bowdoinrelaysgirlsFE": {
@@ -187140,6 +187409,7 @@
 "Sumner": "me-hs-sumner",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -187172,6 +187442,7 @@
 "Poland": "me-hs-poland",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -187189,6 +187460,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
@@ -187213,6 +187485,7 @@
 "Cony High School": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
@@ -187489,6 +187762,7 @@
 "2012/Indoor/ne-interscholastic-indoor-2012": {
 "Cony High School": "me-hs-cony",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -187803,12 +188077,14 @@
 "2012/Outdoor/Morseboys_may3": {
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2012/Outdoor/Morsegirls_may3": {
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2012/Outdoor/SMAAResults": {
 "Biddeford": "me-hs-biddeford",
@@ -188133,6 +188409,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -188161,6 +188438,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -188562,6 +188840,7 @@
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -189039,6 +189318,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Spruce Mt.": "me-hs-spruce-mountain",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -189067,6 +189347,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Spruce Mt.": "me-hs-spruce-mountain",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -189093,6 +189374,7 @@
 "Winslow": "me-ms-winslow"
 },
 "2012/Outdoor/watervillerelays": {
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -190461,9 +190743,11 @@
 "MTA": "me-hs-mt-ararat"
 },
 "2012/XC/mtblueboys_august31": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2012/XC/mtbluegirls_august31": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2012/XC/nobleboys_oct4": {
@@ -191069,6 +191353,7 @@
 "Cony High School": "me-hs-cony",
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
@@ -191077,6 +191362,7 @@
 },
 "2013/Indoor/ColbyMeet3Results_jan26": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "MESS": "me-hs-messalonskee",
 "Messalonskee": "me-hs-messalonskee",
@@ -191247,6 +191533,7 @@
 "Poland": "me-hs-poland",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -191280,6 +191567,7 @@
 "North Yarmouth Academy": "me-hs-nya",
 "Poland": "me-hs-poland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -191307,6 +191595,7 @@
 "Sumner": "me-hs-sumner",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -191341,6 +191630,7 @@
 "Poland": "me-hs-poland",
 "Sacopee Valley": "me-hs-sacopee",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -191358,6 +191648,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
@@ -191383,6 +191674,7 @@
 "Cony High School": "me-hs-cony",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -191534,6 +191826,7 @@
 "Cony High School": "me-hs-cony",
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak": "me-hs-medomak",
 "OSHS": "me-hs-oceanside",
 "WTVL": "me-hs-waterville"
@@ -191571,6 +191864,7 @@
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MAR": "me-hs-maranacook",
 "MTA": "me-hs-mt-ararat",
 "Medomak": "me-hs-medomak",
@@ -191583,6 +191877,7 @@
 },
 "2013/Indoor/kvacresults_dec8": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Medomak": "me-hs-medomak",
 "Messalonskee": "me-hs-messalonskee",
@@ -191636,6 +191931,7 @@
 "2013/Indoor/ne-interscholastic-indoor-2013": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oceanside High School": "me-hs-oceanside",
 "Thornton Academy": "me-hs-thornton",
@@ -191805,6 +192101,7 @@
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Windham": "me-hs-windham",
 "Yarmouth": "me-hs-yarmouth",
@@ -191832,6 +192129,7 @@
 "Thornton Academy": "me-hs-thornton",
 "WEST": "me-hs-westbrook",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham",
@@ -192006,6 +192304,7 @@
 "2013/Outdoor/Camden%205-8-2013": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak": "me-hs-medomak",
 "North Haven": "me-hs-north-haven"
 },
@@ -192044,6 +192343,7 @@
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -192092,6 +192392,7 @@
 },
 "2013/Outdoor/Results%20Community%20Cup": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
@@ -192131,6 +192432,7 @@
 "2013/Outdoor/ResultsErskineMeet_april25": {
 "Dragons": "me-hs-brunswick",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston"
 },
 "2013/Outdoor/ResultsLawrence%20JuniorHigh_april30": {
@@ -192441,6 +192743,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Spruce Mtn": "me-hs-spruce-mountain",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -192468,6 +192771,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Spruce Mtn": "me-hs-spruce-mountain",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -192485,6 +192789,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -192513,6 +192818,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -192896,6 +193202,7 @@
 "CONY": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis"
 },
 "2013/Outdoor/leavitt_may14": {
@@ -193035,6 +193342,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -193232,6 +193540,7 @@
 },
 "2013/Outdoor/watervillefroshinvite": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
@@ -193263,6 +193572,7 @@
 },
 "2013/Outdoor/watervillerelays": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
 "WIN": "me-hs-winslow",
@@ -194059,6 +194369,7 @@
 },
 "2013/XC/lalibertejv": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
 "Oceanside High School": "me-hs-oceanside",
@@ -194186,6 +194497,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2013/XC/ms-kvac-second-seven-2013": {
+"Lawrence High School": "me-hs-lawrence",
 "MAR": "me-hs-maranacook",
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
@@ -194208,8 +194520,10 @@
 },
 "2013/XC/ms-mt-blue-relays-2013": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2013/XC/ms-mvc-boothbay-2013": {
@@ -194925,6 +195239,7 @@
 "Sumner": "me-hs-sumner",
 "Sumner Memorial High School": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -194957,6 +195272,7 @@
 "Poland": "me-hs-poland",
 "Sacopee Valley": "me-hs-sacopee",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -194969,10 +195285,12 @@
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "North Yarmouth Academy": "me-hs-nya",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2014/Indoor/ms-class-a-indoor-state-championship-2014": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
@@ -194980,6 +195298,8 @@
 },
 "2014/Indoor/ms-kvac-bel-brun-cony-el-law-lew-lin-mt-view-wtvl-win-2014": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Indoor/ms-kvac-bel-cony-ersk-lew-lin-mess-mt-view-and-win-2014": {
@@ -194991,6 +195311,7 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/Indoor/ms-kvac-bnw-ch-mes-skw-law-erk-mta-win-lamciosmedmor-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
@@ -194998,17 +195319,22 @@
 },
 "2014/Indoor/ms-kvac-brun-skow-morse-camden-ocean-mt-a-wtvl-and-el-2014": {
 "Mount Ararat High School": "me-hs-mt-ararat",
-"Oceanside High School": "me-hs-oceanside"
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2014/Indoor/ms-kvac-bwickcony-ersk-law-lew-mess-skow-and-wtvl-2014": {
 "Cony High School": "me-hs-cony",
-"Messalonskee High School": "me-hs-messalonskee"
+"Lawrence High School": "me-hs-lawrence",
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2014/Indoor/ms-kvac-championship-2014": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Indoor/ms-kvac-edward-little-winslow-and-mt-ararat-2014": {
@@ -195016,16 +195342,20 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Indoor/ms-kvac-el-mess-skow-camden-h-law-erk-mci-la-med-ocean-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/Indoor/ms-kvac-meet-1-colby-college-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
-"Oceanside High School": "me-hs-oceanside"
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2014/Indoor/ms-kvacbelbruncony-lew-mt-a-wtvl-win-2014": {
 "Cony High School": "me-hs-cony",
 "Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Indoor/ms-smaa-biddeford-bonny-eagle-mcauley-noble-and-westbrook-2014": {
@@ -195078,6 +195408,7 @@
 },
 "2014/Indoor/ms-usm-relays-2014": {
 "Fryeburg Academy": "me-hs-fryeburg",
+"Lawrence High School": "me-hs-lawrence",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
 "Unattached": "x-unattached",
@@ -195290,6 +195621,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Spruce Mt.": "me-hs-spruce-mountain",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -195403,6 +195735,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Spruce Mt.": "me-hs-spruce-mountain",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -195493,7 +195826,7 @@
 "Warrior Track Club": "club-warrior-tc"
 },
 "2014/Outdoor/ms-brewer-ms-meet-2-2014": {
-"Hawks 2014": null,
+"Hawks 2014": "club-hermon-hawks-tc",
 "MDI": "me-ms-mdi-elementary",
 "Mdi": "me-ms-mdi-elementary",
 "Warrior Track Club": "club-warrior-tc"
@@ -195536,7 +195869,9 @@
 "Winslow": "me-ms-winslow"
 },
 "2014/Outdoor/ms-central-maine-league-meet-2-2014": {
-"Winslow High School": "me-hs-winslow"
+"Lawrence High School": "me-ms-lawrence",
+"Waterville High School": "me-ms-waterville",
+"Winslow High School": "me-ms-winslow"
 },
 "2014/Outdoor/ms-cheverus-invitational-2014": {
 "Fryeburg Academy": "me-hs-fryeburg",
@@ -195551,7 +195886,9 @@
 "Milford": "me-ms-lewis-libby"
 },
 "2014/Outdoor/ms-community-cup-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Outdoor/ms-cumberland-county-championship-2014": {
@@ -195596,9 +195933,11 @@
 },
 "2014/Outdoor/ms-kvac-championship-2014": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Outdoor/ms-kvac-cony-messalonskee-brunswick-leavitt-maranacook-2014": {
@@ -195608,14 +195947,28 @@
 "2014/Outdoor/ms-kvac-erskine-academy-belfast-medomak-valley-camden-hills-2014": {
 "Oceanside High School": "me-hs-oceanside"
 },
+"2014/Outdoor/ms-kvac-erskine-academy-lawrence-nokomis-gardiner-2014": {
+"Lawrence High School": "me-hs-lawrence"
+},
 "2014/Outdoor/ms-kvac-lawrence-camden-hills-lincoln-academyoceanside-erskine-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/Outdoor/ms-kvac-leavitt-belfast-mt-blue-mt-ararat-2014": {
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
+"2014/Outdoor/ms-kvac-leavitt-waterville-oxford-hills-lewiston-2014": {
+"Waterville High School": "me-hs-waterville"
+},
+"2014/Outdoor/ms-kvac-mci-nokomis-lawrence-skowhegan-2014": {
+"Lawrence High School": "me-hs-lawrence"
+},
+"2014/Outdoor/ms-kvac-medomak-val-lincoln-acad-camden-hills-erskine-lawrence-2014": {
+"Lawrence High School": "me-hs-lawrence"
+},
 "2014/Outdoor/ms-kvac-morse-edward-little-messalonskee-waterville-2014": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2014/Outdoor/ms-kvac-mt-ararat-mt-view-messalonskee-cony-belfast-2014": {
 "Cony High School": "me-hs-cony",
@@ -195626,6 +195979,12 @@
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside"
+},
+"2014/Outdoor/ms-kvac-nokomis-waterville-mci-skowhegan-2014": {
+"Waterville High School": "me-hs-waterville"
+},
+"2014/Outdoor/ms-kvac-oxford-hills-edward-little-skowhegan-waterville-2014": {
+"Waterville High School": "me-hs-waterville"
 },
 "2014/Outdoor/ms-kvac-skowhegan-mci-mt-view-lewiston-cony-winslow-2014": {
 "Cony High School": "me-hs-cony",
@@ -195640,6 +195999,7 @@
 },
 "2014/Outdoor/ms-maine-class-a-state-championship-2014": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
@@ -195687,9 +196047,9 @@
 "Hebron Academy": "me-hs-hebron"
 },
 "2014/Outdoor/ms-pcms-middle-school-meet-2014": {
-"Hawks 2014": "me-ms-hermon",
+"Hawks 2014": "club-hermon-hawks-tc",
 "Mattanawcook": "me-ms-mattanawcook",
-"Warriors Track": "me-ms-rsu19"
+"Warriors Track": "club-warrior-tc"
 },
 "2014/Outdoor/ms-piscataquis-ms-meet-2014": {
 "Mattanawcook": "me-ms-mattanawcook",
@@ -195817,17 +196177,21 @@
 "MAMS": "me-ms-mt-ararat"
 },
 "2014/Outdoor/ms-waterville-freshman-invitational-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
-"Oceanside High School": "me-hs-oceanside"
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2014/Outdoor/ms-waterville-junior-high-meet-2014": {
 "Messalonskee": "me-ms-messalonskee",
 "Winslow": "me-ms-winslow"
 },
 "2014/Outdoor/ms-waterville-relays-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Outdoor/ms-westbrook-relays-2014": {
@@ -195902,6 +196266,7 @@
 "2014/Outdoor/ne-interscholastic-outdoor-2014": {
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -196446,6 +196811,7 @@
 },
 "2014/XC/ms-kvac-belfast-erskine-cony-morse-camden-hills-winslow-2014": {
 "Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/XC/ms-kvac-brunswick-ox-hills-leavitt-mt-ararat-maranacook-2014": {
@@ -196457,18 +196823,22 @@
 },
 "2014/XC/ms-kvac-la-law-cam-cony-ersk-bel-ocean-medomak-valley-2014": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/XC/ms-kvac-lawrence-messalonskee-mci-spruce-mtn-mt-blue-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2014/XC/ms-kvac-leavitt-maranacook-mt-ararat-spruce-mtn-lewiston-2014": {
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2014/XC/ms-kvac-mci-bel-brw-wtv-ha-ch-mar-el-cony-2014": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville"
 },
 "2014/XC/ms-kvac-mci-skowhegan-spruce-mtn-erskine-academy-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Spruce Mt": "me-hs-spruce-mountain"
 },
 "2014/XC/ms-kvac-medomak-lincoln-academy-oceanside-richmond-boothbay-2014": {
@@ -196476,10 +196846,12 @@
 },
 "2014/XC/ms-kvac-messalonskee-winslow-bangor-waterville-2014": {
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/XC/ms-kvac-morse-brunswick-waterville-mt-ararat-2014": {
-"Mount Ararat High School": "me-hs-mt-ararat"
+"Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville"
 },
 "2014/XC/ms-kvac-mt-ararat-brunswick-morse-2014": {
 "Mount Ararat High School": "me-hs-mt-ararat"
@@ -196488,7 +196860,8 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2014/XC/ms-kvac-ox-hills-brw-bruns-cony-mt-b-mci-sko-ha-lawrence-2014": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2014/XC/ms-kvac-ox-hills-maranacook-mt-blue-lew-el-spruce-mt-leavitt-2014": {
 "Monmouth Academy": "me-hs-monmouth"
@@ -196498,11 +196871,13 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/XC/ms-kvac-winslow-bangor-lawrence-skowheganmci-messalonskee-2014": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/XC/ms-kvac-xc-championship-2014-class-a-boys": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
@@ -196510,6 +196885,7 @@
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/XC/ms-lake-region-invitational-2014": {
@@ -196520,6 +196896,7 @@
 },
 "2014/XC/ms-laliberte-invitational-2014-2014-08-29": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
@@ -196560,8 +196937,10 @@
 },
 "2014/XC/ms-mt-blue-relays-2014": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/XC/ms-mvc-boothbay-wiscasset-st-doms-madison-carrabec-lisbon-2014": {
@@ -196589,7 +196968,8 @@
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2014/XC/ms-panther-pre-season-2-miler-2014": {
-"Oceanside High School": "me-hs-oceanside"
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2014/XC/ms-parker-pruett-middle-school-xc-meet-2014": {
 "Blue Hill": "me-ms-blue-hill",
@@ -196846,12 +197226,14 @@
 "2015/Indoor/Results-meet-on-jan-three": {
 "Camden": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan"
 },
 "2015/Indoor/ResultsColby-Meet-3": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Raiders": "me-hs-winslow",
 "WTVL": "me-hs-waterville",
@@ -196983,6 +197365,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -197012,6 +197395,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -197096,6 +197480,7 @@
 "Orono": "me-hs-orono",
 "Poland": "me-hs-poland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow High School": "me-hs-winslow",
 "Yarmouth": "me-hs-yarmouth",
@@ -197171,20 +197556,25 @@
 "Mount Ararat High School": "me-hs-mt-ararat",
 "North Yarmouth Academy": "me-hs-nya",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2015/Indoor/ms-kvac-championship-2015": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Raiders": "me-hs-winslow",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2015/Indoor/ms-kvac-colby-meet-1-2015": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
-"Oceanside High School": "me-hs-oceanside"
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2015/Indoor/ms-kvac-colby-meet-2-2015": {
 "Cony High School": "me-hs-cony",
@@ -197198,12 +197588,15 @@
 },
 "2015/Indoor/ms-kvac-indoor-track-and-field-league-meet-3-2015": {
 "Cony High School": "me-hs-cony",
-"Messalonskee High School": "me-hs-messalonskee"
+"Lawrence High School": "me-hs-lawrence",
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2015/Indoor/ms-kvac-indoor-track-and-field-league-meet-4-2015": {
 "Cony High School": "me-hs-cony",
 "Mount Ararat High School": "me-hs-mt-ararat",
-"Raiders": "me-hs-winslow"
+"Raiders": "me-hs-winslow",
+"Waterville High School": "me-hs-waterville"
 },
 "2015/Indoor/ms-kvac-indoor-track-and-field-league-meet-6-2015": {
 "Cony High School": "me-hs-cony",
@@ -197640,6 +198033,7 @@
 "Hawks": "me-hs-marshwood",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -197774,6 +198168,7 @@
 "Hawks": "me-hs-marshwood",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -197829,6 +198224,7 @@
 },
 "2015/Outdoor/ms-central-maine-junior-high-championship-2015": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "MCS": "me-hs-maranacook",
 "MESS": "me-hs-messalonskee",
@@ -197844,7 +198240,9 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2015/Outdoor/ms-community-cup-2015": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2015/Outdoor/ms-cumberland-county-championship-2015": {
@@ -197872,9 +198270,11 @@
 },
 "2015/Outdoor/ms-kvac-championship-2015": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2015/Outdoor/ms-kvac-cony-messalonskee-leavitt-winslow-maranacook-2015": {
@@ -197882,10 +198282,16 @@
 "Messalonskee High School": "me-hs-messalonskee",
 "Winslow High School": "me-hs-winslow"
 },
+"2015/Outdoor/ms-kvac-erskine-acad-lawrence-brewer-belfast-2015": {
+"Lawrence High School": "me-hs-lawrence"
+},
 "2015/Outdoor/ms-kvac-erskine-academy-nokomis-mess-waterville-lawrence-2015": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Lawrence High School": "me-hs-lawrence",
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2015/Outdoor/ms-kvac-lawrence-mt-blue-spruce-mtn-lincoln-academy-gardiner-2015": {
+"Lawrence High School": "me-hs-lawrence",
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2015/Outdoor/ms-kvac-leavitt-edward-little-gardiner-mt-ararat-2015": {
@@ -197903,7 +198309,8 @@
 "2015/Outdoor/ms-kvac-morse-mt-ararat-medomak-valley-oceanside-belfast-2015": {
 "Mount Ararat High School": "me-hs-mt-ararat",
 "North Haven Community School": "me-hs-north-haven",
-"Oceanside High School": "me-hs-oceanside"
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2015/Outdoor/ms-kvac-mt-ararat-cony-gardiner-morse-2015": {
 "Cony High School": "me-hs-cony",
@@ -197911,6 +198318,9 @@
 },
 "2015/Outdoor/ms-kvac-nokomis-mci-cony-skowhegan-2015": {
 "Cony High School": "me-hs-cony"
+},
+"2015/Outdoor/ms-kvac-oxford-hills-mt-blue-leavitt-waterville-2015": {
+"Waterville High School": "me-hs-waterville"
 },
 "2015/Outdoor/ms-kvac-skowhegan-mci-belfast-mt-view-mt-bluewinslow-2015": {
 "Winslow High School": "me-hs-winslow"
@@ -197923,19 +198333,23 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2015/Outdoor/ms-kvaclaw-camden-h-lincoln-a-oceanside-mess-erskine-academy-2015": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2015/Outdoor/ms-kvacmaranacook-mt-blue-messalonskee-waterville-mt-v-cony-2015": {
 "Cony High School": "me-hs-cony",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2015/Outdoor/ms-mci-throwing-event-2015": {
 "Bangor Christian School": "me-hs-bangor-christian",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Thornton Academy": "me-hs-thornton"
 },
 "2015/Outdoor/ms-mt-ararat-under-the-lights-2015": {
+"Lawrence High School": "me-hs-lawrence",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Nokomis": "me-hs-nokomis",
 "Oceanside High School": "me-hs-oceanside"
@@ -198085,8 +198499,10 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/Outdoor/ms-waterville-relays-2015": {
+"Lawrence High School": "me-hs-lawrence",
 "Mount Ararat High School": "me-hs-mt-ararat",
-"Oceanside High School": "me-hs-oceanside"
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2015/Outdoor/ms-westbrook-relays-2015": {
 "Thornton Academy": "me-hs-thornton",
@@ -199547,6 +199963,7 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2015/XC/ms-kvac-mt-a-morse-mt-b-law-brunswick-2015": {
+"Lawrence High School": "me-hs-lawrence",
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2015/XC/ms-kvac-rich-ersk-ocean-medomak-lincoln-2015": {
@@ -200072,6 +200489,7 @@
 },
 "2016/Indoor/Results-kvac-makeupmeetthursday": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MTB": "me-hs-mt-blue",
 "Messalonskee": "me-hs-messalonskee",
@@ -200102,6 +200520,7 @@
 "CONY": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MTB": "me-hs-mt-blue",
 "Messalonskee": "me-hs-messalonskee",
@@ -200258,6 +200677,7 @@
 },
 "2016/Indoor/ResultsColbyMeet1": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "OHS": "me-hs-oceanside",
 "Oceanside High School": "me-hs-oceanside",
 "Skowhegan": "me-hs-skowhegan",
@@ -200323,6 +200743,7 @@
 "Falmouth": "me-hs-falmouth",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -200352,6 +200773,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -200466,6 +200888,7 @@
 "Orono": "me-hs-orono",
 "Poland": "me-hs-poland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Yarmouth": "me-hs-yarmouth",
@@ -200521,6 +200944,7 @@
 "Poland": "me-hs-poland",
 "Sacopee Valley": "me-hs-sacopee",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -200564,6 +200988,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
@@ -201101,6 +201526,7 @@
 "2016/Outdoor/KVACBBoys2016": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
 "Nokomis": "me-hs-nokomis",
@@ -201114,6 +201540,7 @@
 "2016/Outdoor/KVACBGirls2016": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
 "Nokomis": "me-hs-nokomis",
@@ -201630,6 +202057,7 @@
 },
 "2016/Outdoor/Results.htm-Relays": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MTA": "me-hs-mt-ararat",
 "Mt. Blue": "me-hs-mt-blue",
 "Skowhegan": "me-hs-skowhegan",
@@ -201687,6 +202115,7 @@
 },
 "2016/Outdoor/ResultsCCC": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
@@ -201711,6 +202140,7 @@
 },
 "2016/Outdoor/ResultsEA": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Skowhegan": "me-hs-skowhegan",
 "Spruce Mountain": "me-hs-spruce-mountain"
 },
@@ -201753,6 +202183,7 @@
 "2016/Outdoor/ResultsGardiner": {
 "Jay High School": null,
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "MON": "me-hs-monmouth",
 "Maranacook": "me-hs-maranacook",
@@ -201774,6 +202205,7 @@
 },
 "2016/Outdoor/ResultsLawrence": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee": "me-hs-messalonskee",
 "Nokomis": "me-hs-nokomis",
@@ -201878,6 +202310,7 @@
 },
 "2016/Outdoor/ResultsWFI": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
@@ -202079,12 +202512,14 @@
 },
 "2016/Outdoor/belfastboysapril14-2": {
 "Brewer": "me-hs-brewer",
-"Lawrence": "me-hs-lawrence"
+"Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2016/Outdoor/belfastgirlsapril14-2": {
 "Brewer": "me-hs-brewer",
 "Islesboro": "me-hs-islesboro",
-"Lawrence": "me-hs-lawrence"
+"Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2016/Outdoor/boys-results": {
 "Skowhegan": "me-hs-skowhegan",
@@ -202365,6 +202800,7 @@
 "2016/Outdoor/ne-interscholastic-outdoor-2016": {
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -204555,6 +204991,7 @@
 "Orono": "me-hs-orono",
 "Poland": "me-hs-poland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Yarmouth": "me-hs-yarmouth",
@@ -204631,6 +205068,7 @@
 "Falmouth": "me-hs-falmouth",
 "Gorham": "me-hs-gorham",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -204659,6 +205097,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -204779,6 +205218,7 @@
 "Orono": "me-hs-orono",
 "Poland": "me-hs-poland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Yarmouth": "me-hs-yarmouth",
@@ -204897,6 +205337,7 @@
 "2017/Indoor/ne-interscholastic-indoor-2017": {
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
@@ -205296,6 +205737,7 @@
 "2017/Outdoor/KVAC-B-Results-2017-Boys": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
 "Nokomis": "me-hs-nokomis",
@@ -205303,12 +205745,14 @@
 "Spruce Mountain": "me-hs-spruce-mountain",
 "Tigers": "me-hs-gardiner",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
 "2017/Outdoor/KVAC-B-Results-2017-Girls": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
 "Nokomis": "me-hs-nokomis",
@@ -205316,6 +205760,7 @@
 "Spruce Mountain": "me-hs-spruce-mountain",
 "Tigers": "me-hs-gardiner",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -205586,6 +206031,7 @@
 "Maranacook": "me-hs-maranacook",
 "Messalonskee High School": "me-hs-messalonskee",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -205616,12 +206062,14 @@
 "2017/Outdoor/Results-for-boys": {
 "Lewiston": "me-hs-lewiston",
 "Oxford Hills": "me-hs-oxford-hills",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2017/Outdoor/Results-for-girls": {
 "Lewiston": "me-hs-lewiston",
 "Oxford Hills": "me-hs-oxford-hills",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2017/Outdoor/Results-girls": {
 "Boothbay": "me-hs-boothbay",
@@ -205643,6 +206091,7 @@
 "Maranacook": "me-hs-maranacook",
 "Messalonskee High School": "me-hs-messalonskee",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -205736,20 +206185,24 @@
 },
 "2017/Outdoor/ResultsCCC": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
 "2017/Outdoor/ResultsEA": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Skowhegan": "me-hs-skowhegan",
 "Spruce Mountain": "me-hs-spruce-mountain"
 },
 "2017/Outdoor/ResultsEL": {
-"Lawrence": "me-hs-lawrence"
+"Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2017/Outdoor/ResultsEL-meet-5-11": {
 "CONY": "me-hs-cony",
@@ -205759,18 +206212,21 @@
 },
 "2017/Outdoor/ResultsGardinerMeet": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MON": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Tigers": "me-hs-gardiner"
 },
 "2017/Outdoor/ResultsLAW": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MON": "me-hs-monmouth",
 "Messalonskee": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
 "Nokomis": "me-hs-nokomis",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2017/Outdoor/ResultsLJHS": {
 "MVMS": "me-ms-mt-view"
@@ -205805,6 +206261,7 @@
 },
 "2017/Outdoor/ResultsWTVLFreshmenInv": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
 "Maranacook": "me-hs-maranacook",
@@ -205812,7 +206269,8 @@
 "Nokomis": "me-hs-nokomis",
 "Skowhegan": "me-hs-skowhegan",
 "Spruce Mountain": "me-hs-spruce-mountain",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2017/Outdoor/ResultsWin2": {
 "CJH": "me-ms-cony",
@@ -205917,7 +206375,8 @@
 "OHS": "me-hs-oceanside",
 "Oceanside High School": "me-hs-oceanside",
 "Spruce Mountain": "me-hs-spruce-mountain",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2017/Outdoor/SCARResults": {
 "Massabesic": "me-hs-massabesic",
@@ -206361,6 +206820,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MDI": "me-hs-mdi",
 "Medomak": "me-hs-medomak",
 "Nokomis": "me-hs-nokomis",
@@ -206370,6 +206830,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Spruce Mtn": "me-hs-spruce-mountain",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -206552,6 +207013,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MDI": "me-hs-mdi",
 "Medomak": "me-hs-medomak",
 "Nokomis": "me-hs-nokomis",
@@ -206561,6 +207023,7 @@
 "Presque Isle": "me-hs-presque-isle",
 "Spruce Mtn": "me-hs-spruce-mountain",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -207869,6 +208332,7 @@
 },
 "2017/XC/ms-quabacook-relays-2017": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2017/XC/ms-smaa-2nd-7-meet-2017": {
@@ -208507,6 +208971,7 @@
 "Lewiston": "me-hs-lewiston",
 "MTA": "me-hs-mt-ararat",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -208582,10 +209047,13 @@
 "2018/Indoor/KVAC-12-16-meet": {
 "Cony High School": "me-hs-cony",
 "LA": "me-hs-lincoln-academy",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2018/Indoor/KVAC-12-27-Meet": {
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -208594,6 +209062,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2018/Indoor/KVAC-Meet-on-12-29-Results": {
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -208610,7 +209079,8 @@
 "MTB": "me-hs-mt-blue",
 "Mt. View": "me-hs-mt-view",
 "Skowhegan": "me-hs-skowhegan",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2018/Indoor/KVAC-meet-12-30-17Results": {
 "Bhs Indoor Track 17-18": "me-hs-brunswick",
@@ -208619,7 +209089,8 @@
 "MTA": "me-hs-mt-ararat",
 "MTB": "me-hs-mt-blue",
 "Skowhegan": "me-hs-skowhegan",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2018/Indoor/MEET-1Results": {
 "Biddeford": "me-hs-biddeford",
@@ -208738,8 +209209,10 @@
 "CONY": "me-hs-cony",
 "Cony": "me-hs-cony",
 "LA": "me-hs-lincoln-academy",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
-"WTVL": "me-hs-waterville"
+"WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2018/Indoor/ResultsClassBBoys": {
 "Brewer": "me-hs-brewer",
@@ -208753,6 +209226,7 @@
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lisbon": "me-hs-lisbon",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mount Desert": "me-hs-mdi",
@@ -208762,6 +209236,7 @@
 "Orono": "me-hs-orono",
 "Searsport": "me-hs-searsport",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -208782,12 +209257,14 @@
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mount Desert": "me-hs-mdi",
 "Mt. View": "me-hs-mt-view",
 "Nokomis": "me-hs-nokomis",
 "Old Town": "me-hs-old-town",
 "Orono": "me-hs-orono",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
@@ -208797,15 +209274,18 @@
 "2018/Indoor/ResultsColby-Meet-1": {
 "CONY": "me-hs-cony",
 "Cony": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "MTB": "me-hs-mt-blue",
 "Skowhegan": "me-hs-skowhegan",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
 "2018/Indoor/ResultsColby4": {
 "CONY": "me-hs-cony",
 "Cony": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "MTB": "me-hs-mt-blue",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -209521,7 +210001,8 @@
 "2018/Outdoor/Belfast-boys": {
 "Brunswick": "me-hs-brunswick",
 "Gardiner": "me-hs-gardiner",
-"Lawrence": "me-hs-lawrence"
+"Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2018/Outdoor/Belfast-boys-1": {
 "Camden Hills": "me-hs-camden-hills",
@@ -209533,7 +210014,8 @@
 "2018/Outdoor/Belfast-girls": {
 "Brunswick": "me-hs-brunswick",
 "Gardiner": "me-hs-gardiner",
-"Lawrence": "me-hs-lawrence"
+"Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2018/Outdoor/Belfast-girls-2": {
 "Camden Hills": "me-hs-camden-hills",
@@ -209619,6 +210101,7 @@
 "2018/Outdoor/Camden-Hills-boys-1": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis",
 "North Haven": "me-hs-north-haven",
 "OHS": "me-hs-oceanside",
@@ -209627,6 +210110,7 @@
 "2018/Outdoor/Camden-Hills-girls-1": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis",
 "North Haven": "me-hs-north-haven",
 "OHS": "me-hs-oceanside",
@@ -209723,12 +210207,14 @@
 "Gardiner": "me-hs-gardiner",
 "LINC": "me-hs-lincoln-academy",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
 "Medomak": "me-hs-medomak",
 "Nokomis": "me-hs-nokomis",
 "OHS": "me-hs-oceanside",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -210121,9 +210607,11 @@
 },
 "2018/Outdoor/ResultsCCCcorrected": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -210160,6 +210648,7 @@
 },
 "2018/Outdoor/ResultsFreshmenInvitational": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
@@ -210218,6 +210707,7 @@
 "2018/Outdoor/ResultsLHS": {
 "Hall-Dale": "me-hs-hall-dale",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
@@ -210258,6 +210748,7 @@
 },
 "2018/Outdoor/ResultsMB": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MTA": "me-hs-mt-ararat"
 },
 "2018/Outdoor/ResultsNOB": {
@@ -210384,6 +210875,7 @@
 "LINC": "me-hs-lincoln-academy",
 "Skowhegan": "me-hs-skowhegan",
 "WTVL": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -210726,6 +211218,7 @@
 "LINC": "me-hs-lincoln-academy",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MDI": "me-hs-mdi",
 "Medomak": "me-hs-medomak",
 "Mt. Blue": "me-hs-mt-blue",
@@ -210734,6 +211227,7 @@
 "Old Town": "me-hs-old-town",
 "Poland": "me-hs-poland",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
 "Yarmouth": "me-hs-yarmouth",
@@ -210759,6 +211253,7 @@
 "LINC": "me-hs-lincoln-academy",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MDI": "me-hs-mdi",
 "Medomak": "me-hs-medomak",
 "Mt. Blue": "me-hs-mt-blue",
@@ -210767,6 +211262,7 @@
 "Old Town": "me-hs-old-town",
 "Poland": "me-hs-poland",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
 "Yarmouth": "me-hs-yarmouth",
@@ -210788,7 +211284,8 @@
 "Buckfield": "me-hs-buckfield",
 "Lewiston": "me-hs-lewiston",
 "Lisbon": "me-hs-lisbon",
-"MTA": "me-hs-mt-ararat"
+"MTA": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville"
 },
 "2018/Outdoor/foxcroftgirls_april28": {
 "Brewer": "me-hs-brewer",
@@ -210921,6 +211418,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -211058,6 +211556,7 @@
 "MESS": "me-hs-messalonskee",
 "Maranacook": "me-hs-maranacook",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -211065,6 +211564,7 @@
 "Lewiston": "me-hs-lewiston",
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -213260,12 +213760,14 @@
 "OHS": "me-hs-oceanside",
 "Oceanside High School": "me-hs-oceanside",
 "Skowhegan": "me-hs-skowhegan",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2019/Indoor/KVAC-meet-1-5-19Results": {
 "Indoor": "me-hs-leavitt",
 "LA": "me-hs-lincoln-academy",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MTA": "me-hs-mt-ararat",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
@@ -213274,6 +213776,7 @@
 "BHS": "me-hs-brunswick",
 "Indoor": "me-hs-leavitt",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Medomak": "me-hs-medomak",
 "Messalonskee": "me-hs-messalonskee",
@@ -213299,7 +213802,8 @@
 "LA": "me-hs-lincoln-academy",
 "MTA": "me-hs-mt-ararat",
 "Skowhegan": "me-hs-skowhegan",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2019/Indoor/Results": {
 "Biddeford": "me-hs-biddeford",
@@ -213316,12 +213820,14 @@
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2019/Indoor/Results-12-15-18": {
 "BHS": "me-hs-brunswick",
 "LA": "me-hs-lincoln-academy",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak": "me-hs-medomak",
 "OHS": "me-hs-oceanside",
 "Oceanside High School": "me-hs-oceanside",
@@ -213331,10 +213837,12 @@
 "2019/Indoor/ResultsCilby3": {
 "BHS": "me-hs-brunswick",
 "Indoor": "me-hs-leavitt",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2019/Indoor/ResultsColby": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Winslow": "me-hs-winslow",
@@ -213342,7 +213850,8 @@
 },
 "2019/Indoor/ResultsColbyMeet": {
 "Skowhegan": "me-hs-skowhegan",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2019/Indoor/ResultsColbyMeet1": {
 "BHS": "me-hs-brunswick",
@@ -213356,6 +213865,7 @@
 },
 "2019/Indoor/ResultsColbyMeet2": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston"
 },
 "2019/Indoor/ResultsSMAA": {
@@ -213424,10 +213934,12 @@
 },
 "2019/Indoor/ResultsUSM": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -213576,7 +214088,9 @@
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2019/Indoor/class-b-final-results": {
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2019/Indoor/classaboysindoor2019": {
@@ -213641,6 +214155,7 @@
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mount Desert": "me-hs-mdi",
 "Nokomis": "me-hs-nokomis",
@@ -213650,6 +214165,7 @@
 "Orono": "me-hs-orono",
 "Poland": "me-hs-poland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
 "Yarmouth": "me-hs-yarmouth",
@@ -213671,6 +214187,7 @@
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mattanawcook": "me-hs-mattanawcook",
 "Medomak": "me-hs-medomak",
 "Mount Desert": "me-hs-mdi",
@@ -213680,6 +214197,7 @@
 "Orono": "me-hs-orono",
 "Poland": "me-hs-poland",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Waynflete": "me-hs-waynflete",
 "Wells": "me-hs-wells",
 "Winslow": "me-hs-winslow",
@@ -214081,11 +214599,13 @@
 "2019/Outdoor/Camden-Boys": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Richmond": "me-hs-richmond"
 },
 "2019/Outdoor/Camden-Girls": {
 "Camden Hills": "me-hs-camden-hills",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "North Haven": "me-hs-north-haven",
 "Richmond": "me-hs-richmond"
 },
@@ -214209,6 +214729,7 @@
 "Cony High School": "me-hs-cony",
 "Gardiner": "me-hs-gardiner",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MCS": "me-hs-maranacook",
 "MHS": "me-hs-morse",
 "Maranacook": "me-hs-maranacook",
@@ -214216,6 +214737,7 @@
 "OHS": "me-hs-oceanside",
 "Oceanside High School": "me-hs-oceanside",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -214316,7 +214838,8 @@
 "Buckfield": "me-hs-buckfield",
 "Bucks": "me-hs-buckfield",
 "MTA": "me-hs-mt-ararat",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2019/Outdoor/Morse-Girls": {
 "CONY": "me-hs-cony",
@@ -214557,14 +215080,16 @@
 "Bucks": "me-hs-buckfield",
 "Camden Hills": "me-hs-camden-hills",
 "MHS": "me-hs-morse",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2019/Outdoor/Results-Girls": {
 "Buckfield": "me-hs-buckfield",
 "Bucks": "me-hs-buckfield",
 "Camden Hills": "me-hs-camden-hills",
 "MHS": "me-hs-morse",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2019/Outdoor/Results-Girls-revised-1": {
 "Boothbay": "me-hs-boothbay",
@@ -214650,10 +215175,12 @@
 },
 "2019/Outdoor/ResultsCCC": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -214679,6 +215206,7 @@
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak": "me-hs-medomak",
 "Mount Desert": "me-hs-mdi",
 "Mt. Blue": "me-hs-mt-blue",
@@ -214710,6 +215238,7 @@
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak": "me-hs-medomak",
 "Mount Desert": "me-hs-mdi",
 "Mt. Blue": "me-hs-mt-blue",
@@ -214719,6 +215248,7 @@
 "Poland": "me-hs-poland",
 "Presque Isle": "me-hs-presque-isle",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth",
@@ -214755,6 +215285,7 @@
 },
 "2019/Outdoor/ResultsLHSTrack": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "MON": "me-hs-monmouth",
 "Monmouth": "me-hs-monmouth"
@@ -214902,6 +215433,7 @@
 "Gardiner": "me-hs-gardiner",
 "Hall-Dale": "me-hs-hall-dale",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -215130,6 +215662,7 @@
 "Gardiner": "me-hs-gardiner",
 "MTA": "me-hs-mt-ararat",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Waterville XC 2018": "me-hs-waterville",
 "Xc2018": "me-hs-waterville"
 },
@@ -215467,6 +216000,7 @@
 },
 "2019/Outdoor/updatedResults": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MESS": "me-hs-messalonskee",
 "MTA": "me-hs-mt-ararat",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -217485,6 +218019,7 @@
 "CRHS": "me-hs-camden-hills",
 "LA": "me-hs-lincoln-academy",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis",
 "OHS": "me-hs-oceanside"
 },
@@ -217514,9 +218049,11 @@
 "2020/Indoor/Class-B-KVACResults": {
 "LA": "me-hs-lincoln-academy",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis",
 "OHS": "me-hs-oceanside",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2020/Indoor/KVAC-meet-3-boys": {
 "Camden Hills": "me-hs-camden-hills",
@@ -217602,6 +218139,7 @@
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lincoln": "me-hs-lincoln-academy",
 "Mattanawcook": "me-hs-mattanawcook",
 "Medomak": "me-hs-medomak",
@@ -217639,6 +218177,7 @@
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lincoln": "me-hs-lincoln-academy",
 "Medomak": "me-hs-medomak",
 "Mount Desert": "me-hs-mdi",
@@ -217661,6 +218200,7 @@
 },
 "2020/Indoor/ResultsColby-Meet-2": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Nokomis": "me-hs-nokomis",
@@ -217678,13 +218218,16 @@
 "CRHS": "me-hs-camden-hills",
 "LA": "me-hs-lincoln-academy",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "OHS": "me-hs-oceanside"
 },
 "2020/Indoor/ResultsColbyMeet1": {
 "LA": "me-hs-lincoln-academy",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "MTA": "me-hs-mt-ararat",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2020/Indoor/ResultsMEET-2": {
 "Kennebunk": "me-hs-kennebunk",
@@ -217759,8 +218302,10 @@
 },
 "2020/Indoor/ResultsUSM": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Skowhegan": "me-hs-skowhegan",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2020/Indoor/ResultsWMC": {
 "CAPE": "me-hs-cape-elizabeth",
@@ -218083,6 +218628,7 @@
 "Nokomis": "me-hs-nokomis",
 "Skowhegan": "me-hs-skowhegan",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -218091,12 +218637,14 @@
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lincoln": "me-hs-lincoln-academy",
 "Medomak": "me-hs-medomak",
 "Nokomis": "me-hs-nokomis",
 "Oceanside": "me-hs-oceanside",
 "Skowhegan": "me-hs-skowhegan",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -218128,8 +218676,10 @@
 },
 "2020/Indoor/ms-kvac-meet-17-2020": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Mount Ararat High School": "me-hs-mt-ararat",
-"OHHS": "me-hs-oxford-hills"
+"OHHS": "me-hs-oxford-hills",
+"Waterville High School": "me-hs-waterville"
 },
 "2020/Indoor/ms-kvac-meet-6-2020": {
 "CRHS": "me-hs-camden-hills",
@@ -219336,6 +219886,7 @@
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak": "me-hs-medomak",
 "Mount Desert": "me-hs-mdi",
 "Mt. Blue": "me-hs-mt-blue",
@@ -219345,6 +219896,7 @@
 "Poland": "me-hs-poland",
 "Presque Isle": "me-hs-presque-isle",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth",
 "York": "me-hs-york"
@@ -219365,6 +219917,7 @@
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak": "me-hs-medomak",
 "Mount Desert": "me-hs-mdi",
 "Mt. Blue": "me-hs-mt-blue",
@@ -219374,6 +219927,7 @@
 "Poland": "me-hs-poland",
 "Presque Isle": "me-hs-presque-isle",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth",
 "York": "me-hs-york"
@@ -219472,7 +220026,8 @@
 "Camden Hills": "me-hs-camden-hills",
 "Cony": "me-hs-cony",
 "Eagles": "me-hs-mt-ararat",
-"Gardiner": "me-hs-gardiner"
+"Gardiner": "me-hs-gardiner",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2021/Outdoor/Lewiston-5-12-21": {
 "Eagles": "me-hs-mt-ararat",
@@ -219522,7 +220077,8 @@
 },
 "2021/Outdoor/Mt.-View-5-15-21": {
 "Medomak": "me-hs-medomak",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2021/Outdoor/MtA-Brun-Morse-5-22-21-at-Morse": {
 "Brunswick": "me-hs-brunswick"
@@ -219532,6 +220088,7 @@
 },
 "2021/Outdoor/Nokomis-5-11-21": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis"
 },
 "2021/Outdoor/Nokomis-5-19-21": {
@@ -219720,10 +220277,12 @@
 },
 "2021/Outdoor/ResultsCCC": {
 "Bulldogs": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan": "me-hs-skowhegan",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -219757,6 +220316,7 @@
 },
 "2021/Outdoor/ResultsLHS": {
 "Bulldogs": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Skowhegan": "me-hs-skowhegan"
 },
 "2021/Outdoor/ResultsLISBON": {
@@ -219774,7 +220334,9 @@
 },
 "2021/Outdoor/ResultsLawrence": {
 "Bulldogs": "me-hs-lawrence",
-"Waterville": "me-hs-waterville"
+"Lawrence High School": "me-hs-lawrence",
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2021/Outdoor/ResultsMASS": {
 "Marshwood": "me-hs-marshwood"
@@ -219866,7 +220428,9 @@
 },
 "2021/Outdoor/ResultsWaterville": {
 "Bulldogs": "me-hs-lawrence",
-"Waterville": "me-hs-waterville"
+"Lawrence High School": "me-hs-lawrence",
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2021/Outdoor/ResultsWinslow": {
 "Gardiner": "me-hs-gardiner",
@@ -220287,6 +220851,7 @@
 "OHS": "me-hs-oceanside",
 "Oceanside High School": "me-hs-oceanside",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
 },
@@ -221732,6 +222297,9 @@
 "Freeport High School": "me-hs-freeport",
 "Yarmouth High School": "me-hs-yarmouth"
 },
+"2021/XC/ms-quabacook-relays-2021": {
+"Lawrence High School": "me-hs-lawrence"
+},
 "2021/XC/ms-scarborough-middle-school-invitational-2021": {
 "Cape Elizabeth": "me-ms-cape-elizabeth",
 "Gray-New Gloucester": "me-ms-gray-ng",
@@ -222075,10 +222643,12 @@
 "Messalonskee": "me-hs-messalonskee",
 "Nokomis": "me-hs-nokomis",
 "Oceanside": "me-hs-oceanside",
-"Waterville": "me-hs-waterville"
+"Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville"
 },
 "2022/Indoor/KVAC-Meet-4C": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Oxford Hills": "me-hs-oxford-hills",
 "Winslow High School": "me-hs-winslow"
 },
@@ -222228,6 +222798,7 @@
 },
 "2022/Indoor/ResultsKVAC-Meet-5B": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -222238,14 +222809,17 @@
 },
 "2022/Indoor/ResultsKVACClassBChammpionships": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis",
 "OHS": "me-hs-oceanside",
 "Oceanside High School": "me-hs-oceanside",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2022/Indoor/ResultsKVACMeet5A": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -222531,6 +223105,7 @@
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak": "me-hs-medomak",
 "Mount Desert": "me-hs-mdi",
 "Mountain Valley": "me-hs-mountain-valley",
@@ -222563,6 +223138,7 @@
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Mount Desert": "me-hs-mdi",
 "North Yarmouth Academy": "me-hs-nya",
 "Oceanside": "me-hs-oceanside",
@@ -222571,6 +223147,7 @@
 "Poland": "me-hs-poland",
 "Sumner": "me-hs-sumner",
 "Waterville": "me-hs-waterville",
+"Waterville High School": "me-hs-waterville",
 "Winslow": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow",
 "YORK": "me-hs-york",
@@ -222615,6 +223192,7 @@
 },
 "2022/Indoor/kvac-meet-3b": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis",
 "OHS": "me-hs-oceanside",
 "Skowhegan": "me-hs-skowhegan"
@@ -222667,6 +223245,7 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2022/Indoor/ms-kvac-lewiston-winslow-nokomis-lawrence-oxford-hills-2022": {
+"Lawrence High School": "me-hs-lawrence",
 "Winslow High School": "me-hs-winslow"
 },
 "2022/Indoor/ms-smaacheverus-deering-portland-south-portland-2022": {
@@ -222813,8 +223392,10 @@
 "Freeport High School": "me-hs-freeport",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2022/Outdoor/Class-C-results": {
@@ -222930,7 +223511,8 @@
 "2022/Outdoor/Mt-View-results": {
 "Belfast Area": "me-hs-belfast",
 "Medomak Vall": "me-hs-medomak",
-"Mt. View": "me-hs-mt-view"
+"Mt. View": "me-hs-mt-view",
+"Waterville High School": "me-hs-waterville"
 },
 "2022/Outdoor/Nokomis-MS": {
 "Piscataquis": "me-ms-piscataquis"
@@ -222941,6 +223523,7 @@
 },
 "2022/Outdoor/Nokomis-results": {
 "Lawrence": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Nokomis": "me-hs-nokomis"
 },
 "2022/Outdoor/Nokomis-results-1": {
@@ -223024,9 +223607,11 @@
 "Piscataquis": "me-hs-piscataquis"
 },
 "2022/Outdoor/ResultsCCC": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2022/Outdoor/ResultsEA": {
@@ -223047,7 +223632,12 @@
 },
 "2022/Outdoor/ResultsLawMeet2": {
 "Bulldogs": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
 "Skowhegan Ar": "me-hs-skowhegan"
+},
+"2022/Outdoor/ResultsLawrenceHomeMeet1": {
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2022/Outdoor/ResultsMessalonskeeJuniorHighMeet": {
 "Messalonskee": "me-ms-messalonskee"
@@ -223074,7 +223664,9 @@
 "Messalonskee": "me-ms-messalonskee"
 },
 "2022/Outdoor/ResultsWatervilleHomeMeet": {
-"Bulldogs": "me-hs-lawrence"
+"Bulldogs": "me-hs-lawrence",
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2022/Outdoor/ResultsWatervilleJuniorHigh": {
 "MJH": "me-ms-messalonskee",
@@ -223087,6 +223679,7 @@
 "Maranacook C": "me-hs-maranacook",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2022/Outdoor/ResultsYARM": {
@@ -223252,7 +223845,8 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2022/Outdoor/ms-kvac-medium-school-championship-2022": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2022/Outdoor/ms-kvacedward-little-leavitt-mt-ararat-2022": {
 "Mount Ararat High School": "me-hs-mt-ararat"
@@ -223330,6 +223924,7 @@
 },
 "2022/Outdoor/ms-waterville-invitational-2022": {
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2022/Outdoor/ms-wmc-cape-greely-nya-freeport-yarmouth-2022": {
@@ -224493,7 +225088,8 @@
 "Wells": "me-ms-wells"
 },
 "2022/XC/ms-camden-hills-xc-meet-2022": {
-"Islesboro Central School": "me-hs-islesboro"
+"Islesboro Central School": "me-hs-islesboro",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2022/XC/ms-central-xc-meet-2022": {
 "Bangor Christian Schools": "me-hs-bangor-christian",
@@ -224508,6 +225104,7 @@
 },
 "2022/XC/ms-cony-xc-meet-2022": {
 "Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2022/XC/ms-dan-dors-invitational-2022": {
@@ -224539,9 +225136,11 @@
 },
 "2022/XC/ms-laliberte-invitational-2022": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2022/XC/ms-lewiston-xc-meet-2022": {
@@ -224562,7 +225161,9 @@
 },
 "2022/XC/ms-medomak-xc-meet-2022": {
 "Cony High School": "me-hs-cony",
-"Islesboro Central School": "me-hs-islesboro"
+"Islesboro Central School": "me-hs-islesboro",
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2022/XC/ms-narraguagus-high-school-meet-2022": {
 "Sumner Memorial High School": "me-hs-sumner"
@@ -224787,6 +225388,7 @@
 "Sacopee Vall": "me-hs-sacopee",
 "Sumner Memor": "me-hs-sumner",
 "Sumner Memorial High School": "me-hs-sumner",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -224799,6 +225401,7 @@
 "Freeport High School": "me-hs-freeport",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "North Yarmouth Academy": "me-hs-nya",
 "Sacopee Vall": "me-hs-sacopee",
 "Sumner Memor": "me-hs-sumner",
@@ -224841,9 +225444,15 @@
 "Belfast Area": "me-hs-belfast",
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
+},
+"2023/Indoor/KVAC-meet-3A": {
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2023/Indoor/KVAC2AResults": {
 "Medomak Vall": "me-hs-medomak",
@@ -224861,6 +225470,7 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2023/Indoor/Results": {
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2023/Indoor/Results-2": {
@@ -224938,6 +225548,7 @@
 "2023/Indoor/ResultsKVACMeet5D": {
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2023/Indoor/ResultsSMAA1": {
@@ -225122,9 +225733,11 @@
 },
 "2023/Indoor/kvac-1a-Results": {
 "Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2023/Indoor/kvac-1b-results": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills"
@@ -225133,6 +225746,7 @@
 "Belfast Area": "me-hs-belfast",
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan Ar": "me-hs-skowhegan"
@@ -225152,10 +225766,13 @@
 "2023/Indoor/kvac-4b-Results": {
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
-"Skowhegan Ar": "me-hs-skowhegan"
+"Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville"
 },
 "2023/Indoor/kvac-5a-Results": {
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Oxford Hills": "me-hs-oxford-hills",
 "Oxford Hills Comprehensive Hig": "me-hs-oxford-hills"
@@ -225167,7 +225784,9 @@
 "2023/Indoor/kvac-6b-Results": {
 "Belfast Area": "me-hs-belfast",
 "Cony High Sc": "me-hs-cony",
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2023/Indoor/kvac-6c-Results": {
 "Medomak Vall": "me-hs-medomak",
@@ -225293,7 +225912,8 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Islesboro Ce": "me-hs-islesboro",
-"Islesboro Central School": "me-hs-islesboro"
+"Islesboro Central School": "me-hs-islesboro",
+"Waterville High School": "me-hs-waterville"
 },
 "2023/Outdoor/Belfast-girls-results": {
 "Belfast Area": "me-hs-belfast",
@@ -225301,7 +225921,8 @@
 "Cony High School": "me-hs-cony",
 "Islesboro Ce": "me-hs-islesboro",
 "Islesboro Central School": "me-hs-islesboro",
-"Oceanside High School": "me-hs-oceanside"
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2023/Outdoor/Buckpsort-MS-results": {
 "Penobscot": "me-ms-penobscot-christian"
@@ -225337,12 +225958,14 @@
 "Camden Hills": "me-hs-camden-hills",
 "Islesboro Ce": "me-hs-islesboro",
 "Islesboro Central School": "me-hs-islesboro",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. View": "me-hs-mt-view"
 },
 "2023/Outdoor/Camden-Hills-Girls-results": {
 "Camden Hills": "me-hs-camden-hills",
 "Islesboro Ce": "me-hs-islesboro",
 "Islesboro Central School": "me-hs-islesboro",
+"Lawrence High School": "me-hs-lawrence",
 "Mt. View": "me-hs-mt-view"
 },
 "2023/Outdoor/Camden-Rockport-MS-results": {
@@ -225362,8 +225985,10 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2023/Outdoor/Class-b-girls-results-1": {
@@ -225374,9 +225999,11 @@
 "Freeport High School": "me-hs-freeport",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Oceanside High School": "me-hs-oceanside",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2023/Outdoor/Class-c-boys-results": {
@@ -225471,9 +226098,11 @@
 "2023/Outdoor/KVAC-medium-school-Results": {
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak"
 },
 "2023/Outdoor/LHM1Results": {
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak"
 },
 "2023/Outdoor/Leavitt-boys": {
@@ -225498,6 +226127,12 @@
 },
 "2023/Outdoor/Leonard-MS-girls-results": {
 "Mattanawcook": "me-ms-mattanawcook"
+},
+"2023/Outdoor/Lewiston-Boys-results": {
+"Waterville High School": "me-hs-waterville"
+},
+"2023/Outdoor/Lewiston-Girls-results": {
+"Waterville High School": "me-hs-waterville"
 },
 "2023/Outdoor/MDI-MS-boys-results": {
 "Bangor Chris": "me-ms-bangor-christian"
@@ -225554,6 +226189,7 @@
 "Camden Hills": "me-hs-camden-hills"
 },
 "2023/Outdoor/Mt-Blue-boys": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mountain Valley": "me-hs-mountain-valley"
@@ -225581,6 +226217,7 @@
 "Skowhegan Ar": "me-hs-skowhegan"
 },
 "2023/Outdoor/Mt.-Blue-girls": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mountain Valley": "me-hs-mountain-valley"
@@ -225677,9 +226314,11 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2023/Outdoor/ResultsCCC": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2023/Outdoor/ResultsFALM": {
@@ -225702,7 +226341,8 @@
 "Oxford Hills": "me-ms-oxford-hills"
 },
 "2023/Outdoor/ResultsLHSM2revised": {
-"Belfast Area": "me-hs-belfast"
+"Belfast Area": "me-hs-belfast",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2023/Outdoor/ResultsLISB": {
 "Spruce Mount": "me-ms-spruce-mountain"
@@ -225724,7 +226364,8 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Messalonskee": "me-hs-messalonskee",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2023/Outdoor/ResultsNOBLE": {
 "Bonny Eagle": "me-hs-bonny-eagle",
@@ -225788,6 +226429,7 @@
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2023/Outdoor/Results_2023_05_26": {
@@ -225795,6 +226437,7 @@
 "Maranacook C": "me-hs-maranacook",
 "Mt. View": "me-hs-mt-view",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2023/Outdoor/Results_2023_05_27": {
@@ -226065,6 +226708,7 @@
 },
 "2023/Outdoor/ms-waterville-invitational-2023": {
 "Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2023/Outdoor/ms-western-maine-conference-gng-home-v-cape-elizabeth-york-2023": {
@@ -227116,6 +227760,7 @@
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2023/XC/ms-gardiner-meet-uma-2023": {
+"Lawrence High School": "me-hs-lawrence",
 "Winslow High School": "me-hs-winslow"
 },
 "2023/XC/ms-hall-dale-meet-uma-2023": {
@@ -227135,9 +227780,13 @@
 "2023/XC/ms-loranger-middle-school-2023": {
 "Waynflete School": "me-ms-waynflete"
 },
+"2023/XC/ms-mci-home-meet-2023": {
+"Lawrence High School": "me-hs-lawrence"
+},
 "2023/XC/ms-mt-blue-relays-2023": {
 "Cony High School": "me-hs-cony",
-"Mount Ararat High School": "me-hs-mt-ararat"
+"Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville"
 },
 "2023/XC/ms-mvc-spruce-mountain-2023": {
 "Monmouth Academy": "me-hs-monmouth"
@@ -227431,6 +228080,7 @@
 "Oceanside High School": "me-hs-oceanside",
 "Oxford Hills": "me-hs-oxford-hills",
 "Oxford Hills Comprehensive Hig": "me-hs-oxford-hills",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/Indoor/5c": {
@@ -227466,6 +228116,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "North Yarmouth Academy": "me-hs-nya",
 "Oceanside High School": "me-hs-oceanside",
@@ -227476,6 +228127,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2024/Indoor/KVAC-Meet-1A.txt": {
+"Lawrence High School": "me-hs-lawrence",
 "Skowhegan Ar": "me-hs-skowhegan"
 },
 "2024/Indoor/KVAC-Meet-1B.txt": {
@@ -227560,6 +228212,7 @@
 "Skowhegan Ar": "me-hs-skowhegan"
 },
 "2024/Indoor/ResultsKVAC2B": {
+"Lawrence High School": "me-hs-lawrence",
 "Oxford Hills": "me-hs-oxford-hills",
 "Winslow High School": "me-hs-winslow"
 },
@@ -227571,8 +228224,10 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2024/Indoor/ResultsKVAC3A": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/Indoor/ResultsKVAC4A": {
@@ -227584,8 +228239,10 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2024/Indoor/ResultsKVAC4B": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2024/Indoor/ResultsKVAC5A": {
 "Skowhegan Ar": "me-hs-skowhegan"
@@ -227604,6 +228261,7 @@
 },
 "2024/Indoor/ResultsKVAC6C": {
 "Belfast Area": "me-hs-belfast",
+"Lawrence High School": "me-hs-lawrence",
 "Oxford Hills": "me-hs-oxford-hills",
 "Skowhegan Ar": "me-hs-skowhegan"
 },
@@ -227677,8 +228335,10 @@
 "Belfast Area": "me-hs-belfast",
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/Indoor/classaboysindoor2024": {
@@ -227984,13 +228644,19 @@
 "Islesboro Ce": "me-hs-islesboro",
 "Oceanside High School": "me-hs-oceanside",
 "Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
+},
+"2024/Outdoor/Results-1": {
+"Waterville High School": "me-hs-waterville"
 },
 "2024/Outdoor/Results-2": {
 "Belfast Area": "me-hs-belfast",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Mt. View": "me-hs-mt-view",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/Outdoor/Results-3": {
@@ -228040,6 +228706,7 @@
 "Belfast Area": "me-hs-belfast",
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2024/Outdoor/ResultsLISBON": {
@@ -228047,6 +228714,7 @@
 "Mountain Valley": "me-hs-mountain-valley"
 },
 "2024/Outdoor/ResultsLawrence": {
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee"
@@ -228076,7 +228744,8 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Messalonskee": "me-hs-messalonskee",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2024/Outdoor/ResultsNOBLE": {
 "Scarborough": "me-hs-scarborough",
@@ -228118,7 +228787,8 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2024/Outdoor/ResultsSkowhegan": {
-"Skowhegan Ar": "me-hs-skowhegan"
+"Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville"
 },
 "2024/Outdoor/ResultsTELSTAR": {
 "Spruce Mount": "me-ms-spruce-mountain"
@@ -228150,6 +228820,7 @@
 "2024/Outdoor/ResultsWTVLHS2": {
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/Outdoor/ResultsWinslowHS": {
@@ -228299,8 +228970,10 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2024/Outdoor/classbgirls1june2024": {
@@ -228312,13 +228985,16 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Oceanside High School": "me-hs-oceanside",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2024/Outdoor/edward-little-5-2-24": {
-"Belfast Area": "me-hs-belfast"
+"Belfast Area": "me-hs-belfast",
+"Lawrence High School": "me-hs-lawrence"
 },
 "2024/Outdoor/ellsworthboys3may2024": {
 "Bangor Chris": "me-hs-bangor-christian"
@@ -228349,6 +229025,7 @@
 },
 "2024/Outdoor/ms-9th-annual-husky-throwdown-2024": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2024/Outdoor/ms-agricultural-track-and-field-classic-2024": {
@@ -228368,7 +229045,9 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2024/Outdoor/ms-community-cup-championships-2024": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/Outdoor/ms-fryeburg-lake-region-nyamcw-st-doms-cape-2024": {
@@ -228446,6 +229125,7 @@
 },
 "2024/Outdoor/mt-ararat-4-26-24": {
 "Camden Hills": "me-hs-camden-hills",
+"Lawrence High School": "me-hs-lawrence",
 "Oxford Hills": "me-hs-oxford-hills",
 "Oxford Hills Comprehensive Hig": "me-hs-oxford-hills"
 },
@@ -228457,11 +229137,13 @@
 "2024/Outdoor/mtblueboys9may2024": {
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/Outdoor/mtbluegirls9may2024": {
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/Outdoor/mtview19april2024": {
@@ -228482,6 +229164,7 @@
 "Fort Fairfield Middle/High School": "me-hs-fort-fairfield",
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "North Yarmouth Academy": "me-hs-nya",
 "Sumner Memorial High School": "me-hs-sumner",
 "Thornton Academy": "me-hs-thornton",
@@ -229421,16 +230104,19 @@
 },
 "2024/XC/laliberte-varsity-2024-list": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
 "Oxford Hills": "me-hs-oxford-hills",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/XC/laliberte2024-jv-times": {
 "Belfast Area": "me-hs-belfast",
 "Cony High School": "me-hs-cony",
 "Monmouth Academy": "me-hs-monmouth",
-"Oxford Hills": "me-hs-oxford-hills"
+"Oxford Hills": "me-hs-oxford-hills",
+"Waterville High School": "me-hs-waterville"
 },
 "2024/XC/lewiston-boys.txt": {
 "Messalonskee": "me-hs-messalonskee"
@@ -229486,6 +230172,9 @@
 "Freeport": "me-ms-freeport",
 "Waynflete": "me-ms-waynflete"
 },
+"2024/XC/ms-brunswick-meet-2-2024": {
+"Waterville High School": "me-hs-waterville"
+},
 "2024/XC/ms-cape-freeport-greely-traip-wells-yarmouth-2024": {
 "Freeport High School": "me-hs-freeport",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -229527,6 +230216,7 @@
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2024/XC/ms-gardiner-meet-uma-2024": {
+"Lawrence High School": "me-hs-lawrence",
 "Winslow High School": "me-hs-winslow"
 },
 "2024/XC/ms-gray-new-gloucester-high-school-2024": {
@@ -229538,6 +230228,10 @@
 "2024/XC/ms-hall-dale-meet-uma-mvc-mid-season-meet-2024": {
 "Monmouth Academy": "me-hs-monmouth"
 },
+"2024/XC/ms-lawrence-invitational-2024": {
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
+},
 "2024/XC/ms-maisad-championships-uma-2024": {
 "Hebron Academy": "me-hs-hebron"
 },
@@ -229546,7 +230240,8 @@
 },
 "2024/XC/ms-mt-blue-relays-2024": {
 "Cony High School": "me-hs-cony",
-"Mount Ararat High School": "me-hs-mt-ararat"
+"Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville"
 },
 "2024/XC/ms-mvc-winthrop-2024": {
 "Monmouth Academy": "me-hs-monmouth"
@@ -229784,12 +230479,14 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "North Yarmou": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Presque Isle": "me-hs-presque-isle",
 "Sumner Memor": "me-hs-narraguagus",
 "Sumner Memorial High School": "me-hs-sumner",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -229802,11 +230499,13 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "North Yarmouth Academy": "me-hs-nya",
 "Oceanside High School": "me-hs-oceanside",
 "Piscataquis": "me-hs-piscataquis",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -229835,6 +230534,7 @@
 "Oceanside High School": "me-hs-oceanside",
 "Oxford Hills": "me-hs-oxford-hills",
 "Oxford Hills Comprehensive Hig": "me-hs-oxford-hills",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/Indoor/KVAC-3C-Results": {
@@ -229853,8 +230553,10 @@
 "Belfast Area": "me-hs-belfast",
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/Indoor/Maine-College-State-meet-Men": {
@@ -229864,11 +230566,13 @@
 "Southern Mai": "col-usm"
 },
 "2025/Indoor/Results": {
+"Lawrence High School": "me-hs-lawrence",
 "Skowhegan Ar": "me-hs-skowhegan"
 },
 "2025/Indoor/Results-1": {
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/Indoor/Results-2": {
@@ -229877,15 +230581,18 @@
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oceanside High School": "me-hs-oceanside",
-"Skowhegan Ar": "me-hs-skowhegan"
+"Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville"
 },
 "2025/Indoor/Results-4": {
 "Camden Hills": "me-hs-camden-hills",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oceanside High School": "me-hs-oceanside",
-"Skowhegan Ar": "me-hs-skowhegan"
+"Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville"
 },
 "2025/Indoor/Results-5": {
 "Oxford Hills": "me-hs-oxford-hills",
@@ -229907,10 +230614,12 @@
 "2025/Indoor/Results-6": {
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Oxford Hills": "me-hs-oxford-hills"
 },
 "2025/Indoor/Results-7": {
-"Skowhegan Ar": "me-hs-skowhegan"
+"Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville"
 },
 "2025/Indoor/Results1": {
 "Scarborough": "me-hs-scarborough"
@@ -230103,6 +230812,7 @@
 "2025/Indoor/ms-fleet-feet-indoor-invitational-2025": {
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
 "Unattached": "x-unattached",
@@ -230120,15 +230830,19 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2025/Indoor/ms-kvac-meet-2b-2025": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
-"Oceanside High School": "me-hs-oceanside"
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2025/Indoor/ms-kvac-meet-4c-2025": {
 "Cony High School": "me-hs-cony",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/Indoor/ms-kvac-meet-5a-2025": {
-"Oceanside High School": "me-hs-oceanside"
+"Lawrence High School": "me-hs-lawrence",
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2025/Indoor/ms-kvac-meet-6c-2025": {
 "Messalonskee High School": "me-hs-messalonskee",
@@ -230316,9 +231030,11 @@
 "Freeport High School": "me-hs-freeport",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Oceanside High School": "me-hs-oceanside",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/Outdoor/Class-B-girls-results": {
@@ -230330,9 +231046,11 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Oceanside High School": "me-hs-oceanside",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/Outdoor/Doughty-results": {
@@ -230386,6 +231104,7 @@
 },
 "2025/Outdoor/LHS-Results": {
 "Camden Hills": "me-hs-camden-hills",
+"Lawrence High School": "me-hs-lawrence",
 "Oxford Hills": "me-hs-oxford-hills",
 "Oxford Hills Comprehensive Hig": "me-hs-oxford-hills"
 },
@@ -230426,7 +231145,8 @@
 "2025/Outdoor/Nokomis-results": {
 "Belfast Area": "me-hs-belfast",
 "Messalonskee": "me-hs-messalonskee",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville"
 },
 "2025/Outdoor/Orono-MS-results": {
 "Piscataquis": "me-ms-piscataquis"
@@ -230446,6 +231166,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Scarborough": "me-hs-scarborough",
 "Skowhegan Ar": "me-hs-skowhegan",
 "South Portla": "me-hs-south-portland",
@@ -230504,6 +231225,7 @@
 "2025/Outdoor/WinsResults": {
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/Outdoor/bangorboys17may2025": {
@@ -230682,12 +231404,14 @@
 },
 "2025/Outdoor/messalonskeeboys14may2025": {
 "Islesboro Ce": "me-hs-islesboro",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2025/Outdoor/messalonskeegirls14may2025": {
 "Islesboro Ce": "me-hs-islesboro",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee"
@@ -230706,6 +231430,7 @@
 },
 "2025/Outdoor/ms-10th-annual-husky-throwdown-2025": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
@@ -230743,17 +231468,24 @@
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Thornton Academy": "me-hs-thornton",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/Outdoor/ms-cheverus-home-meet-2-2025": {
 "Thornton Academy": "me-hs-thornton"
 },
 "2025/Outdoor/ms-community-cup-championships-2025": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/Outdoor/ms-deering-high-school-home-meet-2-2025": {
 "Westbrook High School": "me-hs-westbrook"
+},
+"2025/Outdoor/ms-edward-little-meet-1-2025": {
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2025/Outdoor/ms-falmouth-meet-1-2025": {
 "Thornton Academy": "me-hs-thornton"
@@ -230801,7 +231533,9 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2025/Outdoor/ms-kvac-small-school-championship-2025": {
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/Outdoor/ms-lake-region-gng-poland-st-doms-fryeburglake-region-2025": {
@@ -230885,6 +231619,7 @@
 },
 "2025/Outdoor/ms-waterville-high-school-meet-2025": {
 "Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/Outdoor/ms-wmc-yarmouth-lake-region-socapee-york-gng-2025": {
@@ -231969,6 +232704,7 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2025/XC/ms-gardiner-meet-uma-2025": {
+"Lawrence High School": "me-hs-lawrence",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/XC/ms-gray-new-gloucester-high-school-2025": {
@@ -231977,6 +232713,13 @@
 },
 "2025/XC/ms-kents-hill-family-weekend-invitational-2025": {
 "Hebron Academy": "me-hs-hebron"
+},
+"2025/XC/ms-kvac-oh-mtblue-skow-wat-nok-ersk-leavitt-2025": {
+"Waterville High School": "me-hs-waterville"
+},
+"2025/XC/ms-lawrence-invitational-2025": {
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2025/XC/ms-lincolnville-ms-2025": {
 "Oceanside": "me-ms-oceanside",
@@ -231987,6 +232730,7 @@
 "Hebron Academy": "me-hs-hebron"
 },
 "2025/XC/ms-mci-invitational-2025": {
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2025/XC/ms-medomak-ms-xc-meet-2-2025": {
@@ -232012,7 +232756,8 @@
 },
 "2025/XC/ms-mt-blue-relays-2025": {
 "Cony High School": "me-hs-cony",
-"Mount Ararat High School": "me-hs-mt-ararat"
+"Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville"
 },
 "2025/XC/ms-nya-sacopee-valley-yarmouth-wells-2025": {
 "North Yarmouth Academy": "me-hs-nya",
@@ -232522,6 +233267,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "North Yarmou": "me-hs-nya",
 "Piscataquis": "me-hs-piscataquis",
@@ -232536,6 +233282,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "North Yarmou": "me-hs-nya",
 "Piscataquis": "me-hs-piscataquis",
@@ -232554,6 +233301,7 @@
 "2026/Indoor/KVAC-2A": {
 "Cony High Sc": "coop-it-cony-halldale-winthrop",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -232561,7 +233309,8 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Indoor/KVAC-2B": {
-"Belfast Area": "me-hs-belfast"
+"Belfast Area": "me-hs-belfast",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/Indoor/KVAC-2C": {
 "Camden Hills": "me-hs-camden-hills",
@@ -232570,9 +233319,11 @@
 },
 "2026/Indoor/KVACMeet1AResults-1": {
 "Belfast Area": "me-hs-belfast",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
-"Skowhegan Ar": "me-hs-skowhegan"
+"Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/Indoor/Marathon-Elite-boys-results-1": {
 "Bonny Eagle": "me-hs-bonny-eagle",
@@ -232626,11 +233377,13 @@
 "Belfast Area": "me-hs-belfast",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Indoor/Results-KVAC-6D-Meet": {
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Oxford Hills": "me-hs-oxford-hills",
 "Oxford Hills Comprehensive Hig": "me-hs-oxford-hills",
 "Skowhegan Ar": "me-hs-skowhegan"
@@ -232643,6 +233396,7 @@
 },
 "2026/Indoor/ResultsKVAC-5B-Meet": {
 "Belfast Area": "me-hs-belfast",
+"Lawrence High School": "me-hs-lawrence",
 "Skowhegan Ar": "me-hs-skowhegan"
 },
 "2026/Indoor/ResultsKVAC-5C-Meet": {
@@ -232650,12 +233404,14 @@
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Indoor/ResultsKVACIndoorMeet3C": {
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Indoor/ResultsKVACMeet3A": {
@@ -232772,11 +233528,14 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Indoor/ms-kvac-class-b-championship-2026": {
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Indoor/ms-kvac-meet-3b-2026": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2026/Indoor/ms-kvac-meet-4a-2026": {
@@ -232787,6 +233546,10 @@
 },
 "2026/Indoor/ms-kvac-meet-4b-2026": {
 "Oceanside High School": "me-hs-oceanside"
+},
+"2026/Indoor/ms-kvac-meet-4c-2026": {
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/Indoor/ms-kvac-meet-5a-2026": {
 "Cony High School": "me-hs-cony"
@@ -232907,6 +233670,9 @@
 "2026/Outdoor/Brewer-results": {
 "Piscataquis": "me-hs-piscataquis"
 },
+"2026/Outdoor/Brunswick-results": {
+"Waterville High School": "me-hs-waterville"
+},
 "2026/Outdoor/Bucksport": {
 "Bangor Chris": "me-hs-bangor-christian",
 "Bangor Christian": "me-hs-bangor-christian",
@@ -232941,9 +233707,11 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Oceanside High School": "me-hs-oceanside",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2026/Outdoor/Class-B-girls-results": {
@@ -232955,8 +233723,10 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Medomak Vall": "me-hs-medomak",
 "Presque Isle": "me-hs-presque-isle",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2026/Outdoor/Cohen-results": {
@@ -233004,6 +233774,7 @@
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Maranacook C": "me-hs-maranacook",
 "Messalonskee": "me-hs-messalonskee",
 "Scarborough": "me-hs-scarborough",
@@ -233018,6 +233789,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Lawrence High School": "me-hs-lawrence",
 "Maranacook C": "me-hs-maranacook",
 "Messalonskee": "me-hs-messalonskee",
 "North Yarmou": "me-hs-nya",
@@ -233040,7 +233812,8 @@
 "2026/Outdoor/Morse-results": {
 "Belfast Area": "me-hs-belfast",
 "Cony High Sc": "me-hs-cony",
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/Outdoor/Morse-results-1": {
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill"
@@ -233208,14 +233981,17 @@
 "Maine School": "me-hs-mssm"
 },
 "2026/Outdoor/ResultsCCC": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Skowhegan Ar": "me-hs-skowhegan",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Outdoor/ResultsLHSHomeMeet": {
 "Belfast Area": "me-hs-belfast",
 "Camden Hills": "me-hs-camden-hills",
+"Lawrence High School": "me-hs-lawrence",
 "Skowhegan Ar": "me-hs-skowhegan"
 },
 "2026/Outdoor/ResultsMVHomeMeet2026": {
@@ -233237,6 +234013,7 @@
 "Cony High School": "me-hs-cony",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Outdoor/ResultsWinslowJHTM": {
@@ -233294,6 +234071,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Outdoor/brewer9may2026-1": {
@@ -233402,8 +234180,10 @@
 },
 "2026/Outdoor/ms-11th-annual-husky-throwdown-2026": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
-"Mount Ararat High School": "me-hs-mt-ararat"
+"Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/Outdoor/ms-agricultural-track-and-field-classic-2026": {
 "Buckfield": "me-hs-buckfield"
@@ -233436,9 +234216,11 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2026/Outdoor/ms-edward-little-hs-meet-2026": {
+"Lawrence High School": "me-hs-lawrence",
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Outdoor/ms-edward-little-lawrence-mt-blue-oceanside-messalonskee-oxford-hi-2026": {
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2026/Outdoor/ms-falmouth-middle-school-2026": {
@@ -233504,7 +234286,9 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Outdoor/ms-kvac-small-school-championship-2026": {
+"Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Outdoor/ms-lisbon-hall-d-spruce-carra-madis-wiscas-lisbon-mt-valley-2026": {
@@ -233600,6 +234384,7 @@
 "2026/Outdoor/ms-waterville-invitational-2026": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Outdoor/ms-wells-york-traip-poland-gray-new-gloucester-2026": {
@@ -233948,7 +234733,8 @@
 "2026/XC/ms-brunswick-hs-xc-meet-2026": {
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
-"North Haven Community School": "me-hs-north-haven"
+"North Haven Community School": "me-hs-north-haven",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/XC/ms-bucksport-invitational-2026": {
 "Bangor Christian Schools": "me-hs-bangor-christian",
@@ -233973,7 +234759,8 @@
 "Bangor Christian Schools": "me-hs-bangor-christian"
 },
 "2026/XC/ms-cony-xc-meet-2026": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/XC/ms-dan-dors-xc-invitational-2026": {
 "Fryeburg Academy": "me-hs-fryeburg",
@@ -234003,6 +234790,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2026/XC/ms-gardiner-hs-xc-meet-2026": {
+"Lawrence High School": "me-hs-lawrence",
 "Monmouth Academy": "me-hs-monmouth",
 "Winslow High School": "me-hs-winslow"
 },
@@ -234026,9 +234814,11 @@
 },
 "2026/XC/ms-kvac-xc-championship-2026": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/XC/ms-lincoln-academy-xc-meet-2026": {
@@ -234050,6 +234840,8 @@
 "2026/XC/ms-maine-state-xc-championship-class-b-2026": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2026/XC/ms-maine-state-xc-championship-class-c-2026": {
@@ -234071,6 +234863,7 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2026/XC/ms-messalonskee-xc-meet-2026": {
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow"
@@ -234081,10 +234874,13 @@
 },
 "2026/XC/ms-mt-blue-relays-2026": {
 "Cony High School": "me-hs-cony",
-"Mount Ararat High School": "me-hs-mt-ararat"
+"Mount Ararat High School": "me-hs-mt-ararat",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/XC/ms-mt-blue-xc-meet-2026": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/XC/ms-mvc-champ-carr-booth-dir-h-d-lis-mad-mar-mon-ma-oh-rich-sm-tel-2026": {
 "Monmouth Academy": "me-hs-monmouth"
@@ -234095,7 +234891,9 @@
 },
 "2026/XC/ms-northern-maine-class-b-regional-xc-championship-2026": {
 "Cony High School": "me-hs-cony",
-"Oceanside High School": "me-hs-oceanside"
+"Lawrence High School": "me-hs-lawrence",
+"Oceanside High School": "me-hs-oceanside",
+"Waterville High School": "me-hs-waterville"
 },
 "2026/XC/ms-northern-maine-class-c-regional-xc-championship-2026": {
 "Bangor Christian Schools": "me-hs-bangor-christian",
@@ -234147,6 +234945,7 @@
 "Bangor Christian Schools": "me-hs-bangor-christian"
 },
 "2026/XC/ms-skowhegan-area-high-school-xc-meet-2026": {
+"Lawrence High School": "me-hs-lawrence",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/XC/ms-smaa-relays-2026": {
@@ -234193,7 +234992,9 @@
 },
 "2026/XC/ms-waterville-hs-xc-meet-2026": {
 "Cony High School": "me-hs-cony",
+"Lawrence High School": "me-hs-lawrence",
 "Messalonskee High School": "me-hs-messalonskee",
+"Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/XC/ms-waynflete-oob-wells-fryeburg-2026": {

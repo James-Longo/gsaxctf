@@ -1995,8 +1995,8 @@ FILE_RULES = [
     # 2014-15 MileSplit middle-school track meets (2026-11-01): each code's runners matched by name to the
     # school they run for in our other meets (or, for initials-only "O", by distinctive surnames)
     (['Gardiner Middle Shool'], 'Outdoor', (2014, 2014), r'ms-cal-meet-2014', 'me-ms-gardiner'),   # 30 runners: Gardiner
-    (['Warriors Track'], 'Outdoor', (2014, 2014), r'ms-pcms-middle-school-meet-2014', 'me-ms-rsu19'),   # Warrior TC / Nokomis runners
-    (['Hawks 2014'], 'Outdoor', (2014, 2014), r'ms-pcms-middle-school-meet-2014', 'me-ms-hermon'),
+    (['Warriors Track'], 'Outdoor', (2014, 2014), r'ms-pcms-middle-school-meet-2014', 'club-warrior-tc'),   # o14b: Warrior TC (same runners are Warrior TC at Almquist, Brewer, Bucksport and in this sheet's relays)
+    (['Hawks 2014'], 'Outdoor', (2014, 2014), r'ms-pcms-middle-school-meet-2014', 'club-hermon-hawks-tc'),   # o14b: relays of the HTC club whose individuals are 'Htc 2014' here
     # (Bucksport MS 4/27/2016 sheets: 'Hawks 2016' relays are Hermon MS, legs Smith/Holbrook/Staples/Pettengill; were under Marshwood MS)
     (['Hawks 2016'], 'Outdoor', (2016, 2016), r'^Bucksport-MS-(boys|girls)-[Rr]esults-4-27-16$', 'me-ms-hermon'),
     (['Natalie Fournier'], 'Outdoor', (2014, 2014), r'ms-piscataquis-ms-meet-2014', 'me-ms-glenburn'),   # 40 runners: Glenburn (a coach's name in the team column)
@@ -2586,6 +2586,8 @@ FILE_CODES = {
     ('Outdoor', 2015, 'ResultsNewEngland151'): {'Limes/MSSM': 'coop-limestone-mssm'},
     ('Outdoor', 2015, 'ms-triple-c-outdoor-invitational-2015'): {'Fryeburg Academy': 'me-ms-molly-ockett'},   # o15e: all-MS meet; the sheet prints 'Fryeburg' (Molly Ockett MS, as at Triple C 2014 and 2016)   # o15b: Cole Butler (Limestone/MSSM, ME) javelin, dropped as unidentified
     ('Outdoor', 2014, 'ms-wmc-nya-poland-freeport-gng-2014'): {'GNG High School': 'me-hs-gray-ng', 'GNG': 'me-hs-gray-ng'},   # o14a: high-school quad meet; all 68 GNG athletes are on the high school's other 2014 rows
+    ('Outdoor', 2014, 'ms-central-maine-league-meet-2-2014'): {'Winslow High School': 'me-ms-winslow', 'Waterville High School': 'me-ms-waterville', 'Lawrence High School': 'me-ms-lawrence'},   # o14b: junior-high league meet; the sheet prints Winslow/Waterville/Lawrence Junior High (the parse wrote High School)
+    ('Outdoor', 2014, 'ms-brewer-ms-meet-2-2014'): {'Hawks 2014': 'club-hermon-hawks-tc'},   # o14b: the 'Hawks 2014' relays' runners are HTC (Hawks Track Club) in their individual events here
     ('Outdoor', 2014, 'ms-mvc-championship-2014'): {'Mount Ararat High School': 'me-hs-mt-abram'},   # MVC meets: MileSplit wrote out 'MtA' as Mount Ararat; these runners are Mt Abram on their other sheets
     ('Outdoor', 2015, 'ms-mvc-telstar-oak-hill-hall-dale-mt-abram-lisbon-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
     ('Outdoor', 2015, 'ms-agricultural-track-and-field-classic-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
