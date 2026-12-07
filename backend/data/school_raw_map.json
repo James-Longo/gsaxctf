@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2083599,
+"exact/alias": 2083572,
 "code": 259887,
 "truncation": 123568,
 "athlete-continuity": 52938,
 "mascot": 28828,
 "bare name + level context": 28172,
-"manual (file rule)": 22711,
+"manual (file rule)": 22753,
 "unresolved": 16467,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
@@ -1797,12 +1797,17 @@
 ],
 "id": "me-hs-fryeburg",
 "method": "exact",
+"by_id": {
+"me-hs-fryeburg": 7292,
+"me-ms-molly-ockett": 42
+},
+"context_dependent": true,
 "how": "exact/alias"
 },
 "Leavitt Area High School": {
-"rows": 7325,
+"rows": 7328,
 "seasons": {
-"Outdoor": 6288,
+"Outdoor": 6291,
 "XC": 416,
 "Indoor": 621
 },
@@ -2898,9 +2903,9 @@
 "how": "exact/alias"
 },
 "Maine Central Institute": {
-"rows": 4833,
+"rows": 4837,
 "seasons": {
-"Outdoor": 3405,
+"Outdoor": 3409,
 "XC": 270,
 "Indoor": 1158
 },
@@ -3389,9 +3394,9 @@
 "how": "exact/alias"
 },
 "Oxford Hills High School": {
-"rows": 3911,
+"rows": 3914,
 "seasons": {
-"Outdoor": 3114,
+"Outdoor": 3117,
 "XC": 646,
 "Indoor": 151
 },
@@ -4489,10 +4494,10 @@
 "how": "exact/alias"
 },
 "Mount Blue High School": {
-"rows": 2844,
+"rows": 2848,
 "seasons": {
 "XC": 735,
-"Outdoor": 2085,
+"Outdoor": 2089,
 "Indoor": 24
 },
 "years": [
@@ -4893,9 +4898,9 @@
 "how": "exact/alias"
 },
 "Spruce Mountain High School": {
-"rows": 2595,
+"rows": 2596,
 "seasons": {
-"Outdoor": 2439,
+"Outdoor": 2440,
 "XC": 156
 },
 "years": [
@@ -5089,9 +5094,9 @@
 "how": "athlete-continuity"
 },
 "Madison High School": {
-"rows": 2490,
+"rows": 2492,
 "seasons": {
-"Outdoor": 1736,
+"Outdoor": 1738,
 "XC": 752,
 "Indoor": 2
 },
@@ -10752,33 +10757,6 @@
 },
 "how": "code"
 },
-"Valley": {
-"rows": 671,
-"seasons": {
-"Outdoor": 458,
-"XC": 213
-},
-"years": [
-2003,
-2025
-],
-"id": "me-hs-valley",
-"method": "exact",
-"by_id": {
-"me-hs-valley": 511,
-"me-ms-upper-kennebec": 160
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-valley",
-"ms": "me-ms-upper-kennebec"
-},
-"by_season": {
-"Outdoor": "me-hs-valley",
-"XC": "me-ms-upper-kennebec"
-},
-"how": "exact/alias"
-},
 "Mad": {
 "rows": 671,
 "seasons": {
@@ -10801,6 +10779,33 @@
 "Outdoor": "me-hs-madison"
 },
 "how": "code"
+},
+"Valley": {
+"rows": 669,
+"seasons": {
+"Outdoor": 456,
+"XC": 213
+},
+"years": [
+2003,
+2025
+],
+"id": "me-hs-valley",
+"method": "exact",
+"by_id": {
+"me-hs-valley": 509,
+"me-ms-upper-kennebec": 160
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-valley",
+"ms": "me-ms-upper-kennebec"
+},
+"by_season": {
+"Outdoor": "me-hs-valley",
+"XC": "me-ms-upper-kennebec"
+},
+"how": "exact/alias"
 },
 "FFMS": {
 "rows": 669,
@@ -11707,7 +11712,6 @@
 "id": "me-ms-molly-ockett",
 "method": "exact",
 "flags": [
-"athletes contradict name match (me-ms-molly-ockett -> me-hs-fryeburg, 2/2)",
 "athletes contradict name match (me-ms-molly-ockett -> me-hs-fryeburg, 4/4)"
 ],
 "how": "exact/alias"
@@ -159655,6 +159659,7 @@
 "Caribou": "me-hs-caribou",
 "Ellsworth": "me-hs-ellsworth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
@@ -159785,6 +159790,7 @@
 "Old Town": "me-hs-old-town"
 },
 "2003/Outdoor/ne-interscholastic-outdoor-2003": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -160156,6 +160162,7 @@
 "2003/XC/ms-2003-maine-xc-championships-2003": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
@@ -161027,6 +161034,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "FRYE": "me-hs-fryeburg",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Gray-New Gloucester": "me-hs-gray-ng",
@@ -161348,6 +161356,7 @@
 "2004/Outdoor/ne-interscholastic-outdoor-2004": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -161617,6 +161626,7 @@
 "FREE": "me-hs-freeport",
 "FRYE": "me-hs-fryeburg",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Gray-New Gloucester": "me-hs-gray-ng",
@@ -161704,6 +161714,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Lake Region": "me-hs-lake-region",
 "Lewiston": "me-hs-lewiston",
@@ -161839,6 +161850,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Maranacook": "me-hs-maranacook",
 "Mount Desert Isl": "me-hs-mdi",
@@ -161850,6 +161862,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Maranacook": "me-hs-maranacook",
 "Mount Desert Isl": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
@@ -162042,6 +162055,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Hall-Dale": "me-hs-hall-dale",
 "Islesboro": "me-hs-islesboro",
 "MDI": "me-hs-mdi",
@@ -162065,6 +162079,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Hall-Dale": "me-hs-hall-dale",
 "Islesboro": "me-hs-islesboro",
 "MDI": "me-hs-mdi",
@@ -162193,6 +162208,7 @@
 "Cony High School": "me-hs-cony",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Maranacook": "me-hs-maranacook",
 "Marshwood": "me-hs-marshwood",
@@ -162333,6 +162349,7 @@
 "2004/XC/ms-2004-maine-xc-championships-2004": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
@@ -162604,6 +162621,7 @@
 "2004/XC/wmclassbb04": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Mountain Valley": "me-hs-mountain-valley",
 "Wells": "me-hs-wells"
@@ -162611,6 +162629,7 @@
 "2004/XC/wmclassbg04": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Wells": "me-hs-wells"
 },
@@ -162838,6 +162857,7 @@
 "2005/Indoor/bowdoin": {
 "Dragons": "me-hs-brunswick",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Lake Region": "me-hs-lake-region",
 "North Yarmouth A": "me-hs-nya",
@@ -163021,6 +163041,7 @@
 },
 "2005/Indoor/ne-interscholastic-indoor-2005": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -163460,6 +163481,7 @@
 "Caribou": "me-hs-caribou",
 "FRYE": "me-hs-fryeburg",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -163479,6 +163501,7 @@
 "Caribou": "me-hs-caribou",
 "FRYE": "me-hs-fryeburg",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -163997,6 +164020,7 @@
 "2005/Outdoor/wmc": {
 "FREE": "me-hs-freeport",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -164021,6 +164045,7 @@
 },
 "2005/XC/CHANDLER%20RELAY%20RESULTS.txt": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -164209,6 +164234,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Medomak": "me-hs-medomak",
 "Mountain Valley": "me-hs-mountain-valley",
@@ -164222,6 +164248,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Maranacook": "me-hs-maranacook",
@@ -164661,6 +164688,7 @@
 "2005/XC/ne-xc-championship-2005": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
@@ -164862,6 +164890,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Hall-Dale": "me-hs-hall-dale",
 "Kennebunk": "me-hs-kennebunk",
@@ -164898,6 +164927,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Hall-Dale": "me-hs-hall-dale",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
@@ -164968,6 +164998,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Fhs": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth": "me-hs-yarmouth"
@@ -164976,6 +165007,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Fhs": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Waynflete School": "me-hs-waynflete",
@@ -164985,6 +165017,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Fhs": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Waynflete School": "me-hs-waynflete",
@@ -165003,6 +165036,7 @@
 "2005/XC/wmclassbboys.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -165012,6 +165046,7 @@
 "2005/XC/wmclassbgirls.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -165779,6 +165814,7 @@
 "Brunswick": "me-hs-brunswick"
 },
 "2006/Indoor/ne-interscholastic-indoor-2006": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -165843,6 +165879,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "North Yarmouth A": "me-hs-nya",
@@ -166220,6 +166257,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "F": null,
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Wells": "me-hs-wells"
 },
 "2006/Outdoor/caribou5_13": {
@@ -166395,6 +166433,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -166421,6 +166460,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -166590,6 +166630,7 @@
 "Rockland": "me-hs-rockland"
 },
 "2006/Outdoor/ne-interscholastic-outdoor-2006": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Winslow High School": "me-hs-winslow"
 },
@@ -166775,6 +166816,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "FREE": "me-hs-freeport",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -166927,6 +166969,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Hall-Dale": "me-hs-hall-dale",
@@ -167075,6 +167118,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Maranacook": "me-hs-maranacook",
 "Mount Desert": "me-hs-mdi",
@@ -167108,6 +167152,7 @@
 "2006/XC/classbgirls.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Maranacook": "me-hs-maranacook",
 "Mount Desert": "me-hs-mdi",
@@ -167425,7 +167470,8 @@
 "York": "me-hs-york"
 },
 "2006/XC/fryeburg9_29": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2006/XC/girlscombined.txt": {
 "Bonny Eagle": "me-hs-bonny-eagle",
@@ -167436,6 +167482,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall-Dale": "me-hs-hall-dale",
@@ -167759,6 +167806,7 @@
 "2006/XC/ms-2006-maine-xc-championships-2006": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -167811,6 +167859,7 @@
 "2006/XC/ne-xc-championship-2006": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Waynflete School": "me-hs-waynflete"
 },
@@ -168200,9 +168249,11 @@
 "Searsport": "me-hs-searsport"
 },
 "2006/XC/yarmouth9_15boys": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2006/XC/yarmouth9_15girls": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2006/XC/york9_8": {
@@ -168409,6 +168460,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
 "Hall-Dale": "me-hs-hall-dale",
@@ -169045,6 +169097,7 @@
 "Free": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lakers": "me-hs-lake-region",
 "Poland": "me-hs-poland"
 },
@@ -169777,6 +169830,7 @@
 },
 "2007/Outdoor/ne-interscholastic-outdoor-2007": {
 "Cony High School": "me-hs-cony",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -169965,11 +170019,13 @@
 "CE": "me-hs-cape-elizabeth",
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "FA": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "W": null,
 "Wells": "me-hs-wells"
 },
 "2007/Outdoor/wellsgirls4_30": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Wells": "me-hs-wells"
 },
 "2007/Outdoor/windhamboys5_17": {
@@ -169986,6 +170042,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -170006,6 +170063,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -170224,6 +170282,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Maranacook": "me-hs-maranacook",
@@ -170378,6 +170437,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Maranacook": "me-hs-maranacook",
@@ -170446,6 +170506,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Hall-Dale": "me-hs-hall-dale",
@@ -170763,6 +170824,7 @@
 "Y": "me-hs-york"
 },
 "2007/XC/fryeburg9_14": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2007/XC/girls_results_orono_xc_meet_9.18.07": {
@@ -170975,6 +171037,7 @@
 },
 "2007/XC/ms-2007-maine-state-xc-championship-2007": {
 "Cony High School": "me-hs-cony",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -171077,12 +171140,14 @@
 "Presque Isle": "me-hs-presque-isle"
 },
 "2007/XC/polandboys9_7": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lisbon": "me-hs-lisbon",
 "North Yarmouth Academy": "me-hs-nya",
 "Poland": "me-hs-poland",
 "Yarmouth": "me-hs-yarmouth"
 },
 "2007/XC/polandgirls9_7": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lisbon": "me-hs-lisbon",
 "Poland": "me-hs-poland",
 "Yarmouth": "me-hs-yarmouth"
@@ -171304,6 +171369,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Maranacook": "me-hs-maranacook",
 "Mount Desert": "me-hs-mdi",
 "Presque Isle": "me-hs-presque-isle",
@@ -171315,6 +171381,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Maranacook": "me-hs-maranacook",
 "Mount Desert": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
@@ -171360,6 +171427,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Hall-Dale": "me-hs-hall-dale",
 "Lewiston": "me-hs-lewiston",
 "Maranacook": "me-hs-maranacook",
@@ -171394,6 +171462,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Hall-Dale": "me-hs-hall-dale",
 "Islesboro": "me-hs-islesboro",
 "Kennebunk": "me-hs-kennebunk",
@@ -171499,6 +171568,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Hall-Dale": "me-hs-hall-dale",
@@ -171544,6 +171614,7 @@
 "Cape": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth": "me-hs-yarmouth",
@@ -171553,6 +171624,7 @@
 "Cape": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth": "me-hs-yarmouth",
@@ -171562,6 +171634,7 @@
 "Cape": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth": "me-hs-yarmouth",
@@ -171571,6 +171644,7 @@
 "Cape": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth": "me-hs-yarmouth",
@@ -172455,6 +172529,7 @@
 },
 "2008/Indoor/wmcmeet3": {
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -172489,6 +172564,7 @@
 "Brhs": "me-hs-boothbay",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Lakers": "me-hs-lake-region",
 "NYA": "me-hs-nya",
@@ -172511,6 +172587,7 @@
 "2008/Indoor/wmcweek4meet2": {
 "Cape": "me-hs-cape-elizabeth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Lakers": "me-hs-lake-region",
@@ -172531,6 +172608,7 @@
 "2008/Outdoor/080509@Falmouth": {
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Wells": "me-hs-wells"
 },
@@ -173025,6 +173103,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
@@ -173053,6 +173132,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
@@ -173371,6 +173451,7 @@
 "2008/Outdoor/ne-interscholastic-outdoor-2008": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
@@ -173647,6 +173728,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lakers": "me-hs-lake-region",
@@ -173689,6 +173771,7 @@
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "NYA": "me-hs-nya",
 "Poland": "me-hs-poland",
@@ -173698,12 +173781,14 @@
 "2008/XC/081010@WMC-JVgirls": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Poland": "me-hs-poland",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth": "me-hs-yarmouth"
 },
 "2008/XC/Fryeburg9_12": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2008/XC/Lawrence%20High%20Meet%20Boys": {
@@ -173852,10 +173937,12 @@
 "Telstar": "me-ms-telstar"
 },
 "2008/XC/Yarmouth_XC_Boys": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2008/XC/Yarmouth_XC_Girls": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -173941,6 +174028,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "MDI": "me-hs-mdi",
 "Maranacook": "me-hs-maranacook",
 "Poland": "me-hs-poland",
@@ -173970,6 +174058,7 @@
 "Cony High School": "me-hs-cony",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Hall-Dale": "me-hs-hall-dale",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -174094,6 +174183,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Hall-Dale": "me-hs-hall-dale",
@@ -174120,6 +174210,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Hall-Dale": "me-hs-hall-dale",
@@ -174502,7 +174593,8 @@
 "Yarmouth": "me-hs-yarmouth"
 },
 "2008/XC/fryeburg9_26": {
-"C": null
+"C": null,
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2008/XC/girls_varsity_ot_meet9.30.08": {
 "Caribou": "me-hs-caribou",
@@ -174529,6 +174621,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "MDI": "me-hs-mdi",
 "Maranacook": "me-hs-maranacook",
 "Old Town": "me-hs-old-town",
@@ -174561,6 +174654,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall-Dale": "me-hs-hall-dale",
 "Isleboro": "me-hs-islesboro",
@@ -174603,6 +174697,7 @@
 "P": "me-hs-poland"
 },
 "2008/XC/graygirls_oct17": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2008/XC/gsaboys9_19": {
@@ -174840,6 +174935,7 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2008/XC/ms-fryeburg-wmc-xc-meet-2-2008": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2008/XC/ms-gng-wmc-xc-meet-2-2008": {
@@ -174856,6 +174952,7 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2008/XC/ms-lake-region-invitational-2008": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
@@ -174890,6 +174987,7 @@
 "Islesboro Central School": "me-hs-islesboro"
 },
 "2008/XC/ms-yarmouth-wmc-xc-meet-2008": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -175239,6 +175337,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -175249,6 +175348,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -175282,6 +175382,7 @@
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "NYA": "me-hs-nya",
 "Poland": "me-hs-poland",
@@ -175292,6 +175393,7 @@
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "NYA": "me-hs-nya",
 "Poland": "me-hs-poland",
@@ -176331,6 +176433,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Lakers": "me-hs-lake-region",
 "NYA": "me-hs-nya",
@@ -176595,6 +176698,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -176623,6 +176727,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -176909,6 +177014,7 @@
 "Winslow": "me-hs-winslow"
 },
 "2009/Outdoor/lakeregion_may22": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lakers": "me-hs-lake-region",
 "Sacopee": "me-hs-sacopee",
 "Waynflete": "me-hs-waynflete"
@@ -178002,6 +178108,7 @@
 "2009/XC/freeportboys_sept4": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Merriconeag": "me-hs-maine-coast-waldorf"
 },
@@ -178017,6 +178124,7 @@
 "2009/XC/freeportgirls_sept4": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Merriconeag": "me-hs-maine-coast-waldorf"
 },
@@ -178068,6 +178176,7 @@
 },
 "2009/XC/greelygirls_oct2": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete": "me-hs-waynflete",
@@ -178146,6 +178255,7 @@
 "SV": "me-hs-sacopee"
 },
 "2009/XC/lakeregioninvite": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Poland": "me-hs-poland",
@@ -178294,6 +178404,7 @@
 "Bangor Christian Schools": "me-hs-bangor-christian",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Islesboro Central School": "me-hs-islesboro",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -178309,6 +178420,9 @@
 "Waynflete School": "me-hs-waynflete",
 "Winslow High School": "me-hs-winslow",
 "Yarmouth High School": "me-hs-yarmouth"
+},
+"2009/XC/ms-fryeburg-vs-kennent-2009": {
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2009/XC/ms-gng-poland-lake-region-fryeburg-windham-2009": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
@@ -178341,7 +178455,11 @@
 "Waynflete School": "me-hs-waynflete"
 },
 "2009/XC/ms-wmc-fryeburg-greely-poland-gng-2009": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
+},
+"2009/XC/ms-wmc-traip-wells-fryeburg-2009": {
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2009/XC/mtararatboys_sept18": {
 "Dragons": "me-hs-brunswick",
@@ -178356,6 +178474,7 @@
 },
 "2009/XC/ne-xc-championship-2009": {
 "Cony High School": "me-hs-cony",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Thornton Academy": "me-hs-thornton",
 "Waynflete School": "me-hs-waynflete"
 },
@@ -178613,6 +178732,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "MDI": "me-hs-mdi",
 "Maranacook": "me-hs-maranacook",
 "Presque Isle": "me-hs-presque-isle",
@@ -178624,6 +178744,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "MDI": "me-hs-mdi",
 "Maranacook": "me-hs-maranacook",
 "Old Town": "me-hs-old-town",
@@ -178644,6 +178765,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall-Dale": "me-hs-hall-dale",
 "Islesboro": "me-hs-islesboro",
@@ -178722,6 +178844,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Hall-Dale": "me-hs-hall-dale",
 "Islesboro": "me-hs-islesboro",
 "Kennebunk": "me-hs-kennebunk",
@@ -178812,6 +178935,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Lakers": "me-hs-lake-region",
 "NYA": "me-hs-nya",
@@ -178856,6 +178980,7 @@
 "2009/XC/wmclassbboys": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -178868,6 +178993,7 @@
 "2009/XC/wmclassbgirls": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -178906,6 +179032,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Lakers": "me-hs-lake-region",
 "NYA": "me-hs-nya",
@@ -178918,6 +179045,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Lakers": "me-hs-lake-region",
 "NYA": "me-hs-nya",
@@ -179143,6 +179271,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
@@ -179548,11 +179677,13 @@
 "St. James": "me-ms-st-james-biddeford"
 },
 "2010/Indoor/ms-wmc-cape-gng-lake-region-poland-nya-cape-hebron-fryeburg-2010": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Hebron Academy": "me-hs-hebron",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2010/Indoor/ms-wmc-york-nya-poland-fryeburg-lake-region-greely-andfalmouth-2010": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Hebron Academy": "me-hs-hebron",
 "North Yarmouth Academy": "me-hs-nya"
 },
@@ -180292,6 +180423,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -180318,6 +180450,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -181165,6 +181298,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Lakers": "me-hs-lake-region",
 "NYA": "me-hs-nya",
@@ -181812,6 +181946,7 @@
 "": "me-hs-gray-ng"
 },
 "2010/XC/fryeburggirls_sept3": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -182093,13 +182228,16 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2010/XC/ms-wmc-fryeburg-waynflete-merriconeag-2010": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Merriconeag": "me-hs-maine-coast-waldorf",
 "Waynflete School": "me-hs-waynflete"
 },
 "2010/XC/ms-wmc-gng-fryeburg-2010": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2010/XC/ms-wmc-greely-gng-poland-yarmouth-fryeburg-2010": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -182154,6 +182292,7 @@
 },
 "2010/XC/ne-xc-championship-2010": {
 "Cony High School": "me-hs-cony",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "North Haven Community School": "me-hs-north-haven",
 "North Yarmouth Academy": "me-hs-nya"
@@ -182355,6 +182494,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -182375,6 +182515,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -182426,6 +182567,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Maranacook": "me-hs-maranacook",
 "Mount Desert": "me-hs-mdi",
 "Presque Isle": "me-hs-presque-isle",
@@ -182561,6 +182703,7 @@
 },
 "2010/XC/wmcvboys": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete",
@@ -182568,6 +182711,7 @@
 },
 "2010/XC/wmcvgirls": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete",
@@ -182644,6 +182788,7 @@
 "WIND": "me-hs-windham"
 },
 "2011/Indoor/ResultsWMC1_jan14": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Hebron Academy": "me-hs-hebron",
 "YORK": "me-hs-york",
@@ -182771,6 +182916,7 @@
 "CAPE": "me-hs-cape-elizabeth",
 "FA": "me-hs-fryeburg",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
@@ -182984,6 +183130,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -183017,6 +183164,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -183469,6 +183617,7 @@
 "Cony": "me-hs-cony",
 "FA": "me-hs-fryeburg",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Hawks": "me-hs-marshwood",
@@ -183493,6 +183642,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
@@ -183503,6 +183653,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Gloucester": "me-hs-gray-ng",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
@@ -183531,6 +183682,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "NYA": "me-hs-nya",
@@ -183545,6 +183697,7 @@
 "CAPE": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Hebron Academy": "me-hs-hebron",
 "YORK": "me-hs-york",
 "York": "me-hs-york"
@@ -183600,6 +183753,7 @@
 },
 "2011/Outdoor/GNG_MAY6": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Lisbon": "me-hs-lisbon",
 "Old Orchard Beach": "me-hs-old-orchard"
@@ -183996,6 +184150,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
@@ -184022,6 +184177,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
@@ -184045,6 +184201,7 @@
 "BRHS": "me-hs-boothbay",
 "FA": "me-hs-fryeburg",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lisbon": "me-hs-lisbon",
 "Maranacook": "me-hs-maranacook",
@@ -184297,6 +184454,7 @@
 "2011/Outdoor/lakeregion_may13": {
 "FA": "me-hs-fryeburg",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region"
 },
@@ -184519,6 +184677,7 @@
 },
 "2011/Outdoor/ne-interscholastic-outdoor-2011": {
 "Cony High School": "me-hs-cony",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Islesboro Central School": "me-hs-islesboro",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -184894,6 +185053,7 @@
 "FA": "me-hs-fryeburg",
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Seacoast": "me-hs-seacoast-christian",
 "WELLS": "me-hs-wells"
 },
@@ -184922,6 +185082,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -184962,6 +185123,7 @@
 "2011/XC/2011WMC%20Championship%20Var.%20Girls.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -184969,6 +185131,7 @@
 "2011/XC/2011WMC%20ChampionshipDivisions.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "RW Traip Academy": "me-hs-traip",
 "Waynflete School": "me-hs-waynflete",
@@ -184978,6 +185141,7 @@
 "2011/XC/2011WMC%20ChampionshipVarBoys.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete",
 "Wells": "me-hs-wells",
@@ -185639,11 +185803,13 @@
 "M": "me-hs-maine-coast-waldorf"
 },
 "2011/XC/fryeburgboys_sept9": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Sacopee Valley": "me-hs-sacopee",
 "Yarmouth": "me-hs-yarmouth",
 "York": "me-hs-york"
 },
 "2011/XC/fryeburggirls_sept9": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Sacopee Valley": "me-hs-sacopee",
 "Yarmouth": "me-hs-yarmouth",
 "York": "me-hs-york"
@@ -185978,12 +186144,14 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2011/XC/ms-wmc-fryeburg-waynfleteyork-cape-2011": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Waynflete School": "me-hs-waynflete"
 },
 "2011/XC/ms-wmc-gng-sacopee-valley-cape-elizabeth-2011": {
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2011/XC/ms-wmc-sacopee-valley-yarmouth-york-fryeburg-2011": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2011/XC/ms-wmc-sacopee-waynflete-poland-2011": {
@@ -186377,6 +186545,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "MDI": "me-hs-mdi",
@@ -186392,6 +186561,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "MDI": "me-hs-mdi",
 "Maranacook": "me-hs-maranacook",
@@ -186589,6 +186759,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
@@ -186601,6 +186772,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
@@ -186984,6 +187156,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -187390,6 +187563,7 @@
 "Cony": "me-hs-cony",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Kennebunk": "me-hs-kennebunk",
@@ -187414,6 +187588,7 @@
 "Cony": "me-hs-cony",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -188231,12 +188406,14 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2012/Outdoor/fryeburgboys_may3": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Gloucester": "me-hs-gray-ng",
 "OOB": "me-hs-old-orchard",
 "Old Orchard Beach": "me-hs-old-orchard"
@@ -188244,6 +188421,7 @@
 "2012/Outdoor/fryeburggirls_may4": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Gloucester": "me-hs-gray-ng",
 "OOB": "me-hs-old-orchard",
 "Old Orchard Beach": "me-hs-old-orchard"
@@ -188334,6 +188512,7 @@
 "2012/Outdoor/greely_may11": {
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region"
 },
@@ -188400,6 +188579,7 @@
 },
 "2012/Outdoor/lakeregion_may7": {
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region"
 },
@@ -188845,6 +189025,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -188871,6 +189052,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -188948,6 +189130,7 @@
 "CAPE": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -189902,10 +190085,12 @@
 "Bangor Christian": "me-hs-bangor-christian"
 },
 "2012/XC/freeportboys_sept14.txt": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2012/XC/freeportgirls_sept14.txt": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2012/XC/girls_jv_oldtown_xc_9.22.12": {
 "Caribou": "me-hs-caribou",
@@ -190152,6 +190337,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2012/XC/ms-lake-region-invitational-2012": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya"
 },
@@ -190215,6 +190401,7 @@
 },
 "2012/XC/ms-wmc-championship-2012": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Merriconeag": "me-hs-maine-coast-waldorf",
 "North Yarmouth Academy": "me-hs-nya",
@@ -190222,7 +190409,8 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2012/XC/ms-wmc-falmouth-fryeburg-freeport-2012": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2012/XC/ms-wmc-falmouth-merriconeag-gng-2012-2012-09-07": {
 "FAL": "me-hs-falmouth",
@@ -190243,12 +190431,14 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2012/XC/ms-wmc-fryeburg-greely-traip-wells-merriconeag-2012": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Merriconeag": "me-hs-maine-coast-waldorf"
 },
 "2012/XC/ms-wmc-gng-cape-sacopee-valley-2012": {
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2012/XC/ms-wmc-poland-gng-fryeburg-lake-region-2012": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2012/XC/ms-wmc-sacopee-yarmouth-fryeburg-2012-2012-09-07": {
@@ -190533,6 +190723,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "MDI": "me-hs-mdi",
@@ -190549,6 +190740,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Gloucester": "me-hs-gray-ng",
 "MDI": "me-hs-mdi",
 "Maranacook": "me-hs-maranacook",
@@ -190601,6 +190793,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Hall-Dale": "me-hs-hall-dale",
@@ -190642,6 +190835,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall-Dale": "me-hs-hall-dale",
@@ -190791,6 +190985,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
@@ -190804,6 +190999,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
@@ -191097,6 +191293,7 @@
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -191128,6 +191325,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -191593,6 +191791,7 @@
 "Cony High School": "me-hs-cony",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -191619,6 +191818,7 @@
 "Cony High School": "me-hs-cony",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -192834,6 +193034,7 @@
 "2013/Outdoor/ne-interscholastic-outdoor-2013": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -193716,10 +193917,12 @@
 },
 "2013/XC/fryeburgboys_sept13": {
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk"
 },
 "2013/XC/fryeburggirls_sept13": {
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk"
 },
 "2013/XC/girls_jv_old_town_xc_9.28.2013": {
@@ -193988,6 +194191,7 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2013/XC/ms-lake-region-invitational-2013": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Westbrook High School": "me-hs-westbrook"
@@ -194110,6 +194314,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2013/XC/ms-wmc-cape-fryeburg-waynflete-nya-2013": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete"
 },
@@ -194121,6 +194326,7 @@
 },
 "2013/XC/ms-wmc-championship-2013": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Merriconeag": "me-hs-maine-coast-waldorf",
 "North Yarmouth Academy": "me-hs-nya",
@@ -194131,14 +194337,21 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Waynflete School": "me-hs-waynflete"
 },
+"2013/XC/ms-wmc-falmouth-kennebunk-fryeburg-2013": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2013/XC/ms-wmc-freeport-nya-yarmouth-merriconeag-2013": {
 "Freeport High School": "me-hs-freeport",
 "Merriconeag": "me-hs-maine-coast-waldorf",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
+"2013/XC/ms-wmc-fryeburg-lake-region-sacopee-poland-2013": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2013/XC/ms-wmc-fryeburg-traip-wells-merriconeag-freeport-2013": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2013/XC/ms-wmc-kennebunk-lake-region-sacopee-waynflete-york-poland-2013": {
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -194268,6 +194481,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Maranacook": "me-hs-maranacook",
 "Mt Desert": "me-hs-mdi",
@@ -194316,6 +194530,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Maranacook": "me-hs-maranacook",
 "Medomak": "me-hs-medomak",
@@ -194337,6 +194552,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Hall-Dale": "me-hs-hall-dale",
 "Lewiston": "me-hs-lewiston",
@@ -194407,6 +194623,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall-Dale": "me-hs-hall-dale",
 "Lake Region": "me-hs-lake-region",
@@ -194525,6 +194742,7 @@
 "Carrabec": "me-hs-carrabec",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Hall-Dale": "me-hs-hall-dale",
 "Kennebunk": "me-hs-kennebunk",
@@ -194577,6 +194795,7 @@
 "2013/XC/wmclassbboys": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Maranacook": "me-hs-maranacook",
@@ -194587,6 +194806,7 @@
 "2013/XC/wmclassbgirls": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Maranacook": "me-hs-maranacook",
@@ -194630,6 +194850,7 @@
 "Carrabec": "me-hs-carrabec",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Hall-Dale": "me-hs-hall-dale",
 "Kennebunk": "me-hs-kennebunk",
@@ -194654,11 +194875,13 @@
 "Yarmouth": "me-hs-yarmouth"
 },
 "2013/XC/yorkboys_sept6": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Yarmouth": "me-hs-yarmouth",
 "York": "me-hs-york"
 },
 "2013/XC/yorkgirls_sept6": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -194686,6 +194909,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lisbon": "me-hs-lisbon",
@@ -194718,6 +194942,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
@@ -194853,6 +195078,7 @@
 "St. James": "me-ms-st-james-biddeford"
 },
 "2014/Indoor/ms-usm-relays-2014": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
 "Unattached": "x-unattached",
@@ -194866,6 +195092,7 @@
 },
 "2014/Indoor/ms-wmc-ce-greely-freeport-frye-lr-nya-wells-fal-traip-yor-2014": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2014/Indoor/ms-wmc-ce-lr-freeport-yarm-gng-yorkgreely-st-doms-2014": {
@@ -194875,12 +195102,14 @@
 },
 "2014/Indoor/ms-wmc-championship-2014": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2014/Indoor/ms-wmc-fal-traip-york-frye-freept-cape-greely-2014": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2014/Indoor/ms-wmc-traip-york-falm-yarm-gng-prhssv-hyde-2014": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
@@ -194892,10 +195121,12 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2014/Indoor/ms-wmc-yarmouth-wells-nya-frygreelyprhssv-hyde-2014": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2014/Indoor/ms-wmcwells-prhstraip-falm-fry-nyasv-hyde-2014": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2014/Indoor/ne-dartmouth-relays-2014": {
@@ -194911,6 +195142,7 @@
 },
 "2014/Indoor/ne-interscholastic-indoor-2014": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "North Yarmouth Academy": "me-hs-nya",
@@ -195046,6 +195278,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
@@ -195157,6 +195390,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
@@ -195306,6 +195540,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Outdoor/ms-cheverus-invitational-2014": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/Outdoor/ms-coastal-route-1-invitational-2014": {
@@ -195605,13 +195840,16 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2014/Outdoor/ms-wmc-cape-elizabeth-fryeburg-nya-lake-region-2014": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2014/Outdoor/ms-wmc-cape-oob-fryeburg-gray-new-gloucester-2014": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2014/Outdoor/ms-wmc-championship-2014": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete",
@@ -195639,6 +195877,9 @@
 "2014/Outdoor/ms-wmc-poland-oob-waynflete-falmouth-2014": {
 "Waynflete School": "me-hs-waynflete"
 },
+"2014/Outdoor/ms-wmc-sacopee-lake-region-fryebrug-2014": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2014/Outdoor/ms-wmc-traip-gng-lake-region-falmouth-2014": {
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
@@ -195653,11 +195894,15 @@
 "2014/Outdoor/ms-wmc-yarmouth-wells-lake-r-sacopee-v-poland-2014": {
 "Yarmouth High School": "me-hs-yarmouth"
 },
+"2014/Outdoor/ms-wmc-york-poland-fryeburg-greely-2014": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2014/Outdoor/ms-york-county-championship-meet-2014": {
 "Thornton Academy": "me-hs-thornton"
 },
 "2014/Outdoor/ne-interscholastic-outdoor-2014": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -195853,6 +196098,7 @@
 "2014/XC/class-b-boys-w": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "JR GNG": "me-hs-gray-ng",
@@ -195912,6 +196158,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Maranacook": "me-hs-maranacook",
 "Medomak": "me-hs-medomak",
@@ -195938,6 +196185,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Maranacook": "me-hs-maranacook",
 "Mount Desert": "me-hs-mdi",
@@ -196266,6 +196514,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2014/XC/ms-lake-region-invitational-2014": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Westbrook High School": "me-hs-westbrook"
@@ -196486,6 +196735,7 @@
 },
 "2014/XC/ms-wmc-championship-2014": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete",
@@ -196507,15 +196757,21 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2014/XC/ms-wmc-fryeburg-gng-york-yarmouth-2014": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2014/XC/ms-wmc-fryeburg-greely-nya-freeport-2014": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
+"2014/XC/ms-wmc-fryeburg-lake-region-traip-sacopee-valley-2014": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2014/XC/ms-wmc-fryeburg-sacopee-valley-poland-2014": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2014/XC/ms-wmc-gng-falmouth-greely-2014": {
 "Gray-New Gloucester High School": "me-hs-gray-ng"
@@ -196524,6 +196780,7 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2014/XC/ms-wmc-gng-nya-traip-wells-fryeburg-2014": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya"
 },
@@ -196545,6 +196802,7 @@
 },
 "2014/XC/ne-xc-championship-2014": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -196578,6 +196836,7 @@
 "2014/XC/wmclassbgirls": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -196629,6 +196888,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
 "Hall Dale": "me-hs-hall-dale",
@@ -196820,6 +197080,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
 "Hall Dale": "me-hs-hall-dale",
@@ -196997,6 +197258,7 @@
 },
 "2015/Indoor/ms-wmc-cape-greely-freeport-fryeburg-lake-reg-nya-wells-2015": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -197013,13 +197275,15 @@
 },
 "2015/Indoor/ms-wmc-championship-2015": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Knights": "me-hs-poland",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2015/Indoor/ms-wmc-fal-traip-york-frye-freept-cape-greely-2015": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2015/Indoor/ms-wmc-traip-york-falm-yarm-gngprhssv-2015": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
@@ -197032,15 +197296,18 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2015/Indoor/ms-wmc-wells-prhstraip-falm-fry-nyasv-2015": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Knights": "me-hs-poland",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2015/Indoor/ms-wmc-yarmouth-wells-nya-frygreelyprhssv-2015": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Knights": "me-hs-poland",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2015/Indoor/ne-interscholastic-indoor-2015": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -197067,6 +197334,7 @@
 "Cony High School": "me-hs-cony",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Hall Dale": "me-hs-hall-dale",
@@ -197096,6 +197364,7 @@
 "Cony High School": "me-hs-cony",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Hall Dale": "me-hs-hall-dale",
@@ -197743,9 +198012,6 @@
 "2015/Outdoor/ms-pvcbrw-cal-mat-mdi-bangor-2015": {
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
-"2015/Outdoor/ms-pvcbuc-ot-oro-pchs-srpt-mad-hampden-2015": {
-"Valley": "me-hs-valley"
-},
 "2015/Outdoor/ms-pvcftk-houl-pi-ffd-wsbn-lim-caribou-2015": {
 "Limestone/MSSM": "coop-limestone-mssm"
 },
@@ -197807,6 +198073,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2015/Outdoor/ms-triple-c-outdoor-invitational-2015": {
+"Fryeburg Academy": "me-ms-molly-ockett",
 "Gray-New Gloucester High School": "me-ms-gray-ng",
 "North Yarmouth Academy": "me-ms-nya",
 "Yarmouth High School": "me-ms-harrison"
@@ -197815,6 +198082,7 @@
 "Dirigo": "me-ms-dirigo"
 },
 "2015/Outdoor/ms-vacation-invitational-2015": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/Outdoor/ms-waterville-relays-2015": {
@@ -197830,10 +198098,12 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2015/Outdoor/ms-wmc-cape-fryeburg-oob-gray-new-gloucester-2015": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2015/Outdoor/ms-wmc-championship-2015": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete",
@@ -197843,6 +198113,7 @@
 "Freeport High School": "me-hs-freeport"
 },
 "2015/Outdoor/ms-wmc-falmouth-nya-fryeburg-kennebunk-wells-2015": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2015/Outdoor/ms-wmc-gng-falmouth-lake-region-traip-2015": {
@@ -197851,7 +198122,11 @@
 "2015/Outdoor/ms-wmc-greely-old-orchard-freeport-lake-region-2015": {
 "Freeport High School": "me-hs-freeport"
 },
+"2015/Outdoor/ms-wmc-greely-york-poland-fryeburg-2015": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2015/Outdoor/ms-wmc-lake-region-waynflete-fryeburg-sacopee-valley-2015": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mountain Valley": "me-hs-mountain-valley",
 "Seacoast Christian": "me-hs-seacoast-christian",
 "Waynflete School": "me-hs-waynflete"
@@ -198641,6 +198916,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
@@ -198761,6 +199037,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "MDI": "me-hs-mdi",
 "Maranacook": "me-hs-maranacook",
@@ -198775,6 +199052,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "MDI": "me-hs-mdi",
 "Maranacook": "me-hs-maranacook",
@@ -199013,6 +199291,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Kennebunk": "me-hs-kennebunk",
@@ -199276,6 +199555,7 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2015/XC/ms-lake-region-invitational-2015": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -199330,10 +199610,12 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2015/XC/ms-wmc-freep-frye-oob-poland-2015": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2015/XC/ms-wmc-freep-greely-frye-lr-nya-2015": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2015/XC/ms-wmc-freep-nya-yarm-maine-coast-waldorf-2015": {
@@ -199341,10 +199623,14 @@
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
+"2015/XC/ms-wmc-fry-lr-pol-sacopee-valley-2015": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2015/XC/ms-wmc-gray-mcw-pol-falm-cape-elizabeth-2015": {
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2015/XC/ms-wmc-gray-nya-traip-wells-fryeburg-2015": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya"
 },
@@ -199360,6 +199646,7 @@
 },
 "2015/XC/ne-xc-championship-2015": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Messalonskee High School": "me-hs-messalonskee",
 "Westbrook High School": "me-hs-westbrook",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -199579,6 +199866,7 @@
 "2015/XC/smbboys.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -199590,6 +199878,7 @@
 "2015/XC/smbgirls.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -200166,6 +200455,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
@@ -200214,6 +200504,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
@@ -200272,6 +200563,7 @@
 },
 "2016/Indoor/ne-interscholastic-indoor-2016": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -200473,6 +200765,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -201725,6 +202018,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
@@ -201763,6 +202057,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
@@ -202070,6 +202365,7 @@
 },
 "2016/Outdoor/ne-interscholastic-outdoor-2016": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -202447,6 +202743,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Medomak": "me-hs-medomak",
 "Mount Desert": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
@@ -202459,6 +202756,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Mount Desert": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
 "Poland": "me-hs-poland",
@@ -202495,10 +202793,12 @@
 },
 "2016/XC/Falmouth-High-Cross-Country-Girls-Results.txt": {
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk"
 },
 "2016/XC/Falmouth-High-School-Boys-Results.txt": {
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Unattached": "me-hs-st-dominic"
 },
@@ -203068,6 +203368,7 @@
 "2016/XC/class-b-boys.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -203079,6 +203380,7 @@
 "2016/XC/class-b-girls.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -203622,6 +203924,7 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2016/XC/ms-lake-region-invitational-2016": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Westbrook High School": "me-hs-westbrook"
@@ -203649,6 +203952,7 @@
 },
 "2016/XC/ms-wmc-championship-2016": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -203678,9 +203982,14 @@
 },
 "2016/XC/ms-wmccape-fryeburg-freeport-st-dominic-2016": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
+"2016/XC/ms-wmckennfa-sv-oob-pol-lake-region-2016": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2016/XC/ms-wmcyork-gng-nya-oob-sdfryeburg-2016": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
@@ -203713,6 +204022,7 @@
 },
 "2016/XC/ne-xc-championship-2016": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Westbrook High School": "me-hs-westbrook",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -204175,6 +204485,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
@@ -204229,6 +204540,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
@@ -204454,6 +204766,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
@@ -204576,12 +204889,14 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2017/Indoor/ms-wmcwells-lake-region-fryeburg-prhs-traip-nya-cape-lisbon-2017": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2017/Indoor/ne-dartmouth-relays-2017": {
 "Falmouth ME": "me-hs-falmouth"
 },
 "2017/Indoor/ne-interscholastic-indoor-2017": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -205009,6 +205324,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region"
 },
 "2017/Outdoor/Leonard-boys": {
@@ -205555,6 +205871,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -205734,6 +206051,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
 "Poland": "me-hs-poland",
@@ -205745,6 +206063,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
 "Poland": "me-hs-poland",
@@ -206139,6 +206458,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region"
 },
 "2017/Outdoor/marshResults": {
@@ -206993,6 +207313,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Mount Desert": "me-hs-mdi",
@@ -207006,6 +207327,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Mount Desert": "me-hs-mdi",
 "Nokomis": "me-hs-nokomis",
@@ -207572,6 +207894,7 @@
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2017/XC/ms-wmc-fryeb-pol-yarm-maine-coast-waldorf-2017": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2017/XC/ms-wmc-gng-poland-2017": {
@@ -207586,6 +207909,7 @@
 "York": "me-hs-york"
 },
 "2017/XC/ms-wmcfreyb-sv-pol-sd-lake-region-2017": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2017/XC/mtblueboys_aug31": {
@@ -207811,6 +208135,7 @@
 "2017/XC/smblassbgirls.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -207846,6 +208171,7 @@
 "2017/XC/smclassbboys.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -207888,6 +208214,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -207903,6 +208230,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -207918,6 +208246,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -207932,6 +208261,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -208334,6 +208664,7 @@
 "2018/Indoor/NY-Relays-field-events": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
@@ -208447,6 +208778,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -208496,6 +208828,7 @@
 },
 "2018/Indoor/ResultsWMC1": {
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lisbon": "me-hs-lisbon",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
@@ -208585,6 +208918,7 @@
 "FREE": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Lisbon": "me-hs-lisbon",
@@ -208616,6 +208950,7 @@
 },
 "2018/Indoor/WMC2Results-2": {
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lisbon": "me-hs-lisbon",
 "North Haven": "me-hs-north-haven",
 "Wells": "me-hs-wells",
@@ -208965,6 +209300,7 @@
 },
 "2018/Indoor/ms-wmc-gng-freeport-poland-fryeburg-yarmouth-traip-wells-2018": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -209014,6 +209350,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -209038,6 +209375,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -209057,6 +209395,7 @@
 "FREE": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "North Haven": "me-hs-north-haven",
 "Yarmouth": "me-hs-yarmouth",
@@ -209512,6 +209851,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Old Orchard": "me-hs-old-orchard"
 },
@@ -209519,6 +209859,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Old Orchard": "me-hs-old-orchard"
 },
@@ -209776,7 +210117,8 @@
 },
 "2018/Outdoor/ResultsCAPE": {
 "CAPE": "me-hs-cape-elizabeth",
-"Fryeburg": "me-hs-fryeburg"
+"Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2018/Outdoor/ResultsCCCcorrected": {
 "Lawrence": "me-hs-lawrence",
@@ -209814,7 +210156,8 @@
 },
 "2018/Outdoor/ResultsFRYE": {
 "CAPE": "me-hs-cape-elizabeth",
-"Fryeburg": "me-hs-fryeburg"
+"Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2018/Outdoor/ResultsFreshmenInvitational": {
 "Lawrence": "me-hs-lawrence",
@@ -210186,6 +210529,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -210208,6 +210552,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -210373,6 +210718,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
@@ -210405,6 +210751,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Gray New Gloucester": "me-hs-gray-ng",
@@ -211715,6 +212062,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
@@ -211941,6 +212289,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Mount Desert Isl": "me-hs-mdi",
@@ -211954,6 +212303,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -212412,6 +212762,7 @@
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2018/XC/ms-wmc-ce-oob-sd-fryebrug-academy-2018": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2018/XC/ms-wmc-freep-greely-lr-cape-elizabeth-2018": {
@@ -212425,6 +212776,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2018/XC/ms-wmc-yarm-fa-sd-sacopee-valley-2018": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Yarmough": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -212477,6 +212829,7 @@
 },
 "2018/XC/ne-xc-championship-2018": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2018/XC/orrington-boys.txt": {
@@ -212652,6 +213005,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
 "Marshwood": "me-hs-marshwood",
@@ -212671,6 +213025,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
 "Marshwood": "me-hs-marshwood",
@@ -212710,6 +213065,7 @@
 "2018/XC/south-b-boys.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -212721,6 +213077,7 @@
 "2018/XC/south-b-girls.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -212868,6 +213225,7 @@
 "Brunswick": "me-hs-brunswick",
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -213079,6 +213437,7 @@
 "FREE": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "NYA": "me-hs-nya",
@@ -213094,6 +213453,7 @@
 "FREE": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Yarmouth": "me-hs-yarmouth",
@@ -213103,6 +213463,7 @@
 "FREE": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Wells": "me-hs-wells",
 "Yarmouth": "me-hs-yarmouth",
@@ -213140,6 +213501,7 @@
 "FREE": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth",
@@ -213147,6 +213509,7 @@
 },
 "2019/Indoor/ResultsWMC2-3": {
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Wells": "me-hs-wells",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth",
@@ -213303,6 +213666,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
@@ -213482,6 +213846,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2019/Indoor/ms-wmc-greely-pol-frye-yar-traip-wells-nya-st-domlisbon-2019": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Indoor Track": "me-hs-yarmouth",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -213915,6 +214280,7 @@
 },
 "2019/Outdoor/May-17-2019-at-Sacopee-Valley": {
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
@@ -214280,6 +214646,7 @@
 "2019/Outdoor/ResultsCAPE": {
 "CAPE": "me-hs-cape-elizabeth",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region"
 },
 "2019/Outdoor/ResultsCCC": {
@@ -214306,6 +214673,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
@@ -214336,6 +214704,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
@@ -214431,6 +214800,7 @@
 },
 "2019/Outdoor/ResultsSAC-VAL": {
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "YORK": "me-hs-york",
@@ -214477,6 +214847,7 @@
 },
 "2019/Outdoor/ResultsTA": {
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Monmouth": "me-hs-monmouth",
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton"
@@ -214661,6 +215032,7 @@
 },
 "2019/Outdoor/Resultsfrye": {
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng"
 },
@@ -214738,6 +215110,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -215375,6 +215748,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2019/XC/BOYS-LR": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "York": "me-hs-york"
@@ -215509,15 +215883,18 @@
 "South Portland": "me-hs-south-portland"
 },
 "2019/XC/GIRLS-LR": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "York": "me-hs-york"
 },
 "2019/XC/LR-BOYS": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region"
 },
 "2019/XC/LR-GIRLS": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region"
 },
@@ -216166,6 +216543,7 @@
 },
 "2019/XC/class-b-boys.txt": {
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -216175,6 +216553,7 @@
 },
 "2019/XC/class-b-girls.txt": {
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -216255,6 +216634,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Lawrence": "me-hs-lawrence",
 "Medomak": "me-hs-medomak",
@@ -216666,17 +217046,20 @@
 },
 "2019/XC/ms-wmc-championship-2019": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2019/XC/ms-wmc-fa-nya-sd-yarm-sv-2019": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
 "YHS": "me-hs-yarmouth"
 },
 "2019/XC/ms-wmc-gng-lr-oob-sd-sv-traip-waynflete-york-boys-frye-2019": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Waynflete School": "me-hs-waynflete"
@@ -217216,6 +217599,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lawrence": "me-hs-lawrence",
@@ -217251,6 +217635,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Greely": "me-hs-greely",
 "Hermon": "me-hs-hermon",
 "Lake Region": "me-hs-lake-region",
@@ -217383,6 +217768,7 @@
 "FREE": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "NYA": "me-hs-nya",
@@ -218161,6 +218547,7 @@
 "Westbrook": "me-hs-westbrook"
 },
 "2020/XC/Results-F1-3": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Sacopee Valley": "me-hs-sacopee"
 },
@@ -218470,6 +218857,7 @@
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2020/XC/ms-wmc-sacopee-valley-lake-region-fryeburg-academy-2020": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "LR": "me-hs-lake-region",
 "SV": "me-hs-sacopee"
 },
@@ -218943,6 +219331,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
@@ -218970,6 +219359,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Greely": "me-hs-greely",
@@ -219609,6 +219999,7 @@
 "Freeport": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
@@ -219768,6 +220159,9 @@
 "2021/Outdoor/ms-vacation-invitational-2021": {
 "BE": "me-hs-bonny-eagle",
 "SP": "me-hs-south-portland"
+},
+"2021/Outdoor/ms-wmcfryeburg-lake-region-poland-sacopee-valley-2021": {
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2021/Outdoor/ms-wmcgreely-yarmouth-cape-2021": {
 "Yarmouth High School": "me-hs-yarmouth"
@@ -220239,6 +220633,7 @@
 "Noble": "me-hs-noble"
 },
 "2021/XC/Results-F1": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Glouces": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Poland": "me-hs-poland",
@@ -220282,6 +220677,7 @@
 "Waynflete": "me-hs-waynflete"
 },
 "2021/XC/Results-F2": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Glouces": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Old Orchard Beac": "me-hs-old-orchard",
@@ -220465,6 +220861,7 @@
 "2021/XC/bboyssouth.txt": {
 "CAPE": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -220497,6 +220894,7 @@
 "2021/XC/bgirlssouth.txt": {
 "CAPE": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Lake Region": "me-hs-lake-region",
@@ -220702,6 +221100,7 @@
 "Cony High School": "me-hs-cony",
 "Ellsworth": "me-hs-ellsworth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Mount Desert": "me-hs-mdi",
 "Nokomis": "me-hs-nokomis",
@@ -220774,6 +221173,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
 "Lewiston": "me-hs-lewiston",
@@ -221349,17 +221749,20 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2021/XC/ms-wmc-fa-lrgng-sv-poland-2021": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2021/XC/ms-wmc-free-greely-wells-york-2021": {
 "Freeport High School": "me-hs-freeport"
 },
 "2021/XC/ms-wmc-fryeburg-academy-nya-st-dominic-sacopee-valley-2021": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2021/XC/ms-wmc-fryeburg-greely-traip-wells-york-freeport-2021": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2021/XC/ms-wmc-gng-lake-region-mcw-poland-freeport-2021": {
 "Freeport High School": "me-hs-freeport",
@@ -221368,13 +221771,17 @@
 "2021/XC/ms-wmc-mcw-nya-oob-traip-2021": {
 "North Yarmouth Academy": "me-hs-nya"
 },
+"2021/XC/ms-wmc-poland-sacopee-valley-lake-region-fryeburg-academy-2021": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2021/XC/ms-wmc-sd-wayn-yar-cape-elizabeth-2021": {
 "St. Dominic Academy": "me-hs-st-dominic",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2021/XC/ms-wmcfreeport-traip-fryeburg-academy-2021": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2021/XC/ne-xc-championship-2021": {
 "Freeport High School": "me-hs-freeport",
@@ -221587,6 +221994,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -221604,6 +222012,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -222285,6 +222694,7 @@
 },
 "2022/Indoor/ms-wmcgng-freeport-nya-cape-lake-region-fryeburg-traip-2022": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya"
 },
@@ -222464,6 +222874,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2022/Outdoor/Greely-5-6-22-1": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmou": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Sacopee Vall": "me-hs-sacopee"
@@ -222937,6 +223348,7 @@
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2022/Outdoor/ms-wmc-lr-frye-poland-gng-st-d-sacopee-valley-2022": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -222945,8 +223357,12 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2022/Outdoor/ms-wmc-poland-frye-lr-nya-st-d-cape-elizabeth-2022": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
+},
+"2022/Outdoor/ms-wmc-poland-sv-york-frye-seacoast-wells-2022": {
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2022/Outdoor/ms-york-county-invitational-2022": {
 "Thornton Academy": "me-hs-thornton"
@@ -223068,6 +223484,7 @@
 "Presque Isle": "me-hs-presque-isle"
 },
 "2022/XC/BOYS": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Poland": "me-hs-poland"
@@ -223161,6 +223578,7 @@
 "Winslow": "me-ms-winslow"
 },
 "2022/XC/GIRLS": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Poland": "me-hs-poland"
@@ -223267,6 +223685,7 @@
 "2022/XC/SMC-2.txt": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Cape Elizabe": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Maine Coast Waldorf": "me-hs-maine-coast-waldorf",
 "North Yarmou": "me-hs-nya",
@@ -223314,10 +223733,12 @@
 },
 "2022/XC/WELLS-GIRLS-22-MEET-2.txt": {
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Wells": "me-hs-wells"
 },
 "2022/XC/WELLS-HS-BOYS-22.txt": {
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Seacoast Christian": "me-hs-seacoast-christian",
 "Wells": "me-hs-wells",
 "YORK": "me-hs-york"
@@ -223486,6 +223907,7 @@
 "2022/XC/class-b-boys-south.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Glouces": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
@@ -223522,6 +223944,7 @@
 "2022/XC/class-b-girls-south.txt": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Gray New Glouces": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
@@ -224089,6 +224512,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2022/XC/ms-dan-dors-invitational-2022": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2022/XC/ms-downeast-athletic-conference-championship-2022": {
@@ -224105,6 +224529,7 @@
 },
 "2022/XC/ms-fryeburg-academy-potato-invitational-2022": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2022/XC/ms-kvac-lewiston-mt-ararat-edward-little-2022": {
@@ -224169,13 +224594,15 @@
 "YHS": "me-hs-yarmouth"
 },
 "2022/XC/ms-wmc-freeport-2022": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2022/XC/ms-wmc-meet-1-2022": {
 "Freeport High School": "me-hs-freeport",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2022/XC/ms-wmc-poland-2022": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya"
 },
@@ -224460,6 +224887,7 @@
 "2023/Indoor/Results-meet-1-1": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -224535,6 +224963,7 @@
 "2023/Indoor/ResultsWMC1": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Sacopee Vall": "me-hs-sacopee"
@@ -224548,6 +224977,7 @@
 },
 "2023/Indoor/ResultsWMC2-1": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -224609,6 +225039,7 @@
 "2023/Indoor/Resultswmc": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "North Yarmou": "coop-nya-maine-coast-waldorf",
@@ -224790,12 +225221,14 @@
 "Scarborough": "me-ms-scarborough"
 },
 "2023/Indoor/ms-wmc-greelypolandfryeburgyarmouthwells-nyast-domslisbon-2023": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2023/Indoor/ms-wmc-polandyarmouthwellsst-domslisbon-york-greely-2023": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -224927,6 +225360,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Medomak Vall": "me-hs-medomak",
@@ -225222,6 +225656,7 @@
 "Messalonskee": "me-ms-messalonskee"
 },
 "2023/Outdoor/Results-POLAND": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "North Yarmou": "coop-nya-maine-coast-waldorf",
 "North Yarmouth Academy": "me-hs-nya"
@@ -225237,6 +225672,7 @@
 "Piscataquis": "me-hs-piscataquis"
 },
 "2023/Outdoor/Results-SV": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Sacopee Vall": "me-hs-sacopee",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -225321,6 +225757,7 @@
 "Southern Mai": "me-ms-southern-maine-catholic"
 },
 "2023/Outdoor/ResultsSV": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Sacopee Vall": "me-hs-sacopee"
 },
@@ -225641,6 +226078,7 @@
 },
 "2023/Outdoor/ms-wmc-gng-v-freeport-greely-nya-fryburg-2023": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya"
 },
@@ -225660,6 +226098,7 @@
 "Cumberland": "oos-auto-ri-cumberland",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gorham": "me-hs-gorham",
 "Gray N-Glouceste": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
@@ -225902,6 +226341,12 @@
 "2023/XC/2023-great-houlton-xc-border-bash-girls-varsity-results": {
 "Presque Isle": "me-hs-presque-isle"
 },
+"2023/XC/2023-lr-hs-boys-xc.txt": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
+"2023/XC/2023-lr-hs-girls.txt": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2023/XC/2023-presque-isle-xc-meet-boys-results": {
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
@@ -225971,6 +226416,7 @@
 "YORK": "me-hs-york"
 },
 "2023/XC/BOYS-LR": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Sacopee Vall": "me-hs-sacopee"
 },
@@ -226565,6 +227011,7 @@
 "Oxford Hills": "me-hs-oxford-hills"
 },
 "2023/XC/girls-LR": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region"
 },
 "2023/XC/girls.txt": {
@@ -226645,6 +227092,7 @@
 "Yarmouth": "me-ms-harrison"
 },
 "2023/XC/ms-dan-dors-invitational-2023": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -226665,6 +227113,7 @@
 },
 "2023/XC/ms-fryeburg-academy-potato-invitational-2023": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2023/XC/ms-gardiner-meet-uma-2023": {
@@ -226680,6 +227129,7 @@
 "Hebron Academy": "me-hs-hebron"
 },
 "2023/XC/ms-lake-region-rumble-2023": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Waynflete School": "me-hs-waynflete"
 },
@@ -226734,6 +227184,7 @@
 },
 "2023/XC/ms-western-maine-conference-invitational-2023": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -226910,6 +227361,7 @@
 },
 "2023/XC/south-b-boys.txt": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Oak Hill": "me-hs-oak-hill",
@@ -226917,6 +227369,7 @@
 },
 "2023/XC/south-b-girls.txt": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Oak Hill": "me-hs-oak-hill",
 "Spruce Mountain": "me-hs-spruce-mountain"
@@ -226992,6 +227445,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Islesboro Ce": "me-hs-islesboro",
 "Lake Region": "me-hs-lake-region",
@@ -227010,6 +227464,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Medomak Vall": "me-hs-medomak",
@@ -227069,6 +227524,7 @@
 "2024/Indoor/Results1": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng"
 },
 "2024/Indoor/Results1-1": {
@@ -227162,6 +227618,7 @@
 "2024/Indoor/ResultsWMC": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "North Yarmou": "me-hs-nya",
@@ -227171,6 +227628,7 @@
 "2024/Indoor/ResultsWMC1": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region"
 },
@@ -227184,6 +227642,7 @@
 "2024/Indoor/ResultsWMC2-1": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Islesboro Ce": "me-hs-islesboro",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -227204,6 +227663,7 @@
 },
 "2024/Indoor/Resultsmeet-2-2": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -227310,6 +227770,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2024/Indoor/ms-wmc-greely-poland-fryeburg-yarmouth-wells-nya-st-doms-2024": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -227671,6 +228132,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2024/Outdoor/ResultsWELLS": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmou": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Seacoast Chr": "me-hs-seacoast-christian"
@@ -227717,6 +228179,7 @@
 "2024/Outdoor/WMC-results": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "North Yarmou": "coop-nya-maine-coast-waldorf",
@@ -227801,7 +228264,8 @@
 },
 "2024/Outdoor/cape-elizabeth-42624-results": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2024/Outdoor/classaboys1june2024": {
 "Bonny Eagle": "me-hs-bonny-eagle",
@@ -227833,6 +228297,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Medomak Vall": "me-hs-medomak",
@@ -227845,6 +228310,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Medomak Vall": "me-hs-medomak",
@@ -227917,6 +228383,7 @@
 },
 "2024/Outdoor/ms-greely-freeport-sacopee-gray-new-gloucester-2024": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2024/Outdoor/ms-lewiston-meet-1-2024": {
@@ -227971,6 +228438,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2024/Outdoor/ms-wmc-fryeburg-lake-region-gng-poland-st-doms-lake-region-2024": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -228187,6 +228655,12 @@
 "2024/XC/24-ce-hs-girls.txt": {
 "OLD Orchard Beach": "me-hs-old-orchard"
 },
+"2024/XC/24-lake-region-boys-xc.txt": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
+"2024/XC/24-lake-region-girls-xc.txt": {
+"Fryeburg Academy": "me-hs-fryeburg"
+},
 "2024/XC/24-oob-hs-girls-xc.txt": {
 "OLD Orchard Beach": "me-hs-old-orchard"
 },
@@ -228212,10 +228686,12 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2024/XC/24-wells-boys-update-1.txt": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "OLD Orchard Beach": "me-hs-old-orchard"
 },
 "2024/XC/24-wells-girls-update-1.txt": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "OLD Orchard Beach": "me-hs-old-orchard"
 },
@@ -228573,6 +229049,7 @@
 },
 "2024/XC/class-b-boys-results-1.txt": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Oak Hill": "me-hs-oak-hill",
@@ -228587,6 +229064,7 @@
 },
 "2024/XC/class-b-girls-results-1.txt": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Oak Hill": "me-hs-oak-hill",
@@ -228633,6 +229111,7 @@
 "Belfast Area": "me-hs-belfast",
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Cony High School": "me-hs-cony",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Presque Isle": "me-hs-presque-isle"
@@ -228640,6 +229119,7 @@
 "2024/XC/classbgirlsxc2nov2024.txt": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Cony High School": "me-hs-cony",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Medomak Vall": "me-hs-medomak",
 "Oak Hill": "me-hs-oak-hill",
 "Presque Isle": "me-hs-presque-isle",
@@ -229019,6 +229499,7 @@
 "Yarmouth": "me-ms-harrison"
 },
 "2024/XC/ms-dan-dors-xc-invitational-2024": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Waynflete School": "me-hs-waynflete"
 },
@@ -229043,6 +229524,7 @@
 },
 "2024/XC/ms-fryeburg-academy-potato-invitational-2024": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2024/XC/ms-gardiner-meet-uma-2024": {
@@ -229071,6 +229553,7 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2024/XC/ms-poland-xc-meet-2024": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2024/XC/ms-sanford-thornton-windham-westbrook-2024": {
@@ -229094,6 +229577,7 @@
 },
 "2024/XC/ms-western-maine-conference-invitational-2024": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -229126,6 +229610,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Cony High School": "me-hs-cony",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Madison Area": "me-hs-madison",
@@ -229148,6 +229633,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Cony High School": "me-hs-cony",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Madison Area": "me-hs-madison",
 "Maine Coast Waldorf": "me-hs-maine-coast-waldorf",
 "Maranacook C": "me-hs-maranacook",
@@ -229237,6 +229723,7 @@
 "2024/XC/smc-boys-results.txt": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Cape Elizabe": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Maine Coast Waldorf": "me-hs-maine-coast-waldorf",
@@ -229249,6 +229736,7 @@
 "2024/XC/smc-girls-results.txt": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Cape Elizabe": "me-hs-cape-elizabeth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Maine Coast Waldorf": "me-hs-maine-coast-waldorf",
@@ -229294,6 +229782,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Medomak Vall": "me-hs-medomak",
@@ -229312,6 +229801,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Medomak Vall": "me-hs-medomak",
 "North Yarmouth Academy": "me-hs-nya",
@@ -229451,6 +229941,7 @@
 "2025/Indoor/USM-boys": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Portsmouth": "oos-auto-nh-portsmouth",
@@ -229467,6 +229958,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Portsmouth": "oos-auto-nh-portsmouth",
 "Raymond": "oos-auto-nh-raymond",
 "Scarborough": "me-hs-scarborough",
@@ -229620,6 +230112,7 @@
 },
 "2025/Indoor/ms-greely-cape-mt-valley-gng-freeport-lake-region-fryeburg-std-2025": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -229650,6 +230143,7 @@
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2025/Indoor/ms-meet-2-gng-cape-frye-booth-wisc-greely-yarm-2025": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -229659,6 +230153,7 @@
 },
 "2025/Indoor/ms-western-maine-conference-championship-2025": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -229666,6 +230161,7 @@
 },
 "2025/Indoor/ms-wmc-gng-freeport-poland-fryeburg-wells-cape-st-dom-wint-lisbon-2025": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -229674,6 +230170,7 @@
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2025/Indoor/ms-wmc-greely-pol-frye-wells-nya-st-doms-lisbon-winthrop-lak-oob-2025": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -229684,12 +230181,16 @@
 },
 "2025/Indoor/ms-wmc-york-gng-freeport-fryeburg-yarmouth-traip-2025": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/Indoor/ms-york-greely-lr-nya-traip-booth-wis-mt-val-yarmouth-2025": {
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
+},
+"2025/Indoor/ne-usatf-indoor-2025": {
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2025/Indoor/neresults2025": {
 "Algonquin Re": null,
@@ -229827,6 +230328,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Medomak Vall": "me-hs-medomak",
@@ -229970,6 +230472,7 @@
 "2025/Outdoor/WMC-boys-1": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "North Yarmou": "coop-nya-maine-coast-waldorf",
@@ -229982,6 +230485,7 @@
 "2025/Outdoor/WMC-girls-1": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "North Yarmou": "coop-nya-maine-coast-waldorf",
@@ -230228,6 +230732,7 @@
 },
 "2025/Outdoor/ms-cape-elizabeth-hs-meet-2025": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2025/Outdoor/ms-capital-city-classic-2025": {
@@ -230259,6 +230764,7 @@
 },
 "2025/Outdoor/ms-gray-new-gloucester-throwers-only-meet-2025": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -230283,6 +230789,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/Outdoor/ms-hs-wells-fryeburg-lake-region-nya-st-doms-cape-elizabeth-2025": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -230299,6 +230806,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2025/Outdoor/ms-lake-region-gng-poland-st-doms-fryeburglake-region-2025": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -230372,6 +230880,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2025/Outdoor/ms-traip-fryeburg-nya-st-doms-seacoast-wells-2025": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -230622,6 +231131,7 @@
 "Presque Isle": "me-hs-presque-isle"
 },
 "2025/XC/2025-wells-girls.txt": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "OLD Orchard Beach": "me-hs-old-orchard"
 },
@@ -231358,10 +231868,12 @@
 "Messalonskee": "me-hs-messalonskee"
 },
 "2025/XC/lr-girls-1.txt": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "OLD Orchard Beach": "me-hs-old-orchard",
 "Waynflete School": "me-hs-waynflete"
 },
 "2025/XC/lr-male-results-this-one-1.txt": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "OLD Orchard Beach": "me-hs-old-orchard",
 "Waynflete School": "me-hs-waynflete"
 },
@@ -231450,9 +231962,11 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/XC/ms-fryeburg-gng-york-poland-lake-region-2025": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2025/XC/ms-fryeburg-sacopee-valley-oobtraip-2025": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2025/XC/ms-gardiner-meet-uma-2025": {
@@ -231535,6 +232049,7 @@
 },
 "2025/XC/ms-western-maine-conference-championship-2025": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete",
@@ -231542,11 +232057,13 @@
 },
 "2025/XC/ms-wmc-jv-invitational-2025": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/XC/ms-wmcfreeport-2025": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2025/XC/ms-york-noble-thornton-wells-shapleigh-seacoast-marshwood-2025": {
 "Seacoast Christian": "me-ms-seacoast-christian"
@@ -231796,6 +232313,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
@@ -231859,6 +232377,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
@@ -231917,6 +232436,7 @@
 "Biddeford": "me-hs-biddeford",
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -231929,6 +232449,7 @@
 "Biddeford": "me-hs-biddeford",
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Falmouth": "me-hs-falmouth",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
@@ -231991,6 +232512,7 @@
 "Madison Area": "me-ms-madison"
 },
 "2025/XC/wells-boys-preliminary.txt": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "OLD Orchard Beach": "me-hs-old-orchard"
 },
@@ -231998,6 +232520,7 @@
 "Bangor Chris": "me-hs-bangor-christian",
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Medomak Vall": "me-hs-medomak",
@@ -232012,6 +232535,7 @@
 "Belfast Area": "me-hs-belfast",
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Medomak Vall": "me-hs-medomak",
 "North Yarmou": "me-hs-nya",
@@ -232055,6 +232579,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Cony High Sc": "coop-it-cony-halldale-winthrop",
 "Cony High School": "coop-it-cony-halldale-winthrop",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "Scarborough": "me-hs-scarborough",
 "Skowhegan Ar": "me-hs-skowhegan",
@@ -232078,6 +232603,7 @@
 "Cony High Sc": "coop-it-cony-halldale-winthrop",
 "Cony High School": "coop-it-cony-halldale-winthrop",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Messalonskee": "me-hs-messalonskee",
@@ -232278,6 +232804,7 @@
 },
 "2026/Indoor/ms-wmc-gng-cape-pol-wells-freep-frye-2026": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2026/Indoor/ms-wmc-gre-lr-nya-mt-val-york-traip-booth-wisc-yarm-2026": {
@@ -232285,11 +232812,13 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2026/Indoor/ms-wmc-greely-cape-frye-gng-booth-wisc-yarm-2026": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2026/Indoor/ms-wmc-greely-cape-lr-mt-val-gng-freep-frye-2026": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2026/Indoor/ms-wmc-greely-cape-pol-lr-wells-nya-mt-val-booth-wisc-2026": {
@@ -232297,12 +232826,14 @@
 },
 "2026/Indoor/ms-wmc-indoor-championship-2026": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2026/Indoor/ms-wmc-meet-1-greely-pol-lr-wells-nya-frye-freeport-2026": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2026/Indoor/ms-wmc-pol-wells-nya-traip-yarm-booth-wisc-2026": {
@@ -232315,8 +232846,12 @@
 },
 "2026/Indoor/ms-wmc-york-gng-freeport-traip-frye-yarm-2026": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
+},
+"2026/Indoor/ne-usatf-indoor-2026": {
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2026/Indoor/smaa-1": {
 "Thornton Academy": "me-hs-thornton"
@@ -232404,6 +232939,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Medomak Vall": "me-hs-medomak",
@@ -232417,6 +232953,7 @@
 "Cony High Sc": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "Medomak Vall": "me-hs-medomak",
@@ -232442,6 +232979,7 @@
 "2026/Outdoor/Lake-Region-results": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Lake Region": "me-hs-lake-region",
 "North Yarmou": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya"
@@ -232725,6 +233263,7 @@
 "2026/Outdoor/WMC-girls-results": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "North Yarmou": "me-hs-nya",
@@ -232736,6 +233275,7 @@
 "2026/Outdoor/WMC-results-boys": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
 "North Yarmou": "me-hs-nya",
@@ -232907,6 +233447,7 @@
 },
 "2026/Outdoor/ms-gray-new-gloucester-throwers-only-meet-2026": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -232931,6 +233472,7 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2026/Outdoor/ms-hs-gng-sac-val-lake-region-fryeburgpoland-2026": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2026/Outdoor/ms-hs-gorham-marshwood-sanford-westbrook-2026": {
@@ -232947,6 +233489,9 @@
 },
 "2026/Outdoor/ms-hs-marshwood-westbrook-presque-isle-kennebunk-2026": {
 "Westbrook High School": "me-hs-westbrook"
+},
+"2026/Outdoor/ms-hs-oob-traip-fryeburg-capewells-2026": {
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2026/Outdoor/ms-hs-yarmouth-poland-gng-sac-val-lisbonfreeport-2026": {
 "Freeport High School": "me-hs-freeport",
@@ -233041,6 +233586,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2026/Outdoor/ms-sacopee-valley-yarmouth-traip-greely-oob-gray-new-gloucester-2026": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -233145,6 +233691,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fort Kent": "me-hs-fort-kent",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Hebron Academy": "me-hs-hebron",
 "Kennebunk": "me-hs-kennebunk",
@@ -233257,6 +233804,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gardiner": "me-hs-gardiner",
 "Hebron Academy": "me-hs-hebron",
 "Kennebunk": "me-hs-kennebunk",
@@ -233375,6 +233923,7 @@
 },
 "2026/XC/ms-2026-southern-maine-classic-2026": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Lisbon/Oak Hill": "me-hs-lisbon",
 "North Yarmouth Academy": "me-hs-nya",
@@ -233428,6 +233977,7 @@
 "Cony High School": "me-hs-cony"
 },
 "2026/XC/ms-dan-dors-xc-invitational-2026": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2026/XC/ms-deering-high-school-2026": {
@@ -233493,6 +234043,7 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2026/XC/ms-maine-state-xc-championship-class-a-2026": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Messalonskee High School": "me-hs-messalonskee",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
@@ -233607,6 +234158,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2026/XC/ms-southern-maine-class-a-regional-xc-championship-2026": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -233646,15 +234198,18 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2026/XC/ms-waynflete-oob-wells-fryeburg-2026": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Waynflete School": "me-hs-waynflete"
 },
 "2026/XC/ms-wells-high-school-invitational-laudholm-farm-2026": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2026/XC/ms-western-maine-conference-championship-2026": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete"
 },
@@ -233662,10 +234217,12 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2026/XC/ms-wmc-freeport-2026": {
-"Freeport High School": "me-hs-freeport"
+"Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg"
 },
 "2026/XC/ms-wmc-jv-invitational-2026": {
 "Freeport High School": "me-hs-freeport",
+"Fryeburg Academy": "me-hs-fryeburg",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -233673,6 +234230,7 @@
 "Freeport High School": "me-hs-freeport"
 },
 "2026/XC/ms-wmc-poland-2026": {
+"Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2026/XC/neboys2026.txt": {
