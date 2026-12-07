@@ -2579,6 +2579,9 @@ FILE_CODES = {
     # Community School in 2015/2016 XC (Durham kids run with Freeport MS indoors, RSU 5's combined team). Pinned
     # 2026-11-07 after the 2016 SMMSAC Indoor meets made the athlete-continuity reading ambiguous.
     ('Outdoor', 2016, 'Results'): {'DUR': 'me-ms-durham', 'OOB': 'me-ms-loranger', 'Fryeburg': 'me-ms-molly-ockett'},   # o16g: OOB = Loranger, Fryeburg A relays = Molly Ockett (Triple C MS meet)
+    ('Outdoor', 2014, 'ms-mvc-championship-2014'): {'Mount Ararat High School': 'me-hs-mt-abram'},   # MVC meets: MileSplit wrote out 'MtA' as Mount Ararat; these runners are Mt Abram on their other sheets
+    ('Outdoor', 2015, 'ms-mvc-telstar-oak-hill-hall-dale-mt-abram-lisbon-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
+    ('Outdoor', 2015, 'ms-agricultural-track-and-field-classic-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
     # Warriors Track Club (the 2016 PVMS meet's team scores print 'Warriors Track Club'): the Nokomis-area club, kept
     # apart from Nokomis MS though the same children run for both
     ('Outdoor', 2016, 'PCMS-meet-boys'): {'War': 'club-warrior-tc'},

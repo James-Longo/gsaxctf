@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2083745,
+"exact/alias": 2083606,
 "code": 259887,
 "truncation": 123568,
 "athlete-continuity": 53009,
 "mascot": 28828,
 "bare name + level context": 28172,
-"manual (file rule)": 22494,
+"manual (file rule)": 22633,
 "unresolved": 16468,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
@@ -2340,13 +2340,11 @@
 ],
 "id": "me-hs-mt-ararat",
 "method": "exact",
-"flags": [
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 2/10)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 26/37)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 34/37)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 7/10)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 7/7)"
-],
+"by_id": {
+"me-hs-mt-ararat": 5937,
+"me-hs-mt-abram": 139
+},
+"context_dependent": true,
 "how": "exact/alias"
 },
 "Sanford": {
@@ -6409,8 +6407,7 @@
 "id": "me-hs-mt-abram",
 "method": "exact",
 "flags": [
-"athletes contradict name match (me-hs-mt-abram -> me-hs-mt-ararat, 2/2)",
-"athletes contradict name match (me-hs-mt-abram -> me-hs-mt-ararat, 4/6)"
+"athletes contradict name match (me-hs-mt-abram -> me-hs-mt-ararat, 2/2)"
 ],
 "how": "exact/alias"
 },
@@ -11161,10 +11158,10 @@
 "context_dependent": true,
 "flags": [
 "athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 16/39)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 3/6)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 3/8)",
 "athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 5/23)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 8/30)"
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 6/6)",
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 8/30)",
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 8/8)"
 ],
 "how": "code"
 },
@@ -159450,6 +159447,7 @@
 "Cony": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "Lewiston": "me-hs-lewiston",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Mt. Ararat": "me-hs-mt-ararat",
 "Oxford Hills": "me-hs-oxford-hills",
 "Skowhegan": "me-hs-skowhegan",
@@ -160190,6 +160188,7 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "North Haven Community School": "me-hs-north-haven",
 "North Yarmouth Academy": "me-hs-nya",
 "Searsport District High School": "me-hs-searsport",
@@ -162387,6 +162386,7 @@
 "Freeport High School": "me-hs-freeport",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "North Haven Community School": "me-hs-north-haven",
 "North Yarmouth Academy": "me-hs-nya",
 "Searsport District High School": "me-hs-searsport",
@@ -171076,6 +171076,7 @@
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Sumner Memorial High School": "me-hs-sumner",
@@ -174961,6 +174962,9 @@
 "ICS": "me-ms-islesboro",
 "LA": "me-hs-lincoln-academy"
 },
+"2008/XC/ms-edward-little-kvac-xc-meet-2-2008": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2008/XC/ms-fryeburg-wmc-xc-meet-2-2008": {
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -174986,6 +174990,7 @@
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2008/XC/ms-pendale-invitational-2008": {
@@ -178453,6 +178458,7 @@
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Mssm/Limestone": "coop-limestone-mssm",
 "North Haven Community School": "me-hs-north-haven",
 "North Yarmouth Academy": "me-hs-nya",
@@ -194284,12 +194290,16 @@
 "2013/XC/ms-hancock-county-championship-2013": {
 "Sumner Memorial High School": "me-hs-sumner"
 },
+"2013/XC/ms-kvac-mt-ararat-brunswick-ocean-morse-2013": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2013/XC/ms-kvac-richmond-ersk-win-ocean-medmoak-lincoln-academy-2013": {
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow"
 },
 "2013/XC/ms-kvac-second-seven-2013": {
-"MAR": "me-hs-maranacook"
+"MAR": "me-hs-maranacook",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2013/XC/ms-lake-region-invitational-2013": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
@@ -194310,6 +194320,7 @@
 "2013/XC/ms-mt-blue-relays-2013": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2013/XC/ms-mvc-boothbay-2013": {
@@ -195048,12 +195059,14 @@
 },
 "2014/Indoor/ms-bowdoin-relays-2014": {
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2014/Indoor/ms-class-a-indoor-state-championship-2014": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -195071,10 +195084,12 @@
 },
 "2014/Indoor/ms-kvac-bnw-ch-mes-skw-law-erk-mta-win-lamciosmedmor-2014": {
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Indoor/ms-kvac-brun-skow-morse-camden-ocean-mt-a-wtvl-and-el-2014": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/Indoor/ms-kvac-bwickcony-ersk-law-lew-mess-skow-and-wtvl-2014": {
@@ -195084,10 +195099,12 @@
 "2014/Indoor/ms-kvac-championship-2014": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Indoor/ms-kvac-edward-little-winslow-and-mt-ararat-2014": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Indoor/ms-kvac-el-mess-skow-camden-h-law-erk-mci-la-med-ocean-2014": {
@@ -195100,6 +195117,7 @@
 },
 "2014/Indoor/ms-kvacbelbruncony-lew-mt-a-wtvl-win-2014": {
 "Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Indoor/ms-smaa-biddeford-bonny-eagle-mcauley-noble-and-westbrook-2014": {
@@ -195608,6 +195626,9 @@
 "2014/Outdoor/ms-cheverus-invitational-2014": {
 "Westbrook High School": "me-hs-westbrook"
 },
+"2014/Outdoor/ms-coastal-route-1-invitational-2014": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2014/Outdoor/ms-cohen-ms-meet-2014": {
 "Bangor Christian": "me-ms-bangor-christian",
 "Bangor Christian School": "me-ms-bangor-christian",
@@ -195650,7 +195671,8 @@
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2014/Outdoor/ms-kvac-brunswick-mt-ararat-messalonskee-edward-little-2014": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2014/Outdoor/ms-kvac-camden-hills-lincoln-academy-oceanside-medomak-2014": {
 "North Haven Community School": "me-hs-north-haven",
@@ -195659,6 +195681,7 @@
 "2014/Outdoor/ms-kvac-championship-2014": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow"
 },
@@ -195672,15 +195695,20 @@
 "2014/Outdoor/ms-kvac-lawrence-camden-hills-lincoln-academyoceanside-erskine-2014": {
 "Oceanside High School": "me-hs-oceanside"
 },
+"2014/Outdoor/ms-kvac-leavitt-belfast-mt-blue-mt-ararat-2014": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2014/Outdoor/ms-kvac-morse-edward-little-messalonskee-waterville-2014": {
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2014/Outdoor/ms-kvac-mt-ararat-mt-view-messalonskee-cony-belfast-2014": {
 "Cony High School": "me-hs-cony",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2014/Outdoor/ms-kvac-mt-ararat-nokomis-gardiner-oceanside-mt-view-2014": {
 "Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/Outdoor/ms-kvac-skowhegan-mci-mt-view-lewiston-cony-winslow-2014": {
@@ -195697,6 +195725,7 @@
 "2014/Outdoor/ms-maine-class-a-state-championship-2014": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -195732,6 +195761,7 @@
 },
 "2014/Outdoor/ms-mvc-championship-2014": {
 "Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-abram",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2014/Outdoor/ms-mvc-st-doms-carrabec-madison-mt-valley-telstar-2014": {
@@ -195872,6 +195902,7 @@
 },
 "2014/Outdoor/ms-waterville-freshman-invitational-2014": {
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/Outdoor/ms-waterville-junior-high-meet-2014": {
@@ -195880,6 +195911,7 @@
 },
 "2014/Outdoor/ms-waterville-relays-2014": {
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Outdoor/ms-westbrook-relays-2014": {
@@ -196445,6 +196477,7 @@
 "2014/XC/ms-class-a-state-xc-championship-2014": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/XC/ms-class-c-state-xc-championship-2014": {
@@ -196497,7 +196530,8 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2014/XC/ms-kvac-brunswick-ox-hills-leavitt-mt-ararat-maranacook-2014": {
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2014/XC/ms-kvac-erk-mor-med-la-ocean-ch-el-belfast-2014": {
 "Oceanside High School": "me-hs-oceanside"
@@ -196508,6 +196542,9 @@
 },
 "2014/XC/ms-kvac-lawrence-messalonskee-mci-spruce-mtn-mt-blue-2014": {
 "Messalonskee High School": "me-hs-messalonskee"
+},
+"2014/XC/ms-kvac-leavitt-maranacook-mt-ararat-spruce-mtn-lewiston-2014": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2014/XC/ms-kvac-mci-bel-brw-wtv-ha-ch-mar-el-cony-2014": {
 "Cony High School": "me-hs-cony"
@@ -196521,6 +196558,15 @@
 "2014/XC/ms-kvac-messalonskee-winslow-bangor-waterville-2014": {
 "Messalonskee High School": "me-hs-messalonskee",
 "Winslow High School": "me-hs-winslow"
+},
+"2014/XC/ms-kvac-morse-brunswick-waterville-mt-ararat-2014": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
+"2014/XC/ms-kvac-mt-ararat-brunswick-morse-2014": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
+"2014/XC/ms-kvac-mt-ararat-morse-mt-blue-brunswick-2014": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2014/XC/ms-kvac-ox-hills-brw-bruns-cony-mt-b-mci-sko-ha-lawrence-2014": {
 "Cony High School": "me-hs-cony"
@@ -196538,11 +196584,13 @@
 },
 "2014/XC/ms-kvac-xc-championship-2014-class-a-boys": {
 "Cony High School": "me-hs-cony",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2014/XC/ms-kvac-xc-championship-2014-jv": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/XC/ms-lake-region-invitational-2014": {
@@ -196554,6 +196602,7 @@
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -196586,11 +196635,13 @@
 "Winthrop": "me-ms-winthrop"
 },
 "2014/XC/ms-mt-ararat-brunswick-morse-alumni-meet-2014": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Unattached": "x-unattached"
 },
 "2014/XC/ms-mt-blue-relays-2014": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2014/XC/ms-mvc-boothbay-wiscasset-st-doms-madison-carrabec-lisbon-2014": {
@@ -197187,6 +197238,7 @@
 },
 "2015/Indoor/ms-bowdoin-relays-2015": {
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "North Yarmouth Academy": "me-hs-nya",
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow",
@@ -197195,6 +197247,7 @@
 "2015/Indoor/ms-kvac-championship-2015": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Raiders": "me-hs-winslow",
 "Winslow High School": "me-hs-winslow"
@@ -197205,9 +197258,11 @@
 },
 "2015/Indoor/ms-kvac-colby-meet-2-2015": {
 "Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2015/Indoor/ms-kvac-indoor-track-and-field-league-meet-2-2015": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Raiders": "me-hs-winslow"
 },
@@ -197217,11 +197272,13 @@
 },
 "2015/Indoor/ms-kvac-indoor-track-and-field-league-meet-4-2015": {
 "Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Raiders": "me-hs-winslow"
 },
 "2015/Indoor/ms-kvac-indoor-track-and-field-league-meet-6-2015": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Raiders": "me-hs-winslow"
 },
 "2015/Indoor/ms-smaa-biddeford-marshwood-noble-and-westbrook-2015": {
@@ -197800,7 +197857,8 @@
 "Windham": "me-hs-windham"
 },
 "2015/Outdoor/ms-agricultural-track-and-field-classic-2015": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mount Ararat High School": "me-hs-mt-abram"
 },
 "2015/Outdoor/ms-aroostook-cty-meet-car-fk-pi-ffd-wsbn-lim-2015": {
 "Fort Kent": "me-hs-fort-kent",
@@ -197845,6 +197903,9 @@
 "WTVL": "me-ms-waterville",
 "Winslow": "me-ms-winslow"
 },
+"2015/Outdoor/ms-coastal-route-1-invitational-2015": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2015/Outdoor/ms-community-cup-2015": {
 "Messalonskee High School": "me-hs-messalonskee",
 "Winslow High School": "me-hs-winslow"
@@ -197875,6 +197936,7 @@
 "2015/Outdoor/ms-kvac-championship-2015": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow"
 },
@@ -197889,6 +197951,9 @@
 "2015/Outdoor/ms-kvac-lawrence-mt-blue-spruce-mtn-lincoln-academy-gardiner-2015": {
 "Monmouth Academy": "me-hs-monmouth"
 },
+"2015/Outdoor/ms-kvac-leavitt-edward-little-gardiner-mt-ararat-2015": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2015/Outdoor/ms-kvac-lewiston-edward-little-oxford-hills-maranacook-leavitt-2015": {
 "Monmouth Academy": "me-hs-monmouth"
 },
@@ -197899,11 +197964,13 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2015/Outdoor/ms-kvac-morse-mt-ararat-medomak-valley-oceanside-belfast-2015": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "North Haven Community School": "me-hs-north-haven",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2015/Outdoor/ms-kvac-mt-ararat-cony-gardiner-morse-2015": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2015/Outdoor/ms-kvac-nokomis-mci-cony-skowhegan-2015": {
 "Cony High School": "me-hs-cony"
@@ -197914,6 +197981,9 @@
 "2015/Outdoor/ms-kvac-win-gard-kents-hill-monmouth-spruce-mtn-marancook-2015": {
 "Monmouth Academy": "me-hs-monmouth",
 "Winslow High School": "me-hs-winslow"
+},
+"2015/Outdoor/ms-kvacbelfast-mt-view-mt-ararat-edward-little-2015": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2015/Outdoor/ms-kvaclaw-camden-h-lincoln-a-oceanside-mess-erskine-academy-2015": {
 "Messalonskee High School": "me-hs-messalonskee",
@@ -197929,6 +197999,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2015/Outdoor/ms-mt-ararat-under-the-lights-2015": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Nokomis": "me-hs-nokomis",
 "Oceanside High School": "me-hs-oceanside"
 },
@@ -197956,6 +198027,9 @@
 },
 "2015/Outdoor/ms-mvc-telstar-monmouth-winthrop-richmond-hall-dale-2015": {
 "Monmouth Academy": "me-hs-monmouth"
+},
+"2015/Outdoor/ms-mvc-telstar-oak-hill-hall-dale-mt-abram-lisbon-2015": {
+"Mount Ararat High School": "me-hs-mt-abram"
 },
 "2015/Outdoor/ms-pvc-ban-mat-sum-wa-grnv-mad-hampden-2015": {
 "Mattanawcook": "me-hs-mattanawcook",
@@ -198075,6 +198149,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/Outdoor/ms-waterville-relays-2015": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2015/Outdoor/ms-westbrook-relays-2015": {
@@ -199538,6 +199613,12 @@
 },
 "2015/XC/ms-falmouth-vs-lewiston-westbrook-marshwood-2-mile-scrimmage-2015": {
 "Westbrook High School": "me-hs-westbrook"
+},
+"2015/XC/ms-hyde-school-invitational-2015": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
+"2015/XC/ms-kvac-mt-a-morse-mt-b-law-brunswick-2015": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2015/XC/ms-kvac-rich-ersk-ocean-medomak-lincoln-2015": {
 "Lincoln": "me-hs-lincoln-academy",
@@ -207918,7 +207999,8 @@
 "Milford": "me-ms-lewis-libby"
 },
 "2017/XC/ms-quabacook-relays-2017": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2017/XC/ms-smaa-2nd-7-meet-2017": {
 "Westbrook High School": "me-hs-westbrook"
@@ -212782,6 +212864,9 @@
 "Oceanside High School": "me-ms-oceanside",
 "Searsport District High School": "me-ms-searsport"
 },
+"2018/XC/ms-kvac-leavitt-lewiston-mt-a-oxford-hills-2018": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2018/XC/ms-lake-region-invitational-2018": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "St. Dominic Academy": "me-hs-st-dominic"
@@ -217082,6 +217167,9 @@
 "2019/XC/ms-great-salt-bay-ms-xc-2019": {
 "Oceanside High School": "me-ms-oceanside"
 },
+"2019/XC/ms-kvac-lewiston-mt-ararat-edward-little-2019": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2019/XC/ms-lincoln-middle-school-xc-meet-2019": {
 "Gorham": "me-ms-gorham",
 "Lincoln": "me-ms-lincoln-portland"
@@ -218186,6 +218274,7 @@
 },
 "2020/Indoor/ms-kvac-meet-17-2020": {
 "Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "OHHS": "me-hs-oxford-hills"
 },
 "2020/Indoor/ms-kvac-meet-6-2020": {
@@ -218196,7 +218285,8 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2020/Indoor/ms-kvac-meet-8-2020": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2020/Indoor/ms-smaa-chev-der-mars-mass-west-wind-biken-2020": {
 "Westbrook High School": "me-hs-westbrook"
@@ -222732,6 +222822,7 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2022/Indoor/ms-kvac-brunswick-mt-ararat-belfast-oceanside-medomak-valley-2022": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2022/Indoor/ms-kvac-lewiston-winslow-nokomis-lawrence-oxford-hills-2022": {
@@ -223301,6 +223392,7 @@
 "Milford": "me-ms-lewis-libby"
 },
 "2022/Outdoor/ms-gorham-freshman-invitational-2022": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -223318,6 +223410,9 @@
 },
 "2022/Outdoor/ms-kvac-medium-school-championship-2022": {
 "Cony High School": "me-hs-cony"
+},
+"2022/Outdoor/ms-kvacedward-little-leavitt-mt-ararat-2022": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2022/Outdoor/ms-kvacgardiner-winslow-mt-valley-mt-blue-2022": {
 "Winslow High School": "me-hs-winslow"
@@ -224589,6 +224684,9 @@
 "Freeport High School": "me-hs-freeport",
 "North Yarmouth Academy": "me-hs-nya"
 },
+"2022/XC/ms-kvac-lewiston-mt-ararat-edward-little-2022": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2022/XC/ms-kvaccony-gardiner-and-spruce-mt-mt-blue-2022": {
 "Cony High School": "me-hs-cony"
 },
@@ -224596,10 +224694,12 @@
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2022/XC/ms-lewiston-xc-meet-2022": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2022/XC/ms-lincolnville-home-meet-2022": {
 "AVS": "me-ms-appleton",
@@ -226028,16 +226128,21 @@
 "2023/Outdoor/ms-brunswick-jr-high-meet-1-2023": {
 "Cape Elizabe": "me-ms-cape-elizabeth"
 },
+"2023/Outdoor/ms-brunswick-meet-1-2023": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2023/Outdoor/ms-cape-elizabeth-ms-meet-2023": {
 "Cape Elizabe": "me-ms-cape-elizabeth"
 },
 "2023/Outdoor/ms-central-maine-freshman-track-and-field-championship-meet-2023": {
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2023/Outdoor/ms-kvac-leavitt-2023": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2023/Outdoor/ms-kvac-maranacook-2023": {
@@ -226057,6 +226162,9 @@
 },
 "2023/Outdoor/ms-maisad-meet-4-hyde-2023": {
 "Hebron Academy": "me-hs-hebron"
+},
+"2023/Outdoor/ms-mta-meet-1-2023": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2023/Outdoor/ms-mvc-dirigo-telstar-buckfield-mt-abram-carrabec-spruce-mt-2023": {
 "Buckfield": "me-hs-buckfield"
@@ -227160,7 +227268,8 @@
 "Waynflete School": "me-ms-waynflete"
 },
 "2023/XC/ms-mt-blue-relays-2023": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2023/XC/ms-mvc-spruce-mountain-2023": {
 "Monmouth Academy": "me-hs-monmouth"
@@ -228394,6 +228503,9 @@
 "2024/Outdoor/ms-lewiston-meet-1-2024": {
 "Winslow High School": "me-hs-winslow"
 },
+"2024/Outdoor/ms-lewiston-meet-2-2024": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2024/Outdoor/ms-maisad-championships-2024": {
 "Hebron Academy": "me-hs-hebron",
 "North Yarmouth Academy": "me-hs-nya"
@@ -229501,6 +229613,9 @@
 "2024/XC/ms-downeast-athletic-conference-championship-2024": {
 "Sumner Memorial High School": "me-hs-sumner"
 },
+"2024/XC/ms-edward-little-hs-meet-1-2024": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2024/XC/ms-freeport-falcon-4k-xc-challenge-2024": {
 "FREE": "me-hs-freeport",
 "SDA": "me-hs-st-dominic",
@@ -229530,8 +229645,12 @@
 "2024/XC/ms-maisad-championships-uma-2024": {
 "Hebron Academy": "me-hs-hebron"
 },
+"2024/XC/ms-mt-ararat-high-school-meet-2024": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2024/XC/ms-mt-blue-relays-2024": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2024/XC/ms-mvc-winthrop-2024": {
 "Monmouth Academy": "me-hs-monmouth"
@@ -230078,6 +230197,7 @@
 "2025/Indoor/ms-fleet-feet-indoor-invitational-2025": {
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
 "Unattached": "x-unattached",
 "Westbrook High School": "me-hs-westbrook",
@@ -230089,7 +230209,8 @@
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2025/Indoor/ms-kvac-meet-2a-2025": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2025/Indoor/ms-kvac-meet-2b-2025": {
 "Messalonskee High School": "me-hs-messalonskee",
@@ -230104,6 +230225,7 @@
 },
 "2025/Indoor/ms-kvac-meet-6c-2025": {
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow"
 },
@@ -230668,6 +230790,7 @@
 "2025/Outdoor/ms-10th-annual-husky-throwdown-2025": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -230682,6 +230805,9 @@
 },
 "2025/Outdoor/ms-bonny-eagle-home-meet-2-2025": {
 "Westbrook High School": "me-hs-westbrook"
+},
+"2025/Outdoor/ms-brunswick-hs-meet-2-2025": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2025/Outdoor/ms-brunswick-meet-1-2025": {
 "Oceanside High School": "me-hs-oceanside"
@@ -230751,7 +230877,8 @@
 },
 "2025/Outdoor/ms-kvac-large-school-championship-2025": {
 "Cony High School": "me-hs-cony",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2025/Outdoor/ms-kvac-small-school-championship-2025": {
 "Oceanside High School": "me-hs-oceanside",
@@ -230787,10 +230914,15 @@
 "Oxford Hills": "me-ms-oxford-hills"
 },
 "2025/Outdoor/ms-mt-ararat-hs-meet-1-2025": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
+"2025/Outdoor/ms-mt-ararat-hs-meet-2-2025": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2025/Outdoor/ms-mt-ararat-relays-2025": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2025/Outdoor/ms-mt-view-high-school-meet-2025": {
 "Oceanside High School": "me-hs-oceanside"
@@ -231903,6 +232035,7 @@
 "North Haven Community School": "me-hs-north-haven"
 },
 "2025/XC/ms-elhs-home-meet-2025": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/XC/ms-freeport-falcon-4k-xc-challenge-2025": {
@@ -231945,6 +232078,7 @@
 "Lake Region": "me-ms-lake-region"
 },
 "2025/XC/ms-mt-ararat-high-school-meet-2025": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2025/XC/ms-mt-blue-middle-school-2025": {
@@ -231957,7 +232091,8 @@
 "Winslow": "me-ms-winslow"
 },
 "2025/XC/ms-mt-blue-relays-2025": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2025/XC/ms-nya-sacopee-valley-yarmouth-wells-2025": {
 "North Yarmouth Academy": "me-hs-nya",
@@ -232702,7 +232837,8 @@
 },
 "2026/Indoor/ms-kvac-class-a-championship-2026": {
 "Cony High School": "me-hs-cony",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Indoor/ms-kvac-class-b-championship-2026": {
 "Oceanside High School": "me-hs-oceanside",
@@ -232715,6 +232851,7 @@
 "2026/Indoor/ms-kvac-meet-4a-2026": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Indoor/ms-kvac-meet-4b-2026": {
@@ -232722,6 +232859,9 @@
 },
 "2026/Indoor/ms-kvac-meet-5a-2026": {
 "Cony High School": "me-hs-cony"
+},
+"2026/Indoor/ms-kvac-meet-6a-2026": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Indoor/ms-kvac-meet-6c-2026": {
 "Oceanside High School": "me-hs-oceanside"
@@ -233318,7 +233458,8 @@
 },
 "2026/Outdoor/ms-11th-annual-husky-throwdown-2026": {
 "Cony High School": "me-hs-cony",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Outdoor/ms-agricultural-track-and-field-classic-2026": {
 "Buckfield": "me-hs-buckfield"
@@ -233341,6 +233482,7 @@
 "2026/Outdoor/ms-central-maine-freshman-track-and-field-championship-meet-2026": {
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "North Yarmouth Academy": "me-hs-nya",
 "Unattached": "x-unattached",
 "Westbrook High School": "me-hs-westbrook",
@@ -233348,6 +233490,9 @@
 },
 "2026/Outdoor/ms-deering-high-school-home-meet-2-2026": {
 "Thornton Academy": "me-hs-thornton"
+},
+"2026/Outdoor/ms-edward-little-hs-meet-2026": {
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Outdoor/ms-edward-little-lawrence-mt-blue-oceanside-messalonskee-oxford-hi-2026": {
 "Oceanside High School": "me-hs-oceanside"
@@ -233406,7 +233551,8 @@
 },
 "2026/Outdoor/ms-kvac-large-school-championship-2026": {
 "Cony High School": "me-hs-cony",
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Outdoor/ms-kvac-small-school-championship-2026": {
 "Oceanside High School": "me-hs-oceanside",
@@ -233446,13 +233592,16 @@
 "Oxford Hills": "me-ms-oxford-hills"
 },
 "2026/Outdoor/ms-mt-ararat-home-meet-1-2026": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Outdoor/ms-mt-ararat-home-meet-2-2026": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Outdoor/ms-mt-ararat-morse-cony-oxford-hills-2026": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/Outdoor/ms-mvc-championships-2026": {
 "Buckfield": "me-hs-buckfield",
@@ -233850,6 +233999,7 @@
 },
 "2026/XC/ms-brunswick-hs-xc-meet-2026": {
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "North Haven Community School": "me-hs-north-haven"
 },
 "2026/XC/ms-bucksport-invitational-2026": {
@@ -233886,7 +234036,11 @@
 "2026/XC/ms-east-west-conference-xc-championship-meet-2026": {
 "North Haven Community School": "me-hs-north-haven"
 },
+"2026/XC/ms-edward-little-leavitt-mci-mt-araratoxford-hills-2026": {
+"Mount Ararat High School": "me-hs-mt-ararat"
+},
 "2026/XC/ms-elhs-home-meet-2026": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Winslow High School": "me-hs-winslow"
 },
 "2026/XC/ms-ellsworth-invitational-2026": {
@@ -233924,6 +234078,7 @@
 "2026/XC/ms-kvac-xc-championship-2026": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow"
 },
@@ -233971,10 +234126,12 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2026/XC/ms-mt-ararat-home-meet-2026": {
+"Mount Ararat High School": "me-hs-mt-ararat",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2026/XC/ms-mt-blue-relays-2026": {
-"Cony High School": "me-hs-cony"
+"Cony High School": "me-hs-cony",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/XC/ms-mt-blue-xc-meet-2026": {
 "Cony High School": "me-hs-cony"
@@ -233983,7 +234140,8 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2026/XC/ms-northern-maine-class-a-regional-championship-2026": {
-"Messalonskee High School": "me-hs-messalonskee"
+"Messalonskee High School": "me-hs-messalonskee",
+"Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2026/XC/ms-northern-maine-class-b-regional-xc-championship-2026": {
 "Cony High School": "me-hs-cony",
