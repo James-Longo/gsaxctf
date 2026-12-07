@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2083562,
+"exact/alias": 2083552,
 "code": 259887,
 "truncation": 123568,
 "athlete-continuity": 52707,
 "mascot": 28828,
 "bare name + level context": 28171,
-"manual (file rule)": 23006,
+"manual (file rule)": 23024,
 "unresolved": 16467,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
@@ -15,7 +15,7 @@
 "file-expansion": 2325,
 "debris-salvage": 1708,
 "debris": 906,
-"ambiguous": 754,
+"ambiguous": 747,
 "later-hs": 597,
 "company": 430,
 "blank": 184,
@@ -1779,9 +1779,11 @@
 ],
 "id": "me-hs-marshwood",
 "method": "exact",
-"flags": [
-"athletes contradict name match (me-hs-marshwood -> me-hs-north-haven, 5/5)"
-],
+"by_id": {
+"me-hs-marshwood": 7353,
+"me-hs-north-haven": 11
+},
+"context_dependent": true,
 "how": "exact/alias"
 },
 "Fryeburg Academy": {
@@ -2365,9 +2367,9 @@
 "how": "exact/alias"
 },
 "Morse High School": {
-"rows": 6006,
+"rows": 6007,
 "seasons": {
-"Outdoor": 2544,
+"Outdoor": 2545,
 "XC": 2832,
 "Indoor": 630
 },
@@ -52444,11 +52446,11 @@
 "id": "club-hermon-hawks-tc",
 "method": "manual (file rule)",
 "by_id": {
-"None": 9,
-"club-hermon-hawks-tc": 8
+"club-hermon-hawks-tc": 15,
+"None": 2
 },
 "context_dependent": true,
-"unresolved_rows": 9,
+"unresolved_rows": 2,
 "how": "manual (file rule)"
 },
 "Jonesport-Beals HS": {
@@ -159463,6 +159465,7 @@
 "Lincoln": "me-hs-lincoln-academy",
 "Madison": "me-hs-madison",
 "Maranacook": "me-hs-maranacook",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mdi": "me-hs-mdi",
 "Mt. View": "me-hs-mt-view",
@@ -159615,6 +159618,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Ararat": "me-hs-mt-ararat",
@@ -159644,6 +159648,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -160175,6 +160180,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
@@ -160985,6 +160991,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -161403,6 +161410,7 @@
 "2004/Outdoor/noble19may04g": {
 "Hawks": "me-hs-marshwood",
 "Kennebunk": "me-hs-kennebunk",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford"
 },
@@ -161585,6 +161593,7 @@
 "Biddeford": "me-hs-biddeford",
 "Hawks": "me-hs-marshwood",
 "Kennebunk": "me-hs-kennebunk",
+"Marshwood High School": "me-hs-marshwood",
 "Mass": "me-hs-massabesic",
 "Massabesic": "me-hs-massabesic",
 "NHS": "me-hs-noble",
@@ -162415,6 +162424,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
@@ -163121,6 +163131,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -163542,6 +163553,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -163738,6 +163750,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -165508,6 +165521,9 @@
 "Gorham": "me-hs-gorham",
 "South Portland": "me-hs-south-portland"
 },
+"2006/Indoor/SMAA%20Boys%20Week%202%20Meet%202": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2006/Indoor/SMAA%20Boys%20Week%202%20Meet%203": {
 "Scarboro": "me-hs-scarborough",
 "Westbrook High School": "me-hs-westbrook"
@@ -165526,10 +165542,12 @@
 },
 "2006/Indoor/SMAA%20Boys%20Week%203%20Meet%203": {
 "GORH": "me-hs-gorham",
+"Marshwood High School": "me-hs-marshwood",
 "WEST": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2006/Indoor/SMAA%20Boys%20Week%204%20Meet%201": {
+"Marshwood High School": "me-hs-marshwood",
 "THOR": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "WEST": "me-hs-westbrook",
@@ -165556,6 +165574,7 @@
 },
 "2006/Indoor/SMAA%20Boys%20Week%205%20Meet%204": {
 "BIDD": "me-hs-biddeford",
+"Marshwood High School": "me-hs-marshwood",
 "THOR": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -165571,11 +165590,15 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2006/Indoor/SMAA%20Girls%20Meet%204%20Week%201%20Results": {
+"Marshwood High School": "me-hs-marshwood",
 "Scots": "me-hs-bonny-eagle"
 },
 "2006/Indoor/SMAA%20Girls%20Week%202%20Meet%201": {
 "Scots": "me-hs-bonny-eagle",
 "South Portland": "me-hs-south-portland"
+},
+"2006/Indoor/SMAA%20Girls%20Week%202%20Meet%202": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2006/Indoor/SMAA%20Girls%20Week%202%20Meet%203": {
 "Scarboro": "me-hs-scarborough",
@@ -165596,9 +165619,11 @@
 },
 "2006/Indoor/SMAA%20Girls%20Week%203%20Meet%203": {
 "GORH": "me-hs-gorham",
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2006/Indoor/SMAA%20Girls%20Week%204%20Meet%201": {
+"Marshwood High School": "me-hs-marshwood",
 "TA": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "WEST": "me-hs-westbrook",
@@ -166134,6 +166159,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -166151,6 +166177,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -166388,6 +166415,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -166418,6 +166446,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -167840,6 +167869,9 @@
 "Marsh": "me-hs-marshwood",
 "Windham": "me-hs-windham"
 },
+"2006/XC/marshwood9_22girls": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2006/XC/marshwoodboys10_13": {
 "Mar": "me-hs-marshwood",
 "Mass": "me-hs-massabesic",
@@ -167910,6 +167942,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -167963,6 +167996,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Waynflete School": "me-hs-waynflete"
 },
@@ -168287,10 +168321,12 @@
 "Yarmouth": "me-hs-yarmouth"
 },
 "2006/XC/westbrook9_27boys": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2006/XC/westbrook9_27girls": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -168527,6 +168563,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Ararat": "me-hs-mt-ararat",
 "Noble": "me-hs-noble",
@@ -168550,6 +168587,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Mt. Ararat": "me-hs-mt-ararat",
 "Noble": "me-hs-noble",
@@ -168940,6 +168978,7 @@
 },
 "2007/Indoor/ne-interscholastic-indoor-2007": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -169060,6 +169099,7 @@
 },
 "2007/Indoor/smaagirls2a": {
 "Hawks": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Scarboro": "me-hs-scarborough",
 "TA": "me-hs-thornton"
 },
@@ -169521,6 +169561,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Mt Ararat": "me-hs-mt-ararat",
@@ -169548,6 +169589,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Mt Ararat": "me-hs-mt-ararat",
@@ -171175,6 +171217,7 @@
 "Cony High School": "me-hs-cony",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -172887,6 +172930,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -173209,6 +173253,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -173239,6 +173284,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -173620,6 +173666,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
@@ -175037,6 +175084,7 @@
 "W": "me-hs-westbrook"
 },
 "2008/XC/marshwoodboys9_24": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -175087,6 +175135,9 @@
 "Mt. Blue": "me-hs-mt-blue",
 "Waterville": "me-hs-waterville",
 "Winslow": "me-hs-winslow"
+},
+"2008/XC/mcauley_october%2010": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2008/XC/mdirelays": {
 "Mattanawcook Academy": "me-hs-mattanawcook"
@@ -175150,6 +175201,7 @@
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2008/XC/ms-smaa-relays-2008": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -176841,6 +176893,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -176871,6 +176924,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -177598,6 +177652,7 @@
 "2009/Outdoor/scarboroughrelays": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Hawks": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Rams": "me-hs-kennebunk",
 "Scarboro": "me-hs-scarborough",
 "South Portland": "me-hs-south-portland",
@@ -177609,6 +177664,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Gorham": "me-hs-gorham",
 "Hawks": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Rams": "me-hs-kennebunk",
 "Sanford": "me-hs-sanford",
@@ -177649,6 +177705,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -177729,6 +177786,7 @@
 "2009/Outdoor/yorkcounty_may23": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Rams": "me-hs-kennebunk",
 "Sanford": "me-hs-sanford",
@@ -178561,6 +178619,9 @@
 "Marshwood": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough"
 },
+"2009/XC/marshwoodgirls_sept17": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2009/XC/massabesicboys_sept11": {
 "B": "me-hs-biddeford",
 "D": "me-hs-deering",
@@ -178620,6 +178681,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Islesboro Central School": "me-hs-islesboro",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -178656,7 +178718,11 @@
 "2009/XC/ms-scarborough-vs-memorial-middle-school-2009": {
 "Scarborough": "me-ms-scarborough"
 },
+"2009/XC/ms-smaa-gorham-marshwood-cheverus-2009": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2009/XC/ms-smaa-relays-2009-2009-09-03": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -178691,6 +178757,12 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Thornton Academy": "me-hs-thornton",
 "Waynflete School": "me-hs-waynflete"
+},
+"2009/XC/nobleboys_oct16": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2009/XC/noblegirls_oct16": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2009/XC/nyaboys_oct16": {
 "Freeport High School": "me-hs-freeport",
@@ -179093,6 +179165,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2009/XC/thorntonboys_sept25": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2009/XC/thorntongirls_oct16": {
@@ -179108,6 +179181,7 @@
 "Y": "me-hs-york"
 },
 "2009/XC/thorntonjvboys_sept25": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2009/XC/watervilleboys_sept11": {
@@ -181326,6 +181400,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -183213,6 +183288,7 @@
 "Greely": "me-hs-greely",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Mt. Ararat": "me-hs-mt-ararat",
 "NYA": "me-hs-nya",
 "Noble": "me-hs-noble",
@@ -183731,6 +183807,9 @@
 "2011/Indoor/men_results_maine_hc_2.5.11": {
 "Maine": "col-umaine",
 "Unattached": "x-unattached"
+},
+"2011/Indoor/ms-smaa-noble-cheverus-gorham-mcauley-2011": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2011/Indoor/ms-smaa-thornton-south-portland-westbrook-2011": {
 "Thornton Academy": "me-hs-thornton",
@@ -184358,6 +184437,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -184388,6 +184468,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -184946,6 +185027,7 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Islesboro Central School": "me-hs-islesboro",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
 "North Yarmouth Academy": "me-hs-nya",
@@ -186377,10 +186459,15 @@
 "Ellsworth": "me-ms-ellsworth"
 },
 "2011/XC/ms-smaa-deering-marshwood-kennebunk-westbrook-2011": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2011/XC/ms-smaa-relays-2011": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
+},
+"2011/XC/ms-smaa-south-portland-biddeford-bonny-eagle-marshwood-2011": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2011/XC/ms-smaa-westbrook-sanford-thornton-academy-south-portland-2011": {
 "Thornton Academy": "me-hs-thornton",
@@ -188093,6 +188180,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -188413,6 +188501,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -188442,6 +188531,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -188944,6 +189034,7 @@
 },
 "2012/Outdoor/marshwoodboys_may2": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford"
@@ -190433,9 +190524,11 @@
 "Sumner": "me-hs-sumner"
 },
 "2012/XC/kennebunkboys_sept7": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2012/XC/kennebunkgirls_sept7": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2012/XC/kvacboyscombined.txt": {
@@ -190549,12 +190642,21 @@
 "Oxford Hills": "me-hs-oxford-hills"
 },
 "2012/XC/marshwoodboysJV_sept21": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
+},
+"2012/XC/marshwoodboys_sept14": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2012/XC/marshwoodboys_sept21": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
+"2012/XC/marshwoodgirls_sept14": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2012/XC/marshwoodgirls_sept21": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2012/XC/massabesicboys_oct5": {
@@ -190650,17 +190752,28 @@
 "2012/XC/ms-smaa-biddeford-cheverus-noble-westbrook-2012": {
 "Westbrook High School": "me-hs-westbrook"
 },
+"2012/XC/ms-smaa-bonny-eagle-marshwood-biddeford-2012": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2012/XC/ms-smaa-bonny-eagle-scarborough-westbrook-windham-gorham-2012": {
 "Westbrook High School": "me-hs-westbrook"
+},
+"2012/XC/ms-smaa-marshwood-massabesic-noble-sanford-2012": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2012/XC/ms-smaa-noble-portland-ta-bonny-eagle-2012": {
 "Thornton Academy": "me-hs-thornton"
 },
 "2012/XC/ms-smaa-relays-2012": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
+"2012/XC/ms-smaa-scarborough-portland-marshwood-2012": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2012/XC/ms-smaa-second-seven-championship-2012": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2012/XC/ms-smaa-westbrook-mcauley-massabesic-2012": {
@@ -191933,6 +192046,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oceanside High School": "me-hs-oceanside",
 "Thornton Academy": "me-hs-thornton",
@@ -192793,6 +192907,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -192822,6 +192937,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -193043,7 +193159,8 @@
 "2013/Outdoor/gorham_may13": {
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
-"Marshwood": "me-hs-marshwood"
+"Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood"
 },
 "2013/Outdoor/gorhamboys_april24": {
 "Gorham": "me-hs-gorham",
@@ -193447,6 +193564,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Sanford": "me-hs-sanford",
 "Scarboro": "me-hs-scarborough",
@@ -193463,6 +193581,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -194579,6 +194698,9 @@
 "2013/XC/ms-seacoast-invitational-2013": {
 "Sumner Memorial High School": "me-hs-sumner"
 },
+"2013/XC/ms-smaa-2nd-7-meet-2013": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2013/XC/ms-smaa-cheverus-massabesic-thornton-gorham-2013": {
 "Thornton Academy": "me-hs-thornton"
 },
@@ -194587,20 +194709,30 @@
 },
 "2013/XC/ms-smaa-gorham-marshwood-mcauley-biddeford-2013": {
 "Biddeford": "me-hs-biddeford",
-"Marshwood": "me-hs-marshwood"
+"Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood"
 },
 "2013/XC/ms-smaa-marshwood-portland-westbrook-bonny-eagle-2013": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2013/XC/ms-smaa-marshwood-south-portland-windham-cheverus-2013": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2013/XC/ms-smaa-massabesic-noble-marshwood-2013": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2013/XC/ms-smaa-ms-westbrook-2013": {
 "BE": "me-ms-bonny-eagle",
 "Westbrook": "me-ms-westbrook"
 },
 "2013/XC/ms-smaa-relays-2013": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2013/XC/ms-smaa-scarborough-thornton-deering-marshwood-2013": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2013/XC/ms-smaa-south-portland-thornton-academy-biddeford-westbrook-2013": {
@@ -194728,6 +194860,7 @@
 "2013/XC/ne-xc-championship-2013": {
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -195292,6 +195425,7 @@
 "2014/Indoor/ms-class-a-indoor-state-championship-2014": {
 "Cony High School": "me-hs-cony",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
@@ -195363,28 +195497,34 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/Indoor/ms-smaa-biddeford-deering-mcauley-and-thornton-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2014/Indoor/ms-smaa-bonny-eagle-deering-gorham-and-westbrook-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/Indoor/ms-smaa-bonny-eagle-noble-scarborough-south-po-ta-2014": {
 "Thornton Academy": "me-hs-thornton"
 },
 "2014/Indoor/ms-smaa-cheverus-gorham-ta-and-windham-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2014/Indoor/ms-smaa-massabesic-scarborough-south-po-westbrook-and-windham-2014": {
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/Indoor/ms-smaa-massbesic-thornton-westbrook-and-windham-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/Indoor/ms-smaa-mcauley-portland-westbrook-and-windham-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/Indoor/ms-smaa-southwesterns-championships-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -195834,7 +195974,7 @@
 },
 "2014/Outdoor/ms-bucksport-ms-2014": {
 "Bucksport": "me-ms-bucksport",
-"Hawks 2014": null,
+"Hawks 2014": "club-hermon-hawks-tc",
 "Milford": "me-ms-lewis-libby",
 "Warrior Track Club": "club-warrior-tc"
 },
@@ -195911,7 +196051,7 @@
 },
 "2014/Outdoor/ms-emmstl-meet-2014": {
 "Ellsworth": "me-ms-ellsworth",
-"Hawks 2014": null,
+"Hawks 2014": "club-hermon-hawks-tc",
 "MDI": "me-ms-mdi-elementary",
 "Mdi": "me-ms-mdi-elementary"
 },
@@ -195946,6 +196086,7 @@
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2014/Outdoor/ms-kvac-erskine-academy-belfast-medomak-valley-camden-hills-2014": {
+"Marshwood High School": "me-hs-north-haven",
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/Outdoor/ms-kvac-erskine-academy-lawrence-nokomis-gardiner-2014": {
@@ -196001,6 +196142,7 @@
 "2014/Outdoor/ms-maine-class-a-state-championship-2014": {
 "Cony High School": "me-hs-cony",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
@@ -196106,6 +196248,7 @@
 "Blue Hill": "me-ms-blue-hill"
 },
 "2014/Outdoor/ms-scarborough-relays-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -196119,8 +196262,15 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/Outdoor/ms-smaa-boys-deering-marshwood-westbrook-thornton-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2014/Outdoor/ms-smaa-boys-marshwood-massabesic-sanford-noble-2014": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2014/Outdoor/ms-smaa-boys-marshwood-sanford-south-portland-scarborough-2014": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2014/Outdoor/ms-smaa-boys-portland-thornton-academy-bonny-eagle-2014": {
 "Thornton Academy": "me-hs-thornton"
@@ -196128,15 +196278,25 @@
 "2014/Outdoor/ms-smaa-boys-south-portland-ta-windham-noble-2014": {
 "Thornton Academy": "me-hs-thornton"
 },
+"2014/Outdoor/ms-smaa-cheverus-gorham-marshwood-2014": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2014/Outdoor/ms-smaa-girls-biddeford-cheverus-noble-westbrook-2014": {
 "Westbrook High School": "me-hs-westbrook"
 },
+"2014/Outdoor/ms-smaa-girls-bonny-eagle-scarborough-south-portland-marshwood-2014": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2014/Outdoor/ms-smaa-girls-deering-marshwood-thornton-westbrook-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/Outdoor/ms-smaa-girls-massabesic-mcauley-portland-westbrook-bonny-eag-2014": {
 "Westbrook High School": "me-hs-westbrook"
+},
+"2014/Outdoor/ms-smaa-girls-massabesic-noble-sanford-marshwood-2014": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2014/Outdoor/ms-smaa-girls-mcauley-portland-sanford-thornton-academy-2014": {
 "Thornton Academy": "me-hs-thornton"
@@ -196159,6 +196319,7 @@
 "Southern Maine C": "me-ms-southern-maine-catholic"
 },
 "2014/Outdoor/ms-southwesterns-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -196196,6 +196357,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2014/Outdoor/ms-westbrook-relays-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -196262,12 +196424,14 @@
 "Fryeburg Academy": "me-hs-fryeburg"
 },
 "2014/Outdoor/ms-york-county-championship-meet-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2014/Outdoor/ne-interscholastic-outdoor-2014": {
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -196761,6 +196925,7 @@
 },
 "2014/XC/ms-class-a-state-xc-championship-2014": {
 "Cony High School": "me-hs-cony",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Westbrook High School": "me-hs-westbrook"
@@ -196779,6 +196944,9 @@
 "2014/XC/ms-falmouth-ms-xc-meet-1-2014": {
 "CE": "me-ms-cape-elizabeth",
 "Fal": "me-ms-falmouth"
+},
+"2014/XC/ms-falmouth-vs-york-massabesic-marshwood-2-mile-scrimmage-2014": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2014/XC/ms-fort-kent-xc-invitational-2014": {
 "Limestone/MSSM": "coop-limestone-mssm"
@@ -197017,8 +197185,18 @@
 "Bangor Christian Schools": "me-hs-bangor-christian",
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
+"2014/XC/ms-smaa-2nd-7-meet-2014": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2014/XC/ms-smaa-be-msh-we-portland-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2014/XC/ms-smaa-bid-gor-mca-marshwood-2014": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2014/XC/ms-smaa-chev-msh-wind-south-portland-2014": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2014/XC/ms-smaa-chev-scar-west-sanford-2014": {
 "Westbrook High School": "me-hs-westbrook"
@@ -197027,10 +197205,14 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/XC/ms-smaa-deer-msh-ta-scarborough-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2014/XC/ms-smaa-gor-mass-ta-cheverus-2014": {
 "Thornton Academy": "me-hs-thornton"
+},
+"2014/XC/ms-smaa-mar-no-sa-massabesic-2014": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2014/XC/ms-smaa-mas-mca-we-windham-2014": {
 "Westbrook High School": "me-hs-westbrook"
@@ -197039,6 +197221,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2014/XC/ms-smaa-relays-2014": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -197183,6 +197366,7 @@
 "2014/XC/ne-xc-championship-2014": {
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -197260,6 +197444,7 @@
 },
 "2015/Indoor/ResultsSMAAMEET41": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Scarboro": "me-hs-scarborough",
 "Windham": "me-hs-windham"
 },
@@ -197369,6 +197554,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -197399,6 +197585,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -197606,6 +197793,7 @@
 "Raiders": "me-hs-winslow"
 },
 "2015/Indoor/ms-smaa-biddeford-marshwood-noble-and-westbrook-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/Indoor/ms-smaa-biddeford-massabesicscarborough-and-ta-2015": {
@@ -197614,7 +197802,11 @@
 "2015/Indoor/ms-smaa-bonny-eagle-gorham-scarborough-westbrook-2015": {
 "Westbrook High School": "me-hs-westbrook"
 },
+"2015/Indoor/ms-smaa-bonny-eagle-marshwood-portland-south-portland-2015": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2015/Indoor/ms-smaa-cheverus-marshwood-ta-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2015/Indoor/ms-smaa-deering-gorham-portland-and-ta-2015": {
@@ -197624,10 +197816,12 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/Indoor/ms-smaa-makeup-colby-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/Indoor/ms-smaa-southwesterns-championships-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -197702,6 +197896,7 @@
 "2015/Indoor/ne-interscholastic-indoor-2015": {
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
@@ -198433,8 +198628,12 @@
 "Limestone/MSSM": "coop-limestone-mssm"
 },
 "2015/Outdoor/ms-scarborough-relays-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2015/Outdoor/ms-smaa-bonny-eagle-deering-gorham-marshwood-2015": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2015/Outdoor/ms-smaa-boys-biddeford-bonny-eagle-thornton-academy-2015": {
 "Thornton Academy": "me-hs-thornton"
@@ -198446,10 +198645,14 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2015/Outdoor/ms-smaa-boys-marshwood-south-portland-westbrook-cheverus-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/Outdoor/ms-smaa-boys-massabesic-biddeford-westbrook-2015": {
 "Westbrook High School": "me-hs-westbrook"
+},
+"2015/Outdoor/ms-smaa-boys-massabesic-noble-sanford-marshwood-2015": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2015/Outdoor/ms-smaa-boys-noble-portland-thornton-windham-cheverus-2015": {
 "Thornton Academy": "me-hs-thornton"
@@ -198464,6 +198667,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2015/Outdoor/ms-smaa-girls-cheverus-marshwood-south-portland-westbrook-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/Outdoor/ms-smaa-girls-cheverus-noble-portland-windham-thornton-acad-2015": {
@@ -198475,10 +198679,17 @@
 "2015/Outdoor/ms-smaa-girls-massabesic-mcauley-westbrook-scarborough-2015": {
 "Westbrook High School": "me-hs-westbrook"
 },
+"2015/Outdoor/ms-smaa-girlsmarshwood-massabesic-sanford-noble-2015": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2015/Outdoor/ms-smaa-portland-marshwood-scarborough-bonny-eagle-2015": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2015/Outdoor/ms-smaa-scarborough-windham-gorham-westbrook-2015": {
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/Outdoor/ms-southwesterns-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -198506,6 +198717,7 @@
 "Waterville High School": "me-hs-waterville"
 },
 "2015/Outdoor/ms-westbrook-relays-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -198578,6 +198790,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2015/Outdoor/ms-york-county-championship-meet-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2015/Outdoor/rivercityboys15": {
@@ -199958,6 +200171,7 @@
 "Wayn": "me-ms-waynflete"
 },
 "2015/XC/ms-falmouth-vs-lewiston-westbrook-marshwood-2-mile-scrimmage-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/XC/ms-hyde-school-invitational-2015": {
@@ -199991,7 +200205,14 @@
 "GHCA": "me-ms-ghca"
 },
 "2015/XC/ms-smaa-2nd-7-meet-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2015/XC/ms-smaa-bidgormcauleymarshwood-2015": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2015/XC/ms-smaa-chevmshsp-windham-2015": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2015/XC/ms-smaa-de-no-we-gorham-2015": {
 "Westbrook High School": "me-hs-westbrook"
@@ -199999,7 +200220,11 @@
 "2015/XC/ms-smaa-mcasanta-bonny-eagle-2015": {
 "Thornton Academy": "me-hs-thornton"
 },
+"2015/XC/ms-smaa-mshmassa-noble-2015": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2015/XC/ms-smaa-relays-2015": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -200617,6 +200842,7 @@
 },
 "2016/Indoor/Results2-2": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -200633,6 +200859,7 @@
 "2016/Indoor/Results2-4": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2016/Indoor/Results2-5": {
@@ -200718,6 +200945,7 @@
 },
 "2016/Indoor/ResultsMEET-1": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "South Portland": "me-hs-south-portland"
 },
 "2016/Indoor/ResultsMEET-2": {
@@ -200747,6 +200975,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -200777,6 +201006,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -200817,6 +201047,7 @@
 "Biddeford": "me-hs-biddeford",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Scarboro": "me-hs-scarborough",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook"
@@ -200990,6 +201221,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
@@ -201409,6 +201641,7 @@
 "Gorham": "me-hs-gorham",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -201471,6 +201704,7 @@
 "Gorham": "me-hs-gorham",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -202074,6 +202308,7 @@
 "2016/Outdoor/ResultsBE": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Windham": "me-hs-windham"
 },
 "2016/Outdoor/ResultsBE-1": {
@@ -202162,6 +202397,7 @@
 "2016/Outdoor/ResultsGOR": {
 "Gorham": "me-hs-gorham",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Sanford": "me-hs-sanford",
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton"
@@ -202215,10 +202451,12 @@
 },
 "2016/Outdoor/ResultsMARS": {
 "Bonny Eagle": "me-hs-bonny-eagle",
-"Marshwood": "me-hs-marshwood"
+"Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood"
 },
 "2016/Outdoor/ResultsMARSH": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble"
 },
 "2016/Outdoor/ResultsMTA-meet": {
@@ -202226,6 +202464,7 @@
 },
 "2016/Outdoor/ResultsNOB": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Scarborough": "me-hs-scarborough",
 "Westbrook": "me-hs-westbrook",
@@ -202256,6 +202495,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Gorham": "me-hs-gorham",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Sanford": "me-hs-sanford",
 "Scarboro": "me-hs-scarborough",
@@ -202276,6 +202516,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Gorham": "me-hs-gorham",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -202361,6 +202602,7 @@
 "2016/Outdoor/ResultsYC": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
 "Thornton": "me-hs-thornton",
@@ -202802,6 +203044,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -204342,11 +204585,18 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2016/XC/ms-be-msh-por-westbrook-2016": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2016/XC/ms-bid-msh-mca-gorham-2016": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2016/XC/ms-buc-di-s-ell-gsa-mdi-sum-wa-seasport-2016": {
 "Searsport District High School": "me-hs-searsport",
 "Sumner Memorial High School": "me-hs-sumner"
+},
+"2016/XC/ms-chev-msh-sp-wind-marshwood-2016": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2016/XC/ms-de-go-we-noble-2016": {
 "Westbrook High School": "me-hs-westbrook"
@@ -204365,7 +204615,11 @@
 "St. Dominic Academy": "me-hs-st-dominic",
 "Westbrook High School": "me-hs-westbrook"
 },
+"2016/XC/ms-msh-mas-no-sanford-2016": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2016/XC/ms-msh-scar-ta-deering-2016": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2016/XC/ms-mvc-win-booth-lis-mon-wis-hall-dale-2016": {
@@ -204383,6 +204637,7 @@
 "Waynflete": "me-ms-waynflete"
 },
 "2016/XC/ms-smaa-relays-2016": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -204459,6 +204714,7 @@
 "2016/XC/ne-xc-championship-2016": {
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -204645,6 +204901,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Gorham": "me-hs-gorham",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -204775,6 +205032,7 @@
 },
 "2017/Indoor/ResultsMEET-2": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Scarboro": "me-hs-scarborough"
 },
 "2017/Indoor/ResultsMEET-4": {
@@ -204794,6 +205052,7 @@
 "2017/Indoor/ResultsSMAA1-2": {
 "Biddeford": "me-hs-biddeford",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Windham": "me-hs-windham"
 },
 "2017/Indoor/ResultsSMAA1-3": {
@@ -204857,6 +205116,7 @@
 },
 "2017/Indoor/ResultsSMAA4-2": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble"
 },
@@ -204928,6 +205188,7 @@
 "Lake Region": "me-hs-lake-region",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Sanford": "me-hs-sanford",
 "Scarborough": "me-hs-scarborough",
 "South Portland": "me-hs-south-portland",
@@ -205072,6 +205333,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -205101,6 +205363,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -205339,6 +205602,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
@@ -205539,6 +205803,7 @@
 },
 "2017/Outdoor/CHEVResults": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
 "WAYN": "me-hs-waynflete",
@@ -205798,6 +206063,7 @@
 },
 "2017/Outdoor/MARSHResults": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "WAYN": "me-hs-waynflete",
 "Westbrook": "me-hs-westbrook",
@@ -206344,6 +206610,7 @@
 "Gorham": "me-hs-gorham",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -206394,6 +206661,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Gorham": "me-hs-gorham",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -206555,6 +206823,7 @@
 "Biddeford": "me-hs-biddeford",
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -206766,6 +207035,7 @@
 "Gorham": "me-hs-gorham",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -206923,10 +207193,12 @@
 "Lake Region": "me-hs-lake-region"
 },
 "2017/Outdoor/marshResults": {
-"Marshwood": "me-hs-marshwood"
+"Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood"
 },
 "2017/Outdoor/marshResults-1": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford"
 },
@@ -208337,6 +208609,7 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2017/XC/ms-smaa-2nd-7-meet-2017": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2017/XC/ms-smaa-gorham-mga-ta-and-portland-massabesic-2017": {
@@ -208345,7 +208618,11 @@
 "2017/XC/ms-smaa-kennebunk-thornton-academy-biddeford-2017": {
 "Thornton Academy": "me-hs-thornton"
 },
+"2017/XC/ms-smaa-noble-marshwood-massabesic-sanford-2017": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2017/XC/ms-smaa-relays-2017": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -209104,6 +209381,7 @@
 },
 "2018/Indoor/MEET-2Results": {
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "OOB": "me-hs-old-orchard",
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton",
@@ -209326,6 +209604,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -209373,6 +209652,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -209738,6 +210018,7 @@
 "2018/Indoor/meet-1-smaa": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Scarboro": "me-hs-scarborough"
 },
 "2018/Indoor/meet-1Results": {
@@ -209788,6 +210069,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Thornton Academy": "me-hs-thornton",
@@ -209836,6 +210118,7 @@
 "Lake Region": "me-hs-lake-region",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Oxford Hills": "me-hs-oxford-hills",
 "Sanford": "me-hs-sanford",
@@ -209861,6 +210144,7 @@
 "Lake Region": "me-hs-lake-region",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "South Portland": "me-hs-south-portland",
 "Thornton": "me-hs-thornton",
@@ -210159,6 +210443,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -210184,6 +210469,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -210798,6 +211084,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -210832,6 +211119,7 @@
 "2018/Outdoor/ResultsTHORN": {
 "Gorham": "me-hs-gorham",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -210900,6 +211188,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -211420,6 +211709,7 @@
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
@@ -213254,7 +213544,11 @@
 "Searsport District High School": "me-hs-searsport"
 },
 "2018/XC/ms-smaa-jv-meet-2018": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2018/XC/ms-smaamassabesic-marshwood-sanford-noble-2018": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2018/XC/ms-wmc-ce-freep-gng-nya-2018": {
 "Freeport High School": "me-hs-freeport",
@@ -213813,6 +214107,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Sanford": "me-hs-sanford"
 },
 "2019/Indoor/Results-1": {
@@ -213876,6 +214171,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -213897,6 +214193,7 @@
 "2019/Indoor/ResultsSMAA1-1": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Scarboro": "me-hs-scarborough",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook"
@@ -214038,6 +214335,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Gorham": "me-hs-gorham",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Sanford": "me-hs-sanford",
 "Scarboro": "me-hs-scarborough"
 },
@@ -214104,6 +214402,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -214129,6 +214428,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -214378,6 +214678,7 @@
 },
 "2019/Indoor/ne-interscholastic-indoor-2019": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook",
@@ -215358,6 +215659,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -215457,6 +215759,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
 "Thornton": "me-hs-thornton",
@@ -217571,12 +217874,16 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2019/XC/ms-smaa-relays-2019": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2019/XC/ms-smaabe-falmouth-gorham-ta-westbrook-windham-2019": {
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2019/XC/ms-smaabiddeford-kennebunk-marshwood-massabesicnoblesanford-2019": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2019/XC/ms-wmc-championship-2019": {
 "Freeport High School": "me-hs-freeport",
@@ -217651,6 +217958,7 @@
 "2019/XC/ne-xc-championship-2019": {
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2019/XC/oakhillboys_oct15.txt": {
@@ -218257,6 +218565,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
@@ -218292,6 +218601,7 @@
 "Biddeford": "me-hs-biddeford",
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "Windham": "me-hs-windham"
 },
@@ -218299,6 +218609,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Falmouth": "me-hs-falmouth",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic"
 },
 "2020/Indoor/ResultsUSM": {
@@ -218386,6 +218697,7 @@
 "2020/Indoor/Resultsmeet-2": {
 "Gorham": "me-hs-gorham",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Sanford": "me-hs-sanford",
 "Scarboro": "me-hs-scarborough",
@@ -218453,6 +218765,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -218476,6 +218789,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -218694,6 +219008,7 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2020/Indoor/ms-smaa-chev-der-mars-mass-west-wind-biken-2020": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2020/Indoor/ms-smmsitcl-biddeford-falmouth-poland-smc-2020": {
@@ -219376,6 +219691,7 @@
 "Medomak": "me-hs-medomak"
 },
 "2020/XC/ms-class-a-york-county-2020-boys": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2020/XC/ms-kvac-erksine-academy-nokomis-cony-2020": {
@@ -219767,6 +220083,9 @@
 "ne School of Science & Math": "me-hs-mssm",
 "sque Isle High School": "me-hs-presque-isle"
 },
+"2021/Outdoor/APRIL-15-AT-YORK": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2021/Outdoor/Almquist-Invitational-Meet-2021": {
 "Bangor Chr": "me-ms-bangor-christian",
 "Bangor Christian Schools": "me-ms-bangor-christian",
@@ -219830,6 +220149,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -219857,6 +220177,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -220719,6 +221040,15 @@
 },
 "2021/Outdoor/ms-maisadmpa-meet-2021": {
 "Hebron Academy": "me-hs-hebron"
+},
+"2021/Outdoor/ms-marshwood-seacoast-christian-york-2021": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2021/Outdoor/ms-smaamarshwood-sanford-2021": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2021/Outdoor/ms-smaanoble-marshwood-2021": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2021/Outdoor/ms-vacation-invitational-2021": {
 "BE": "me-hs-bonny-eagle",
@@ -222310,9 +222640,11 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2021/XC/ms-smaa-jv-meet-2021": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2021/XC/ms-smaa-relays-2021": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -222353,6 +222685,7 @@
 },
 "2021/XC/ne-xc-championship-2021": {
 "Freeport High School": "me-hs-freeport",
+"Marshwood High School": "me-hs-marshwood",
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2021/XC/north-class-b-boys.txt": {
@@ -222787,6 +223120,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Noble": "me-hs-noble",
 "Sanford": "me-hs-sanford",
 "Scarboro": "me-hs-scarborough",
@@ -223054,6 +223388,7 @@
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -223248,6 +223583,9 @@
 "2022/Indoor/ms-kvac-lewiston-winslow-nokomis-lawrence-oxford-hills-2022": {
 "Lawrence High School": "me-hs-lawrence",
 "Winslow High School": "me-hs-winslow"
+},
+"2022/Indoor/ms-smaa-biddeford-deering-gorham-marshwood-2022": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2022/Indoor/ms-smaacheverus-deering-portland-south-portland-2022": {
 "Waynflete School": "me-hs-waynflete"
@@ -223569,6 +223907,7 @@
 "Gorham": "me-hs-gorham",
 "Kennebunk": "me-hs-kennebunk",
 "Marshwood": "me-hs-marshwood",
+"Marshwood High School": "me-hs-marshwood",
 "Massabesic": "me-hs-massabesic",
 "Sanford": "me-hs-sanford",
 "Scarboro": "me-hs-scarborough",
@@ -223700,6 +224039,7 @@
 "2022/Outdoor/Resultsclassa2022": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -223909,15 +224249,24 @@
 "Oxford Hills": "me-ms-oxford-hills"
 },
 "2022/Outdoor/ms-scarborough-relays-2022": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
+"2022/Outdoor/ms-smaa-marshwood-cheverus-sanford-biddeford-2022": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2022/Outdoor/ms-smaa-marshwood-scarborough-westbrook-2022": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2022/Outdoor/ms-smaa-marshwood-windham-gorham-bonny-eagle-2022": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2022/Outdoor/ms-smaa-south-portland-windham-thornton-academy-2022": {
 "Thornton Academy": "me-hs-thornton"
 },
 "2022/Outdoor/ms-smaa-thornton-academy-falmouth-marshwood-2022": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2022/Outdoor/ms-smaa-westbrook-windham-cheverus-massabesic-2022": {
@@ -223960,6 +224309,7 @@
 "Fryeburg Academy": "me-hs-fryeburg"
 },
 "2022/Outdoor/ms-york-county-invitational-2022": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2022/Outdoor/newengland22": {
@@ -225181,7 +225531,17 @@
 "2022/XC/ms-shapleigh-middle-school-xc-meet-2022": {
 "Kennebunk": "me-ms-kennebunk"
 },
+"2022/XC/ms-smaa-2nd-seven-2022": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2022/XC/ms-smaa-massabesic-2022": {
+"Marshwood High School": "me-hs-marshwood"
+},
+"2022/XC/ms-smaa-meet-1-kennebunk-2022": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2022/XC/ms-smaa-relays-2022": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -225224,7 +225584,8 @@
 },
 "2022/XC/ne-xc-championship-2022": {
 "Freeport High School": "me-hs-freeport",
-"Gray-New Gloucester High School": "me-hs-gray-ng"
+"Gray-New Gloucester High School": "me-hs-gray-ng",
+"Marshwood High School": "me-hs-marshwood"
 },
 "2022/XC/panther-boys.txt": {
 "Camden Hills": "me-hs-camden-hills",
@@ -225479,10 +225840,12 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2023/Indoor/Results-3": {
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "Thornton Academy": "me-hs-thornton"
 },
 "2023/Indoor/Results-4": {
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -225501,6 +225864,9 @@
 "Gray New Glo": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
+"2023/Indoor/Results-meet-2": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2023/Indoor/Results-meet-2-1": {
 "Lake Region": "me-hs-lake-region",
 "North Yarmou": "me-hs-nya",
@@ -225513,6 +225879,7 @@
 },
 "2023/Indoor/Results-meet-4": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "South Portla": "me-hs-south-portland"
 },
 "2023/Indoor/Results-wk-3-meet-2": {
@@ -225557,6 +225924,7 @@
 "South Portla": "me-hs-south-portland"
 },
 "2023/Indoor/ResultsSMAA2": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2023/Indoor/ResultsSMAA3": {
@@ -225597,6 +225965,9 @@
 "Sumner Memor": "me-hs-sumner",
 "Sumner Memorial High School": "me-hs-sumner"
 },
+"2023/Indoor/Resultsmeet-1": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2023/Indoor/Resultsmeet-2": {
 "South Portla": "me-hs-south-portland"
 },
@@ -225617,6 +225988,7 @@
 },
 "2023/Indoor/Resultssmaa-hampc": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "South Portla": "me-hs-south-portland",
 "Thornton Academy": "me-hs-thornton",
@@ -225691,6 +226063,7 @@
 },
 "2023/Indoor/classaboysindoor2023": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -225703,6 +226076,7 @@
 },
 "2023/Indoor/classagirlsindoor2023": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
 "Scarborough": "me-hs-scarborough",
@@ -226392,6 +226766,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2023/Outdoor/ResultsSP": {
+"Marshwood High School": "me-hs-marshwood",
 "South Portla": "me-hs-south-portland"
 },
 "2023/Outdoor/ResultsSP-MS": {
@@ -226403,6 +226778,7 @@
 "Sacopee Vall": "me-hs-sacopee"
 },
 "2023/Outdoor/ResultsTA": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2023/Outdoor/ResultsTELSTAR-1": {
@@ -226476,6 +226852,7 @@
 },
 "2023/Outdoor/Resultssmaa": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "South Portla": "me-hs-south-portland",
 "Thornton Academy": "me-hs-thornton",
@@ -226591,6 +226968,7 @@
 "2023/Outdoor/classaboys3june2023": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
 "Oxford Hills Comprehensive Hig": "me-hs-oxford-hills",
@@ -226603,6 +226981,7 @@
 "2023/Outdoor/classagirls2023": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Oxford Hills": "me-hs-oxford-hills",
 "Oxford Hills Comprehensive Hig": "me-hs-oxford-hills",
 "Scarborough": "me-hs-scarborough",
@@ -226643,6 +227022,9 @@
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
 "Yarmouth High School": "me-hs-yarmouth"
+},
+"2023/Outdoor/ms-deering-noble-seacoast-marshwood-2023": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2023/Outdoor/ms-kvac-leavitt-2023": {
 "Mount Ararat High School": "me-hs-mt-ararat",
@@ -226692,6 +227074,9 @@
 "Mt Blue": "me-ms-mt-blue",
 "Skowhegan": "me-ms-skowhegan",
 "Waterville": "me-ms-waterville"
+},
+"2023/Outdoor/ms-smaa-marshwood-cheverus-biddeford-sanford-2023": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2023/Outdoor/ms-smaa-sanford-scarborough-thornton-academy-portland-2023": {
 "Thornton Academy": "me-hs-thornton"
@@ -227781,6 +228166,9 @@
 "2023/XC/ms-loranger-middle-school-2023": {
 "Waynflete School": "me-ms-waynflete"
 },
+"2023/XC/ms-marshwood-high-school-2023": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2023/XC/ms-mci-home-meet-2023": {
 "Lawrence High School": "me-hs-lawrence"
 },
@@ -227796,10 +228184,14 @@
 "NHS": "me-hs-narraguagus",
 "WA": "me-hs-washington-academy"
 },
+"2023/XC/ms-noble-high-school-2023": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2023/XC/ms-seacoast-invitational-2023": {
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2023/XC/ms-smaa-2nd-seven-2023": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -227812,6 +228204,7 @@
 "Windham": "me-hs-windham"
 },
 "2023/XC/ms-smaa-relays-2023": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook",
 "mas": "me-hs-massabesic"
@@ -228163,11 +228556,13 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2024/Indoor/Results-3": {
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "Thornton Academy": "me-hs-thornton"
 },
 "2024/Indoor/Results-meet-3": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "South Portla": "me-hs-south-portland"
 },
 "2024/Indoor/Results-meet-4": {
@@ -228180,6 +228575,7 @@
 "Gray New Glo": "me-hs-gray-ng"
 },
 "2024/Indoor/Results1-1": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2024/Indoor/Results2": {
@@ -228268,6 +228664,7 @@
 },
 "2024/Indoor/ResultsSMAA": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "South Portla": "me-hs-south-portland",
 "Thornton Academy": "me-hs-thornton",
@@ -228345,6 +228742,7 @@
 "2024/Indoor/classaboysindoor2024": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -228420,11 +228818,17 @@
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
+"2024/Indoor/ms-smaa-biddeford-deering-gorham-marshwood-2024": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2024/Indoor/ms-smaa-cheverus-falmouth-kennebunk-sanford-westbrook-2024": {
 "Westbrook High School": "me-hs-westbrook"
 },
 "2024/Indoor/ms-smaa-deering-massabesic-sanford-scarborough-westbrook-2024": {
 "Westbrook High School": "me-hs-westbrook"
+},
+"2024/Indoor/ms-smaa-kennebunk-marshwood-massabesic-noble-sanford-2024": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2024/Indoor/ms-smaa-massabesic-south-portland-thornton-academy-windham-2024": {
 "Thornton Academy": "me-hs-thornton"
@@ -228721,6 +229125,7 @@
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2024/Outdoor/ResultsMARSH": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2024/Outdoor/ResultsMVC-MEET-2024": {
@@ -228769,6 +229174,7 @@
 },
 "2024/Outdoor/ResultsSMAA": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "South Portla": "me-hs-south-portland",
 "Thornton Academy": "me-hs-thornton",
@@ -228777,6 +229183,7 @@
 "2024/Outdoor/ResultsSP": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Gray New Glo": "me-hs-gray-ng",
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "South Portla": "me-hs-south-portland"
 },
@@ -228808,6 +229215,7 @@
 "Seacoast Chr": "me-hs-seacoast-christian"
 },
 "2024/Outdoor/ResultsWIND": {
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough"
 },
 "2024/Outdoor/ResultsWINDHAM": {
@@ -228941,6 +229349,7 @@
 "2024/Outdoor/classaboys1june2024": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -228954,6 +229363,7 @@
 "2024/Outdoor/classagirls1june2024": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -229032,7 +229442,11 @@
 "2024/Outdoor/ms-agricultural-track-and-field-classic-2024": {
 "Buckfield": "me-hs-buckfield"
 },
+"2024/Outdoor/ms-biddeford-deering-marshwood-sanford-2024": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2024/Outdoor/ms-bonny-eagle-marshwood-westbrook-gorham-2024": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2024/Outdoor/ms-busline-championship-meet-2024": {
@@ -229166,6 +229580,7 @@
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "North Yarmouth Academy": "me-hs-nya",
 "Sumner Memorial High School": "me-hs-sumner",
 "Thornton Academy": "me-hs-thornton",
@@ -230165,6 +230580,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2024/XC/ms-bonny-eagle-scarborough-westbrook-marshwood-2024": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2024/XC/ms-brunswick-junior-high-home-meet-2024": {
@@ -230186,6 +230602,9 @@
 "Lake Region": "me-ms-lake-region",
 "St Dom's": "me-ms-st-dominic",
 "Yarmouth": "me-ms-harrison"
+},
+"2024/XC/ms-cheverus-marshwood-portland-windham-kennebunk-2024": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2024/XC/ms-dan-dors-xc-invitational-2024": {
 "Fryeburg Academy": "me-hs-fryeburg",
@@ -230236,6 +230655,9 @@
 "2024/XC/ms-maisad-championships-uma-2024": {
 "Hebron Academy": "me-hs-hebron"
 },
+"2024/XC/ms-massabesic-2024": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2024/XC/ms-mt-ararat-high-school-meet-2024": {
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
@@ -230264,6 +230686,7 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2024/XC/ms-smaa-relays-2024": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -230284,6 +230707,7 @@
 "Waynflete School": "me-hs-waynflete"
 },
 "2024/XC/ms-wmcsmaa-cross-over-2024": {
+"Marshwood High School": "me-hs-marshwood",
 "Waynflete School": "me-hs-waynflete"
 },
 "2024/XC/mt.-blue-boys.txt": {
@@ -230294,6 +230718,7 @@
 },
 "2024/XC/ne-xc-championship-2024": {
 "Freeport High School": "me-hs-freeport",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Thornton Academy": "me-hs-thornton",
 "Waynflete School": "me-hs-waynflete",
@@ -230630,6 +231055,9 @@
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
+"2025/Indoor/Results3": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2025/Indoor/Results4": {
 "South Portla": "me-hs-south-portland"
 },
@@ -230653,6 +231081,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Marshwood High School": "me-hs-marshwood",
 "Portsmouth": "oos-auto-nh-portsmouth",
 "Raymond": "oos-auto-nh-raymond",
 "Scarborough": "me-hs-scarborough",
@@ -230683,6 +231112,7 @@
 },
 "2025/Indoor/classaboysindoor2025-1": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Scarborough": "me-hs-scarborough",
@@ -230693,6 +231123,7 @@
 },
 "2025/Indoor/classagirlsindoor2025": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -230792,10 +231223,15 @@
 "WIND": "me-hs-windham"
 },
 "2025/Indoor/meet-3": {
+"Marshwood High School": "me-hs-marshwood",
 "SCAR": "me-hs-scarborough",
 "Westbrook High School": "me-hs-westbrook"
 },
+"2025/Indoor/ms-12-noon-biddeford-deering-gorham-marshwood-2025": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2025/Indoor/ms-12noon-marshwood-portland-westbrook-windham-2025": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2025/Indoor/ms-3pm-massabesic-south-portland-thornton-windham-2025": {
@@ -230805,6 +231241,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2025/Indoor/ms-6pm-cheverus-marshwood-scarborough-thornton-academy-2025": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2025/Indoor/ms-c-l-g-new-year-mini-2025": {
@@ -230814,6 +231251,7 @@
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Lawrence High School": "me-hs-lawrence",
+"Marshwood High School": "me-hs-marshwood",
 "Mount Ararat High School": "me-hs-mt-ararat",
 "Thornton Academy": "me-hs-thornton",
 "Unattached": "x-unattached",
@@ -230923,6 +231361,7 @@
 "Xavier (Ct) 'A'": "oos-auto-ct-xavier"
 },
 "2025/Indoor/smaa-champ": {
+"Marshwood High School": "me-hs-marshwood",
 "SCAR": "me-hs-scarborough",
 "Thornton Academy": "me-hs-thornton",
 "WIND": "me-hs-windham",
@@ -230998,11 +231437,13 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2025/Outdoor/Cheverus-42925-results": {
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough"
 },
 "2025/Outdoor/Class-A-boys-results-1": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -231015,6 +231456,7 @@
 "2025/Outdoor/Class-A-girls-results-1": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -231154,6 +231596,9 @@
 },
 "2025/Outdoor/Pine-Tree-Classic-results": {
 "Southern Mai": "col-usm"
+},
+"2025/Outdoor/Results": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2025/Outdoor/Results-1": {
 "Bonny Eagle": "me-hs-bonny-eagle",
@@ -231447,6 +231892,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/Outdoor/ms-bonny-eagle-home-meet-2-2025": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2025/Outdoor/ms-brunswick-hs-meet-2-2025": {
@@ -231514,6 +231960,9 @@
 },
 "2025/Outdoor/ms-hs-kents-hill-buckfield-dirigo-spruce-mtn-telstar-2025": {
 "Buckfield": "me-hs-buckfield"
+},
+"2025/Outdoor/ms-hs-marshwood-sanford-noblemassabesic-2025": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2025/Outdoor/ms-hs-wells-cape-elizabeth-freeport-greely-nyamcw-yarmouth-2025": {
 "Freeport High School": "me-hs-freeport",
@@ -231606,7 +232055,11 @@
 "2025/Outdoor/ms-scarborough-seacoast-so-portland-thornton-academy-2025": {
 "Thornton Academy": "me-hs-thornton"
 },
+"2025/Outdoor/ms-smaa-kennebunk-so-portland-marshwood-2025": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2025/Outdoor/ms-smaa-outdoor-track-championship-sanford-2025": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -232730,6 +233183,9 @@
 "2025/XC/ms-maisad-conference-championship-2025": {
 "Hebron Academy": "me-hs-hebron"
 },
+"2025/XC/ms-massabesic-noble-sanford-marshwood-2025": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2025/XC/ms-mci-invitational-2025": {
 "Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside"
@@ -232778,9 +233234,14 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2025/XC/ms-second-seven-sanford-2025": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
+"2025/XC/ms-so-portland-bonny-eagle-marshwood-windham-cheverus-2025": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2025/XC/ms-thornton-falmouth-marshwood-westbrook-2025": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -232821,6 +233282,7 @@
 },
 "2025/XC/ne-xc-championship-2025": {
 "Freeport High School": "me-hs-freeport",
+"Marshwood High School": "me-hs-marshwood",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -233357,6 +233819,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray New Glo": "me-hs-gray-ng",
 "Lake Region": "me-hs-lake-region",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "North Yarmou": "me-hs-nya",
 "Portsmouth": "oos-auto-nh-portsmouth",
@@ -233390,6 +233853,7 @@
 "Skowhegan Ar": "me-hs-skowhegan"
 },
 "2026/Indoor/Results-meet-2": {
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough"
 },
 "2026/Indoor/Results-meet-4": {
@@ -233424,12 +233888,14 @@
 },
 "2026/Indoor/ResultsSMAA": {
 "Bonny Eagle": "me-hs-bonny-eagle",
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "South Portla": "me-hs-south-portland",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2026/Indoor/ResultsSMAA-1": {
+"Marshwood High School": "me-hs-marshwood",
 "Scarborough": "me-hs-scarborough",
 "Thornton Academy": "me-hs-thornton"
 },
@@ -233445,6 +233911,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Cony High Sc": "coop-it-cony-halldale-winthrop",
 "Cony High School": "me-hs-cony",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Scarborough": "me-hs-scarborough",
 "Skowhegan Ar": "me-hs-skowhegan",
@@ -233455,6 +233922,7 @@
 "2026/Indoor/classagirlsindor16feb2026": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Cony High School": "me-hs-cony",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Scarborough": "me-hs-scarborough",
@@ -233623,6 +234091,7 @@
 "SCAR": "me-hs-scarborough"
 },
 "2026/Indoor/smaa-3": {
+"Marshwood High School": "me-hs-marshwood",
 "WIND": "me-hs-windham",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -233631,7 +234100,8 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2026/Indoor/smaa-4-1": {
-"BER": "me-hs-berwick"
+"BER": "me-hs-berwick",
+"Marshwood High School": "me-hs-marshwood"
 },
 "2026/Indoor/smaa2": {
 "SCAR": "me-hs-scarborough",
@@ -233777,6 +234247,7 @@
 "Lake Region": "me-hs-lake-region",
 "Lawrence High School": "me-hs-lawrence",
 "Maranacook C": "me-hs-maranacook",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Scarborough": "me-hs-scarborough",
 "Skowhegan Ar": "me-hs-skowhegan",
@@ -233792,6 +234263,7 @@
 "Lake Region": "me-hs-lake-region",
 "Lawrence High School": "me-hs-lawrence",
 "Maranacook C": "me-hs-maranacook",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "North Yarmou": "me-hs-nya",
 "Scarborough": "me-hs-scarborough",
@@ -234087,6 +234559,7 @@
 "2026/Outdoor/classaboys6june2026": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -234100,6 +234573,7 @@
 "2026/Outdoor/classagirls6june2026": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Camden Hills": "me-hs-camden-hills",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee": "me-hs-messalonskee",
 "Messalonskee High School": "me-hs-messalonskee",
 "Oxford Hills": "me-hs-oxford-hills",
@@ -234243,6 +234717,9 @@
 "2026/Outdoor/ms-hermon-meet-1-2026": {
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
+"2026/Outdoor/ms-hs-biddeford-gorham-so-portland-marshwood-2026": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2026/Outdoor/ms-hs-biddeford-westbrooknoble-2026": {
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -234258,6 +234735,7 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2026/Outdoor/ms-hs-gorham-marshwood-sanford-westbrook-2026": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2026/Outdoor/ms-hs-kennebunk-thornton-westbrook-2026": {
@@ -234270,6 +234748,7 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2026/Outdoor/ms-hs-marshwood-westbrook-presque-isle-kennebunk-2026": {
+"Marshwood High School": "me-hs-marshwood",
 "Westbrook High School": "me-hs-westbrook"
 },
 "2026/Outdoor/ms-hs-oob-traip-fryeburg-capewells-2026": {
@@ -234374,7 +234853,11 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
+"2026/Outdoor/ms-smaa-kennebunk-cheverus-so-portland-marshwood-2026": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2026/Outdoor/ms-smaa-outdoor-track-championship-windham-2026": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -234711,6 +235194,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Lisbon/Oak Hill": "me-hs-lisbon",
+"Marshwood High School": "me-hs-marshwood",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
 "Unattached": "x-unattached",
@@ -234834,6 +235318,7 @@
 },
 "2026/XC/ms-maine-state-xc-championship-class-a-2026": {
 "Fryeburg Academy": "me-hs-fryeburg",
+"Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
@@ -234915,6 +235400,9 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Waynflete School": "me-hs-waynflete"
 },
+"2026/XC/ms-portland-biddeford-cheverus-marshwoodgorham-2026": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2026/XC/ms-pvc-xc-championship-2026": {
 "Bangor Christian Schools": "me-hs-bangor-christian",
 "Searsport District High School": "me-hs-searsport",
@@ -234935,11 +235423,15 @@
 "2026/XC/ms-sanford-kennebunk-windhamwestbrook-2026": {
 "Westbrook High School": "me-hs-westbrook"
 },
+"2026/XC/ms-sanford-marshwood-noblemassabesic-2026": {
+"Marshwood High School": "me-hs-marshwood"
+},
 "2026/XC/ms-seacoast-invitational-2026-2026": {
 "Searsport District High School": "me-hs-searsport",
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2026/XC/ms-second-seven-sanford-2026": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
 "2026/XC/ms-sectionals-2026": {
@@ -234950,6 +235442,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2026/XC/ms-smaa-relays-2026": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -234958,6 +235451,7 @@
 },
 "2026/XC/ms-southern-maine-class-a-regional-xc-championship-2026": {
 "Fryeburg Academy": "me-hs-fryeburg",
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -234982,6 +235476,7 @@
 "Telstar": "me-ms-telstar"
 },
 "2026/XC/ms-thornton-falmouth-westbrook-marshwood-2026": {
+"Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -235013,6 +235508,9 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "North Yarmouth Academy": "me-hs-nya",
 "Waynflete School": "me-hs-waynflete"
+},
+"2026/XC/ms-wind-chev-be-marsh-sp-2026": {
+"Marshwood High School": "me-hs-marshwood"
 },
 "2026/XC/ms-winthrop-meet-2026": {
 "Monmouth Academy": "me-hs-monmouth"

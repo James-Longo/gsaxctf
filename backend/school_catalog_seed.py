@@ -2588,6 +2588,9 @@ FILE_CODES = {
     ('Outdoor', 2014, 'ms-wmc-nya-poland-freeport-gng-2014'): {'GNG High School': 'me-hs-gray-ng', 'GNG': 'me-hs-gray-ng'},   # o14a: high-school quad meet; all 68 GNG athletes are on the high school's other 2014 rows
     ('Outdoor', 2014, 'ms-central-maine-league-meet-2-2014'): {'Winslow High School': 'me-ms-winslow', 'Waterville High School': 'me-ms-waterville', 'Lawrence High School': 'me-ms-lawrence'},   # o14b: junior-high league meet; the sheet prints Winslow/Waterville/Lawrence Junior High (the parse wrote High School)
     ('Outdoor', 2014, 'ms-brewer-ms-meet-2-2014'): {'Hawks 2014': 'club-hermon-hawks-tc'},   # o14b: the 'Hawks 2014' relays' runners are HTC (Hawks Track Club) in their individual events here
+    ('Outdoor', 2014, 'ms-emmstl-meet-2014'): {'Hawks 2014': 'club-hermon-hawks-tc'},   # o14e: 'Hawks 2014' relays are the Hermon Hawks Track Club (runners are HTC on other 2014 sheets)
+    ('Outdoor', 2014, 'ms-bucksport-ms-2014'): {'Hawks 2014': 'club-hermon-hawks-tc'},   # o14e: the 'Hawks 2014' relays' runners are HTC individually on this sheet
+    ('Outdoor', 2014, 'ms-kvac-erskine-academy-belfast-medomak-valley-camden-hills-2014'): {'Marshwood High School': 'me-hs-north-haven'},   # o14e: the sheet's code 'Hawks' (Emerson, Carrier, Arey, Baird, Noyes) is North Haven, as on their other sheets
     ('Outdoor', 2014, 'ms-mvc-championship-2014'): {'Mount Ararat High School': 'me-hs-mt-abram'},   # MVC meets: MileSplit wrote out 'MtA' as Mount Ararat; these runners are Mt Abram on their other sheets
     ('Outdoor', 2015, 'ms-mvc-telstar-oak-hill-hall-dale-mt-abram-lisbon-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
     ('Outdoor', 2015, 'ms-agricultural-track-and-field-classic-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
