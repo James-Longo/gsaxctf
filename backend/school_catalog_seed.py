@@ -2580,6 +2580,10 @@ FILE_CODES = {
     # 2026-11-07 after the 2016 SMMSAC Indoor meets made the athlete-continuity reading ambiguous.
     ('Outdoor', 2016, 'Results'): {'DUR': 'me-ms-durham', 'OOB': 'me-ms-loranger', 'Fryeburg': 'me-ms-molly-ockett'},   # o16g: OOB = Loranger, Fryeburg A relays = Molly Ockett (Triple C MS meet)
     ('Outdoor', 2015, 'almquistboys15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15a: the club's relay, like its HTC individuals)
+    ('Outdoor', 2015, 'almquistgirls15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15b: same in the girls file)
+    ('Outdoor', 2015, 'ms-bucksport-middle-school-meet-2015'): {'Mount Desert Island': 'me-ms-mdi-elementary'},   # o15b: MS meet; its 'Mount Desert Isl' individuals are the MDI elementary team
+    ('Outdoor', 2015, 'ms-junior-high-track-festival-2015'): {'MTB': 'me-ms-mt-blue'},   # o15b: MTB = Mt Blue Junior High (the same kids run its relays), not the Sandy River youth club
+    ('Outdoor', 2015, 'ResultsNewEngland151'): {'Limes/MSSM': 'coop-limestone-mssm'},   # o15b: Cole Butler (Limestone/MSSM, ME) javelin, dropped as unidentified
     ('Outdoor', 2014, 'ms-mvc-championship-2014'): {'Mount Ararat High School': 'me-hs-mt-abram'},   # MVC meets: MileSplit wrote out 'MtA' as Mount Ararat; these runners are Mt Abram on their other sheets
     ('Outdoor', 2015, 'ms-mvc-telstar-oak-hill-hall-dale-mt-abram-lisbon-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
     ('Outdoor', 2015, 'ms-agricultural-track-and-field-classic-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},

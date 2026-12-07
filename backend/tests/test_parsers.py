@@ -4542,6 +4542,13 @@ def test_walk_and_hurdle_relays_are_not_the_flat_relay():
         assert canonical_event(n, 'Boys') == ('Boys', n)
 
 
+def test_hog_relay_is_not_the_4x100():
+    """2015 Downeaster: the throwers' 'Hog relay' (52-66 s) had merged into the boys 4x100."""
+    from backend.event_canon import canonical_event
+    assert canonical_event('Boys 4x100 Meter Relay Hog relay', 'Boys') is None
+    assert canonical_event('Boys 4x100 Meter Relay', 'Boys') == ('Boys', '4x100 Meter Relay')
+
+
 # Seed/Finals sheet with a finals mark printed bare (10.5 in): it is the mark, not the seed
 BARE_FINALS = """\
 Event 27  Girls Long Jump

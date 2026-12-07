@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2083605,
+"exact/alias": 2083599,
 "code": 259887,
 "truncation": 123568,
-"athlete-continuity": 53009,
+"athlete-continuity": 52938,
 "mascot": 28828,
 "bare name + level context": 28172,
-"manual (file rule)": 22634,
-"unresolved": 16468,
+"manual (file rule)": 22711,
+"unresolved": 16467,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3475,
@@ -23,7 +23,7 @@
 },
 "methods_by_strings": {
 "exact/alias": 4192,
-"unresolved": 1824,
+"unresolved": 1823,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 701,
@@ -31,7 +31,7 @@
 "truncation": 538,
 "athlete-continuity": 460,
 "spelling (fuzzy)": 288,
-"manual (file rule)": 279,
+"manual (file rule)": 280,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -849,10 +849,10 @@
 "how": "exact/alias"
 },
 "Scarborough High School": {
-"rows": 11914,
+"rows": 11913,
 "seasons": {
 "Indoor": 4441,
-"Outdoor": 5614,
+"Outdoor": 5613,
 "XC": 1859
 },
 "years": [
@@ -2234,21 +2234,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Cheverus High School": {
-"rows": 6183,
-"seasons": {
-"Indoor": 2026,
-"Outdoor": 2719,
-"XC": 1438
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-cheverus",
-"method": "exact",
-"how": "exact/alias"
-},
 "Freeport": {
 "rows": 6183,
 "seasons": {
@@ -2271,6 +2256,21 @@
 "hs": "me-hs-freeport",
 "ms": "me-ms-freeport"
 },
+"how": "exact/alias"
+},
+"Cheverus High School": {
+"rows": 6182,
+"seasons": {
+"Indoor": 2026,
+"Outdoor": 2718,
+"XC": 1438
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-cheverus",
+"method": "exact",
 "how": "exact/alias"
 },
 "MESS": {
@@ -2342,10 +2342,10 @@
 "how": "exact/alias"
 },
 "Portland High School": {
-"rows": 6017,
+"rows": 6018,
 "seasons": {
 "Indoor": 1659,
-"Outdoor": 2885,
+"Outdoor": 2886,
 "XC": 1473
 },
 "years": [
@@ -11214,9 +11214,12 @@
 "method": "code",
 "by_id": {
 "me-hs-mt-blue": 556,
-"club-sandy-river-tc": 71
+"me-ms-mt-blue": 71
 },
 "context_dependent": true,
+"flags": [
+"athletes disagree with file rule (me-ms-mt-blue -> club-sandy-river-tc, 6/7)"
+],
 "how": "code"
 },
 "Wind": {
@@ -13248,8 +13251,8 @@
 "id": "me-ms-hermon",
 "method": "exact+ms-race",
 "by_id": {
-"me-ms-hermon": 422,
-"club-hermon-hawks-tc": 1
+"me-ms-hermon": 421,
+"club-hermon-hawks-tc": 2
 },
 "context_dependent": true,
 "how": "exact/alias"
@@ -23344,10 +23347,15 @@
 "id": "me-hs-mdi",
 "method": "exact",
 "by_id": {
-"me-hs-mdi": 99,
-"me-ms-mdi-elementary": 22
+"me-hs-mdi": 95,
+"me-ms-mdi-elementary": 26
 },
 "context_dependent": true,
+"by_season": {
+"XC": "me-hs-mdi",
+"Outdoor": "me-ms-mdi-elementary",
+"Indoor": "me-hs-mdi"
+},
 "how": "exact/alias"
 },
 "Lewiston High SC": {
@@ -25397,6 +25405,9 @@
 ],
 "id": "club-sandy-river-tc",
 "method": "exact",
+"flags": [
+"athletes contradict name match (club-sandy-river-tc -> me-ms-mt-blue, 6/6)"
+],
 "how": "exact/alias"
 },
 "MEM": {
@@ -138330,9 +138341,13 @@
 2015,
 2015
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "coop-limestone-mssm",
+"method": "manual (file rule)",
+"by_id": {
+"coop-limestone-mssm": 1
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Newfound Reg NH": {
 "rows": 1,
@@ -197199,6 +197214,7 @@
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
+"Limes/MSSM": "coop-limestone-mssm",
 "Lincoln": "oos-auto-ri-lincoln",
 "Marshwood": "me-hs-marshwood",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -197468,7 +197484,7 @@
 "Brewer": "me-ms-brewer",
 "Bucksport": "me-ms-bucksport",
 "Ellsworth": "me-ms-ellsworth",
-"Hawks Track Club": "me-ms-hermon",
+"Hawks Track Club": "club-hermon-hawks-tc",
 "LMS": "me-ms-leonard",
 "MDI": "me-ms-mdi-elementary",
 "Mat": "me-ms-mattanawcook",
@@ -197531,7 +197547,7 @@
 "2015/Outdoor/ms-bucksport-middle-school-meet-2015": {
 "Blue Hill": "me-ms-blue-hill",
 "Mount Desert Isl": "me-ms-mdi-elementary",
-"Mount Desert Island": "me-hs-mdi"
+"Mount Desert Island": "me-ms-mdi-elementary"
 },
 "2015/Outdoor/ms-camden-rockport-ms-meet-2015": {
 "BRES": "me-ms-boothbay",
@@ -197577,7 +197593,7 @@
 "LMS": "me-ms-leonard"
 },
 "2015/Outdoor/ms-junior-high-track-festival-2015": {
-"MTB": "club-sandy-river-tc",
+"MTB": "me-ms-mt-blue",
 "SMS": "me-ms-skowhegan",
 "WAJH": "me-ms-waterville",
 "WRJH": "me-ms-warsaw"
@@ -234354,7 +234370,13 @@
 "basis": "name only (no joined rows)"
 },
 "Samuel L Wagner Middle School": "me-ms-wagner",
-"Sandy River Track Club Farmington youth": "club-sandy-river-tc",
+"Sandy River Track Club Farmington youth": {
+"id": "club-sandy-river-tc",
+"held": {
+"club-sandy-river-tc": 103,
+"me-ms-mt-blue": 71
+}
+},
 "Sanford High School": "me-hs-sanford",
 "Sanford Middle School": "me-ms-sanford",
 "Scarborough High School": "me-hs-scarborough",
@@ -262382,20 +262404,6 @@
 ],
 "id": null,
 "method": "manual (file rule: unidentified)",
-"how": "unresolved"
-},
-{
-"raw": "Limes/MSSM",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2015,
-2015
-],
-"id": null,
-"method": "unresolved",
 "how": "unresolved"
 },
 {

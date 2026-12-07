@@ -32,7 +32,7 @@ FIELD_EVENTS = [
 OUT_OF_SCOPE = re.compile(
     r'bantam|midget|8\s*&\s*u|8 & under|9-10|11-12|13-14|15-16|17-18|19-29|'
     r'\b[3-9]\d-\d\d\b|youth (?:girls|boys)|young (?:men|women)|masters|'
-    r'\bkg\b|\blb\b\.?', re.I)
+    r'\bkg\b|\blb\b\.?|\bhog\s+relay\b', re.I)   # (a 'Hog relay' is a throwers' novelty 4x100: 2015 Downeaster)
 
 INNER_GENDER = re.compile(r"\b(men|boys|male)'?s?\b|\b(women|girls|female)'?s?\b", re.I)
 
