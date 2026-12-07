@@ -2585,6 +2585,7 @@ FILE_CODES = {
     ('Outdoor', 2015, 'ms-junior-high-track-festival-2015'): {'MTB': 'me-ms-mt-blue'},   # o15b: MTB = Mt Blue Junior High (the same kids run its relays), not the Sandy River youth club
     ('Outdoor', 2015, 'ResultsNewEngland151'): {'Limes/MSSM': 'coop-limestone-mssm'},
     ('Outdoor', 2015, 'ms-triple-c-outdoor-invitational-2015'): {'Fryeburg Academy': 'me-ms-molly-ockett'},   # o15e: all-MS meet; the sheet prints 'Fryeburg' (Molly Ockett MS, as at Triple C 2014 and 2016)   # o15b: Cole Butler (Limestone/MSSM, ME) javelin, dropped as unidentified
+    ('Outdoor', 2014, 'ms-wmc-nya-poland-freeport-gng-2014'): {'GNG High School': 'me-hs-gray-ng', 'GNG': 'me-hs-gray-ng'},   # o14a: high-school quad meet; all 68 GNG athletes are on the high school's other 2014 rows
     ('Outdoor', 2014, 'ms-mvc-championship-2014'): {'Mount Ararat High School': 'me-hs-mt-abram'},   # MVC meets: MileSplit wrote out 'MtA' as Mount Ararat; these runners are Mt Abram on their other sheets
     ('Outdoor', 2015, 'ms-mvc-telstar-oak-hill-hall-dale-mt-abram-lisbon-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},
     ('Outdoor', 2015, 'ms-agricultural-track-and-field-classic-2015'): {'Mount Ararat High School': 'me-hs-mt-abram'},

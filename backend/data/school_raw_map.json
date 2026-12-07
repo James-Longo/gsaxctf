@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2083557,
+"exact/alias": 2083570,
 "code": 259887,
 "truncation": 123568,
-"athlete-continuity": 52938,
+"athlete-continuity": 52814,
 "mascot": 28828,
-"bare name + level context": 28172,
-"manual (file rule)": 22753,
+"bare name + level context": 28171,
+"manual (file rule)": 22878,
 "unresolved": 16467,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
@@ -29,9 +29,9 @@
 "code": 701,
 "debris": 612,
 "truncation": 538,
-"athlete-continuity": 460,
+"athlete-continuity": 459,
 "spelling (fuzzy)": 288,
-"manual (file rule)": 280,
+"manual (file rule)": 281,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -772,10 +772,10 @@
 "how": "exact/alias"
 },
 "South Portland High School": {
-"rows": 13756,
+"rows": 13754,
 "seasons": {
 "Indoor": 4049,
-"Outdoor": 7758,
+"Outdoor": 7756,
 "XC": 1949
 },
 "years": [
@@ -802,9 +802,9 @@
 "how": "exact/alias"
 },
 "Lincoln Academy": {
-"rows": 12526,
+"rows": 12529,
 "seasons": {
-"Outdoor": 6053,
+"Outdoor": 6056,
 "XC": 5177,
 "Indoor": 1296
 },
@@ -1865,9 +1865,9 @@
 "how": "exact/alias"
 },
 "Erskine Academy": {
-"rows": 7214,
+"rows": 7216,
 "seasons": {
-"Outdoor": 2886,
+"Outdoor": 2888,
 "XC": 2663,
 "Indoor": 1665
 },
@@ -3017,9 +3017,9 @@
 "how": "exact/alias"
 },
 "Lawrence High School": {
-"rows": 4570,
+"rows": 4578,
 "seasons": {
-"Outdoor": 3031,
+"Outdoor": 3039,
 "XC": 338,
 "Indoor": 1201
 },
@@ -4479,10 +4479,10 @@
 "how": "exact/alias"
 },
 "Camden Hills Regional High School": {
-"rows": 2861,
+"rows": 2864,
 "seasons": {
 "XC": 1032,
-"Outdoor": 1710,
+"Outdoor": 1713,
 "Indoor": 119
 },
 "years": [
@@ -11716,21 +11716,6 @@
 ],
 "how": "exact/alias"
 },
-"Richmond High School": {
-"rows": 564,
-"seasons": {
-"XC": 240,
-"Indoor": 1,
-"Outdoor": 323
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-richmond",
-"method": "exact",
-"how": "exact/alias"
-},
 "Tufts": {
 "rows": 564,
 "seasons": {
@@ -11743,6 +11728,21 @@
 2024
 ],
 "id": "col-tufts",
+"method": "exact",
+"how": "exact/alias"
+},
+"Richmond High School": {
+"rows": 563,
+"seasons": {
+"XC": 240,
+"Indoor": 1,
+"Outdoor": 322
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-richmond",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -23144,13 +23144,12 @@
 2014
 ],
 "id": "me-hs-gray-ng",
-"method": "athlete-continuity (name suggested me-ms-gray-ng)",
+"method": "manual (file rule)",
 "by_id": {
-"me-hs-gray-ng": 124,
-"me-ms-gray-ng": 1
+"me-hs-gray-ng": 125
 },
 "context_dependent": true,
-"how": "athlete-continuity"
+"how": "manual (file rule)"
 },
 "Machias Memorial HS": {
 "rows": 125,
@@ -195867,7 +195866,7 @@
 },
 "2014/Outdoor/ms-wmc-nya-poland-freeport-gng-2014": {
 "Freeport High School": "me-hs-freeport",
-"GNG High School": "me-ms-gray-ng",
+"GNG High School": "me-hs-gray-ng",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2014/Outdoor/ms-wmc-oob-nya-sacopee-v-yarmouth-2014": {
