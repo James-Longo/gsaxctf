@@ -263,8 +263,26 @@ def qaqc():
                                 and f.get('ratio', 0) >= OUTLIER_REPORT
                                 and f"{f['year']}_{f['season']}_{f['meet']}" in new_set),
                                key=lambda f: -f['ratio']),
+               live_check=_live_check(new),
                report=report)
     print(json.dumps(out, indent=1))
+    return out
+
+
+def _live_check(new):
+    """New MileSplit files whose meet has a MileSplit Live page and that miss something Live
+    shows (events, relay legs, team scores): read those on Live before signing off."""
+    from backend import milesplit
+    out = {}
+    for k in new:
+        year, season, stem = k.split('_', 2)
+        path = os.path.join(DATA, 'parsed_results', year, season, stem + '.json')
+        if not stem.startswith('ms-') or not os.path.exists(path):
+            continue
+        gaps = milesplit.live_gaps(_load_json(path, {}))
+        url = milesplit.live_url(stem) if gaps else None
+        if gaps and url:
+            out[k] = dict(live=url, gaps=gaps)
     return out
 
 

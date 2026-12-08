@@ -8,8 +8,15 @@ and compared. Two ways of scoring, best fit wins:
             team: no scoring rules involved, so a difference is the parse
             (a missing row, a row filed under the wrong school)
   table     points by printed place (or mark) with a points table fitted
-            to the meet (10-8-6-4-2-1, 6-4-3-2-1, 5-3-1, ...), ties shared,
-            an optional per-team scoring limit, Finals only, exhibition out
+            to the meet. NFHS Rule 2-1-2 (2027 rules book) sets the default by
+            the number of teams: 2 teams 5-3-1 (relays 5), 3 teams 5-3-2-1
+            (5-3), 4 teams 6-4-3-2-1 (6-4-2), 5 teams 8-6-4-2-1 (8-6-4-2),
+            6 teams 10-8-6-4-2-1 (10-8-6-4-2), 7 or more 6, 7 or 8 places with
+            relays scored alike, "unless otherwise announced by the games
+            committee" (MPA state meets: 10-8-6-5-4-3-2-1). Tables tried:
+            10-8-6-4-2-1, 6-4-3-2-1, 5-3-1, ... (meets differ), ties shared,
+            an optional per-team scoring limit (3 per event, or one relay
+            per school), Finals only, exhibition out
 
 Teams are compared through the school catalog: "BRUN", "Brunswick" and the
 official "Brunswick High School" are one school, and a co-op is its members.
@@ -47,6 +54,8 @@ TABLES = [
     ('5-3-1', [5, 3, 1]),
 ]
 RELAY_TABLES = {'5-3-1': [[5], [5, 3, 1]], '5-3-2-1': [[5, 3], [5, 3, 2, 1]],
+                '10-8-6-4-2-1': [[10, 8, 6, 4, 2, 1], [10, 8, 6, 4, 2]],   # KVAC 2027 Meet 1B: relays five places
+                '8-6-4-2-1': [[8, 6, 4, 2, 1], [8, 6, 4, 2]],
                 '6-4-3-2-1': [[6, 4, 3, 2, 1], [6, 4, 2]]}   # SMAA 2017: relays 6-4-2 (ResultsSMAA2-1, ResultsSMAA3)
 BAD = {'DQ', 'DNF', 'DNS', 'NH', 'NM', 'FOUL', 'SCR', 'FS', 'NT', 'ND', 'X'}
 TRACK = ('dash', 'run', 'hurdle', 'relay', 'mile', 'walk', 'steeple', 'meter', 'yard', '4x', 'm ')
@@ -154,7 +163,9 @@ def score_table(races, teams, table, relay_table, limit, merge_divisions=False):
     pts = collections.defaultdict(lambda: collections.defaultdict(float))
     for (g, ev, rel, div), rows in races.items():
         tab = relay_table if rel else table
-        lim = 1 if rel and limit else limit
+        # limit 'relay': only each school's first relay scores, individual places unlimited
+        # (EMITL 2027 Meet 1A: Hampden's and Bangor's B and C relays score nothing)
+        lim = (1 if limit else None) if rel else (None if limit == 'relay' else limit)
         marks = []
         for r in rows:
             m = (r.get('result') or '').strip()
@@ -308,10 +319,10 @@ def verify(parsed, year, season, stem, results=None):
         if pp is not None:
             candidates.append(('printed' + suffix, pp))
         for name, tab in TABLES:
-            for lim in (None, 3):
+            for lim in (None, 3, 'relay'):
                 rel_tabs = RELAY_TABLES.get(name, [tab])
                 for rt in rel_tabs:
-                    label = f'{name}{"/3" if lim else ""}{"/relay " + "-".join(map(str, rt)) if rt != tab else ""}'
+                    label = f'{name}{"/" + str(lim) if lim else ""}{"/relay " + "-".join(map(str, rt)) if rt != tab else ""}'
                     candidates.append((label + suffix, score_table(rs, teams, tab, rt, lim)))
     best = None
     for label, comp in candidates:

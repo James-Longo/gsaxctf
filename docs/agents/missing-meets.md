@@ -79,6 +79,27 @@ Work a season from its `missing` list, in the source order below.
   (same date, same schools): `ls backend/data/parsed_results/<year>/<season>/`
   and the `date` field of the candidates.
 
+## MileSplit Live
+
+A MileSplit results text can leave things out that the meet's MileSplit Live
+site (milesplit.live/meets/<id>, linked from the meet page; free, no sign-in)
+shows. EMITL Meet 1B 2027's "Completed" text had every individual event but
+none of the four relays and no team scores; Meet 1A's raw text printed its
+relays as schools only. `python3 -m backend.routine qaqc` lists each new
+MileSplit file with a Live page and a gap (`live_check`: no team scores, no
+relays, relay legs missing). Read the gaps on Live in the built-in browser,
+one page at a time:
+- the schedule (`/meets/<id>/schedule`) lists every event and its state
+  ("Scored", "Completed", "Upcoming": an Upcoming event was never run);
+- an event's results are at `/meets/<id>/events/<n>/results/F/F` (the
+  number is not the schedule order: click the event on the schedule and
+  note the URL). Relay rows are `tr` elements with the team in `div.relay`
+  and each leg in `span.relay.legs > span` (read legs from the DOM: some
+  names have three words, "Cayden Abbott Dellamora");
+- team scores at `/meets/<id>/team-scores?div=0_F_1` (girls) and `0_M_1` (boys).
+Add the rows to the parsed file with the Live URLs in `source.url` and a line
+in `notes`, then `track_verify` the file: it must say `verified`.
+
 ## Discrepancies: MileSplit wins
 
 When our parse and MileSplit disagree on a row (mark, name, school, place)

@@ -1292,6 +1292,42 @@ def listing(year, season, fresh=False):
                'listed': 'https://me.milesplit.com/results?year=%s&season=%s' % (year, MS_SEASON[season]),
                'meets': meets}, open(out, 'w'), indent=1)
     print('LISTED', len(meets), 'meets ->', out)
+def live_gaps(doc):
+    """What a MileSplit results text left out that MileSplit Live (milesplit.live/meets/<id>)
+    shows: the raw and 'Completed' texts can drop whole events (EMITL Meet 1B 2027: all four
+    relays), relay legs (Meet 1A: schools only) and the team scores. A list of gaps for one
+    parsed file; read them on Live (docs/agents/missing-meets.md, "MileSplit Live")."""
+    evs = doc.get('events', [])
+    gaps = []
+    if not doc.get('team_rankings'):
+        gaps.append('no team scores')
+    rel = [e for e in evs if e.get('is_relay')]
+    if evs and not rel:
+        gaps.append('no relays')
+    for g in ('Girls', 'Boys'):
+        have = [e for e in rel if e.get('gender') == g]
+        if any(e.get('gender') == g for e in evs) and rel and not have:
+            gaps.append(f'no {g.lower()} relays')
+    for e in rel:
+        rows = [r for r in e.get('results', []) if (r.get('result') or '').upper() not in ('DQ', 'DNS', 'DNF', 'NT')]
+        if rows and not all(r.get('athletes') for r in rows):
+            gaps.append(f"{e['event']}: legs missing")
+        if not e.get('results'):
+            gaps.append(f"{e['event']}: no rows")
+    return gaps
+
+
+def live_url(stem):
+    """The meet's MileSplit Live page, from the cached me.milesplit.com pages (None if it has none)."""
+    slug = stem[3:] if stem.startswith('ms-') else stem
+    for f in sorted(os.listdir(SP)):
+        if f.split('-', 1)[-1].startswith(slug) and f.endswith('.html'):
+            m = re.search(r'https?://milesplit\.live/meets/\d+', open(SP + f, errors='replace').read())
+            if m:
+                return m.group(0).replace('http:', 'https:')
+    return None
+
+
 def leg_without_grade(leg):
     """A relay leg printed with its grade after the name ("Kubwimana, Ian 6t", "Ball, Kelsey 9"):
     the name alone. Grades 4-12, optionally with a 't'/'th' tag."""

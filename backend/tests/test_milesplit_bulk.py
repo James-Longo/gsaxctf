@@ -82,6 +82,21 @@ def test_indoor_listing_takes_december_from_the_previous_list_year():
     assert ms.list_month('Dec 5') == 12 and ms.list_month(' Jan 30-31 ') == 1 and ms.list_month('') is None
 
 
+
+def test_live_gaps_lists_what_the_results_text_left_out():
+    # EMITL Meet 1B 2027: the 'Completed' text had every individual event, no relays and no
+    # team scores; Meet 1A's raw text printed relays as schools only (legs on MileSplit Live)
+    from backend import milesplit as ms
+    ind = {'event': 'Girls 55 meter Dash', 'gender': 'Girls', 'is_relay': False, 'results': [{'athlete': 'A'}]}
+    assert ms.live_gaps({'events': [ind]}) == ['no team scores', 'no relays']
+    rel = {'event': 'Girls 4x200 Meter Relay', 'gender': 'Girls', 'is_relay': True,
+           'results': [{'school': 'Orono', 'result': '1:59.89', 'athletes': []},
+                       {'school': 'Central', 'result': 'NT', 'athletes': []}]}
+    ranks = [{'gender': 'Girls', 'teams': [{'team': 'Orono', 'score': 10}]}]
+    assert ms.live_gaps({'events': [ind, rel], 'team_rankings': ranks}) == ['Girls 4x200 Meter Relay: legs missing']
+    rel['results'][0]['athletes'] = ['Cassie Pasquer', 'Miranda Shorey', 'Sophie Kulikouski', 'Sam Reidy']
+    assert ms.live_gaps({'events': [ind, rel], 'team_rankings': ranks}) == []
+
 if __name__ == '__main__':
     for name, fn in list(globals().items()):
         if name.startswith('test_'):

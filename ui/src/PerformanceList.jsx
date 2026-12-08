@@ -31,6 +31,23 @@ function logMark(mark, event) {
 }
 
 // Chances as the XC page shows them.
+// NFHS Rule 2-1-2 (2027 rules book): places scored by the number of teams in the meet,
+// individual and relay; 7 or more teams score 6, 7 or 8 places (the meet's choice) in both.
+const NFHS_SMALL = {
+    2: [[5, 3, 1], [5]],
+    3: [[5, 3, 2, 1], [5, 3]],
+    4: [[6, 4, 3, 2, 1], [6, 4, 2]],
+    5: [[8, 6, 4, 2, 1], [8, 6, 4, 2]],
+    6: [[10, 8, 6, 4, 2, 1], [10, 8, 6, 4, 2]],
+}
+function nfhsTables(teams, big) {
+    const small = NFHS_SMALL[Math.max(2, teams)]
+    return small ? { ind: small[0], rel: small[1] } : { ind: big, rel: big }
+}
+
+// one event's points by place from the per-gender tables
+const rulesFor = (tables, event, isRelay) => tables[(event || '').startsWith('Girls') ? 'girls' : 'boys'][isRelay ? 'rel' : 'ind']
+
 const PLACES = ['1st', '2nd', '3rd', '4th+']
 const pct = (x) => x == null ? '' : x >= 0.995 ? '>99%' : x > 0 && x < 0.005 ? '<1%' : `${Math.round(x * 100)}%`
 const pctCls = (x) => x == null ? '' : x >= 0.5 ? 'xs-hi' : x < 0.02 ? 'xs-lo' : ''
@@ -326,9 +343,19 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         if (yearOptions.length && !yearOptions.includes(filterYear)) setFilterYear(yearOptions[0])
     }, [yearOptions, filterYear])
 
-    // Places scored: the championship's own table; else PVC six, states eight.
-    const SCORING_RULES = useMemo(() => Object.values(champs || {})[0]?.table
-        || (competitionType === 'States' ? [10, 8, 6, 5, 4, 3, 2, 1] : [10, 8, 6, 4, 2, 1]), [champs, competitionType]);
+    // Points by place per gender, individual and relay (NFHS Rule 2-1-2, by the number of
+    // teams in the meet): 7 or more teams score the championship's own places (its table;
+    // else PVC/EMITL six, the MPA state meets eight), fewer teams the rule's smaller tables.
+    const SCORING_TABLES = useMemo(() => {
+        const out = {}
+        for (const G of ['Boys', 'Girls']) {
+            const n = new Set(filteredData.filter(p => (p.event || '').startsWith(G)).map(p => p.pvcTeam)).size
+            const own = champs?.[G]?.table || Object.values(champs || {})[0]?.table
+                || (competitionType === 'States' ? [10, 8, 6, 5, 4, 3, 2, 1] : [10, 8, 6, 4, 2, 1])
+            out[G.toLowerCase()] = nfhsTables(n, own)
+        }
+        return out
+    }, [filteredData, champs, competitionType]);
 
     // Treat Indoor/Outdoor differently: 4 event limit for Outdoor, 3 for Indoor.
     const EVENT_LIMIT = (filterSeason && filterSeason.toLowerCase().includes('indoor')) ? 3 : 4;
@@ -483,7 +510,6 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             return groupedData;
         }
 
-        const scoringRules = SCORING_RULES;
 
         // 1. Extract all entries
         let individualEntries = [];
@@ -507,6 +533,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
             Object.values(groups).forEach(results => {
                 results.sort((a, b) => isBetter(a.mark, b.mark) ? -1 : isBetter(b.mark, a.mark) ? 1 : 0);
+                const scoringRules = rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay)
 
                 let effectiveRank = 1;
                 let validCount = 0;
@@ -629,8 +656,9 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             finalGroups[e.groupTitle].push(e);
         });
 
-        Object.entries(finalGroups).forEach(([title, results]) => {
+        Object.values(finalGroups).forEach(results => {
             results.sort((a, b) => isBetter(a.mark, b.mark) ? -1 : isBetter(b.mark, a.mark) ? 1 : 0);
+            const scoringRules = results.length ? rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay) : []
 
             let effectiveRank = 1;
             let validCount = 0;
@@ -686,7 +714,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
         Object.keys(finalGroups).forEach(k => { if (!finalGroups[k].length) delete finalGroups[k] });
         return finalGroups;
-    }, [groupedData, filterYear, filterSeason, isBetter, EVENT_LIMIT, SCORING_RULES]);
+    }, [groupedData, filterYear, filterSeason, isBetter, EVENT_LIMIT, SCORING_TABLES]);
 
     const optimizedTeamScores = useMemo(() => {
         if (filterYear === 'All' || filterSeason === 'All') return { incomplete: true };
@@ -760,19 +788,19 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                 const best = own.length ? own.slice(0, 2) : [logMark(r.mark, r.event)]
                 return best[0] == null ? null : { team: r.pvcTeam, mu: (best[0] + (best[1] ?? best[0])) / 2 }
             }).filter(Boolean)
-            if (rows.length) events.push({ sd, rows })
+            if (rows.length) events.push({ sd, rows, tab: rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay) })
         })
-        const K = SCORING_RULES.length
+        const K = Math.max(1, ...events.map(e => e.tab.length))
         {
             const teams = [...new Set(events.flatMap(e => e.rows.map(r => r.team)))]
             const ti = new Map(teams.map((t, i) => [t, i]))
-            const evs = events.map(e => ({ sd: e.sd, mu: Float64Array.from(e.rows, r => r.mu), team: Int32Array.from(e.rows, r => ti.get(r.team)) }))
+            const evs = events.map(e => ({ tab: e.tab, sd: e.sd, mu: Float64Array.from(e.rows, r => r.mu), team: Int32Array.from(e.rows, r => ti.get(r.team)) }))
             const counts = teams.map(() => [0, 0, 0, 0])
             const pts = new Float64Array(teams.length)
             const topV = new Float64Array(K), topT = new Int32Array(K)
             for (let s = 0; s < SIMS; s++) {
                 pts.fill(0)
-                for (const { sd, mu, team } of evs) {
+                for (const { tab, sd, mu, team } of evs) {
                     // the K best draws, kept sorted by insertion
                     let n = 0
                     for (let i = 0; i < mu.length; i++) {
@@ -782,7 +810,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                         while (j > 0 && topV[j - 1] > v) { topV[j] = topV[j - 1]; topT[j] = topT[j - 1]; j-- }
                         topV[j] = v; topT[j] = team[i]
                     }
-                    for (let p = 0; p < n; p++) pts[topT[p]] += SCORING_RULES[p]
+                    for (let p = 0; p < n && p < tab.length; p++) pts[topT[p]] += tab[p]
                 }
                 // top three teams this sim
                 let a = -1, b = -1, c = -1
@@ -796,7 +824,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             teams.forEach((t, i) => { out[g][t] = counts[i].map(n => n / SIMS) })
         }
         return out
-    }, [optimizedData, seasonMarks, SCORING_RULES, loadingState.isLoading, g])
+    }, [optimizedData, seasonMarks, SCORING_TABLES, loadingState.isLoading, g])
 
     // What happened at the championship, in the simulator's names: per gender the
     // team order and each event's places, keyed like the event sections ('Girls 55m Hurdles').

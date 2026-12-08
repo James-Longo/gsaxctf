@@ -130,6 +130,11 @@ England finals), so never drop or relabel rows because of a flag alone:
    in shot put) are expected at relay meets; the catalog, record boards and
    predictor already leave them out.
 
+**MileSplit Live gaps** (`live_check` in the same report): a new MileSplit
+file whose results text left out events, relay legs or team scores that the
+meet's MileSplit Live page shows. Read them there
+(`docs/agents/missing-meets.md`, "MileSplit Live") and verify the file.
+
 `unreadable_times` lists marks such as "7:70" (seconds over 59), always a
 parse or source error: find the right time in the source.
 
