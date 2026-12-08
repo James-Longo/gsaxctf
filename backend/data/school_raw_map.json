@@ -1,36 +1,36 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2083887,
-"code": 259807,
+"exact/alias": 2083880,
+"code": 259852,
 "truncation": 123565,
-"athlete-continuity": 52703,
+"athlete-continuity": 52699,
 "mascot": 28828,
 "bare name + level context": 28171,
-"manual (file rule)": 23028,
-"unresolved": 16278,
+"manual (file rule)": 23038,
+"unresolved": 16268,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
-"spelling (fuzzy)": 3475,
+"spelling (fuzzy)": 3478,
 "file-expansion": 2325,
 "debris-salvage": 1708,
-"debris": 906,
-"ambiguous": 747,
+"debris": 902,
+"ambiguous": 743,
 "later-hs": 597,
 "company": 430,
 "blank": 184,
 "co-op label -> host (co-op not active)": 183
 },
 "methods_by_strings": {
-"exact/alias": 4192,
-"unresolved": 1814,
+"exact/alias": 4193,
+"unresolved": 1808,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 701,
-"debris": 612,
+"debris": 611,
 "truncation": 538,
-"athlete-continuity": 459,
-"spelling (fuzzy)": 288,
+"athlete-continuity": 458,
+"spelling (fuzzy)": 290,
 "manual (file rule)": 281,
 "co-op label": 79,
 "bare name + level context": 78,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11542,
+"distinct_strings": 11537,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -7124,25 +7124,11 @@
 "context_dependent": true,
 "how": "code"
 },
-"Blue Hill MS": {
-"rows": 1518,
-"seasons": {
-"Outdoor": 1292,
-"XC": 226
-},
-"years": [
-2022,
-2026
-],
-"id": "me-ms-blue-hill",
-"method": "exact",
-"how": "exact/alias"
-},
 "Car": {
-"rows": 1511,
+"rows": 1520,
 "seasons": {
 "XC": 134,
-"Outdoor": 1377
+"Outdoor": 1386
 },
 "years": [
 2003,
@@ -7152,7 +7138,7 @@
 "method": "code",
 "by_id": {
 "me-hs-caribou": 1118,
-"me-ms-caribou": 352,
+"me-ms-caribou": 361,
 "me-hs-carrabec": 41
 },
 "context_dependent": true,
@@ -7167,6 +7153,20 @@
 "company: me-hs-caribou (0.47) -> me-hs-carrabec (2.90)"
 ],
 "how": "code"
+},
+"Blue Hill MS": {
+"rows": 1518,
+"seasons": {
+"Outdoor": 1292,
+"XC": 226
+},
+"years": [
+2022,
+2026
+],
+"id": "me-ms-blue-hill",
+"method": "exact",
+"how": "exact/alias"
 },
 "Hyde": {
 "rows": 1500,
@@ -8231,6 +8231,20 @@
 "method": "code",
 "how": "code"
 },
+"Union 122": {
+"rows": 1208,
+"seasons": {
+"Outdoor": 1003,
+"XC": 205
+},
+"years": [
+2008,
+2026
+],
+"id": "me-ms-union-122",
+"method": "exact",
+"how": "exact/alias"
+},
 "Dedham School": {
 "rows": 1207,
 "seasons": {
@@ -8241,20 +8255,6 @@
 2026
 ],
 "id": "me-ms-dedham",
-"method": "exact",
-"how": "exact/alias"
-},
-"Union 122": {
-"rows": 1203,
-"seasons": {
-"Outdoor": 998,
-"XC": 205
-},
-"years": [
-2008,
-2026
-],
-"id": "me-ms-union-122",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -10720,6 +10720,19 @@
 "unresolved_rows": 5,
 "how": "truncation"
 },
+"FFMS": {
+"rows": 677,
+"seasons": {
+"Outdoor": 677
+},
+"years": [
+2008,
+2021
+],
+"id": "me-ms-fort-fairfield",
+"method": "code",
+"how": "code"
+},
 "FA": {
 "rows": 675,
 "seasons": {
@@ -10815,19 +10828,6 @@
 "XC": "me-ms-upper-kennebec"
 },
 "how": "exact/alias"
-},
-"FFMS": {
-"rows": 669,
-"seasons": {
-"Outdoor": 669
-},
-"years": [
-2008,
-2021
-],
-"id": "me-ms-fort-fairfield",
-"method": "code",
-"how": "code"
 },
 "MOR": {
 "rows": 666,
@@ -11408,6 +11408,20 @@
 },
 "how": "exact/alias"
 },
+"PIMS": {
+"rows": 601,
+"seasons": {
+"XC": 404,
+"Outdoor": 197
+},
+"years": [
+2008,
+2021
+],
+"id": "me-ms-presque-isle",
+"method": "code",
+"how": "code"
+},
 "Elan": {
 "rows": 600,
 "seasons": {
@@ -11499,20 +11513,6 @@
 "id": "me-ms-mahoney",
 "method": "exact",
 "how": "exact/alias"
-},
-"PIMS": {
-"rows": 593,
-"seasons": {
-"XC": 404,
-"Outdoor": 189
-},
-"years": [
-2008,
-2021
-],
-"id": "me-ms-presque-isle",
-"method": "code",
-"how": "code"
 },
 "Maine Coast Waldorf School": {
 "rows": 593,
@@ -12354,32 +12354,6 @@
 "method": "code",
 "how": "code"
 },
-"Unknown": {
-"rows": 496,
-"seasons": {
-"XC": 18,
-"Outdoor": 476,
-"Indoor": 2
-},
-"years": [
-2003,
-2026
-],
-"id": "x-unknown",
-"method": "exact",
-"by_id": {
-"x-unknown": 473,
-"me-hs-lincoln-academy": 17,
-"me-hs-presque-isle": 6
-},
-"context_dependent": true,
-"flags": [
-"athletes contradict name match (x-unknown -> me-hs-greely, 3/3)",
-"athletes contradict name match (x-unknown -> me-hs-lincoln-academy, 5/5)",
-"athletes contradict name match (x-unknown -> me-hs-presque-isle, 3/3)"
-],
-"how": "exact/alias"
-},
 "Schenck High School": {
 "rows": 494,
 "seasons": {
@@ -12425,6 +12399,32 @@
 },
 "context_dependent": true,
 "how": "manual (file rule)"
+},
+"Unknown": {
+"rows": 483,
+"seasons": {
+"XC": 18,
+"Outdoor": 463,
+"Indoor": 2
+},
+"years": [
+2003,
+2026
+],
+"id": "x-unknown",
+"method": "exact",
+"by_id": {
+"x-unknown": 460,
+"me-hs-lincoln-academy": 17,
+"me-hs-presque-isle": 6
+},
+"context_dependent": true,
+"flags": [
+"athletes contradict name match (x-unknown -> me-hs-greely, 3/3)",
+"athletes contradict name match (x-unknown -> me-hs-lincoln-academy, 5/5)",
+"athletes contradict name match (x-unknown -> me-hs-presque-isle, 3/3)"
+],
+"how": "exact/alias"
 },
 "Madison Area": {
 "rows": 482,
@@ -19452,6 +19452,19 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Pims Girls": {
+"rows": 196,
+"seasons": {
+"Outdoor": 196
+},
+"years": [
+2013,
+2013
+],
+"id": "me-ms-presque-isle",
+"method": "code+season-words",
+"how": "code"
+},
 "Ghca / Houlton": {
 "rows": 196,
 "seasons": {
@@ -20060,19 +20073,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Pims Girls": {
-"rows": 180,
-"seasons": {
-"Outdoor": 180
-},
-"years": [
-2013,
-2013
-],
-"id": "me-ms-presque-isle",
-"method": "code+season-words",
-"how": "code"
-},
 "Deer Isle St": {
 "rows": 179,
 "seasons": {
@@ -20175,10 +20175,9 @@
 "id": "me-ms-oxford-hills",
 "method": "athlete-continuity (name suggested me-hs-caribou,me-hs-oxford-hills,me-hs-searsport)",
 "by_id": {
-"me-ms-oxford-hills": 172,
-"None": 4
+"me-ms-oxford-hills": 176
 },
-"unresolved_rows": 4,
+"context_dependent": true,
 "how": "athlete-continuity"
 },
 "Carrabec Junior High": {
@@ -29169,6 +29168,19 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
+"Vrms Track": {
+"rows": 75,
+"seasons": {
+"Outdoor": 75
+},
+"years": [
+2013,
+2013
+],
+"id": "me-ms-valley-rivers",
+"method": "code+season-words",
+"how": "code"
+},
 "Madison Midd": {
 "rows": 75,
 "seasons": {
@@ -29901,19 +29913,6 @@
 "id": "me-hs-windham",
 "method": "exact+state-tail",
 "how": "exact/alias"
-},
-"Vrms Track": {
-"rows": 71,
-"seasons": {
-"Outdoor": 71
-},
-"years": [
-2013,
-2013
-],
-"id": "me-ms-valley-rivers",
-"method": "code+season-words",
-"how": "code"
 },
 "Mt View Midd": {
 "rows": 71,
@@ -45925,8 +45924,8 @@
 "id": "club-hermon-hawks-tc",
 "method": "exact",
 "by_id": {
-"club-hermon-hawks-tc": 20,
-"me-ms-hermon": 4
+"club-hermon-hawks-tc": 14,
+"me-ms-hermon": 10
 },
 "context_dependent": true,
 "how": "exact/alias"
@@ -85120,7 +85119,7 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
-"Girls": {
+"Presque Isle Middle School 'A'": {
 "rows": 4,
 "seasons": {
 "Outdoor": 4
@@ -85130,10 +85129,10 @@
 2013
 ],
 "id": "me-ms-presque-isle",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
+"method": "exact+season-words",
+"how": "exact/alias"
 },
-"122": {
+"Presque Isle Middle School 'B'": {
 "rows": 4,
 "seasons": {
 "Outdoor": 4
@@ -85142,9 +85141,9 @@
 2013,
 2013
 ],
-"id": null,
-"method": "debris",
-"how": "debris"
+"id": "me-ms-presque-isle",
+"method": "exact+season-words",
+"how": "exact/alias"
 },
 "Skowhegan Junior High": {
 "rows": 4,
@@ -92666,6 +92665,19 @@
 2013
 ],
 "id": "me-ms-troy-howard",
+"method": "exact+season-words",
+"how": "exact/alias"
+},
+"Presque Isle Middle School 'C'": {
+"rows": 3,
+"seasons": {
+"Outdoor": 3
+},
+"years": [
+2013,
+2013
+],
+"id": "me-ms-presque-isle",
 "method": "exact+season-words",
 "how": "exact/alias"
 },
@@ -104513,7 +104525,7 @@
 "method": "unresolved",
 "how": "unresolved"
 },
-"PI Middle School - Girls 'A'": {
+"Presque Isle Middle School 'E'": {
 "rows": 2,
 "seasons": {
 "Outdoor": 2
@@ -104522,48 +104534,9 @@
 2013,
 2013
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"PI Middle School - Girls 'B'": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"PI Middle School - Girls 'E'": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"PI Middle School - Girls 'C'": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-ms-presque-isle",
+"method": "fuzzy",
+"how": "spelling (fuzzy)"
 },
 "aribou Middle School 'A'": {
 "rows": 2,
@@ -104581,32 +104554,6 @@
 },
 "context_dependent": true,
 "how": "manual (file rule)"
-},
-"Presque Isle Middle School 'A'": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": "me-ms-presque-isle",
-"method": "exact+season-words",
-"how": "exact/alias"
-},
-"Presque Isle Middle School 'B'": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": "me-ms-presque-isle",
-"method": "exact+season-words",
-"how": "exact/alias"
 },
 "Whitman-Hanson": {
 "rows": 2,
@@ -136654,7 +136601,7 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
-"PI Middle School - Girls 'F'": {
+"Presque Isle Middle School 'F'": {
 "rows": 1,
 "seasons": {
 "Outdoor": 1
@@ -136663,11 +136610,11 @@
 2013,
 2013
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-ms-presque-isle",
+"method": "fuzzy",
+"how": "spelling (fuzzy)"
 },
-"PI Middle School - Girls 'D'": {
+"Presque Isle Middle School 'D'": {
 "rows": 1,
 "seasons": {
 "Outdoor": 1
@@ -136676,9 +136623,9 @@
 2013,
 2013
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-ms-presque-isle",
+"method": "exact+season-words",
+"how": "exact/alias"
 },
 "aribou Middle School 'B'": {
 "rows": 1,
@@ -136696,19 +136643,6 @@
 },
 "context_dependent": true,
 "how": "manual (file rule)"
-},
-"Presque Isle Middle School 'C'": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2013,
-2013
-],
-"id": "me-ms-presque-isle",
-"method": "exact+season-words",
-"how": "exact/alias"
 },
 "XX": {
 "rows": 1,
@@ -192195,7 +192129,7 @@
 "Central": "me-ms-central",
 "Ellsworth": "me-ms-ellsworth",
 "Hawks": "me-ms-hermon",
-"Hawks Track and Field Club": "club-hermon-hawks-tc",
+"Hawks Track and Field Club": "me-ms-hermon",
 "MDI": "me-ms-mdi-elementary",
 "Mattanawcook": "me-ms-mattanawcook",
 "Orono": "me-ms-orono",
@@ -192211,7 +192145,7 @@
 "Central": "me-ms-central",
 "Ellsworth": "me-ms-ellsworth",
 "Hawks": "me-ms-hermon",
-"Hawks Track and Field Club": "club-hermon-hawks-tc",
+"Hawks Track and Field Club": "me-ms-hermon",
 "MDI": "me-ms-mdi-elementary",
 "Mattanawcook": "me-ms-mattanawcook",
 "Milford": "me-ms-lewis-libby",
@@ -192309,7 +192243,7 @@
 "Sumner": "me-hs-sumner"
 },
 "2013/Outdoor/Ellsworth%20MS%20meet%204-25-2013": {
-"Hawks Track and Field Club": "club-hermon-hawks-tc",
+"Hawks Track and Field Club": "me-ms-hermon",
 "Hermon": "me-ms-hermon",
 "MDI": "me-ms-mdi-elementary",
 "Mdi": "me-ms-mdi-elementary"
@@ -192458,7 +192392,7 @@
 "2013/Outdoor/andyvallesmschamps": {
 "LMS": "me-ms-lewiston",
 "MAMS": "me-ms-mt-ararat",
-"Vikings": null
+"Vikings": "me-ms-oxford-hills"
 },
 "2013/Outdoor/aroostookmschamps": {
 "Car": "me-ms-caribou",
@@ -192699,7 +192633,6 @@
 },
 "2013/Outdoor/cariboums_may8": {
 "Car": "me-ms-caribou",
-"Unknown": "x-unknown",
 "aribou Middle School 'A'": "me-ms-caribou",
 "aribou Middle School 'B'": "me-ms-caribou"
 },
@@ -193529,10 +193462,12 @@
 "Yarmouth": "me-ms-harrison"
 },
 "2013/Outdoor/trippmsboys_may15": {
-"LMS": "me-ms-lewiston"
+"LMS": "me-ms-lewiston",
+"Vikings": "me-ms-oxford-hills"
 },
 "2013/Outdoor/trippmsgirls_may15": {
-"LMS": "me-ms-lewiston"
+"LMS": "me-ms-lewiston",
+"Vikings": "me-ms-oxford-hills"
 },
 "2013/Outdoor/watervillefroshinvite": {
 "Lawrence": "me-hs-lawrence",
@@ -235715,14 +235650,7 @@
 "id": null,
 "basis": "name only (no joined rows)"
 },
-"Hawks Track Club Hermon youth": {
-"id": "club-hermon-hawks-tc",
-"held": {
-"club-hermon-hawks-tc": 581,
-"me-ms-hermon": 67,
-"None": 1
-}
-},
+"Hawks Track Club Hermon youth": "club-hermon-hawks-tc",
 "Hbs": null,
 "Hebron Academy": "me-hs-hebron",
 "Hebron Academy Middle School": "me-ms-hebron",
@@ -244460,20 +244388,6 @@
 "how": "unresolved"
 },
 {
-"raw": "122",
-"rows": 4,
-"seasons": {
-"Outdoor": 4
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
 "raw": "MTC",
 "rows": 4,
 "seasons": {
@@ -249126,62 +249040,6 @@
 },
 {
 "raw": "Hbs",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "PI Middle School - Girls 'A'",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "PI Middle School - Girls 'B'",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "PI Middle School - Girls 'E'",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "PI Middle School - Girls 'C'",
 "rows": 2,
 "seasons": {
 "Outdoor": 2
@@ -263388,34 +263246,6 @@
 "rows": 1,
 "seasons": {
 "Indoor": 1
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "PI Middle School - Girls 'F'",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "PI Middle School - Girls 'D'",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
 },
 "years": [
 2013,

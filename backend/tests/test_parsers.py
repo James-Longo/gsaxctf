@@ -3843,6 +3843,9 @@ def test_sprint_medleys_are_named_by_distance():
     assert c('1200 Sprint Medley', 'Mixed', 'Indoor') == ('Mixed', '1200 Meter Sprint Medley Relay')
     assert c('1760 Sprint Medley Long', 'Girls', 'Indoor') == ('Girls', '1760 Yard Sprint Medley Relay')
     assert c('Sprint Medley Relay', 'Girls', 'Outdoor') == ('Girls', 'Sprint Medley Relay')
+    # (Scarborough Relays 2013's 'Short Distance Medley' is its own race, not the DMR)
+    assert c('Short Distance Medley Relay', 'Girls', 'Outdoor') == ('Girls', 'Short Distance Medley Relay')
+    assert c('Distance Medley Relay', 'Girls', 'Outdoor') == ('Girls', 'Distance Medley Relay')
     assert c('Distance Medley 4K', 'Boys', 'Indoor') == ('Boys', 'Distance Medley Relay')
 
 

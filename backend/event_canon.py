@@ -146,7 +146,9 @@ def canonical_event(raw, gender, season=None, level=None, relay=False):
     m = RELAY_RE.search(s.replace(' ', ' '))
     if m or MEDLEY.search(s) or re.search(r'\brelay\b', s, re.I):
         if MEDLEY.search(s):
+            # (Scarborough Relays' 'Short Distance Medley' runs ~4:55-5:30: not the DMR)
             name = 'Sprint Medley Relay' if re.search(r'sprint', s, re.I) else \
+                   'Short Distance Medley Relay' if re.search(r'short', s, re.I) else \
                    'Distance Medley Relay' if re.search(r'distance', s, re.I) else 'Medley Relay'
             # (an 800, 1200 and 1600 sprint medley are different races: each its own event; 1320 and
             # 1760 are yards -- 220-220-440-440, the 'Long' mile medley)

@@ -2581,6 +2581,10 @@ FILE_CODES = {
     ('Outdoor', 2016, 'Results'): {'DUR': 'me-ms-durham', 'OOB': 'me-ms-loranger', 'Fryeburg': 'me-ms-molly-ockett'},   # o16g: OOB = Loranger, Fryeburg A relays = Molly Ockett (Triple C MS meet)
     ('Outdoor', 2013, 'reedsbrookgirls_april29'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13b: the relays' girls run as 'Hawks' = Hermon MS here and on their other 2013 sheets
     ('Outdoor', 2013, 'reedsbrookboys_april29'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13b: same in the boys file
+    ('Outdoor', 2013, 'Ellsworth%20MS%20meet%204-25-2013'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13c: the 4 'Hawks Track and Field Club' relays' legs are Hermon MS athletes on this sheet
+    ('Outdoor', 2013, '2013%20Almquist%20-%20boys'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13c: the club-named relay's legs are Hermon MS runners ('Hawks' individuals)
+    ('Outdoor', 2013, '2013%20Almquist%20-%20girls'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13c: same in the girls file
+    ('Outdoor', 2013, 'andyvallesmschamps'): {'Vikings': 'me-ms-oxford-hills'},   # o13c: the sheet's code Vik = Oxford Hills MS (its 68 individuals); the 4 'Vikings' relays were split off
     ('Outdoor', 2015, 'almquistboys15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15a: the club's relay, like its HTC individuals)
     ('Outdoor', 2015, 'almquistgirls15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15b: same in the girls file)
     ('Outdoor', 2015, 'ms-bucksport-middle-school-meet-2015'): {'Mount Desert Island': 'me-ms-mdi-elementary'},   # o15b: MS meet; its 'Mount Desert Isl' individuals are the MDI elementary team
