@@ -2579,6 +2579,8 @@ FILE_CODES = {
     # Community School in 2015/2016 XC (Durham kids run with Freeport MS indoors, RSU 5's combined team). Pinned
     # 2026-11-07 after the 2016 SMMSAC Indoor meets made the athlete-continuity reading ambiguous.
     ('Outdoor', 2016, 'Results'): {'DUR': 'me-ms-durham', 'OOB': 'me-ms-loranger', 'Fryeburg': 'me-ms-molly-ockett'},   # o16g: OOB = Loranger, Fryeburg A relays = Molly Ockett (Triple C MS meet)
+    ('Outdoor', 2013, 'reedsbrookgirls_april29'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13b: the relays' girls run as 'Hawks' = Hermon MS here and on their other 2013 sheets
+    ('Outdoor', 2013, 'reedsbrookboys_april29'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13b: same in the boys file
     ('Outdoor', 2015, 'almquistboys15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15a: the club's relay, like its HTC individuals)
     ('Outdoor', 2015, 'almquistgirls15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15b: same in the girls file)
     ('Outdoor', 2015, 'ms-bucksport-middle-school-meet-2015'): {'Mount Desert Island': 'me-ms-mdi-elementary'},   # o15b: MS meet; its 'Mount Desert Isl' individuals are the MDI elementary team
