@@ -10,7 +10,8 @@ when verification fails, and the athlete-identity review.
     python3 -m backend.routine plan       # what's in season and what to run (JSON)
     python3 -m backend.routine scrape     # sub5, season(s) in progress: download, parse, sync (+ manifest, meet links, athlete catalog)
     python3 -m backend.routine qaqc       # score verification + event-section check of the meets added since the last run (JSON)
-    python3 -m backend.routine sims       # postseason predictions for sports in their championship window
+    python3 -m backend.routine sources    # MileSplit listings of the seasons in progress vs the meet ledger (JSON)
+    python3 -m backend.routine downstream # every site product of the seasons in progress, rebuilt every run
     python3 -m backend.routine check      # production build + tests
     python3 -m backend.routine publish --yes   # commit and push (GitHub Pages deploys on push)
 
@@ -171,6 +172,34 @@ def scrape():
     return n
 
 
+def sources():
+    """Every listed meet of the season(s) in progress that we don't hold, whatever sub5 shows.
+    sub5 is one source of several: in 2026 MileSplit supplied 49 of 123 Indoor files, 106 of 206
+    Outdoor and 166 of 192 XC (the southern conferences, SMMSAC, WMC, KVAC, SMAA, post there, not on
+    sub5), and on 2026-12-07 sub5 had no 2027 Indoor page at all, so the run stopped at 'no new
+    results' and missed EMITL Meet 1B. MileSplit's lists are refetched (a cached list never shows a
+    later posting), the ledger is rebuilt, and each missing high-school or middle-school meet is
+    printed: the routine fills them (docs/agents/update-routine.md, 'Source sweep')."""
+    from backend import meet_ledger, milesplit
+    want = current_seasons()
+    for y, s in want:
+        try:
+            milesplit.listing(y, s, fresh=True)
+        except SystemExit as e:   # a fetch refused (HTTP error): report it, never retry around a block
+            print(json.dumps(dict(season=f'{y} {s}', milesplit_list_error=str(e))))
+    rows = meet_ledger.build()
+    out = []
+    for r in rows:
+        if (str(r['year']), r['season']) in want and r['status'] in ('missing', 'not_found'):
+            kinds = {x.get('kind') for x in r['listed']}
+            if kinds & {'hs', 'ms', None}:
+                out.append(dict(season=f"{r['year']} {r['season']}", status=r['status'], date=r['date'], name=r['name'],
+                                urls=[x.get('url') for x in r['listed'] if x.get('url')]))
+    print(json.dumps(dict(seasons=want, missing=len([o for o in out if o['status'] == 'missing']),
+                          not_found=len([o for o in out if o['status'] == 'not_found']), meets=out), indent=1))
+    return out
+
+
 OUTLIER_REPORT = 1.6   # ratio to the runner's own median at which a new mark is read on its sheet
 
 
@@ -248,20 +277,21 @@ def mark_reported():
     _save_state(state)
 
 
-def sims():
-    """Publish this season's XC postseason predictions while they are due, and for
-    the track seasons in progress the championships' results and the track
-    postseason predictor's predictions as of today (backend/track_champ_predict.py)."""
-    track_years = []
-    for year, season in current_seasons():
+def downstream():
+    """Every site product built from the seasons in progress, rebuilt on every Monday run
+    whether or not new results came in: the store, manifest, meet links, athlete catalog and
+    registry and Owen's Predictor (the one-season resync), the track championships' results,
+    the XC course table, and the XC postseason predictions while they are due."""
+    want = current_seasons()
+    print(json.dumps(dict(downstream=[f'{y} {s}' for y, s in want])))
+    for year, season in want:
+        subprocess.run([sys.executable, '-m', 'backend.scraper_v2', '--resync-only', '--years', year,
+                        '--season', season], cwd=BASE, check=True)
         if season in ('Indoor', 'Outdoor'):
             subprocess.run([sys.executable, '-m', 'backend.track_champ_results', '--year', year,
                             '--season', season], cwd=BASE, check=True)
-            if year not in track_years:
-                track_years.append(year)
-    for year in track_years:
-        subprocess.run([sys.executable, '-m', 'backend.track_champ_predict', '--year', year],
-                       cwd=BASE, check=True)
+        if season == 'XC':
+            subprocess.run([sys.executable, '-m', 'backend.xc_course_model'], cwd=BASE, check=True)
     due, why = xc_sim_due()
     # (past seasons' predictions follow corrections to older data: rebuilt by that work, not here)
     print(json.dumps(dict(xc_postseason=dict(current=due, why=why))))
@@ -313,13 +343,13 @@ def publish(message, yes=False):
 def main():
     ap = argparse.ArgumentParser(description='Site update routine (code steps)')
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for c in ('plan', 'scrape', 'qaqc', 'sims', 'check', 'mark-reported'):
+    for c in ('plan', 'scrape', 'sources', 'qaqc', 'downstream', 'check', 'mark-reported'):
         sub.add_parser(c)
     p = sub.add_parser('publish')
     p.add_argument('--yes', action='store_true')
     p.add_argument('-m', '--message', default=f'data: routine update {date.today().isoformat()}')
     a = ap.parse_args()
-    {'plan': plan, 'scrape': scrape, 'qaqc': qaqc, 'sims': sims, 'check': check,
+    {'plan': plan, 'scrape': scrape, 'sources': sources, 'qaqc': qaqc, 'downstream': downstream, 'check': check,
      'mark-reported': mark_reported}.get(a.cmd, lambda: publish(a.message, a.yes))()
 
 

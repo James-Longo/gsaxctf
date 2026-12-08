@@ -55,19 +55,33 @@ merge refuses (local changes, diverged history), stop and report
 
 ## 2. Scrape and parse
 
-**Nothing new, nothing more.** Between seasons (no season in progress and
-none in its late-postings window), the run is a check for recent results
-and nothing else: report "no new results" and stop. No MileSplit gap
-check, QAQC, sims, check, rebuild or publish.
+**Between seasons** (no season in progress and none in its late-postings
+window) the run is a check for recent results and nothing else: report "no
+new results" and stop. Nothing is in season, so nothing downstream changes.
 
-**In season, sub5's count is not the answer.** When a season is in
-progress, run the MileSplit gap check (step 1 of "MileSplit validation"
-below, `list ... --fresh`) even when the scrape prints
-`new_performances: 0`. sub5 can lag for weeks or have no page for the season
-at all; on 2026-12-07 sub5's 2027 Indoor page was a 404 and the run stopped
-there, missing EMITL Meet 1B (Dec 5) that MileSplit had posted. Stop with
-"no new results" only when the scrape, Five K Sport and that MileSplit
-check all find nothing new.
+**In season, every run rebuilds everything downstream**, new results or
+not (James, 2026-12-08: "make sure every monday routine also regenerates
+all the downstream products on the site"). A Monday with nothing new still
+runs `routine sources`, `routine downstream` (step 4), `check` and
+`publish`; on 2026-12-07 the run stopped at "no new results" and the
+site's postseason page was left without the season's products.
+
+**Sources: sub5 is one of several.** sub5 can lag for weeks or have no page
+for the season at all (on 2026-12-07 sub5's 2027 Indoor page was a 404 and
+the run missed EMITL Meet 1B, Dec 5, that MileSplit had posted). The site's
+results come from many sources (2026: MileSplit supplied 49 of 123 Indoor
+files, 106 of 206 Outdoor, 166 of 192 XC; the southern Maine conferences
+are mostly there), so every in-season run sweeps them all:
+- sub5 (`routine scrape`);
+- MileSplit, the season's meet listings against the ledger
+  (`python3 -m backend.routine sources`: refetched list pages, Indoor
+  YEAR's December meets from the previous year's list; prints each
+  missing high-school and middle-school meet). Fill each one as in
+  "MileSplit validation" below;
+- Five K Sport in cross country (step 2 below);
+- for a meet the ledger has from no source, the timer's own posting
+  (Lancer Timing, milesplit.live, Down East Sports Timing), athletic.net
+  and tfrrs, as `docs/agents/missing-meets.md` lists them.
 
 1. `python3 -m backend.routine scrape` -- sub5 index pages for the season(s)
    in progress; new result files are downloaded, parsed and synced into the store; the
@@ -161,11 +175,9 @@ parser if it is a pattern.
 
 **MileSplit validation** (`docs/agents/missing-meets.md`, one Sonnet agent,
 one season at a time):
-1. *Gaps*: `python3 -m backend.milesplit list <year> <season> --fresh` for
-   the season in progress (`--fresh` refetches the list pages; cached ones
-   never show meets posted since; Indoor YEAR also reads MileSplit's
-   previous-year list for its December meets), then `python3 -m backend.meet_ledger build` and
-   `missing <year> <season>`. Each missing high-school or middle-school meet
+1. *Gaps*: `python3 -m backend.routine sources` (the seasons in progress:
+   MileSplit's list pages refetched, since cached ones never show meets
+   posted since, then the ledger's missing meets). Each missing high-school or middle-school meet
    is filled in the order of the procedure: sub5, the Internet Archive, the
    host, MileSplit (or marked as one we hold, with `match`). Re-check the
    season's entries in `backend/data/missing_meets_not_found.txt` each run
@@ -212,20 +224,23 @@ go to one Sonnet agent following `docs/agents/grade-review.md`; import its
 decisions with `class-import`, then `build` and `apply` again. Report the
 `class_issues` count.
 
-## 4. Postseason predictions
+## 4. Downstream products
 
-`python3 -m backend.routine sims` publishes the XC postseason predictions while
+`python3 -m backend.routine downstream` rebuilds every site product of the
+seasons in progress, on every in-season run: the one-season resync (store,
+manifest, meet links, athlete catalog and registry, Owen's Predictor), the
+track championships' results (`backend/track_champ_results.py`; the
+Postseason Simulator compares its season-marks simulation with them), the
+XC course table in cross country, and the XC postseason predictions while
 the season's championship meets (backend/data/xc_groups.json) are still
-ahead, and once more the Monday after the last one: a meet that has been run
-shows its result beside its prediction. Past seasons' predictions are not
-rebuilt here (they follow corrections to older data). For the track seasons in
-progress it also writes the championships' results (backend/track_champ_results.py)
-and the track postseason predictor's predictions as of today
-(`backend/track_champ_predict.py --year`, ~3 min; it first rebuilds the
-predictor's training dataset when that is over 28 days old, ~10 min, 4 processes).
-Past track seasons' predictions (`--past`) are rebuilt by the older-data work.
-Owen's Predictor is rebuilt by the resync and by `athlete_catalog apply`;
-check it as listed in the "What new data feeds" table.
+ahead, and once more the Monday after the last one. About 3 min per season,
+more when the XC predictions run. Past seasons' products are not rebuilt
+here (they follow corrections to older data). Run it after QAQC fixes, so
+it rebuilds once. Check each product as listed in the "What new data
+feeds" table.
+
+The site's Postseason Simulator runs in the browser on this season's
+results only (James, 2026-12-08); it needs no prediction file.
 
 Each season, before the first championship meet, check
 backend/data/xc_groups.json against the coaches' schedule (dates, venues,
@@ -234,9 +249,8 @@ conference membership and divisions) and record the source in its
 
 ## 5. Check, publish, report
 
-1. `python3 -m backend.routine check` -- production build and tests.
-   Before it, rebuild every product the run's new data feeds (table in
-   `docs/agents/missing-meets.md`, "What new data feeds").
+1. `python3 -m backend.routine check` -- production build and tests,
+   after `routine downstream` (step 4).
 2. `python3 -m backend.store_drift 25` lists team-seasons that lost results
    since the last commit. Every one must be a current-season team-season
    with its reason traced (rows moved to the right school, a duplicate
@@ -251,6 +265,6 @@ conference membership and divisions) and record the source in its
 5. Report to James (the run's final message): new meets and performances,
    QAQC results (mismatches, odd sections and unreadable times, and what was
    done), Five K Sport files added, the athlete catalog stats line,
-   predictions published or skipped, leads for the older-data process
+   downstream products rebuilt (and XC predictions published or skipped), leads for the older-data process
    (older files with a pattern fixed this week, old files sub5 newly links),
    Pages deploy result. Keep it short.

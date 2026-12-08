@@ -99,6 +99,6 @@ feeds"):
 1. `python3 -m backend.scraper_v2 --resync-only` (only if `venue_corrections` changed)
 2. `python3 -m backend.xc_course_model`: every merged pair now has one
    label; compare factors with the published table and explain moves over 2%
-3. `python3 -m backend.routine sims`: every meet in `backend/data/xc_groups.json`
+3. `python3 -m backend.xc_postseason_publish` (see its `--help`): every meet in `backend/data/xc_groups.json`
    still names a course that exists
 4. Commit the named files and push.
