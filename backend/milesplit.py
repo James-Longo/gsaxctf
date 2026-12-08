@@ -310,6 +310,36 @@ def read_racetab_or_hytek(t):
             b = parse(t)
             return a if len(a[0]) >= len(b[0]) else b
     return parse(t)
+BIB_HEAD = re.compile(r'(?m)^\s*#\s+Athlete\s+Yr\s+Team\s+Mark\b')
+def parse_bib(text):
+    """MileSplit Live's 'Completed' text with a bib column (EMITL Meet 1B 2027):
+    'Girls 55 meter Hurdles [Prelim]', a ===== ruler, '#  Athlete  Yr Team  Mark  H#', then rows
+    '   1 11499  Caitlin Jenkins           10 Ellsworth High School      8.87       1'.
+    Columns move between sections, so a row is split on runs of 2+ spaces. No team scores are printed."""
+    events = []; cur = None; typ = 'Finals'
+    row = re.compile(r'^\s*(\d+|--)\s+\d+\s+(\S.*?)\s{2,}(?:(\d{1,2})\s+)?(\S.*?)\s{2,}(%s)(?:\s+\d+)?\s*$' % MARK)
+    for ln in text.split('\n'):
+        m = re.match(r'^(Girls|Boys|Women|Men) (\S.*?)( Prelims?)?\s*$', ln)
+        if m and '  ' not in ln.strip():
+            gender = {'Women': 'Girls', 'Men': 'Boys'}.get(m.group(1), m.group(1))
+            name = gender + ' ' + m.group(2).strip()
+            typ = 'Prelims' if m.group(3) else 'Finals'
+            cur = next((e for e in events if e['event'] == name), None)
+            if cur is None:
+                cur = {'event': name, 'gender': gender, 'is_relay': bool(re.search(r'Relay|Medley|Shuttle|\dx\d', name)), 'results': []}
+                events.append(cur)
+            continue
+        if cur is None or not re.match(r'^\s*(\d+|--)\s+\d+\s', ln): continue
+        r = row.match(ln)
+        if not r or cur['is_relay']: note('BIB?', ln); continue
+        mk = clean_mark(r.group(5)); ex = r.group(5).startswith(('x', 'X'))
+        pl = None if (r.group(1) == '--' or mk in STAT) else int(r.group(1))
+        x = {'place': pl, 'athlete': r.group(2).strip(), 'school': r.group(4).strip(), 'grade': r.group(3) or '', 'result': mk, 'type': typ}
+        if ex: x['exhibition'] = True
+        cur['results'].append(x)
+    for e in events:   # finals first, then prelims, each by place
+        e['results'].sort(key=lambda x: (x['type'] != 'Finals', x['place'] is None, x['place'] or 0))
+    return [e for e in events if e['results']], []
 def parse_race(text):
     events=[]; rankings=[]; cur=None; skip=False; teamsec=None; teamtot=False
     for ln in text.split(chr(10)):
@@ -1435,7 +1465,7 @@ def main():
         if sys.argv[4]!='XC' and '\t' not in t and len(re.findall(r'(?m)^\d{1,3}\s*$',t))>=10 and len(re.findall(r'(?m)^[ \t]*\d{1,3}[ \t]+\S',t))<3: t=cells_to_tab(t)
         global XC_HINT
         XC_HINT=('Girls' if re.search(r'(?i)girl|women',f['name']) else 'Boys' if re.search(r'(?i)\bboy|\bmen\b',f['name']) else None)
-        e,r=(parse_xc_any(t) if sys.argv[4]=='XC' else parse_tab5(t) if '\tEvent\t' in t else parse_tab(t) if t.count('\t')>5 else read_racetab_or_hytek(t));
+        e,r=(parse_xc_any(t) if sys.argv[4]=='XC' else parse_tab5(t) if '\tEvent\t' in t else parse_tab(t) if t.count('\t')>5 else parse_bib(t) if BIB_HEAD.search(t) else read_racetab_or_hytek(t));
         if sys.argv[4]=='XC': xc_team_places(e,r)
         for ev in e:   # Hy-Tek relay legs with bibs ("Alana #70 Heggeman, Adalyn #71 Irish")
             for x in ev['results']:

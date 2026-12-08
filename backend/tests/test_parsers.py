@@ -4588,6 +4588,41 @@ def test_vertical_bare_finals_is_feet():
     assert [r['result'] for r in rows[:2]] == ['7-06.00', '5-00.00'], rows
 
 
+def test_milesplit_bib_column_layout():
+    """MileSplit Live 'Completed' text with a bib column (EMITL Meet 1B 2027): read by parse_bib, prelims kept apart."""
+    from backend import milesplit as ms
+    text = """Girls 55 meter Hurdles
+===================================================================================================
+     #      Athlete                   Yr Team                                          Mark      H#
+===================================================================================================
+   1 11499  Caitlin Jenkins           10 Ellsworth High School                         8.87       1
+   2 11416  Maddie Sullivan            9 John Bapst Memorial High Schoo               10.19       1
+
+Girls 55 meter Hurdles Prelim
+===================================================================================================
+     #      Athlete                   Yr Team                                          Mark      H#
+===================================================================================================
+   1 11499  Caitlin Jenkins           10 Ellsworth High School                         8.81       1
+
+Boys Shot Put
+===================================================================================================
+     #      Athlete                   Yr Team                                          Mark      H#
+===================================================================================================
+   1 11590  Sam Thing                 12 Old Town High School                       49-1.50       2
+   2 1      Tyler Slate                  Hermon High School                         41-2.50       4
+"""
+    assert ms.BIB_HEAD.search(text)
+    ev, rk = ms.parse_bib(text)
+    assert rk == [] and [e['event'] for e in ev] == ['Girls 55 meter Hurdles', 'Boys Shot Put']
+    h = ev[0]['results']
+    assert [(r['place'], r['athlete'], r['grade'], r['school'], r['result'], r['type']) for r in h] == [
+        (1, 'Caitlin Jenkins', '10', 'Ellsworth High School', '8.87', 'Finals'),
+        (2, 'Maddie Sullivan', '9', 'John Bapst Memorial High Schoo', '10.19', 'Finals'),
+        (1, 'Caitlin Jenkins', '10', 'Ellsworth High School', '8.81', 'Prelims')]
+    sp = ev[1]['results']
+    assert sp[1]['athlete'] == 'Tyler Slate' and sp[1]['grade'] == '' and sp[1]['result'] == '41-2.50'
+
+
 if __name__ == '__main__':
     qaqc._ensure_team_mapping()
     failed = 0
