@@ -55,11 +55,6 @@ def test_entries_and_converted_pages_are_not_results():
         assert not NOT_RESULTS.search(t), t
 
 
-if __name__ == '__main__':
-    for name, fn in list(globals().items()):
-        if name.startswith('test_'):
-            fn()
-            print('ok', name)
 
 
 def test_date_conflict_cleared_by_the_runners_year():
@@ -77,3 +72,18 @@ def test_date_conflict_cleared_by_the_runners_year():
     mb._RUNNER_YEARS[('Outdoor', 2025)] = {n.lower(): {2021, 2022} for n in names}   # all gone: the conflict stands
     doc = {'events': [{'is_relay': False, 'results': [{'athlete': n} for n in names]}], 'date_conflict': 'x'}
     assert 'x' in mb.check(doc, 'Outdoor', 2025)
+
+
+def test_indoor_listing_takes_december_from_the_previous_list_year():
+    # MileSplit lists by calendar year: Indoor 2027's December meets (EMITL Meet 1A/1B, Dec 4/5 2026) sit in year=2026
+    from backend import milesplit as ms
+    assert ms.list_sources(2027, 'Indoor') == [(2027, set(range(1, 7))), (2026, set(range(7, 13)))]
+    assert ms.list_sources('2026', 'Outdoor') == [(2026, None)] and ms.list_sources(2026, 'XC') == [(2026, None)]
+    assert ms.list_month('Dec 5') == 12 and ms.list_month(' Jan 30-31 ') == 1 and ms.list_month('') is None
+
+
+if __name__ == '__main__':
+    for name, fn in list(globals().items()):
+        if name.startswith('test_'):
+            fn()
+            print('ok', name)

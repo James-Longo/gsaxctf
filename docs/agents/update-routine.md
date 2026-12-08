@@ -56,10 +56,18 @@ merge refuses (local changes, diverged history), stop and report
 ## 2. Scrape and parse
 
 **Nothing new, nothing more.** Between seasons (no season in progress and
-none in its late-postings window) and in any week the scrape prints
-`new_performances: 0` with no Five K Sport files pending, the run is a
-check for recent results and nothing else: report "no new results" and
-stop. No MileSplit gap check, QAQC, sims, check, rebuild or publish.
+none in its late-postings window), the run is a check for recent results
+and nothing else: report "no new results" and stop. No MileSplit gap
+check, QAQC, sims, check, rebuild or publish.
+
+**In season, sub5's count is not the answer.** When a season is in
+progress, run the MileSplit gap check (step 1 of "MileSplit validation"
+below, `list ... --fresh`) even when the scrape prints
+`new_performances: 0`. sub5 can lag for weeks or have no page for the season
+at all; on 2026-12-07 sub5's 2027 Indoor page was a 404 and the run stopped
+there, missing EMITL Meet 1B (Dec 5) that MileSplit had posted. Stop with
+"no new results" only when the scrape, Five K Sport and that MileSplit
+check all find nothing new.
 
 1. `python3 -m backend.routine scrape` -- sub5 index pages for the season(s)
    in progress; new result files are downloaded, parsed and synced into the store; the
@@ -153,8 +161,10 @@ parser if it is a pattern.
 
 **MileSplit validation** (`docs/agents/missing-meets.md`, one Sonnet agent,
 one season at a time):
-1. *Gaps*: `python3 -m backend.milesplit list <year> <season>` for the
-   season in progress, then `python3 -m backend.meet_ledger build` and
+1. *Gaps*: `python3 -m backend.milesplit list <year> <season> --fresh` for
+   the season in progress (`--fresh` refetches the list pages; cached ones
+   never show meets posted since; Indoor YEAR also reads MileSplit's
+   previous-year list for its December meets), then `python3 -m backend.meet_ledger build` and
    `missing <year> <season>`. Each missing high-school or middle-school meet
    is filled in the order of the procedure: sub5, the Internet Archive, the
    host, MileSplit (or marked as one we hold, with `match`). Re-check the

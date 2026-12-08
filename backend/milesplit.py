@@ -1202,30 +1202,48 @@ def kind_of(name):
 LIST_ROW = re.compile(r'<li class="meet-row"\s+data-meet-id="(\d+)".*?meet-row__day">([^<]+)<.*?<a class="meet-row__name" href="([^"]+)">([^<]+)</a>(?:\s*<span class="meet-row__venue">([^<]*)</span>)?', re.S)
 # MileSplit's own level tag (the list page's Level filter) -> our kind; it outranks the name guess
 MS_LEVEL_KIND = {'college': 'college', 'youth': 'youth', 'open': 'open', 'pro': 'open', 'ms': 'ms'}
-def list_pages(year, season, level=''):
-    """[(id, day, href, name, venue)] of every page of one season's meet list (one level, or all)."""
+def list_pages(year, season, level='', fresh=False):
+    """[(id, day, href, name, venue)] of every page of one season's meet list (one level, or all).
+    fresh: refetch the list pages instead of reading the cache (a season in progress gains meets)."""
     rows = []; seen = set()
     for page in range(1, 30):
         url = 'https://me.milesplit.com/results?year=%s&season=%s&page=%d' % (year, MS_SEASON[season], page) + ('&level=' + level if level else '')
-        h = get(url, 'list-%s-%s%s-%d.html' % (year, season, '-' + level if level else '', page))
+        cache = 'list-%s-%s%s-%d.html' % (year, season, '-' + level if level else '', page)
+        if fresh and os.path.exists(SP + cache): os.remove(SP + cache)
+        h = get(url, cache)
         new = [r for r in LIST_ROW.findall(h) if r[0] not in seen]
         if not new: break
         seen.update(r[0] for r in new); rows += new
     return rows
-def listing(year, season):
+def list_month(day):
+    """month number of a list row's day ('Dec 5', 'Jan 30-31'), or None."""
+    try: return time.strptime(day.strip().split('-')[0].strip().split()[0], '%b').tm_mon
+    except (ValueError, IndexError): return None
+def list_sources(year, season):
+    """[(MileSplit list year, months kept)] that make up our season. MileSplit files meets by
+    calendar year, so our Indoor YEAR (winter YEAR-1/YEAR) is that year's Jan-Jun meets plus the
+    previous year's Jul-Dec meets (EMITL Meet 1A/1B 2027 were on Dec 4/5 2026, listed under 2026)."""
+    year = int(year)
+    if season == 'Indoor':
+        return [(year, set(range(1, 7))), (year - 1, set(range(7, 13)))]
+    return [(year, None)]
+def listing(year, season, fresh=False):
     meets = []
     level_of = {}
-    every = list_pages(year, season)
-    for lv, kind in MS_LEVEL_KIND.items():
-        rows = list_pages(year, season, lv)
-        if len(rows) >= 0.8 * len(every):
-            continue   # a level with no meets returns the whole list (MileSplit's 'pro' for Maine)
-        for r in rows:
-            level_of[r[0]] = kind
-    for mid, day, href, name, venue in every:
+    every = []   # (id, day, href, name, venue, list year)
+    for ly, months in list_sources(year, season):
+        rows_all = list_pages(ly, season, fresh=fresh)
+        for lv, kind in MS_LEVEL_KIND.items():
+            rows = list_pages(ly, season, lv, fresh=fresh)
+            if len(rows) >= 0.8 * len(rows_all):
+                continue   # a level with no meets returns the whole list (MileSplit's 'pro' for Maine)
+            for r in rows:
+                level_of[r[0]] = kind
+        every += [r + (ly,) for r in rows_all if months is None or list_month(r[1]) in months]
+    for mid, day, href, name, venue, ly in every:
         name = html.unescape(name).strip()
         try:
-            date = time.strftime('%Y-%m-%d', time.strptime('%s %s' % (day.strip().split('-')[0].strip(), year), '%b %d %Y'))
+            date = time.strftime('%Y-%m-%d', time.strptime('%s %s' % (day.strip().split('-')[0].strip(), ly), '%b %d %Y'))
         except ValueError:
             date = None
         m = {'id': mid, 'name': name, 'date': date, 'venue': html.unescape(venue or '').strip(),
@@ -1368,7 +1386,7 @@ def tab_row(l):
 def main():
     cmd, slug = sys.argv[1], sys.argv[2]
     if cmd == 'list':
-        listing(sys.argv[2], sys.argv[3]); return
+        listing(sys.argv[2], sys.argv[3], fresh='--fresh' in sys.argv); return
     # MS_STAGE=<dir>: write to <dir>/<year>/<season>/ instead of parsed_results (backend/milesplit_bulk.py)
     OUT = os.path.join(os.environ.get('MS_STAGE') or os.path.join(BASE, 'data', 'parsed_results'), sys.argv[3], sys.argv[4]) + '/' if cmd == 'write' else ''
     if OUT: os.makedirs(OUT, exist_ok=True)
