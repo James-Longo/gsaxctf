@@ -161,23 +161,6 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         return () => { live = false }
     }, [filterYear, filterSeason])
 
-    // The postseason predictor's predictions (backend/track_champ_predict.py): entry chances,
-    // predicted marks and place chances per championship. Past meets: predicted the day before
-    // by models fitted on the other seasons.
-    const [predFile, setPredFile] = useState(null)
-    const [predIndex, setPredIndex] = useState(null)
-    useEffect(() => {
-        fetch(asset('/data/track_preds/index.json')).then(r => r.json()).then(setPredIndex).catch(() => setPredIndex([]))
-    }, [])
-    useEffect(() => {
-        setPredFile(null)
-        if (!(predIndex || []).includes(`${filterYear}_${filterSeason}`)) return
-        let live = true
-        fetchGz(asset(`/data/track_preds/${filterYear}_${filterSeason}.json.gz`))
-            .then(d => { if (live) setPredFile(d) })
-            .catch(() => {})
-        return () => { live = false }
-    }, [filterYear, filterSeason, predIndex])
 
     const baseSchools = useMemo(() => competitionType === 'Everyone' ? null
         : competitionType === 'PVC' ? getPVCSchools(filterYear, filterSeason) : getStateSchools(filterYear, filterSeason),
@@ -186,7 +169,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
     // This competition's championship per gender: the PVC (indoor: EMITL) small-school
     // meet, or the state meet of the team being optimized (else the class most listed schools ran in).
     const champIds = useMemo(() => {
-        const src = champFile || predFile
+        const src = champFile
         if (!src || !baseSchools) return ''
         const ids = []
         for (const g of ['Boys', 'Girls']) {
@@ -199,20 +182,13 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             if (cs.length) ids.push(cs[0].id)
         }
         return ids.join(',')
-    }, [champFile, predFile, baseSchools, competitionType, targetTeam])
+    }, [champFile, baseSchools, competitionType, targetTeam])
     // (keyed by id, so picking another team in the same class recomputes nothing)
     const champs = useMemo(() => {
         if (!champIds || !champFile) return null
         const ids = champIds.split(',')
         return Object.fromEntries(champFile.champs.filter(c => ids.includes(c.id)).map(c => [c.gender, c]))
     }, [champFile, champIds])
-    // a prediction is on file for this season but not loaded yet: show neither it nor the fallback
-    const predPending = (predIndex || []).includes(`${filterYear}_${filterSeason}`) && !predFile
-    const preds = useMemo(() => {
-        if (!champIds || !predFile) return null
-        const ids = champIds.split(',')
-        return Object.fromEntries(predFile.champs.filter(c => ids.includes(c.id)).map(c => [c.gender, c]))
-    }, [predFile, champIds])
 
     // The schools in the competition: the listed ones plus anyone else who scored at the meet.
     const activeSchools = useMemo(() => {
@@ -276,7 +252,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         loadingState.loadingTeams.forEach(t => loadTeamData(t.slug, [key]));
     }, [loadingState.loadingTeams, loadTeamData, filterYear, filterSeason]);
 
-    const { filteredData, years, seasons, events } = useMemo(() => {
+    const { filteredData, seasons } = useMemo(() => {
         if (!performances) return { filteredData: [], years: [], seasons: [], events: [] };
 
         // 1. Calculate available Years and Seasons first (from raw data)
@@ -341,18 +317,18 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         };
     }, [performances, filterYear, filterSeason, filterEvent, activeSchools, champCutoff]);
 
-    // seasons with results, and a season about to start once it is predicted
-    const yearOptions = useMemo(() => [...new Set([...years, ...(predIndex || [])
-        .filter(k => k.endsWith(`_${filterSeason}`)).map(k => k.split('_')[0])])].sort((a, b) => b - a),
-        [years, predIndex, filterSeason])
-    // the latest of those when the chosen one has neither
+    // the years with this season's results on file
+    const yearOptions = useMemo(() => [...new Set((manifest?.teams || []).flatMap(t => t.seasons || [])
+        .filter(k => k.endsWith(`_${filterSeason}`)).map(k => k.split('_')[0]))].sort((a, b) => b - a),
+        [manifest, filterSeason])
+    // the latest of those when the chosen one has none (a season not started yet)
     useEffect(() => {
-        if (predIndex && yearOptions.length && !yearOptions.includes(filterYear)) setFilterYear(yearOptions[0])
-    }, [yearOptions, filterYear, predIndex])
+        if (yearOptions.length && !yearOptions.includes(filterYear)) setFilterYear(yearOptions[0])
+    }, [yearOptions, filterYear])
 
     // Places scored: the championship's own table; else PVC six, states eight.
-    const SCORING_RULES = useMemo(() => Object.values(champs || {})[0]?.table || Object.values(preds || {})[0]?.table
-        || (competitionType === 'States' ? [10, 8, 6, 5, 4, 3, 2, 1] : [10, 8, 6, 4, 2, 1]), [champs, preds, competitionType]);
+    const SCORING_RULES = useMemo(() => Object.values(champs || {})[0]?.table
+        || (competitionType === 'States' ? [10, 8, 6, 5, 4, 3, 2, 1] : [10, 8, 6, 4, 2, 1]), [champs, competitionType]);
 
     // Treat Indoor/Outdoor differently: 4 event limit for Outdoor, 3 for Indoor.
     const EVENT_LIMIT = (filterSeason && filterSeason.toLowerCase().includes('indoor')) ? 3 : 4;
@@ -386,32 +362,6 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         return indoor;
     }, [filterSeason]);
 
-    // The predictor's meet for the selected gender, in the page's team and event names.
-    const predicted = useMemo(() => {
-        const p = preds?.[gender]
-        if (!p) return null
-        const teamOf = t => (activeSchools && schoolOf(t, activeSchools)) || t
-        const byTeam = {}
-        const placePts = {}   // points for each row's predicted place, summed by team
-        const base = k => { const b = k.replace(/^(Boys|Girls) /, ''); return /^1[01]0m Hurdles$/.test(b) ? '100m/110m Hurdles' : b }
-        const order = k => { const i = SCORING_EVENTS.indexOf(base(k)); return i < 0 ? 99 : i }
-        const events = Object.entries(p.events).map(([ev, rows]) => {
-            const key = normalizeEvent(`${gender} ${ev}`, filterSeason)
-            // rows come ordered by expected points: that order is the predicted place
-            const out = rows.map((r, i) => ({ ...r, team: teamOf(r.t), pp: SCORING_RULES[i] || 0 }))
-            out.forEach(r => {
-                if (r.pp) placePts[r.team] = (placePts[r.team] || 0) + r.pp
-                if (r.pp || r.x >= 0.5) (byTeam[r.team] = byTeam[r.team] || []).push({ key, ...r })
-            })
-            return { key, rows: out }
-        }).sort((a, b) => order(a.key) - order(b.key))
-        Object.values(byTeam).forEach(rs => rs.sort((a, b) => b.pp - a.pp || b.x - a.x))
-        // team totals stay expected points (ranking teams by predicted-place totals did worse: 2026-11-12)
-        const teams = p.teams.map(t => ({ team: teamOf(t.team), pts: Math.round(t.pts), op: placePts[teamOf(t.team)] || 0,
-            odds: [...t.p, Math.max(0, 1 - t.p[0] - t.p[1] - t.p[2])] }))
-        return { teams, events, byTeam, cutoff: p.cutoff, basis: p.basis || 'predicted' }
-    }, [preds, gender, activeSchools, filterSeason, SCORING_EVENTS, SCORING_RULES])
-    const pageTeam = t => (activeSchools && schoolOf(t, activeSchools)) || t
     const eventOrder = key => {
         const b = key.replace(/^(Boys|Girls) /, '')
         const i = SCORING_EVENTS.indexOf(/^1[01]0m Hurdles$/.test(b) ? '100m/110m Hurdles' : b)
@@ -796,7 +746,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
     // with the event family's championship-day spread (CHAMP_SPREAD).
     const placeOdds = useMemo(() => {
         const out = { boys: {}, girls: {} }
-        if (loadingState.isLoading || predicted) return out   // once, when every team's results are in
+        if (loadingState.isLoading) return out   // once, when every team's results are in
         const rand = mulberry32(1)
         const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand())
         const events = []
@@ -846,7 +796,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             teams.forEach((t, i) => { out[g][t] = counts[i].map(n => n / SIMS) })
         }
         return out
-    }, [optimizedData, seasonMarks, SCORING_RULES, loadingState.isLoading, g, predicted])
+    }, [optimizedData, seasonMarks, SCORING_RULES, loadingState.isLoading, g])
 
     // What happened at the championship, in the simulator's names: per gender the
     // team order and each event's places, keyed like the event sections ('Girls 55m Hurdles').
@@ -963,9 +913,9 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             <div className="xs-bar ps-tabs">
                 <div className="xs-seg" role="group" aria-label="View">
                     <Tip styled className={view === 'entries' ? 'active' : ''} onClick={() => setView('entries')}
-                        tip={`Each athlete's chance of entering each event, relay legs included (${EVENT_LIMIT} events at most)`}>Entries</Tip>
+                        tip={`Each team's entries from this season's marks, relay legs included (${EVENT_LIMIT} events at most)`}>Entries</Tip>
                     <Tip styled className={view === 'outcomes' ? 'active' : ''} onClick={() => setView('outcomes')}
-                        tip="Team and event results simulated from the entries: the actual entries once a meet is run, else the predicted ones">Outcomes</Tip>
+                        tip="Team and event results simulated from this season's marks">Outcomes</Tip>
                 </div>
                 <div className="xs-seg" role="group" aria-label="Gender">
                     {['Boys', 'Girls'].map(x => (
@@ -1011,59 +961,12 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                 </div>
             </div>
 
-            {view === 'entries' && (preds?.[gender]
-                ? <EntryPanel key={preds[gender].id} champ={preds[gender]} gender={gender} season={filterSeason} teamOf={pageTeam}
-                    targetTeam={targetTeam} order={eventOrder} meet={champCutoff?.meet} />
-                : !predPending && <div className="empty-state"><p>No entry prediction for this meet.</p></div>)}
+            {view === 'entries' && <SeasonEntries data={optimizedData} ofGender={ofGender}
+                teams={(optimizedTeamScores[g] || []).map(t => t.team)} targetTeam={targetTeam} order={eventOrder}
+                actual={actual?.[g]} squash={squash} meet={champCutoff?.meet} />}
 
             {view === 'outcomes' && <>
-            {predicted && (
-                <div className="ps-standings">
-                    <div className="table-container">
-                        <table className="performance-table xs-table">
-                            <thead>
-                                <tr>
-                                    <th className="num">#</th><th>Team</th>
-                                    {PLACES.map(p => <th key={p} className="num"><Tip tip={predicted.basis === 'entered'
-                                        ? 'Share of simulated meets run with the actual entries, marks varying as at past championships'
-                                        : "Share of simulated meets: entries drawn from each athlete's entry chance, marks varying as at past championships"}>{p}</Tip></th>)}
-                                    <th className="num"><Tip tip="Expected points">Pts</Tip></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {predicted.teams.map((t, i) => {
-                                    const key = `${t.team}-${g}`
-                                    const mine = predicted.byTeam[t.team] || []
-                                    return (
-                                        <Fragment key={i}>
-                                            <tr className={`xs-team ${t.team === targetTeam ? 'xs-follow' : ''} ${expandedTeams[key] ? 'xs-sel' : ''}`}
-                                                onClick={() => setExpandedTeams(prev => ({ ...prev, [key]: !prev[key] }))}>
-                                                <td className="num">{i + 1}</td>
-                                                <td><button type="button" className="text-btn" aria-expanded={!!expandedTeams[key]}
-                                                    onClick={(e) => { e.stopPropagation(); setExpandedTeams(prev => ({ ...prev, [key]: !prev[key] })) }}>{t.team}</button></td>
-                                                {t.odds.map((o, k) => <td key={k} className={`num ${k < 3 ? pctCls(o) : 'xs-plain'}`}>{pct(o)}</td>)}
-                                                <td className="num"><Tip tip={`${t.op} from the predicted places`}>{t.pts}</Tip></td>
-                                            </tr>
-                                            {expandedTeams[key] && mine.length > 0 && (
-                                                <tr className="ps-breakdown"><td colSpan={7}>
-                                                    {mine.map((r, j) => (
-                                                        <div key={j} className="breakdown-row">
-                                                            <button type="button" className="text-btn b-event clickable-event" onClick={(e) => { e.stopPropagation(); scrollToEvent(r.key) }}>{r.key}</button>
-                                                            <span className="b-athlete">{r.n || 'Relay'}</span>
-                                                            <Tip className="b-pts" tip={`Expected ${r.x.toFixed(1)}`}>{r.pp ? `+${r.pp}` : '–'}</Tip>
-                                                        </div>
-                                                    ))}
-                                                </td></tr>
-                                            )}
-                                        </Fragment>
-                                    )
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            )}
-            {!predicted && !predPending && optimizedTeamScores && !optimizedTeamScores.incomplete && (() => {
+            {optimizedTeamScores && !optimizedTeamScores.incomplete && (() => {
                 const pts = Object.fromEntries(optimizedTeamScores[g].map(t => [t.team, t]))
                 const odds = placeOdds[g]
                 // season-best points order; teams with entries but no points after them
@@ -1081,7 +984,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                                     <tr>
                                         <th className="num">#</th><th>Team</th>
                                         {PLACES.map(p => <th key={p} className="num"><Tip tip={`Share of ${SIMS} simulated meets, marks varying as at past championships`}>{p}</Tip></th>)}
-                                        <th className="num"><Tip tip="Points with each team's predicted entries at their season bests">Pts</Tip></th>
+                                        <th className="num"><Tip tip="Points with each team's entries at their season bests">Pts</Tip></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -1120,78 +1023,11 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                 )
             })()}
 
-            {actual && predicted && (
-                <TrackResultPanel actual={actual} predicted={{ [g]: predicted.teams }} gender={g} targetTeam={targetTeam} meet={champCutoff?.meet}
-                    odds={{ [g]: Object.fromEntries(predicted.teams.map(t => [t.team, t.odds])) }} />
-            )}
-            {actual && !predicted && !predPending && optimizedTeamScores && !optimizedTeamScores.incomplete && (
+            {actual && optimizedTeamScores && !optimizedTeamScores.incomplete && (
                 <TrackResultPanel actual={actual} predicted={optimizedTeamScores} odds={placeOdds} gender={g} targetTeam={targetTeam} meet={champCutoff?.meet} />
             )}
 
-            {predicted && (
-                <div className="analyzer-results">
-                    {predicted.events.map(({ key, rows }) => {
-                        const act = actual?.[g]?.events[key]
-                        const shown = rows.filter(r => r.x >= 0.1 || r.p >= 0.5 || (r.pl && r.pl <= SCORING_RULES.length))
-                        const placed = new Set(shown.map(r => r.pl).filter(Boolean))
-                        const missed = (act || []).filter(a => a.pts && !placed.has(a.pl))
-                        const byPl = new Map((act || []).map(a => [a.pl, a]))
-                        return (
-                            <div key={key} id={`event-${key.replace(/[^a-z0-9]/gi, '-')}`} className="event-section">
-                                <h3 className="event-title">{key}</h3>
-                                <div className="table-container">
-                                    <table className="performance-table">
-                                        <thead>
-                                            <tr>
-                                                <th><Tip tip="Predicted place (by expected points)">Pred.</Tip></th>
-                                                <th>Name</th>
-                                                <th>Team</th>
-                                                <th><Tip tip="Predicted mark">Mark</Tip></th>
-                                                {predicted.basis !== 'entered' && <th className="num"><Tip tip="Chance of entering this event">Entry</Tip></th>}
-                                                <th><Tip tip="Points for the predicted place">Points</Tip></th>
-                                                {act && <th className="ps-act"><Tip tip={`Place at ${champCutoff?.meet || 'the championship'}`}>Place</Tip></th>}
-                                                {act && <th><Tip tip="Mark at the championship">Result</Tip></th>}
-                                                {act && <th><Tip tip="Points scored">Pts</Tip></th>}
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {shown.map((r, i) => {
-                                                const a = r.pl ? byPl.get(r.pl) : null
-                                                return (
-                                                    <tr key={i} className={r.team === targetTeam ? 'xs-follow' : ''}>
-                                                        <td>{i + 1}</td>
-                                                        <td className="athlete-name-cell">{r.n || 'Relay'}</td>
-                                                        <td>{r.team}</td>
-                                                        <td className="mark-cell">{r.m}</td>
-                                                        {predicted.basis !== 'entered' && <td className={`num ${pctCls(r.p)}`}>{pct(r.p)}</td>}
-                                                        <td className="points-cell"><Tip tip={`Expected ${r.x.toFixed(1)}`}>{r.pp ? `+${r.pp}` : '-'}</Tip></td>
-                                                        {act && <td className="ps-act"><Tip tip={a ? '' : 'Did not compete in this event at the championship'}>{a ? a.pl : '–'}</Tip></td>}
-                                                        {act && <td className="mark-cell">{a ? a.m : ''}</td>}
-                                                        {act && <td className="points-cell">{a?.pts ? `+${a.pts}` : ''}</td>}
-                                                    </tr>
-                                                )
-                                            })}
-                                            {missed.map((a, i) => (
-                                                <tr key={`m${i}`} className="ps-unpredicted">
-                                                    <td>–</td>
-                                                    <td className="athlete-name-cell">{a.n}<Tip glue className="xs-chip" tip="Scored, but the model had no mark for them in this event">not predicted</Tip></td>
-                                                    <td>{a.team}</td>
-                                                    <td></td>{predicted.basis !== 'entered' && <td></td>}<td></td>
-                                                    <td className="ps-act">{a.pl}</td>
-                                                    <td className="mark-cell">{a.m}</td>
-                                                    <td className="points-cell">{a.pts ? `+${a.pts}` : ''}</td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        )
-                    })}
-                </div>
-            )}
-
-            {!predicted && !predPending && <div className="analyzer-results">
+            {<div className="analyzer-results">
                 {Object.keys(optimizedData).length > 0 ? (
                     Object.entries(optimizedData).filter(([, results]) => ofGender(results[0]?.event)).map(([groupTitle, results]) => {
                         const { rows, act } = eventRows(results)
@@ -1247,105 +1083,71 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
     );
 }
 
-/** Entry chances for one team at one championship: every athlete and event
- * (relay legs included, after the event limit), or one athlete's events;
- * for a meet already run, who entered. */
-function EntryPanel({ champ, gender, season, teamOf, targetTeam, order, meet }) {
-    const ran = champ.basis === 'entered'
-    const key = ev => normalizeEvent(`${gender} ${ev}`, season)
-    const short = ev => key(ev).replace(/^(Boys|Girls) /, '')
-    // (small: one meet's rows, so recomputed each render)
-    const rank = new Map(champ.teams.map((t, i) => [teamOf(t.team), i]))
-    const teams = [...new Set(Object.values(champ.entries || {}).flatMap(rs => rs.map(r => teamOf(r.t))))]
-        .sort((a, b) => (rank.get(a) ?? 999) - (rank.get(b) ?? 999) || a.localeCompare(b))
+/** One team's entries from this season's marks: every athlete and event (relay legs
+ * included, within the event limit), each cell the season best that earned the entry;
+ * for a meet already run, a check where the athlete (or relay) entered. */
+function SeasonEntries({ data, ofGender, teams, targetTeam, order, actual, squash, meet }) {
+    const sections = Object.values(data).filter(rs => rs.length && ofGender(rs[0].event))
+    const all = [...new Set([...teams, ...sections.flatMap(rs => rs.map(r => r.pvcTeam))])]
     const [pick, setPick] = useState(null)
-    const team = pick && teams.includes(pick) ? pick : teams.includes(targetTeam) ? targetTeam : teams[0]
-    const [ath, setAth] = useState('')
-    const grid = (() => {
-        const athletes = {}, relay = {}
-        const cell = (n, ev, r) => { ((athletes[n] = athletes[n] || {}))[ev] = r }
-        Object.entries(champ.entries || {}).forEach(([ev, rs]) => rs.forEach(r => {
-            if (teamOf(r.t) !== team) return
-            if (/Relay/.test(ev)) relay[ev] = r
-            else if (r.n) cell(r.n, ev, r)
-        }))
-        Object.entries(champ.legs || {}).forEach(([ev, rs]) => rs.forEach(r => {
-            if (teamOf(r.t) === team && r.n) cell(r.n, ev, r)
-        }))
-        const events = [...new Set([...Object.keys(relay), ...Object.values(athletes).flatMap(Object.keys)])]
-            .sort((a, b) => order(key(a)) - order(key(b)))
-        const sum = evs => Object.values(evs).reduce((t, r) => t + r.p, 0)
-        const names = Object.keys(athletes).sort((a, b) => sum(athletes[b]) - sum(athletes[a]))
-        return { athletes, relay, events, names }
-    })()
-    const who = grid.names.includes(ath) ? ath : ''
-    const cells = Object.values(grid.athletes).flatMap(Object.values)
-    const entered = cells.filter(r => r.e)
-    const mark = r => ran && r ? (r.e ? ' ✓' : '') : ''
-    const tip = r => !r ? (ran ? 'Did not enter' : '') : ran ? (r.e ? 'Entered' : 'Did not enter') : ''
+    const team = pick && all.includes(pick) ? pick : all.includes(targetTeam) ? targetTeam : all[0]
+    const short = ev => ev.replace(/^(Boys|Girls) /, '')
+    const athletes = {}, relay = {}
+    const ran = (ev, name) => {
+        const act = actual?.events[ev]
+        if (!act) return null
+        return act.some(a => a.team === team && (name == null || squash(a.n) === squash(name)))
+    }
+    sections.forEach(rs => rs.forEach(r => {
+        if (r.pvcTeam !== team) return
+        const ev = r.event
+        if (r.isRelay) {
+            relay[ev] = r
+            ;(r.athlete_name || '').split(',').map(n => n.trim()).filter(Boolean)
+                .forEach(n => { ((athletes[n] = athletes[n] || {}))[ev] = { ...r, leg: true } })
+        } else ((athletes[r.athlete_name] = athletes[r.athlete_name] || {}))[ev] = r
+    }))
+    const events = [...new Set([...Object.keys(relay), ...Object.values(athletes).flatMap(Object.keys)])]
+        .sort((a, b) => order(a) - order(b))
+    const pts = evs => Object.values(evs).reduce((t, r) => t + (r.leg ? 0 : r.optimizedPts || 0), 0)
+    const names = Object.keys(athletes).sort((a, b) => pts(athletes[b]) - pts(athletes[a]) || a.localeCompare(b))
+    const check = v => v == null ? '' : v ? ' ✓' : ''
+    const tip = (r, v) => [r.leg ? `Relay leg, team ${r.mark}` : r.optimizedPts > 0 ? `+${r.optimizedPts.toFixed(1)}` : '',
+        v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : 'Did not enter'].filter(Boolean).join(' · ')
     return (
         <div className="ps-entries">
             <div className="filter-bar analyzer-filters">
                 <div className="filter-group">
                     <label>Team</label>
-                    <select value={team || ''} onChange={e => { setPick(e.target.value); setAth('') }}>
-                        {teams.map(t => <option key={t} value={t}>{t}</option>)}
+                    <select value={team || ''} onChange={e => setPick(e.target.value)}>
+                        {all.map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
                 </div>
-                <div className="filter-group">
-                    <label>Athlete</label>
-                    <select value={who} onChange={e => setAth(e.target.value)}>
-                        <option value="">All athletes</option>
-                        {grid.names.map(n => <option key={n} value={n}>{n}</option>)}
-                    </select>
-                </div>
-                {ran && <div className="record-count">
-                    <Tip tip="Sum of the entry chances">{cells.reduce((t, r) => t + r.p, 0).toFixed(1)} expected</Tip>
-                    {' · '}<Tip tip={`Entries at ${meet || 'the championship'}, relay legs included`}>{entered.length} entered</Tip>
-                    {' · '}<Tip tip="Entries that had a chance of 50% or more">{entered.filter(r => r.p >= 0.5).length} called</Tip>
-                </div>}
             </div>
-            {who ? (
-                <div className="table-container">
-                    <table className="performance-table xs-table ps-entry-one">
-                        <thead><tr><th>Event</th><th className="num"><Tip tip="Chance of entering (relays: of running a leg)">Chance</Tip></th>
-                            {ran && <th className="ps-act"><Tip tip={`At ${meet || 'the championship'}`}>Entered</Tip></th>}</tr></thead>
-                        <tbody>
-                            {grid.events.filter(ev => grid.athletes[who][ev]).map(ev => {
-                                const r = grid.athletes[who][ev]
-                                return (
-                                    <tr key={ev}>
-                                        <td>{short(ev)}</td>
-                                        <td className={`num ${pctCls(r.p)}`}>{pct(r.p)}</td>
-                                        {ran && <td className="ps-act">{r.e ? '✓' : '–'}</td>}
-                                    </tr>
-                                )
-                            })}
-                        </tbody>
-                    </table>
-                </div>
+            {names.length === 0 && Object.keys(relay).length === 0 ? (
+                <div className="empty-state"><p>No entries.</p></div>
             ) : (
                 <div className="table-container">
                     <table className="performance-table xs-table ps-entry-grid">
-                        <thead><tr><th>Athlete</th>{grid.events.map(ev => <th key={ev} className="num">{short(ev)}</th>)}</tr></thead>
+                        <thead><tr><th>Athlete</th>{events.map(ev => <th key={ev} className="num">{short(ev)}</th>)}</tr></thead>
                         <tbody>
-                            {Object.keys(grid.relay).length > 0 && (
+                            {Object.keys(relay).length > 0 && (
                                 <tr className="ps-relay-row">
-                                    <td><Tip tip="The team's chance of entering the relay">Relay team</Tip></td>
-                                    {grid.events.map(ev => {
-                                        const r = grid.relay[ev]
-                                        return <td key={ev} className={`num ${r ? pctCls(r.p) : ''}`}><Tip tip={tip(r)}>{r ? pct(r.p) : ''}{mark(r)}</Tip></td>
+                                    <td>Relay team</td>
+                                    {events.map(ev => {
+                                        const r = relay[ev]
+                                        const v = r ? ran(ev) : null
+                                        return <td key={ev} className={`num ${v ? 'ps-in' : ''}`}>{r && <Tip tip={tip(r, v)}>{r.mark}{check(v)}</Tip>}</td>
                                     })}
                                 </tr>
                             )}
-                            {grid.names.map(n => (
-                                <tr key={n} className="ps-click" onClick={() => setAth(n)}>
-                                    <td className="athlete-name-cell"><button type="button" className="text-btn"
-                                        onClick={(e) => { e.stopPropagation(); setAth(n) }}>{n}</button></td>
-                                    {grid.events.map(ev => {
-                                        const r = grid.athletes[n][ev]
-                                        return <td key={ev} className={`num ${r ? pctCls(r.p) : ''} ${r?.e ? 'ps-in' : ''}`}><Tip tip={tip(r)}>
-                                            {r && (r.p >= 0.005 || !r.e) ? pct(r.p) : ''}{mark(r)}</Tip></td>
+                            {names.map(n => (
+                                <tr key={n}>
+                                    <td className="athlete-name-cell">{n}</td>
+                                    {events.map(ev => {
+                                        const r = athletes[n][ev]
+                                        const v = r ? ran(ev, r.leg ? null : n) : null
+                                        return <td key={ev} className={`num ${v ? 'ps-in' : ''}`}>{r && <Tip tip={tip(r, v)}>{r.leg ? 'leg' : r.mark}{check(v)}</Tip>}</td>
                                     })}
                                 </tr>
                             ))}
