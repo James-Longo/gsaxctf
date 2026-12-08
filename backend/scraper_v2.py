@@ -2126,7 +2126,8 @@ def write_meet_links(url_mapping=None):
             meets.setdefault(stem, f'https://web.archive.org/web/{m.group(2)}/{m.group(1)}')
     import gzip
     dest = os.path.join(base, 'ui', 'public', 'data', 'meet_links.json.gz')
-    with gzip.open(dest, 'wb', compresslevel=9) as f:
+    # mtime=0: the same links give the same bytes, so a quiet week commits nothing
+    with gzip.GzipFile(dest, 'wb', compresslevel=9, mtime=0) as f:
         f.write(json.dumps(out, separators=(',', ':'), sort_keys=True).encode('utf-8'))
     return out
 

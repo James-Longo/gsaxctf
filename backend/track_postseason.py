@@ -1499,6 +1499,21 @@ def _job(args):
     return rows_for(champ, cutoff, label, truth)
 
 
+DATASET_DAYS = 28   # the training dataset (past seasons) is rebuilt when older than this
+
+
+def ensure_dataset(procs=4, quiet=True):
+    """Rebuild the training dataset when it is over DATASET_DAYS old, older than the store
+    (a new athlete catalog or relay-leg resolution rebuilds the store), or missing its legs."""
+    path = os.path.join(CACHE_DIR, 'athletes.pkl')
+    load_store(quiet=True)
+    ok = (os.path.exists(os.path.join(CACHE_DIR, 'legs.pkl')) and os.path.exists(path)
+          and (date.today() - date.fromtimestamp(os.path.getmtime(path))).days <= DATASET_DAYS
+          and os.path.getmtime(path) > os.path.getmtime(os.path.join(CACHE_DIR, 'store.pkl')))
+    if not ok:
+        build_dataset(procs=procs, quiet=quiet)
+
+
 def build_dataset(first=2006, procs=10, quiet=False):
     """All championships from `first` on, every cutoff: two DataFrames."""
     import multiprocessing as mp

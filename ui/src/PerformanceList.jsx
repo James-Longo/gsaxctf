@@ -1146,7 +1146,7 @@ function SeasonEntries({ data, ofGender, teams, targetTeam, order, actual, squas
                                     <td className="athlete-name-cell">{n}</td>
                                     {events.map(ev => {
                                         const r = athletes[n][ev]
-                                        const v = r ? ran(ev, r.leg ? null : n) : null
+                                        const v = r && !r.leg ? ran(ev, n) : null   // (relay legs: the file names no legs)
                                         return <td key={ev} className={`num ${v ? 'ps-in' : ''}`}>{r && <Tip tip={tip(r, v)}>{r.leg ? 'leg' : r.mark}{check(v)}</Tip>}</td>
                                     })}
                                 </tr>

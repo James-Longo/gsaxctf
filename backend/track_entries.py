@@ -597,6 +597,7 @@ def live_inputs(meet_id, asof, quiet=False):
     by meet, day and dataset: {pred, legs, table, events, lines, limits, z,
     names, cutoff, avg_load}."""
     os.makedirs(LIVE_DIR, exist_ok=True)
+    tp.ensure_dataset()
     path = os.path.join(LIVE_DIR, f'{meet_id}_{asof}_{_stamp()}.pkl')
     if os.path.exists(path):
         with open(path, 'rb') as f:
