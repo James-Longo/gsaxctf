@@ -33,6 +33,16 @@ function logMark(mark, event) {
 // Chances as the XC page shows them.
 // NFHS Rule 2-1-2 (2027 rules book): places scored by the number of teams in the meet,
 // individual and relay; 7 or more teams score 6, 7 or 8 places (the meet's choice) in both.
+/** A column label for an event: '55H', 'Mile', '4x800', 'HJ'. */
+const FIELD_ABBR = { 'High Jump': 'HJ', 'Pole Vault': 'PV', 'Long Jump': 'LJ', 'Triple Jump': 'TJ', 'Shot Put': 'SP', 'Discus': 'DT', 'Javelin': 'JT' }
+function shortEvent(key) {
+    const e = key.replace(/^(Boys|Girls) /, '')
+    if (FIELD_ABBR[e]) return FIELD_ABBR[e]
+    if (/Race Walk/.test(e)) return 'Walk'
+    return e.replace(/m Relay$/, '').replace(/m Hurdles$/, 'H').replace(/^(\d) Mile Run$/, (_, n) => n === '1' ? 'Mile' : `${n} Mile`)
+        .replace(/m (Dash|Run)$/, '')
+}
+
 const NFHS_SMALL = {
     2: [[5, 3, 1], [5]],
     3: [[5, 3, 2, 1], [5, 3]],
@@ -369,20 +379,21 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         }
     };
 
-    // Configuration for PVC Small Schools
+    // The events in Maine championship meet order: running events as scheduled, then the
+    // field events in the order the meets' schedule-order results print them.
 
     const SCORING_EVENTS = useMemo(() => {
         const indoor = [
             "4x800m Relay", "55m Hurdles", "55m Dash", "1 Mile Run", 
             "400m Dash", "800m Run", "200m Dash", "2 Mile Run", "4x200m Relay",
-            "High Jump", "Pole Vault", "Long Jump", "Triple Jump", "Shot Put"
+            "Shot Put", "Long Jump", "Triple Jump", "High Jump", "Pole Vault"
         ];
 
         const outdoor = [
-            "4x800m Relay", "1600m Race Walk", "100m/110m Hurdles", "100m Dash", 
+            "4x800m Relay", "100m/110m Hurdles", "100m Dash", "1600m Race Walk",
             "1600m Run", "4x100m Relay", "400m Dash", "300m Hurdles", 
             "800m Run", "200m Dash", "3200m Run", "4x400m Relay",
-            "High Jump", "Pole Vault", "Long Jump", "Triple Jump", "Shot Put", "Discus", "Javelin"
+            "High Jump", "Long Jump", "Triple Jump", "Javelin", "Discus", "Shot Put", "Pole Vault"
         ];
 
         if (filterSeason === 'Outdoor') return outdoor;
@@ -773,7 +784,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
     // meet run SIMS times, each mark drawn around the mean of the athlete's two best marks
     // with the event family's championship-day spread (CHAMP_SPREAD).
     const placeOdds = useMemo(() => {
-        const out = { boys: {}, girls: {} }
+        const out = { boys: {}, girls: {}, exp: {} }   // exp: team -> event -> mean points
         if (loadingState.isLoading) return out   // once, when every team's results are in
         const rand = mulberry32(1)
         const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand())
@@ -788,19 +799,19 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                 const best = own.length ? own.slice(0, 2) : [logMark(r.mark, r.event)]
                 return best[0] == null ? null : { team: r.pvcTeam, mu: (best[0] + (best[1] ?? best[0])) / 2 }
             }).filter(Boolean)
-            if (rows.length) events.push({ sd, rows, tab: rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay) })
+            if (rows.length) events.push({ key: results[0].event, sd, rows, tab: rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay) })
         })
         const K = Math.max(1, ...events.map(e => e.tab.length))
         {
             const teams = [...new Set(events.flatMap(e => e.rows.map(r => r.team)))]
             const ti = new Map(teams.map((t, i) => [t, i]))
-            const evs = events.map(e => ({ tab: e.tab, sd: e.sd, mu: Float64Array.from(e.rows, r => r.mu), team: Int32Array.from(e.rows, r => ti.get(r.team)) }))
+            const evs = events.map(e => ({ key: e.key, got: new Float64Array(teams.length), tab: e.tab, sd: e.sd, mu: Float64Array.from(e.rows, r => r.mu), team: Int32Array.from(e.rows, r => ti.get(r.team)) }))
             const counts = teams.map(() => [0, 0, 0, 0])
             const pts = new Float64Array(teams.length)
             const topV = new Float64Array(K), topT = new Int32Array(K)
             for (let s = 0; s < SIMS; s++) {
                 pts.fill(0)
-                for (const { tab, sd, mu, team } of evs) {
+                for (const { tab, sd, mu, team, got } of evs) {
                     // the K best draws, kept sorted by insertion
                     let n = 0
                     for (let i = 0; i < mu.length; i++) {
@@ -810,7 +821,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                         while (j > 0 && topV[j - 1] > v) { topV[j] = topV[j - 1]; topT[j] = topT[j - 1]; j-- }
                         topV[j] = v; topT[j] = team[i]
                     }
-                    for (let p = 0; p < n && p < tab.length; p++) pts[topT[p]] += tab[p]
+                    for (let p = 0; p < n && p < tab.length; p++) { pts[topT[p]] += tab[p]; got[topT[p]] += tab[p] }
                 }
                 // top three teams this sim
                 let a = -1, b = -1, c = -1
@@ -822,6 +833,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                 for (let t = 0; t < teams.length; t++) counts[t][t === a ? 0 : t === b ? 1 : t === c ? 2 : 3]++
             }
             teams.forEach((t, i) => { out[g][t] = counts[i].map(n => n / SIMS) })
+            teams.forEach((t, i) => { out.exp[t] = Object.fromEntries(evs.map(e => [e.key, e.got[i] / SIMS])) })
         }
         return out
     }, [optimizedData, seasonMarks, SCORING_TABLES, loadingState.isLoading, g])
@@ -1047,6 +1059,38 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                                 </tbody>
                             </table>
                         </div>
+                    </div>
+                )
+            })()}
+
+            {optimizedTeamScores && !optimizedTeamScores.incomplete && (() => {
+                const exp = placeOdds.exp
+                const teams = [...optimizedTeamScores[g].map(t => t.team), ...Object.keys(placeOdds[g]).filter(t => !optimizedTeamScores[g].some(x => x.team === t))]
+                    .filter(t => exp[t])
+                const events = [...new Set(teams.flatMap(t => Object.keys(exp[t])))].sort((a, b) => eventOrder(a) - eventOrder(b))
+                if (!teams.length || !events.length) return null
+                const total = t => events.reduce((s, ev) => s + (exp[t][ev] || 0), 0)
+                const cell = v => v >= 0.05 ? v.toFixed(1) : ''
+                return (
+                    <div className="table-container ps-exp">
+                        <table className="performance-table xs-table ps-entry-grid">
+                            <thead>
+                                <tr>
+                                    <th><Tip tip={`Expected points: mean of ${SIMS} simulated meets`}>Team</Tip></th>
+                                    {events.map(ev => <th key={ev} className="num"><Tip tip={ev.replace(/^(Boys|Girls) /, '')}>{shortEvent(ev)}</Tip></th>)}
+                                    <th className="num">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {teams.map(t => (
+                                    <tr key={t} className={t === targetTeam ? 'xs-follow' : ''}>
+                                        <td>{t}</td>
+                                        {events.map(ev => <td key={ev} className="num">{cell(exp[t][ev] || 0)}</td>)}
+                                        <td className="num ps-exp-total">{total(t).toFixed(1)}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
                 )
             })()}
