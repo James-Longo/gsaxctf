@@ -359,46 +359,6 @@
                     "grade": "",
                     "type": "Finals",
                     "place": 1
-                },
-                {
-                    "athlete": "Laplante, Zack",
-                    "school": "GLEN",
-                    "result": "20.00",
-                    "grade": "",
-                    "type": "Finals",
-                    "place": 2
-                },
-                {
-                    "athlete": "Jones, Seth",
-                    "school": "Bangor Christian",
-                    "result": "30.00",
-                    "grade": "",
-                    "type": "Finals",
-                    "place": 3
-                },
-                {
-                    "athlete": "Richards, Matthew",
-                    "school": "Mattanawcook",
-                    "result": "40.00",
-                    "grade": "",
-                    "type": "Finals",
-                    "place": 4
-                },
-                {
-                    "athlete": "Page, Domonic",
-                    "school": "Mattanawcook",
-                    "result": "50.00",
-                    "grade": "",
-                    "type": "Finals",
-                    "place": 5
-                },
-                {
-                    "athlete": "Higgins, Wilson",
-                    "school": "GLEN",
-                    "result": "1:00.00",
-                    "grade": "",
-                    "type": "Finals",
-                    "place": 6
                 }
             ],
             "date": "2013-05-08",
@@ -2136,5 +2096,6 @@
     "meet_name": "Eastern Maine Middle School Track League",
     "venue": "Foxcroft Academy",
     "team_rankings": [],
-    "parser": "ColumnStrategyParser"
+    "parser": "ColumnStrategyParser",
+    "notes": "2026-12-08: o13a: dropped the five placeholder 200 m rows (20.00, 30.00, 40.00, 50.00, 1:00.00) the sheet prints as evenly stepped dummy marks; the 10.00 row of the same series stays in the parse (as before) for the store to drop"
 }
