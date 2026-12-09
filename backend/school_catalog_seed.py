@@ -2584,6 +2584,8 @@ FILE_CODES = {
     ('Outdoor', 2013, 'Ellsworth%20MS%20meet%204-25-2013'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13c: the 4 'Hawks Track and Field Club' relays' legs are Hermon MS athletes on this sheet
     ('Outdoor', 2013, '2013%20Almquist%20-%20boys'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13c: the club-named relay's legs are Hermon MS runners ('Hawks' individuals)
     ('Outdoor', 2013, '2013%20Almquist%20-%20girls'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13c: same in the girls file
+    ('Outdoor', 2013, 'girls_results_Bangor_4_20_2013'): {'FFMHS': 'me-hs-fort-fairfield'},   # o13d: the sheet's Fort Fairfield code (its 3 relays; individuals are spelled out)
+    ('Outdoor', 2013, 'kvacbgirls'): {'OSHS': 'me-hs-oceanside'},   # o13d: Molly Tobin's 400 (Oceanside on her other sheets)
     ('Outdoor', 2013, 'andyvallesmschamps'): {'Vikings': 'me-ms-oxford-hills'},   # o13c: the sheet's code Vik = Oxford Hills MS (its 68 individuals); the 4 'Vikings' relays were split off
     ('Outdoor', 2015, 'almquistboys15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15a: the club's relay, like its HTC individuals)
     ('Outdoor', 2015, 'almquistgirls15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15b: same in the girls file)

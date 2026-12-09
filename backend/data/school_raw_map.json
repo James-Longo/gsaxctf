@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2084916,
+"exact/alias": 2084945,
 "code": 259852,
 "truncation": 123565,
 "athlete-continuity": 52699,
 "mascot": 28828,
 "bare name + level context": 28171,
-"manual (file rule)": 23038,
-"unresolved": 16268,
+"manual (file rule)": 23042,
+"unresolved": 16264,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3478,
@@ -23,7 +23,7 @@
 },
 "methods_by_strings": {
 "exact/alias": 4193,
-"unresolved": 1808,
+"unresolved": 1807,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 701,
@@ -31,7 +31,7 @@
 "truncation": 538,
 "athlete-continuity": 458,
 "spelling (fuzzy)": 290,
-"manual (file rule)": 281,
+"manual (file rule)": 282,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -1538,9 +1538,9 @@
 "how": "exact/alias"
 },
 "Brewer High School": {
-"rows": 8136,
+"rows": 8140,
 "seasons": {
-"Indoor": 1377,
+"Indoor": 1381,
 "Outdoor": 3146,
 "XC": 3613
 },
@@ -2049,10 +2049,10 @@
 "how": "exact/alias"
 },
 "Edward Little High School": {
-"rows": 6691,
+"rows": 6692,
 "seasons": {
 "Indoor": 1664,
-"Outdoor": 4430,
+"Outdoor": 4431,
 "XC": 597
 },
 "years": [
@@ -2967,9 +2967,9 @@
 "how": "exact/alias"
 },
 "Hermon High School": {
-"rows": 4720,
+"rows": 4722,
 "seasons": {
-"Indoor": 707,
+"Indoor": 709,
 "Outdoor": 1918,
 "XC": 2095
 },
@@ -3187,9 +3187,9 @@
 "how": "exact/alias"
 },
 "Old Town High School": {
-"rows": 4361,
+"rows": 4366,
 "seasons": {
-"Indoor": 1271,
+"Indoor": 1276,
 "Outdoor": 2724,
 "XC": 366
 },
@@ -4275,11 +4275,11 @@
 "how": "exact/alias"
 },
 "Presque Isle High School": {
-"rows": 3056,
+"rows": 3059,
 "seasons": {
 "Outdoor": 2523,
 "XC": 444,
-"Indoor": 89
+"Indoor": 92
 },
 "years": [
 2003,
@@ -4633,11 +4633,11 @@
 "how": "bare name + level context"
 },
 "Central High School": {
-"rows": 2744,
+"rows": 2745,
 "seasons": {
 "Outdoor": 1615,
 "XC": 658,
-"Indoor": 471
+"Indoor": 472
 },
 "years": [
 2003,
@@ -5760,6 +5760,21 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Ellsworth High School": {
+"rows": 2168,
+"seasons": {
+"Indoor": 435,
+"Outdoor": 1204,
+"XC": 529
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-ellsworth",
+"method": "exact",
+"how": "exact/alias"
+},
 "Sanford High": {
 "rows": 2165,
 "seasons": {
@@ -5771,21 +5786,6 @@
 2026
 ],
 "id": "me-hs-sanford",
-"method": "exact",
-"how": "exact/alias"
-},
-"Ellsworth High School": {
-"rows": 2162,
-"seasons": {
-"Indoor": 429,
-"Outdoor": 1204,
-"XC": 529
-},
-"years": [
-2003,
-2027
-],
-"id": "me-hs-ellsworth",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -6489,6 +6489,21 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Bucksport High School": {
+"rows": 1745,
+"seasons": {
+"Indoor": 378,
+"Outdoor": 1105,
+"XC": 262
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-bucksport",
+"method": "exact",
+"how": "exact/alias"
+},
 "Oceanside High School": {
 "rows": 1742,
 "seasons": {
@@ -6510,21 +6525,6 @@
 "flags": [
 "athletes contradict name match (me-hs-oceanside -> me-ms-oceanside, 4/4)"
 ],
-"how": "exact/alias"
-},
-"Bucksport High School": {
-"rows": 1741,
-"seasons": {
-"Indoor": 374,
-"Outdoor": 1105,
-"XC": 262
-},
-"years": [
-2003,
-2027
-],
-"id": "me-hs-bucksport",
-"method": "exact",
 "how": "exact/alias"
 },
 "Nya": {
@@ -11306,11 +11306,9 @@
 "id": "me-hs-oceanside",
 "method": "athlete-continuity",
 "by_id": {
-"me-hs-oceanside": 619,
-"None": 1
+"me-hs-oceanside": 620
 },
 "context_dependent": true,
-"unresolved_rows": 1,
 "how": "athlete-continuity"
 },
 "Orono Middle School": {
@@ -13812,6 +13810,21 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Mt. Desert Island High School": {
+"rows": 396,
+"seasons": {
+"Indoor": 149,
+"Outdoor": 229,
+"XC": 18
+},
+"years": [
+2005,
+2027
+],
+"id": "me-hs-mdi",
+"method": "exact",
+"how": "exact/alias"
+},
 "BRU 10": {
 "rows": 396,
 "seasons": {
@@ -13824,21 +13837,6 @@
 "id": "me-hs-brunswick",
 "method": "code+season-words",
 "how": "code"
-},
-"Mt. Desert Island High School": {
-"rows": 395,
-"seasons": {
-"Indoor": 148,
-"Outdoor": 229,
-"XC": 18
-},
-"years": [
-2005,
-2027
-],
-"id": "me-hs-mdi",
-"method": "exact",
-"how": "exact/alias"
 },
 "MAR": {
 "rows": 395,
@@ -16212,6 +16210,21 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"John Bapst Memorial High Schoo": {
+"rows": 285,
+"seasons": {
+"Outdoor": 172,
+"Indoor": 110,
+"XC": 3
+},
+"years": [
+2022,
+2027
+],
+"id": "me-hs-john-bapst",
+"method": "exact",
+"how": "exact/alias"
+},
 "PENQ": {
 "rows": 284,
 "seasons": {
@@ -16285,21 +16298,6 @@
 "id": "me-ms-brunswick",
 "method": "code+season-words",
 "how": "code"
-},
-"John Bapst Memorial High Schoo": {
-"rows": 283,
-"seasons": {
-"Outdoor": 172,
-"Indoor": 108,
-"XC": 3
-},
-"years": [
-2022,
-2027
-],
-"id": "me-hs-john-bapst",
-"method": "exact",
-"how": "exact/alias"
 },
 "Southern Maine Catholic": {
 "rows": 282,
@@ -79818,9 +79816,15 @@
 2013,
 2013
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-fort-fairfield",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-fort-fairfield": 3,
+"None": 2
+},
+"context_dependent": true,
+"unresolved_rows": 2,
+"how": "manual (file rule)"
 },
 "W17": {
 "rows": 5,
@@ -192472,6 +192476,7 @@
 },
 "2013/Outdoor/boys_4_20_2013_Bangor": {
 "Caribou": "me-hs-caribou",
+"FFMHS": null,
 "HER": "me-hs-hermon",
 "Searsport": "me-hs-searsport"
 },
@@ -192951,6 +192956,7 @@
 },
 "2013/Outdoor/girls_results_Bangor_4_20_2013": {
 "Caribou": "me-hs-caribou",
+"FFMHS": "me-hs-fort-fairfield",
 "HER": "me-hs-hermon",
 "Searsport": "me-hs-searsport"
 },
@@ -193110,7 +193116,7 @@
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
 "Nokomis": "me-hs-nokomis",
-"OSHS": null,
+"OSHS": "me-hs-oceanside",
 "WIN": "me-hs-winslow",
 "WTVL": "me-hs-waterville"
 },
@@ -235916,7 +235922,6 @@
 },
 "OAK": null,
 "OLeary": null,
-"OSHS": null,
 "OUELETTE": null,
 "Oak Hill High School": "me-hs-oak-hill",
 "Oak Hill Middle School": "me-ms-oak-hill",
@@ -243220,20 +243225,6 @@
 "years": [
 2012,
 2012
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "FFMHS",
-"rows": 5,
-"seasons": {
-"Outdoor": 5
-},
-"years": [
-2013,
-2013
 ],
 "id": null,
 "method": "unresolved",
