@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2084945,
+"exact/alias": 2084935,
 "code": 259852,
 "truncation": 123565,
 "athlete-continuity": 52647,
 "mascot": 28828,
 "bare name + level context": 28171,
-"manual (file rule)": 23044,
-"unresolved": 16314,
+"manual (file rule)": 23055,
+"unresolved": 16312,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3478,
@@ -23,7 +23,7 @@
 },
 "methods_by_strings": {
 "exact/alias": 4193,
-"unresolved": 1807,
+"unresolved": 1806,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 701,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11537,
+"distinct_strings": 11536,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -1026,10 +1026,10 @@
 "how": "exact/alias"
 },
 "Lake Region": {
-"rows": 10326,
+"rows": 10325,
 "seasons": {
 "Indoor": 3780,
-"Outdoor": 4905,
+"Outdoor": 4904,
 "XC": 1641
 },
 "years": [
@@ -1039,7 +1039,7 @@
 "id": "me-hs-lake-region",
 "method": "exact",
 "by_id": {
-"me-hs-lake-region": 9784,
+"me-hs-lake-region": 9783,
 "me-ms-lake-region": 541,
 "None": 1
 },
@@ -4813,11 +4813,11 @@
 "how": "exact/alias"
 },
 "Unattached": {
-"rows": 2621,
+"rows": 2623,
 "seasons": {
 "Indoor": 1750,
 "XC": 463,
-"Outdoor": 408
+"Outdoor": 410
 },
 "years": [
 2005,
@@ -4826,7 +4826,7 @@
 "id": "x-unattached",
 "method": "exact",
 "by_id": {
-"x-unattached": 2087,
+"x-unattached": 2089,
 "me-ms-leonard": 367,
 "col-umaine": 73,
 "col-usm": 57,
@@ -39980,6 +39980,11 @@
 ],
 "id": "club-hermon-hawks-tc",
 "method": "exact",
+"by_id": {
+"club-hermon-hawks-tc": 23,
+"me-ms-hermon": 11
+},
+"context_dependent": true,
 "how": "exact/alias"
 },
 "University of New England": {
@@ -104513,19 +104518,6 @@
 "id": "me-ms-piscataquis",
 "method": "exact+level-context+deglue",
 "how": "exact/alias"
-},
-"Hbs": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "Presque Isle Middle School 'E'": {
 "rows": 2,
@@ -187950,12 +187942,14 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2012/Outdoor/Midcoast%20Field%20Relay%20results": {
+"Hermon Track and Field Club": "club-hermon-hawks-tc",
 "Rockland": "me-ms-rockland",
 "Warrior Track Club": "club-warrior-tc"
 },
 "2012/Outdoor/Midcoast%20relays%20boys": {
 "Brewer": "me-ms-brewer",
 "Hermon": "me-ms-hermon",
+"Hermon Track and Field Club": "club-hermon-hawks-tc",
 "Old Town": "me-ms-leonard",
 "WTC": "club-warrior-tc",
 "Warrior Track Club": "club-warrior-tc",
@@ -187965,6 +187959,7 @@
 "2012/Outdoor/Midcoast%20relays%20girls": {
 "Brewer": "me-ms-brewer",
 "Hermon": "me-ms-hermon",
+"Hermon Track and Field Club": "club-hermon-hawks-tc",
 "Old Town": "me-ms-leonard",
 "WTC": "club-warrior-tc",
 "Warrior Track Club": "club-warrior-tc",
@@ -192298,6 +192293,7 @@
 "2013/Outdoor/Mid%20coast%20relays": {
 "Brewer": "me-ms-brewer",
 "Hermon": "me-ms-hermon",
+"Hermon Track and Field Club": "me-ms-hermon",
 "Warrior Track Club": "club-warrior-tc",
 "Waterville": "me-ms-waterville",
 "Wiscassett": "me-ms-wiscasset"
@@ -192612,7 +192608,8 @@
 "OH": "me-hs-oak-hill"
 },
 "2013/Outdoor/brunswickms_april25": {
-"Lms": "me-ms-lewiston"
+"Lms": "me-ms-lewiston",
+"Unattached": "x-unattached"
 },
 "2013/Outdoor/camdenhilsms_may2": {
 "CRMS": "me-ms-camden-rockport",
@@ -235656,7 +235653,7 @@
 "basis": "name only (no joined rows)"
 },
 "Hawks Track Club Hermon youth": "club-hermon-hawks-tc",
-"Hbs": null,
+"Hbs": "x-unattached",
 "Hebron Academy": "me-hs-hebron",
 "Hebron Academy Middle School": "me-ms-hebron",
 "Helen Dunn School": "me-ms-helen-dunn",
@@ -249015,20 +249012,6 @@
 "years": [
 2012,
 2012
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Hbs",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2013,
-2013
 ],
 "id": null,
 "method": "unresolved",
