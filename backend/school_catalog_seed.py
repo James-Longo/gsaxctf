@@ -2584,6 +2584,22 @@ FILE_CODES = {
     ('Outdoor', 2013, 'Ellsworth%20MS%20meet%204-25-2013'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13c: the 4 'Hawks Track and Field Club' relays' legs are Hermon MS athletes on this sheet
     ('Outdoor', 2013, '2013%20Almquist%20-%20boys'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13c: the club-named relay's legs are Hermon MS runners ('Hawks' individuals)
     ('Outdoor', 2013, '2013%20Almquist%20-%20girls'): {'Hawks Track and Field Club': 'me-ms-hermon'},   # o13c: same in the girls file
+    ('Outdoor', 2013, 'girls_results_Bangor_4_20_2013'): {'FFMHS': 'me-hs-fort-fairfield'},   # o13d
+    ('Outdoor', 2013, 'boys_4_20_2013_Bangor'): {'FFMHS': 'me-hs-fort-fairfield'},
+    ('Outdoor', 2013, 'Mid%20coast%20relays'): {'Hermon Track and Field Club': 'me-ms-hermon'},   # o13f: the relays; the sheet scores them with the 'Hermon' MS individuals as one team   # o13e: the boys sheet's 4x100 and 4x800 (individuals are FTFD)   # o13d: the sheet's Fort Fairfield code (its 3 relays; individuals are spelled out)
+    # MileSplit MVC sheets print school codes (2013 bulk review); runners checked against their other sheets
+    ('Outdoor', 2013, 'ms-mvc-monmouth-madison-richmond-spruce-mt-hall-dale-2013'): {
+        'SM': 'me-hs-spruce-mountain', 'HD': 'me-hs-hall-dale', 'RIC': 'me-hs-richmond', 'Rich': 'me-hs-richmond',
+        'RICH': 'me-hs-richmond', 'Ric': 'me-hs-richmond', 'MONM': 'me-hs-monmouth', 'V': 'me-hs-valley'},
+    ('Outdoor', 2013, 'ms-mvc-spruce-mt-hd-mv-win-rich-carr-mad-st-doms-dir-telst-2013'): {
+        'SM': 'me-hs-spruce-mountain', 'HD': 'me-hs-hall-dale', 'MV': 'me-hs-mountain-valley', 'C': 'me-hs-carrabec',
+        'SD': 'me-hs-st-dominic', 'STD': 'me-hs-st-dominic', 'St Dons': 'me-hs-st-dominic', 'R': 'me-hs-richmond',
+        'V': 'me-hs-valley', 'MD': 'me-hs-madison', 'MtA': 'me-hs-mt-abram', 'Mount Ararat High School': 'me-hs-mt-abram'},
+    ('Outdoor', 2013, 'ms-southern-maine-middle-school-scarborough-2013'): {
+        'MEMR': 'me-ms-memorial-sp', 'SCAR': 'me-ms-scarborough', 'Scarborough': 'me-ms-scarborough'},
+    ('Outdoor', 2013, 'ms-westbrook-middle-school-meet-1-2013'): {'SMC': 'me-ms-southern-maine-catholic'},
+    ('Outdoor', 2013, 'greely_may10'):{'Gould': 'me-hs-ar-gould'},   # Dennis, Small, Kraus-Tracy, Adams: 'AR Gould' at Falmouth 5/2
+    ('Outdoor', 2013, 'kvacbgirls'): {'OSHS': 'me-hs-oceanside'},   # o13d: Molly Tobin's 400 (Oceanside on her other sheets)
     ('Outdoor', 2013, 'andyvallesmschamps'): {'Vikings': 'me-ms-oxford-hills'},   # o13c: the sheet's code Vik = Oxford Hills MS (its 68 individuals); the 4 'Vikings' relays were split off
     ('Outdoor', 2015, 'almquistboys15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15a: the club's relay, like its HTC individuals)
     ('Outdoor', 2015, 'almquistgirls15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15b: same in the girls file)
