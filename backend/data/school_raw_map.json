@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2092270,
+"exact/alias": 2093994,
 "code": 259691,
 "truncation": 123788,
 "athlete-continuity": 52918,
 "mascot": 28828,
 "bare name + level context": 28171,
-"manual (file rule)": 23067,
-"unresolved": 16315,
+"manual (file rule)": 23691,
+"unresolved": 16325,
 "co-op label": 15060,
 "state-tagged (auto entry)": 9842,
 "spelling (fuzzy)": 3478,
@@ -23,7 +23,7 @@
 },
 "methods_by_strings": {
 "exact/alias": 4249,
-"unresolved": 1809,
+"unresolved": 1813,
 "state-tagged (auto entry)": 1571,
 "debris-salvage": 852,
 "code": 701,
@@ -31,7 +31,7 @@
 "truncation": 550,
 "athlete-continuity": 459,
 "spelling (fuzzy)": 290,
-"manual (file rule)": 282,
+"manual (file rule)": 286,
 "co-op label": 79,
 "bare name + level context": 78,
 "mascot": 39,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11609,
+"distinct_strings": 11617,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -200,11 +200,11 @@
 "how": "bare name + level context"
 },
 "Scarborough": {
-"rows": 19794,
+"rows": 19798,
 "seasons": {
 "Indoor": 9392,
 "XC": 3362,
-"Outdoor": 7040
+"Outdoor": 7044
 },
 "years": [
 2003,
@@ -214,7 +214,7 @@
 "method": "exact",
 "by_id": {
 "me-hs-scarborough": 17820,
-"me-ms-scarborough": 1974
+"me-ms-scarborough": 1978
 },
 "context_dependent": true,
 "by_level": {
@@ -698,10 +698,10 @@
 "how": "exact/alias"
 },
 "Thornton Academy": {
-"rows": 14903,
+"rows": 14931,
 "seasons": {
 "Indoor": 4308,
-"Outdoor": 6392,
+"Outdoor": 6420,
 "XC": 4203
 },
 "years": [
@@ -711,7 +711,7 @@
 "id": "me-hs-thornton",
 "method": "exact",
 "by_id": {
-"me-hs-thornton": 14531,
+"me-hs-thornton": 14559,
 "me-ms-thornton": 372
 },
 "context_dependent": true,
@@ -772,10 +772,10 @@
 "how": "exact/alias"
 },
 "South Portland High School": {
-"rows": 13833,
+"rows": 13860,
 "seasons": {
 "Indoor": 4049,
-"Outdoor": 7835,
+"Outdoor": 7862,
 "XC": 1949
 },
 "years": [
@@ -849,10 +849,10 @@
 "how": "exact/alias"
 },
 "Scarborough High School": {
-"rows": 11917,
+"rows": 11951,
 "seasons": {
 "Indoor": 4441,
-"Outdoor": 5617,
+"Outdoor": 5651,
 "XC": 1859
 },
 "years": [
@@ -894,11 +894,11 @@
 "how": "exact/alias"
 },
 "Windham High School": {
-"rows": 11208,
+"rows": 11233,
 "seasons": {
 "Indoor": 2854,
 "XC": 3378,
-"Outdoor": 4976
+"Outdoor": 5001
 },
 "years": [
 2003,
@@ -906,6 +906,30 @@
 ],
 "id": "me-hs-windham",
 "method": "exact",
+"how": "exact/alias"
+},
+"Westbrook": {
+"rows": 11052,
+"seasons": {
+"Indoor": 5210,
+"Outdoor": 4220,
+"XC": 1622
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-westbrook",
+"method": "exact",
+"by_id": {
+"me-hs-westbrook": 10027,
+"me-ms-westbrook": 1025
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-westbrook",
+"ms": "me-ms-westbrook"
+},
 "how": "exact/alias"
 },
 "Greely High School": {
@@ -921,30 +945,6 @@
 ],
 "id": "me-hs-greely",
 "method": "exact",
-"how": "exact/alias"
-},
-"Westbrook": {
-"rows": 10885,
-"seasons": {
-"Indoor": 5210,
-"Outdoor": 4053,
-"XC": 1622
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-westbrook",
-"method": "exact",
-"by_id": {
-"me-hs-westbrook": 10027,
-"me-ms-westbrook": 858
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-westbrook",
-"ms": "me-ms-westbrook"
-},
 "how": "exact/alias"
 },
 "Foxcroft": {
@@ -1052,10 +1052,10 @@
 "how": "exact/alias"
 },
 "Gorham High School": {
-"rows": 10221,
+"rows": 10245,
 "seasons": {
 "Indoor": 2782,
-"Outdoor": 4454,
+"Outdoor": 4478,
 "XC": 2985
 },
 "years": [
@@ -1082,9 +1082,9 @@
 "how": "code"
 },
 "Noble High School": {
-"rows": 10149,
+"rows": 10173,
 "seasons": {
-"Outdoor": 5633,
+"Outdoor": 5657,
 "XC": 1355,
 "Indoor": 3161
 },
@@ -1591,6 +1591,21 @@
 },
 "how": "exact/alias"
 },
+"Sanford High School": {
+"rows": 7834,
+"seasons": {
+"Outdoor": 5109,
+"XC": 2351,
+"Indoor": 374
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-sanford",
+"method": "exact",
+"how": "exact/alias"
+},
 "Bonny Eagle High School": {
 "rows": 7800,
 "seasons": {
@@ -1603,21 +1618,6 @@
 2026
 ],
 "id": "me-hs-bonny-eagle",
-"method": "exact",
-"how": "exact/alias"
-},
-"Sanford High School": {
-"rows": 7795,
-"seasons": {
-"Outdoor": 5070,
-"XC": 2351,
-"Indoor": 374
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-sanford",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -1668,10 +1668,10 @@
 "how": "exact/alias"
 },
 "Deering High School": {
-"rows": 7614,
+"rows": 7633,
 "seasons": {
 "Indoor": 2601,
-"Outdoor": 2930,
+"Outdoor": 2949,
 "XC": 2083
 },
 "years": [
@@ -1683,10 +1683,10 @@
 "how": "exact/alias"
 },
 "Marshwood High School": {
-"rows": 7550,
+"rows": 7585,
 "seasons": {
 "Indoor": 1252,
-"Outdoor": 4494,
+"Outdoor": 4529,
 "XC": 1804
 },
 "years": [
@@ -1696,7 +1696,7 @@
 "id": "me-hs-marshwood",
 "method": "exact",
 "by_id": {
-"me-hs-marshwood": 7539,
+"me-hs-marshwood": 7574,
 "me-hs-north-haven": 11
 },
 "context_dependent": true,
@@ -2040,9 +2040,9 @@
 "how": "exact/alias"
 },
 "Kennebunk High School": {
-"rows": 6725,
+"rows": 6748,
 "seasons": {
-"Outdoor": 3888,
+"Outdoor": 3911,
 "XC": 2112,
 "Indoor": 725
 },
@@ -2079,10 +2079,10 @@
 "how": "exact/alias"
 },
 "Westbrook High School": {
-"rows": 6577,
+"rows": 6600,
 "seasons": {
 "Indoor": 2484,
-"Outdoor": 3234,
+"Outdoor": 3257,
 "XC": 859
 },
 "years": [
@@ -2092,7 +2092,7 @@
 "id": "me-hs-westbrook",
 "method": "exact",
 "by_id": {
-"me-hs-westbrook": 6409,
+"me-hs-westbrook": 6432,
 "me-ms-westbrook": 168
 },
 "context_dependent": true,
@@ -2205,6 +2205,21 @@
 ],
 "how": "exact/alias"
 },
+"Cheverus High School": {
+"rows": 6394,
+"seasons": {
+"Indoor": 2026,
+"Outdoor": 2930,
+"XC": 1438
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-cheverus",
+"method": "exact",
+"how": "exact/alias"
+},
 "Dragons": {
 "rows": 6381,
 "seasons": {
@@ -2226,27 +2241,12 @@
 "unresolved_rows": 71,
 "how": "mascot"
 },
-"Cheverus High School": {
-"rows": 6356,
-"seasons": {
-"Indoor": 2026,
-"Outdoor": 2892,
-"XC": 1438
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-cheverus",
-"method": "exact",
-"how": "exact/alias"
-},
 "Mount Ararat High School": {
-"rows": 6264,
+"rows": 6302,
 "seasons": {
 "Indoor": 1704,
 "XC": 853,
-"Outdoor": 3707
+"Outdoor": 3745
 },
 "years": [
 2003,
@@ -2256,7 +2256,7 @@
 "method": "exact",
 "by_id": {
 "me-hs-mt-ararat": 6125,
-"me-hs-mt-abram": 139
+"me-hs-mt-abram": 177
 },
 "context_dependent": true,
 "how": "exact/alias"
@@ -2921,6 +2921,30 @@
 "method": "truncation+athletes",
 "how": "truncation"
 },
+"Monmouth Academy": {
+"rows": 4846,
+"seasons": {
+"XC": 2014,
+"Outdoor": 2829,
+"Indoor": 3
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-monmouth",
+"method": "exact",
+"by_id": {
+"me-hs-monmouth": 4794,
+"me-ms-monmouth": 52
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-monmouth",
+"ms": "me-ms-monmouth"
+},
+"how": "exact/alias"
+},
 "Bucksport Hi": {
 "rows": 4805,
 "seasons": {
@@ -3016,28 +3040,19 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Monmouth Academy": {
-"rows": 4679,
+"Winthrop High School": {
+"rows": 4582,
 "seasons": {
-"XC": 2014,
-"Outdoor": 2662,
-"Indoor": 3
+"Outdoor": 3737,
+"XC": 680,
+"Indoor": 165
 },
 "years": [
 2003,
 2026
 ],
-"id": "me-hs-monmouth",
+"id": "me-hs-winthrop",
 "method": "exact",
-"by_id": {
-"me-hs-monmouth": 4627,
-"me-ms-monmouth": 52
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-monmouth",
-"ms": "me-ms-monmouth"
-},
 "how": "exact/alias"
 },
 "Fort Kent": {
@@ -3098,21 +3113,6 @@
 2026
 ],
 "id": "me-hs-narraguagus",
-"method": "exact",
-"how": "exact/alias"
-},
-"Winthrop High School": {
-"rows": 4530,
-"seasons": {
-"Outdoor": 3685,
-"XC": 680,
-"Indoor": 165
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-winthrop",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -3258,9 +3258,9 @@
 "how": "exact/alias"
 },
 "SCAR": {
-"rows": 4188,
+"rows": 4268,
 "seasons": {
-"Outdoor": 1796,
+"Outdoor": 1876,
 "Indoor": 1765,
 "XC": 627
 },
@@ -3272,7 +3272,7 @@
 "method": "code",
 "by_id": {
 "me-hs-scarborough": 3415,
-"me-ms-scarborough": 773
+"me-ms-scarborough": 853
 },
 "context_dependent": true,
 "flags": [
@@ -4429,6 +4429,21 @@
 },
 "how": "truncation"
 },
+"Hall-Dale High School": {
+"rows": 2942,
+"seasons": {
+"Outdoor": 2483,
+"XC": 421,
+"Indoor": 38
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-hall-dale",
+"method": "exact",
+"how": "exact/alias"
+},
 "Mount Blue High School": {
 "rows": 2927,
 "seasons": {
@@ -4517,21 +4532,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Hall-Dale High School": {
-"rows": 2858,
-"seasons": {
-"Outdoor": 2399,
-"XC": 421,
-"Indoor": 38
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-hall-dale",
-"method": "exact",
-"how": "exact/alias"
-},
 "Windham MS": {
 "rows": 2823,
 "seasons": {
@@ -4544,6 +4544,20 @@
 2026
 ],
 "id": "me-ms-windham",
+"method": "exact",
+"how": "exact/alias"
+},
+"Dirigo High School": {
+"rows": 2810,
+"seasons": {
+"Outdoor": 2044,
+"XC": 766
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-dirigo",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -4601,20 +4615,6 @@
 2026
 ],
 "id": "me-ms-southern-maine-catholic",
-"method": "exact",
-"how": "exact/alias"
-},
-"Dirigo High School": {
-"rows": 2761,
-"seasons": {
-"Outdoor": 1995,
-"XC": 766
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-dirigo",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -4714,6 +4714,20 @@
 },
 "how": "exact/alias"
 },
+"Spruce Mountain High School": {
+"rows": 2682,
+"seasons": {
+"Outdoor": 2526,
+"XC": 156
+},
+"years": [
+2012,
+2026
+],
+"id": "me-hs-spruce-mountain",
+"method": "exact",
+"how": "exact/alias"
+},
 "Blue Hill": {
 "rows": 2678,
 "seasons": {
@@ -4734,6 +4748,21 @@
 "flags": [
 "athletes contradict name match (me-ms-blue-hill -> me-hs-blue-hill-harbor, 3/3)"
 ],
+"how": "exact/alias"
+},
+"Madison High School": {
+"rows": 2664,
+"seasons": {
+"Outdoor": 1910,
+"XC": 752,
+"Indoor": 2
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-madison",
+"method": "exact",
 "how": "exact/alias"
 },
 "Mt. View": {
@@ -4935,20 +4964,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Spruce Mountain High School": {
-"rows": 2593,
-"seasons": {
-"Outdoor": 2437,
-"XC": 156
-},
-"years": [
-2012,
-2026
-],
-"id": "me-hs-spruce-mountain",
-"method": "exact",
-"how": "exact/alias"
-},
 "Boothbay/Wiscasset": {
 "rows": 2593,
 "seasons": {
@@ -4998,9 +5013,9 @@
 "how": "exact/alias"
 },
 "Mountain Valley High School": {
-"rows": 2554,
+"rows": 2556,
 "seasons": {
-"Outdoor": 2297,
+"Outdoor": 2299,
 "XC": 34,
 "Indoor": 223
 },
@@ -5116,21 +5131,6 @@
 "XC": "me-ms-windham"
 },
 "how": "athlete-continuity"
-},
-"Madison High School": {
-"rows": 2491,
-"seasons": {
-"Outdoor": 1737,
-"XC": 752,
-"Indoor": 2
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-madison",
-"method": "exact",
-"how": "exact/alias"
 },
 "Reeds Brooks": {
 "rows": 2490,
@@ -5334,6 +5334,30 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"St. Dominic Academy": {
+"rows": 2352,
+"seasons": {
+"XC": 668,
+"Outdoor": 1027,
+"Indoor": 657
+},
+"years": [
+2004,
+2025
+],
+"id": "me-hs-st-dominic",
+"method": "exact",
+"by_id": {
+"me-hs-st-dominic": 2334,
+"me-ms-st-dominic": 18
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-st-dominic",
+"ms": "me-ms-st-dominic"
+},
+"how": "exact/alias"
+},
 "Nokomis High": {
 "rows": 2352,
 "seasons": {
@@ -5346,30 +5370,6 @@
 ],
 "id": "me-hs-nokomis",
 "method": "exact",
-"how": "exact/alias"
-},
-"St. Dominic Academy": {
-"rows": 2351,
-"seasons": {
-"XC": 668,
-"Outdoor": 1026,
-"Indoor": 657
-},
-"years": [
-2004,
-2025
-],
-"id": "me-hs-st-dominic",
-"method": "exact",
-"by_id": {
-"me-hs-st-dominic": 2333,
-"me-ms-st-dominic": 18
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-st-dominic",
-"ms": "me-ms-st-dominic"
-},
 "how": "exact/alias"
 },
 "MON": {
@@ -5676,6 +5676,21 @@
 ],
 "how": "exact/alias"
 },
+"Boothbay Region High School": {
+"rows": 2208,
+"seasons": {
+"XC": 468,
+"Outdoor": 1391,
+"Indoor": 349
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-boothbay",
+"method": "exact",
+"how": "exact/alias"
+},
 "BAN": {
 "rows": 2198,
 "seasons": {
@@ -5826,21 +5841,6 @@
 "hs": "me-hs-sacopee",
 "ms": "me-ms-sacopee"
 },
-"how": "exact/alias"
-},
-"Boothbay Region High School": {
-"rows": 2116,
-"seasons": {
-"XC": 468,
-"Outdoor": 1299,
-"Indoor": 349
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-boothbay",
-"method": "exact",
 "how": "exact/alias"
 },
 "Washington Academy": {
@@ -8418,6 +8418,20 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"King": {
+"rows": 1148,
+"seasons": {
+"Outdoor": 821,
+"XC": 327
+},
+"years": [
+2008,
+2026
+],
+"id": "me-ms-king",
+"method": "exact",
+"how": "exact/alias"
+},
 "Pimsboys": {
 "rows": 1141,
 "seasons": {
@@ -8569,6 +8583,26 @@
 "XC": "me-ms-seacoast-christian"
 },
 "how": "exact/alias"
+},
+"HD": {
+"rows": 1086,
+"seasons": {
+"Outdoor": 1021,
+"XC": 65
+},
+"years": [
+2004,
+2020
+],
+"id": "me-hs-hall-dale",
+"method": "code",
+"by_id": {
+"me-hs-hall-dale": 843,
+"me-ms-holbrook-dedham": 137,
+"me-ms-hall-dale": 106
+},
+"context_dependent": true,
+"how": "code"
 },
 "Houlton High School": {
 "rows": 1084,
@@ -8725,6 +8759,21 @@
 2026
 ],
 "id": "me-hs-fort-fairfield",
+"method": "exact",
+"how": "exact/alias"
+},
+"Telstar High School": {
+"rows": 1072,
+"seasons": {
+"XC": 284,
+"Outdoor": 787,
+"Indoor": 1
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-telstar",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -8911,21 +8960,6 @@
 ],
 "how": "exact/alias"
 },
-"Telstar High School": {
-"rows": 1040,
-"seasons": {
-"XC": 284,
-"Outdoor": 755,
-"Indoor": 1
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-telstar",
-"method": "exact",
-"how": "exact/alias"
-},
 "Lisbon High": {
 "rows": 1014,
 "seasons": {
@@ -9014,20 +9048,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"King": {
-"rows": 981,
-"seasons": {
-"Outdoor": 654,
-"XC": 327
-},
-"years": [
-2008,
-2026
-],
-"id": "me-ms-king",
-"method": "exact",
-"how": "exact/alias"
-},
 "Windsor MS": {
 "rows": 981,
 "seasons": {
@@ -9095,26 +9115,6 @@
 "id": "me-hs-mattanawcook",
 "method": "nickname+athletes",
 "how": "mascot"
-},
-"HD": {
-"rows": 965,
-"seasons": {
-"Outdoor": 900,
-"XC": 65
-},
-"years": [
-2004,
-2020
-],
-"id": "me-hs-hall-dale",
-"method": "code",
-"by_id": {
-"me-hs-hall-dale": 722,
-"me-ms-holbrook-dedham": 137,
-"me-ms-hall-dale": 106
-},
-"context_dependent": true,
-"how": "code"
 },
 "FAL": {
 "rows": 957,
@@ -10230,10 +10230,10 @@
 "how": "exact/alias"
 },
 "B": {
-"rows": 763,
+"rows": 768,
 "seasons": {
 "Indoor": 16,
-"Outdoor": 337,
+"Outdoor": 342,
 "XC": 410
 },
 "years": [
@@ -10244,7 +10244,7 @@
 "method": "athlete-continuity",
 "by_id": {
 "me-hs-biddeford": 258,
-"None": 196,
+"None": 201,
 "me-ms-biddeford": 119,
 "me-hs-boothbay": 91,
 "me-hs-bonny-eagle": 40,
@@ -10252,7 +10252,7 @@
 "me-hs-bangor": 26
 },
 "context_dependent": true,
-"unresolved_rows": 196,
+"unresolved_rows": 201,
 "how": "athlete-continuity"
 },
 "Catherine McAuley High School": {
@@ -10454,6 +10454,37 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"C": {
+"rows": 716,
+"seasons": {
+"Indoor": 10,
+"XC": 363,
+"Outdoor": 343
+},
+"years": [
+2003,
+2022
+],
+"id": "me-hs-cheverus",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-cheverus": 210,
+"me-hs-carrabec": 179,
+"None": 174,
+"me-hs-cape-elizabeth": 126,
+"me-hs-caribou": 11,
+"me-hs-central": 8,
+"me-hs-camden-hills": 8
+},
+"context_dependent": true,
+"unresolved_rows": 174,
+"by_season": {
+"Indoor": "me-hs-cheverus",
+"XC": "me-hs-cheverus",
+"Outdoor": "me-hs-carrabec"
+},
+"how": "athlete-continuity"
+},
 "Airline School": {
 "rows": 712,
 "seasons": {
@@ -10542,32 +10573,6 @@
 "id": "me-hs-nokomis",
 "method": "code",
 "how": "code"
-},
-"C": {
-"rows": 693,
-"seasons": {
-"Indoor": 10,
-"XC": 363,
-"Outdoor": 320
-},
-"years": [
-2003,
-2022
-],
-"id": "me-hs-cheverus",
-"method": "athlete-continuity",
-"by_id": {
-"me-hs-cheverus": 210,
-"None": 174,
-"me-hs-carrabec": 156,
-"me-hs-cape-elizabeth": 126,
-"me-hs-caribou": 11,
-"me-hs-central": 8,
-"me-hs-camden-hills": 8
-},
-"context_dependent": true,
-"unresolved_rows": 174,
-"how": "athlete-continuity"
 },
 "Win": {
 "rows": 692,
@@ -11103,6 +11108,41 @@
 ],
 "how": "later-hs"
 },
+"MV": {
+"rows": 633,
+"seasons": {
+"XC": 83,
+"Outdoor": 550
+},
+"years": [
+2003,
+2019
+],
+"id": "me-hs-mountain-valley",
+"method": "code",
+"by_id": {
+"me-hs-mountain-valley": 431,
+"me-ms-mountain-valley": 113,
+"me-hs-medomak": 89
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-mountain-valley",
+"ms": "me-ms-mountain-valley"
+},
+"by_season": {
+"XC": "me-hs-medomak",
+"Outdoor": "me-hs-mountain-valley"
+},
+"flags": [
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 10/10)",
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 11/11)",
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 12/12)",
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 5/5)",
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 6/7)"
+],
+"how": "code"
+},
 "KHS Track": {
 "rows": 633,
 "seasons": {
@@ -11430,41 +11470,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"MV": {
-"rows": 600,
-"seasons": {
-"XC": 83,
-"Outdoor": 517
-},
-"years": [
-2003,
-2019
-],
-"id": "me-hs-mountain-valley",
-"method": "code",
-"by_id": {
-"me-hs-mountain-valley": 398,
-"me-ms-mountain-valley": 113,
-"me-hs-medomak": 89
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-mountain-valley",
-"ms": "me-ms-mountain-valley"
-},
-"by_season": {
-"XC": "me-hs-medomak",
-"Outdoor": "me-hs-mountain-valley"
-},
-"flags": [
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 10/10)",
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 11/11)",
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 12/12)",
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 5/5)",
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 6/7)"
-],
-"how": "code"
-},
 "Penquis Valley High School": {
 "rows": 599,
 "seasons": {
@@ -11589,6 +11594,21 @@
 "method": "code+glued-gender",
 "how": "code"
 },
+"Richmond High School": {
+"rows": 586,
+"seasons": {
+"XC": 240,
+"Indoor": 1,
+"Outdoor": 345
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-richmond",
+"method": "exact",
+"how": "exact/alias"
+},
 "Camd-Rock": {
 "rows": 585,
 "seasons": {
@@ -11702,18 +11722,18 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Richmond High School": {
-"rows": 567,
+"Wiscasset High School": {
+"rows": 568,
 "seasons": {
-"XC": 240,
-"Indoor": 1,
-"Outdoor": 326
+"Outdoor": 377,
+"XC": 176,
+"Indoor": 15
 },
 "years": [
 2003,
-2026
+2025
 ],
-"id": "me-hs-richmond",
+"id": "me-hs-wiscasset",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -11919,21 +11939,6 @@
 "method": "athlete-continuity",
 "how": "athlete-continuity"
 },
-"Wiscasset High School": {
-"rows": 543,
-"seasons": {
-"Outdoor": 352,
-"XC": 176,
-"Indoor": 15
-},
-"years": [
-2003,
-2025
-],
-"id": "me-hs-wiscasset",
-"method": "exact",
-"how": "exact/alias"
-},
 "Mt. Ararat Middle School": {
 "rows": 542,
 "seasons": {
@@ -12136,9 +12141,9 @@
 "how": "code"
 },
 "RICH": {
-"rows": 525,
+"rows": 527,
 "seasons": {
-"Outdoor": 525
+"Outdoor": 527
 },
 "years": [
 2008,
@@ -12146,6 +12151,10 @@
 ],
 "id": "me-hs-richmond",
 "method": "code",
+"by_id": {
+"me-hs-richmond": 527
+},
+"context_dependent": true,
 "how": "code"
 },
 "Belfast High School": {
@@ -12177,6 +12186,25 @@
 "id": "me-hs-skowhegan",
 "method": "code",
 "how": "code"
+},
+"SMC": {
+"rows": 519,
+"seasons": {
+"XC": 64,
+"Outdoor": 58,
+"Indoor": 397
+},
+"years": [
+2006,
+2023
+],
+"id": "me-ms-southern-maine-catholic",
+"method": "manual (file rule)",
+"by_id": {
+"me-ms-southern-maine-catholic": 519
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Waterville Junior High": {
 "rows": 518,
@@ -12375,24 +12403,24 @@
 "method": "code",
 "how": "code"
 },
-"SMC": {
-"rows": 488,
+"RIC": {
+"rows": 485,
 "seasons": {
-"XC": 64,
-"Outdoor": 27,
-"Indoor": 397
+"Outdoor": 214,
+"Indoor": 233,
+"XC": 38
 },
 "years": [
-2006,
-2023
+2013,
+2022
 ],
-"id": "me-ms-southern-maine-catholic",
-"method": "manual (file rule)",
+"id": "me-hs-richmond",
+"method": "code",
 "by_id": {
-"me-ms-southern-maine-catholic": 488
+"me-hs-richmond": 485
 },
 "context_dependent": true,
-"how": "manual (file rule)"
+"how": "code"
 },
 "Unknown": {
 "rows": 483,
@@ -12462,21 +12490,6 @@
 "athletes contradict name match (me-hs-mt-abram -> me-hs-mt-ararat, 8/21)"
 ],
 "how": "exact/alias"
-},
-"RIC": {
-"rows": 479,
-"seasons": {
-"Indoor": 233,
-"Outdoor": 208,
-"XC": 38
-},
-"years": [
-2017,
-2022
-],
-"id": "me-hs-richmond",
-"method": "code",
-"how": "code"
 },
 "James Doughty MS": {
 "rows": 478,
@@ -17781,6 +17794,20 @@
 ],
 "how": "code"
 },
+"Windham Middle School": {
+"rows": 235,
+"seasons": {
+"XC": 29,
+"Outdoor": 206
+},
+"years": [
+2012,
+2014
+],
+"id": "me-ms-windham",
+"method": "exact",
+"how": "exact/alias"
+},
 "Brewer Middle School": {
 "rows": 234,
 "seasons": {
@@ -19104,6 +19131,20 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"King Middle School": {
+"rows": 206,
+"seasons": {
+"Outdoor": 174,
+"XC": 32
+},
+"years": [
+2011,
+2019
+],
+"id": "me-ms-king",
+"method": "exact",
+"how": "exact/alias"
+},
 "Westbrook Middle School": {
 "rows": 206,
 "seasons": {
@@ -20040,6 +20081,30 @@
 "method": "code",
 "how": "code"
 },
+"SM": {
+"rows": 181,
+"seasons": {
+"Outdoor": 181
+},
+"years": [
+2013,
+2019
+],
+"id": "me-hs-spruce-mountain",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-spruce-mountain": 117,
+"me-ms-spruce-mountain": 64
+},
+"context_dependent": true,
+"flags": [
+"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 10/13)",
+"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 12/13)",
+"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 13/16)",
+"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 15/16)"
+],
+"how": "manual (file rule)"
+},
 "Oxford Hills MS": {
 "rows": 180,
 "seasons": {
@@ -20799,6 +20864,34 @@
 "id": "me-hs-windham",
 "method": "exact",
 "how": "exact/alias"
+},
+"SD": {
+"rows": 165,
+"seasons": {
+"Outdoor": 138,
+"XC": 27
+},
+"years": [
+2010,
+2021
+],
+"id": "me-hs-st-dominic",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-st-dominic": 99,
+"me-ms-st-dominic": 57,
+"None": 9
+},
+"context_dependent": true,
+"unresolved_rows": 9,
+"by_season": {
+"Outdoor": "me-hs-st-dominic",
+"XC": "me-ms-st-dominic"
+},
+"flags": [
+"file expansion: None -> me-ms-st-dominic"
+],
+"how": "athlete-continuity"
 },
 "Waltham Trac": {
 "rows": 165,
@@ -21891,34 +21984,6 @@
 "method": "nickname+athletes",
 "how": "mascot"
 },
-"SD": {
-"rows": 146,
-"seasons": {
-"Outdoor": 119,
-"XC": 27
-},
-"years": [
-2010,
-2021
-],
-"id": "me-hs-st-dominic",
-"method": "athlete-continuity",
-"by_id": {
-"me-hs-st-dominic": 80,
-"me-ms-st-dominic": 57,
-"None": 9
-},
-"context_dependent": true,
-"unresolved_rows": 9,
-"by_season": {
-"Outdoor": "me-hs-st-dominic",
-"XC": "me-ms-st-dominic"
-},
-"flags": [
-"file expansion: None -> me-ms-st-dominic"
-],
-"how": "athlete-continuity"
-},
 "MT ARARAT": {
 "rows": 146,
 "seasons": {
@@ -22041,20 +22106,6 @@
 "id": "coop-limestone-mssm",
 "method": "exact",
 "how": "co-op label"
-},
-"Windham Middle School": {
-"rows": 144,
-"seasons": {
-"XC": 29,
-"Outdoor": 115
-},
-"years": [
-2012,
-2014
-],
-"id": "me-ms-windham",
-"method": "exact",
-"how": "exact/alias"
 },
 "WEHS": {
 "rows": 144,
@@ -22768,6 +22819,20 @@
 "method": "exact+non-scoring",
 "how": "exact/alias"
 },
+"Memorial Middle School": {
+"rows": 131,
+"seasons": {
+"XC": 70,
+"Outdoor": 61
+},
+"years": [
+2009,
+2019
+],
+"id": "me-ms-memorial-sp",
+"method": "exact",
+"how": "exact/alias"
+},
 "Hempstead Pal": {
 "rows": 130,
 "seasons": {
@@ -23073,20 +23138,6 @@
 2021
 ],
 "id": "me-hs-scarborough",
-"method": "exact",
-"how": "exact/alias"
-},
-"Memorial Middle School": {
-"rows": 126,
-"seasons": {
-"XC": 70,
-"Outdoor": 56
-},
-"years": [
-2009,
-2019
-],
-"id": "me-ms-memorial-sp",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -23622,6 +23673,23 @@
 "id": "me-hs-edward-little",
 "method": "code+glued-gender",
 "how": "code"
+},
+"MEMR": {
+"rows": 120,
+"seasons": {
+"Outdoor": 120
+},
+"years": [
+2013,
+2013
+],
+"id": "me-ms-memorial-sp",
+"method": "manual (file rule)",
+"by_id": {
+"me-ms-memorial-sp": 120
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "New Haven Age": {
 "rows": 119,
@@ -26814,6 +26882,29 @@
 "method": "exact+deglue",
 "how": "exact/alias"
 },
+"Rich": {
+"rows": 91,
+"seasons": {
+"XC": 9,
+"Outdoor": 82
+},
+"years": [
+2007,
+2016
+],
+"id": "me-hs-richmond",
+"method": "code",
+"by_id": {
+"me-hs-richmond": 86,
+"me-ms-richmond": 5
+},
+"context_dependent": true,
+"by_season": {
+"XC": "me-ms-richmond",
+"Outdoor": "me-hs-richmond"
+},
+"how": "code"
+},
 "01-Unatt Maine": {
 "rows": 91,
 "seasons": {
@@ -26953,29 +27044,6 @@
 "id": "me-hs-forest-hills",
 "method": "exact",
 "how": "exact/alias"
-},
-"Rich": {
-"rows": 89,
-"seasons": {
-"XC": 9,
-"Outdoor": 80
-},
-"years": [
-2007,
-2016
-],
-"id": "me-hs-richmond",
-"method": "code",
-"by_id": {
-"me-hs-richmond": 84,
-"me-ms-richmond": 5
-},
-"context_dependent": true,
-"by_season": {
-"XC": "me-ms-richmond",
-"Outdoor": "me-hs-richmond"
-},
-"how": "code"
 },
 "China Middle School": {
 "rows": 89,
@@ -27563,6 +27631,25 @@
 "method": "code",
 "how": "code"
 },
+"Ric": {
+"rows": 85,
+"seasons": {
+"Indoor": 63,
+"XC": 20,
+"Outdoor": 2
+},
+"years": [
+2007,
+2020
+],
+"id": "me-hs-richmond",
+"method": "code",
+"by_id": {
+"me-hs-richmond": 85
+},
+"context_dependent": true,
+"how": "code"
+},
 "Nashua South": {
 "rows": 85,
 "seasons": {
@@ -27790,20 +27877,6 @@
 "context_dependent": true,
 "unresolved_rows": 13,
 "how": "manual (file rule)"
-},
-"Ric": {
-"rows": 83,
-"seasons": {
-"Indoor": 63,
-"XC": 20
-},
-"years": [
-2007,
-2020
-],
-"id": "me-hs-richmond",
-"method": "code",
-"how": "code"
 },
 "KH": {
 "rows": 83,
@@ -31188,29 +31261,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"SM": {
-"rows": 64,
-"seasons": {
-"Outdoor": 64
-},
-"years": [
-2019,
-2019
-],
-"id": "me-ms-spruce-mountain",
-"method": "manual (file rule)",
-"by_id": {
-"me-ms-spruce-mountain": 64
-},
-"context_dependent": true,
-"flags": [
-"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 10/13)",
-"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 12/13)",
-"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 13/16)",
-"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 15/16)"
-],
-"how": "manual (file rule)"
-},
 "ME Ararat": {
 "rows": 64,
 "seasons": {
@@ -32831,7 +32881,7 @@
 "flags": [
 "athletes contradict name match (me-hs-mountain-valley -> me-hs-mt-view, 7/8)",
 "athletes contradict name match (me-hs-mt-view -> me-hs-mountain-valley, 8/8)",
-"company: me-hs-mt-view (0.68) -> me-hs-mountain-valley (3.87)"
+"company: me-hs-mt-view (0.68) -> me-hs-mountain-valley (3.88)"
 ],
 "how": "athlete-continuity"
 },
@@ -37490,6 +37540,24 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"R": {
+"rows": 40,
+"seasons": {
+"XC": 32,
+"Outdoor": 8
+},
+"years": [
+2007,
+2017
+],
+"id": "me-hs-richmond",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-richmond": 40
+},
+"context_dependent": true,
+"how": "athlete-continuity"
+},
 "Bru": {
 "rows": 40,
 "seasons": {
@@ -39195,20 +39263,6 @@
 2009
 ],
 "id": "me-hs-greely",
-"method": "exact",
-"how": "exact/alias"
-},
-"King Middle School": {
-"rows": 36,
-"seasons": {
-"Outdoor": 4,
-"XC": 32
-},
-"years": [
-2011,
-2019
-],
-"id": "me-ms-king",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -41021,23 +41075,6 @@
 "id": "me-hs-rockland",
 "method": "exact+comma-tail",
 "how": "exact/alias"
-},
-"R": {
-"rows": 32,
-"seasons": {
-"XC": 32
-},
-"years": [
-2007,
-2017
-],
-"id": "me-hs-richmond",
-"method": "athlete-continuity",
-"by_id": {
-"me-hs-richmond": 32
-},
-"context_dependent": true,
-"how": "athlete-continuity"
 },
 "Washington Acade": {
 "rows": 32,
@@ -53492,6 +53529,24 @@
 "unresolved_rows": 7,
 "how": "athlete-continuity"
 },
+"V": {
+"rows": 16,
+"seasons": {
+"XC": 11,
+"Outdoor": 5
+},
+"years": [
+2007,
+2013
+],
+"id": "me-hs-valley",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-valley": 16
+},
+"context_dependent": true,
+"how": "athlete-continuity"
+},
 "Saint Dominic's": {
 "rows": 16,
 "seasons": {
@@ -61590,19 +61645,6 @@
 "method": "exact",
 "how": "co-op label"
 },
-"V": {
-"rows": 11,
-"seasons": {
-"XC": 11
-},
-"years": [
-2007,
-2008
-],
-"id": "me-hs-valley",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
-},
 "Merrimack-NH": {
 "rows": 11,
 "seasons": {
@@ -69265,6 +69307,23 @@
 "id": "me-hs-brunswick",
 "method": "exact+lead-num",
 "how": "exact/alias"
+},
+"STD": {
+"rows": 8,
+"seasons": {
+"Outdoor": 8
+},
+"years": [
+2013,
+2013
+],
+"id": "me-hs-st-dominic",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-st-dominic": 8
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "11 North Yarmouth Acade": {
 "rows": 8,
@@ -93517,6 +93576,23 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
+"MONM": {
+"rows": 3,
+"seasons": {
+"Outdoor": 3
+},
+"years": [
+2013,
+2013
+],
+"id": "me-hs-monmouth",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-monmouth": 3
+},
+"context_dependent": true,
+"how": "manual (file rule)"
+},
 "12 Portland High School": {
 "rows": 3,
 "seasons": {
@@ -105377,6 +105453,42 @@
 "id": "me-hs-brunswick",
 "method": "exact+lead-num",
 "how": "exact/alias"
+},
+"IND": {
+"rows": 2,
+"seasons": {
+"Outdoor": 2
+},
+"years": [
+2013,
+2013
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+"MD": {
+"rows": 2,
+"seasons": {
+"Outdoor": 1,
+"XC": 1
+},
+"years": [
+2013,
+2015
+],
+"id": "me-hs-madison",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-madison": 1,
+"me-hs-marshwood": 1
+},
+"context_dependent": true,
+"by_season": {
+"Outdoor": "me-hs-madison",
+"XC": "me-hs-marshwood"
+},
+"how": "manual (file rule)"
 },
 "Houlton High": {
 "rows": 2,
@@ -137480,6 +137592,62 @@
 "method": "exact+lead-num",
 "how": "exact/alias"
 },
+"Brad Holmes": {
+"rows": 1,
+"seasons": {
+"Outdoor": 1
+},
+"years": [
+2013,
+2013
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+"Chad Bamford": {
+"rows": 1,
+"seasons": {
+"Outdoor": 1
+},
+"years": [
+2013,
+2013
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+"Calleigh Noris": {
+"rows": 1,
+"seasons": {
+"Outdoor": 1
+},
+"years": [
+2013,
+2013
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+"St Dons": {
+"rows": 1,
+"seasons": {
+"Outdoor": 1
+},
+"years": [
+2013,
+2013
+],
+"id": "me-hs-st-dominic",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-st-dominic": 1
+},
+"context_dependent": true,
+"how": "manual (file rule)"
+},
 "Jonathon Robe": {
 "rows": 1,
 "seasons": {
@@ -139364,23 +139532,6 @@
 "method": "manual (file rule)",
 "by_id": {
 "me-hs-bucksport": 1
-},
-"context_dependent": true,
-"how": "manual (file rule)"
-},
-"MD": {
-"rows": 1,
-"seasons": {
-"XC": 1
-},
-"years": [
-2015,
-2015
-],
-"id": "me-hs-marshwood",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-marshwood": 1
 },
 "context_dependent": true,
 "how": "manual (file rule)"
@@ -169727,6 +169878,7 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2007/Indoor/ned3women": {
+"Ric": "me-hs-richmond",
 "Springfield": "col-springfield",
 "Trinity": "col-trinity",
 "Wellesley": "col-wellesley"
@@ -171903,7 +172055,8 @@
 "M": "me-hs-madison",
 "Madison": "me-hs-madison",
 "T": "me-hs-telstar",
-"Telstar": "me-hs-telstar"
+"Telstar": "me-hs-telstar",
+"V": "me-hs-valley"
 },
 "2007/XC/maran-boys-10-11": {
 "Hall-Dale": "me-ms-hall-dale",
@@ -174404,7 +174557,8 @@
 "2008/Outdoor/mtararat4_24": {
 "CONY": "me-hs-cony",
 "HD": "me-hs-hall-dale",
-"MTA": "me-hs-mt-ararat"
+"MTA": "me-hs-mt-ararat",
+"RICH": "me-hs-richmond"
 },
 "2008/Outdoor/ne-interscholastic-outdoor-2008": {
 "Cony High School": "me-hs-cony",
@@ -176259,7 +176413,8 @@
 "2008/XC/valleyboyssept20": {
 "G": "me-hs-greenville",
 "M": "me-hs-madison",
-"R": "me-hs-richmond"
+"R": "me-hs-richmond",
+"V": "me-hs-valley"
 },
 "2008/XC/waterville9_12": {
 "MESS": "me-hs-messalonskee",
@@ -177909,6 +178064,7 @@
 "Madison": "me-hs-madison",
 "Mon": "me-hs-monmouth",
 "Monmouth": "me-hs-monmouth",
+"RICH": "me-hs-richmond",
 "Rich": "me-hs-richmond",
 "Val": "me-hs-valley",
 "WIS": "me-hs-wiscasset",
@@ -182567,7 +182723,8 @@
 "2010/XC/Wiscassetboys_sept22": {
 "BB": "me-hs-boothbay",
 "Car": "me-hs-carrabec",
-"Mad": "me-hs-madison"
+"Mad": "me-hs-madison",
+"Ric": "me-hs-richmond"
 },
 "2010/XC/Wiscassetgirls_sept22": {
 "BB": "me-hs-boothbay",
@@ -189416,6 +189573,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "OH": "me-hs-oak-hill",
+"RICH": "me-hs-richmond",
 "Win": "me-hs-winthrop"
 },
 "2012/Outdoor/corrected_boys_results_orono_5.17.12": {
@@ -193284,6 +193442,7 @@
 "Monmouth Academy": "me-hs-monmouth",
 "OH": "me-hs-oak-hill",
 "Oak Hill": "me-hs-oak-hill",
+"RICH": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop"
 },
 "2013/Outdoor/Results%20for%202013%20MVC%20Championship": {
@@ -193960,6 +194119,7 @@
 "MON": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Oak Hill": "me-hs-oak-hill",
+"RICH": "me-hs-richmond",
 "Wisc": "me-hs-wiscasset",
 "Wiscasset": "me-hs-wiscasset"
 },
@@ -193970,6 +194130,7 @@
 "Dirigo": "me-hs-dirigo",
 "HD": "me-hs-hall-dale",
 "Mountain Valley": "me-hs-mountain-valley",
+"RICH": "me-hs-richmond",
 "Telstar": "me-hs-telstar"
 },
 "2013/Outdoor/halldalemsboys_may2": {
@@ -194224,6 +194385,35 @@
 "Oceanside High School": "me-hs-oceanside",
 "Winslow High School": "me-hs-winslow"
 },
+"2013/Outdoor/ms-mvc-hall-dale-boothbay-spruce-mt-richmond-monmoutwiscasset-2013": {
+"Monmouth Academy": "me-hs-monmouth"
+},
+"2013/Outdoor/ms-mvc-monmouth-madison-richmond-spruce-mt-hall-dale-2013": {
+"HD": "me-hs-hall-dale",
+"MONM": "me-hs-monmouth",
+"Monmouth Academy": "me-hs-monmouth",
+"RIC": "me-hs-richmond",
+"RICH": "me-hs-richmond",
+"Ric": "me-hs-richmond",
+"Rich": "me-hs-richmond",
+"SM": "me-hs-spruce-mountain",
+"V": "me-hs-valley"
+},
+"2013/Outdoor/ms-mvc-spruce-mt-hd-mv-win-rich-carr-mad-st-doms-dir-telst-2013": {
+"B": null,
+"C": "me-hs-carrabec",
+"HD": "me-hs-hall-dale",
+"MD": "me-hs-madison",
+"MV": "me-hs-mountain-valley",
+"Mount Ararat High School": "me-hs-mt-abram",
+"R": "me-hs-richmond",
+"SD": "me-hs-st-dominic",
+"SM": "me-hs-spruce-mountain",
+"STD": "me-hs-st-dominic",
+"St Dons": "me-hs-st-dominic",
+"St. Dominic Academy": "me-hs-st-dominic",
+"V": "me-hs-valley"
+},
 "2013/Outdoor/ms-poland-gng-freeport-nya-2013": {
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
@@ -194246,9 +194436,23 @@
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook"
 },
+"2013/Outdoor/ms-southern-maine-middle-school-scarborough-2013": {
+"MEMR": "me-ms-memorial-sp",
+"SCAR": "me-ms-scarborough",
+"Scarborough": "me-ms-scarborough"
+},
 "2013/Outdoor/ms-tom-foley-invitational-2013": {
 "Fryeburg Academy": "me-hs-fryeburg",
 "Thornton Academy": "me-hs-thornton"
+},
+"2013/Outdoor/ms-westbrook-middle-school-meet-1-2013": {
+"SMC": "me-ms-southern-maine-catholic",
+"Westbrook": "me-ms-westbrook"
+},
+"2013/Outdoor/ms-westbrook-relays-2013": {
+"Marshwood High School": "me-hs-marshwood",
+"Thornton Academy": "me-hs-thornton",
+"Westbrook High School": "me-hs-westbrook"
 },
 "2013/Outdoor/ms-wmc-greely-york-fryeburg-poland-2013": {
 "Fryeburg Academy": "me-hs-fryeburg"
@@ -205724,6 +205928,8 @@
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2017/Indoor/MTI-Alliance-Results": {
+"RIC": "me-hs-richmond",
+"Ric": "me-hs-richmond",
 "Southern Mai": "col-usm",
 "Unknown": "x-unknown"
 },
@@ -206057,6 +206263,9 @@
 "Dirigo": "me-hs-dirigo",
 "Southern Mai": "col-usm",
 "Unattached": "col-usm"
+},
+"2017/Indoor/WTI-Alliance-Results": {
+"Ric": "me-hs-richmond"
 },
 "2017/Indoor/bowdoin28january2017": {
 "Unattached": "x-unattached"
@@ -207223,6 +207432,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Tigers": "me-hs-gardiner",
 "Winthrop": "me-hs-winthrop",
@@ -207383,6 +207593,7 @@
 "Hall-Dale": "me-hs-hall-dale",
 "MON": "me-hs-monmouth",
 "Mta": "me-hs-mt-abram",
+"RICH": "me-hs-richmond",
 "Wiscasset": "me-hs-wiscasset"
 },
 "2017/Outdoor/Resultsboys-2": {
@@ -207396,6 +207607,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Tigers": "me-hs-gardiner",
 "Winthrop": "me-hs-winthrop",
@@ -207661,6 +207873,9 @@
 "Scots": "me-hs-bonny-eagle",
 "Thornton": "me-hs-thornton",
 "Thornton Academy": "me-hs-thornton"
+},
+"2017/Outdoor/alliance-results-2017": {
+"RIC": "me-hs-richmond"
 },
 "2017/Outdoor/alms-tf-meet-2": {
 "Caribou": "me-ms-caribou",
@@ -208404,11 +208619,13 @@
 },
 "2017/XC/DIII-men-results": {
 "Connecticut Col": "col-uconn",
+"RIC": "me-hs-richmond",
 "Springfield": "col-springfield",
 "Trinity": "col-trinity"
 },
 "2017/XC/DIII-women-results": {
 "Connecticut Col": "col-conn-college",
+"RIC": "me-hs-richmond",
 "Springfield": "col-springfield",
 "Trinity": "col-trinity",
 "Wellesley": "col-wellesley"
@@ -208687,6 +208904,7 @@
 "Trinity": "col-trinity"
 },
 "2017/XC/UMD-Results-women-varsity": {
+"Ric": "me-hs-richmond",
 "Salisbury": "col-salisbury",
 "Springfield": "col-springfield",
 "Trinity": "col-trinity"
@@ -209399,6 +209617,9 @@
 "Lawrence": "me-hs-lawrence",
 "Waterville": "me-hs-waterville"
 },
+"2017/XC/mens-results": {
+"RIC": "me-hs-richmond"
+},
 "2017/XC/meusatf_developmental_xc_oldtown_10.22.17": {
 "Central": "me-ms-central",
 "Old Town": "me-ms-leonard",
@@ -210002,6 +210223,9 @@
 "2017/XC/winslow-jh-xc-boys": {
 "Messalonskee": "me-ms-messalonskee"
 },
+"2017/XC/women-results": {
+"RIC": "me-hs-richmond"
+},
 "2017/XC/xc-meet-results-TAMS-boys-9-19-17": {
 "B": "me-ms-biddeford",
 "K": "me-ms-kennebunk",
@@ -210102,9 +210326,13 @@
 "Unattached": "x-unattached"
 },
 "2018/Indoor/2018-Alliance-Results-All": {
+"RIC": "me-hs-richmond",
+"Ric": "me-hs-richmond",
 "Southern Mai": "col-usm"
 },
 "2018/Indoor/2018-LEC-Results-All": {
+"RIC": "me-hs-richmond",
+"Ric": "me-hs-richmond",
 "Southern Mai": "col-usm"
 },
 "2018/Indoor/2018-USATF-ME-Indoor-Championship": {
@@ -210116,6 +210344,14 @@
 "Unattached,Old Town": "me-ms-leonard",
 "Unattached,Orono, M": "me-ms-orono",
 "Unattached,Saco, ME": "x-unattached"
+},
+"2018/Indoor/Bowdoin-1-men": {
+"RIC": "me-hs-richmond",
+"Ric": "me-hs-richmond"
+},
+"2018/Indoor/Bowdoin-1-women": {
+"RIC": "me-hs-richmond",
+"Ric": "me-hs-richmond"
 },
 "2018/Indoor/Bowdoin-2-men": {
 "Southern Mai": "col-usm"
@@ -211800,6 +212036,7 @@
 "MON": "me-hs-monmouth",
 "Medomak": "me-hs-medomak",
 "Monmouth Academy": "me-hs-monmouth",
+"RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond"
 },
 "2018/Outdoor/ResultsHALL": {
@@ -211813,6 +212050,7 @@
 "2018/Outdoor/ResultsHD": {
 "Hall-Dale": "me-hs-hall-dale",
 "Mountain Valley": "me-hs-mountain-valley",
+"RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond"
 },
 "2018/Outdoor/ResultsKENN": {
@@ -212054,6 +212292,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
@@ -212136,6 +212375,7 @@
 "2018/Outdoor/WIS-meet-Results": {
 "MON": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
+"RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
@@ -212663,6 +212903,7 @@
 "Lewiston": "me-hs-lewiston"
 },
 "2018/Outdoor/results-NED3-track-day3-final": {
+"RIC": "me-hs-richmond",
 "Springfield": "col-springfield",
 "Trinity": "col-trinity",
 "Wellesley": "col-wellesley"
@@ -212996,6 +213237,7 @@
 },
 "2018/XC/DIII-Results": {
 "Connecticut Col": "col-uconn",
+"RIC": "me-hs-richmond",
 "Springfield": "col-springfield",
 "Trinity": "col-trinity",
 "Wellesley": "col-wellesley"
@@ -215223,6 +215465,12 @@
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee"
 },
+"2019/Indoor/bowdoininvite1men": {
+"RIC": "me-hs-richmond"
+},
+"2019/Indoor/bowdoininvite1women": {
+"RIC": "me-hs-richmond"
+},
 "2019/Indoor/class-b-final-results": {
 "Lawrence High School": "me-hs-lawrence",
 "Oceanside High School": "me-hs-oceanside",
@@ -215554,9 +215802,11 @@
 "Springfield": "col-springfield"
 },
 "2019/Outdoor/2019-04-27-Alliance-Men-Results": {
+"RIC": "me-hs-richmond",
 "Southern Mai": "col-usm"
 },
 "2019/Outdoor/2019-04-27-Alliance-Women-Results": {
+"RIC": "me-hs-richmond",
 "Southern Mai": "col-usm"
 },
 "2019/Outdoor/2019-alms-tf-championship-results": {
@@ -216205,9 +216455,11 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2019/Outdoor/Penmen-Relays-Mens-Results": {
+"RIC": "me-hs-richmond",
 "Unattached": "x-unattached"
 },
 "2019/Outdoor/Penmen-Relays-Womens-Results": {
+"RIC": "me-hs-richmond",
 "S": null,
 "Unattached": "x-unattached"
 },
@@ -216242,6 +216494,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
@@ -216663,11 +216916,13 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"RICH": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
 },
 "2019/Outdoor/Results_pdf": {
 "C. Point": "me-hs-chop-point",
+"RICH": "me-hs-richmond",
 "Spruce Mountain": "me-hs-spruce-mountain",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
@@ -216729,6 +216984,7 @@
 "Hall-Dale": "me-hs-hall-dale",
 "Madison": "me-hs-madison",
 "Monmouth": "me-hs-monmouth",
+"RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond"
 },
 "2019/Outdoor/Resultssanford": {
@@ -217291,6 +217547,12 @@
 "2019/XC/19.09.18WinslowJHXCGirls": {
 "Madison": "me-ms-madison",
 "Winslow": "me-ms-winslow"
+},
+"2019/XC/2019-11-02-LEC-mcc-results": {
+"Ric": "me-hs-richmond"
+},
+"2019/XC/2019-11-02-lec-wcc-results": {
+"Ric": "me-hs-richmond"
 },
 "2019/XC/2019-MVC-Boys-Results": {
 "Carrabec": "me-hs-carrabec",
@@ -219579,6 +219841,10 @@
 "Unattached": "x-unattached",
 "Wellesley": "col-wellesley"
 },
+"2020/Indoor/bowdoinmen11jan2020": {
+"RIC": "me-hs-richmond",
+"Ric": "me-hs-richmond"
+},
 "2020/Indoor/bowdoinmen18jan2020": {
 "Maine-Fort K": "me-hs-fort-kent",
 "Southern Mai": "col-usm"
@@ -219586,6 +219852,10 @@
 "2020/Indoor/bowdoinmen25jan2020": {
 "Farmington": "col-umf",
 "UNE": "col-une"
+},
+"2020/Indoor/bowdoinwomen11jan2020": {
+"RIC": "me-hs-richmond",
+"Ric": "me-hs-richmond"
 },
 "2020/Indoor/bowdoinwomen18jan2020": {
 "Maine-Fort K": "me-hs-fort-kent",
@@ -220827,15 +221097,19 @@
 "Southern Mai": "col-usm"
 },
 "2021/Outdoor/2021-04-23-mto-eastern-conn-results": {
+"RIC": "me-hs-richmond",
 "Southern Mai": "col-usm"
 },
 "2021/Outdoor/2021-04-23-wto-eastern-conn-results": {
+"RIC": "me-hs-richmond",
 "Southern Mai": "col-usm"
 },
 "2021/Outdoor/2021-05-01-wto-LEC-results": {
+"RIC": "me-hs-richmond",
 "Southern Mai": "col-usm"
 },
 "2021/Outdoor/2021-05-02-mto-LEC-results": {
+"RIC": "me-hs-richmond",
 "Southern Mai": "col-usm"
 },
 "2021/Outdoor/2021-GNG-Last-Chance-Throws-Meet-Results": {
@@ -221998,7 +222272,8 @@
 "Bucks": "me-hs-buckfield",
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill",
 "Mountain Valley": "me-hs-mountain-valley",
-"Mta": "me-hs-mt-abram"
+"Mta": "me-hs-mt-abram",
+"RICH": "me-hs-richmond"
 },
 "2021/Outdoor/results_2021_05_01": {
 "Brunswick": "me-hs-brunswick",
@@ -223833,6 +224108,7 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2022/Indoor/NED3Women": {
+"RIC": "me-hs-richmond",
 "Southern Mai": "col-usm",
 "Springfield": "col-springfield",
 "Trinity": "col-trinity",
@@ -250061,6 +250337,20 @@
 "how": "unresolved"
 },
 {
+"raw": "IND",
+"rows": 2,
+"seasons": {
+"Outdoor": 2
+},
+"years": [
+2013,
+2013
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+{
 "raw": "W50",
 "rows": 2,
 "seasons": {
@@ -264265,6 +264555,48 @@
 },
 {
 "raw": "XX",
+"rows": 1,
+"seasons": {
+"Outdoor": 1
+},
+"years": [
+2013,
+2013
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+{
+"raw": "Brad Holmes",
+"rows": 1,
+"seasons": {
+"Outdoor": 1
+},
+"years": [
+2013,
+2013
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+{
+"raw": "Chad Bamford",
+"rows": 1,
+"seasons": {
+"Outdoor": 1
+},
+"years": [
+2013,
+2013
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+{
+"raw": "Calleigh Noris",
 "rows": 1,
 "seasons": {
 "Outdoor": 1
