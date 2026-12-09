@@ -311,17 +311,28 @@ def file_date(doc, year, season, stem):
     if fixed:
         return fixed
     d = doc.get('date')
-    if d and re.match(r'\d{4}-\d\d-\d\d', d) and in_season(d, int(year), season):
-        return d   # (a date outside the season is a typo on the sheet: "11jan2024" in 2025 Indoor)
+    own = d if d and re.match(r'\d{4}-\d\d-\d\d', d) and in_season(d, int(year), season) else None
+    # (a date outside the season is a typo on the sheet: "11jan2024" in 2025 Indoor)
     if _web_dates is None:
         p = os.path.join(BASE, 'web_date_mapping.json')
         _web_dates = json.load(open(p)) if os.path.exists(p) else {}
+    # as the store (scraper_v2): the season index's date wins over the sheet's, when it falls in the
+    # season; a multi-day index date keeps the sheet's day. (Sheets reuse old Hy-Tek titles: 2013
+    # Cohen 4-30 was titled 5/25, Bangor 4/23 titled 4/12, and the ledger's sheet dates hid six
+    # MileSplit copies of meets we hold from milesplit_bulk's same-day check, 2026-12-09.)
     for ext in ('.htm', '.html', '.pdf', '.txt'):
         raw = _web_dates.get(f'{year}/{season}/{stem}{ext}')
         if raw:
             from backend.scraper_v2 import Sub5ScraperV2
-            return Sub5ScraperV2.parse_web_date(None, raw)
-    return d or None
+            import types
+            web = Sub5ScraperV2.parse_web_date(None, raw)
+            shim = types.SimpleNamespace(parse_web_date=lambda s: Sub5ScraperV2.parse_web_date(None, s))
+            if own and own in Sub5ScraperV2.web_date_days(shim, raw):
+                return own
+            if web and in_season(web, int(year), season):
+                return web
+            break
+    return own or d or None
 
 
 def load_have():

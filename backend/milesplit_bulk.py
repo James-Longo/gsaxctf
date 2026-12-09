@@ -564,9 +564,12 @@ def stage_one(year, season, lst, held, cache):
     shutil.move(path, dest)
     held.append((os.path.splitext(os.path.basename(dest))[0], ids, d, [os.path.splitext(os.path.basename(dest))[0]]))
     held_runners(year, season)[os.path.splitext(os.path.basename(dest))[0]] = _near(doc)
-    if (year, season) in _SEASON_MARKS:
+    if (year, season) in _SEASON_MARKS:   # the cache is (marks -> {stems}, {stem: date}); add the new file to both
+        marks, dates = _SEASON_MARKS[(year, season)]
+        stem = os.path.splitext(os.path.basename(dest))[0]
         for k in _mark_keys(doc):
-            _SEASON_MARKS[(year, season)].setdefault(k, os.path.splitext(os.path.basename(dest))[0])
+            marks[k].add(stem)
+        dates[stem] = day(doc.get('date'))
     return dict(status='accepted', file=os.path.relpath(dest, ROOT), rows=nrows)
 
 
