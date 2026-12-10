@@ -2096,6 +2096,11 @@ FILE_CODES = {
     ('Outdoor', 2011, 'pcms_may3'): {'Greenville Middl': 'me-hs-greenville'},
     ('Outdoor', 2011, 'aroostookgirls'): {'Lim': 'me-hs-limestone'},
     ('Outdoor', 2011, 'caribougirls_may9'): {'Lim': 'me-hs-limestone'},
+    ('Outdoor', 2011, 'york_may3'): {'T': 'me-hs-traip', 'C': 'me-hs-cape-elizabeth'},
+    ('Outdoor', 2011, 'telstarboys_may17'): {'MtA': 'me-hs-mt-abram'},   # Sadie James, Emma Houston, Listowich: Mt. Abram on every other sheet
+    ('Outdoor', 2011, 'telstarboys_may23'): {'MtA': 'me-hs-mt-abram'},
+    ('Outdoor', 2011, 'telstargirls_may17'): {'MtA': 'me-hs-mt-abram'},
+    ('Outdoor', 2011, 'telstargirls_may23'): {'MtA': 'me-hs-mt-abram'},
     ('Outdoor', 2010, 'underthelights_may22'): {'OAK': 'me-hs-oak-hill'},   # Maggie Sabine
     ('Outdoor', 2011, 'kvacclassbgirls'): {'OAK': 'me-hs-oak-hill'},   # Stephanie Norwood
     # 2025 small-schools championship (elementary and middle-school girls): 'Deer Isle' is the elementary/middle school;
