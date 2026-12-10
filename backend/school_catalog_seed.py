@@ -2598,6 +2598,20 @@ FILE_CODES = {
     ('Outdoor', 2013, 'ms-southern-maine-middle-school-scarborough-2013'): {
         'MEMR': 'me-ms-memorial-sp', 'SCAR': 'me-ms-scarborough', 'Scarborough': 'me-ms-scarborough'},
     ('Outdoor', 2013, 'ms-westbrook-middle-school-meet-1-2013'): {'SMC': 'me-ms-southern-maine-catholic'},
+    # Telstar 4/24/12 (Dirigo, Lisbon, Mt Abram, Mt View at Telstar): 'MtA'/'MA' are Mt Abram
+    # (Sadie James 'Mt. Abram' at Class C; MileSplit's MVC meets), 'G' is Gould (Avery Rossow)
+    ('Outdoor', 2012, '120424_Boys%20Meet_Dir_Lis_MtA_MtV_at%20Tel'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'G': 'me-hs-gould'},
+    ('Outdoor', 2012, '120424_Girls%20Meet_Dir_Lis_MtA_MtV_at%20Tel'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram'},
+    # the other 2012 Telstar sheets use the same codes (Sadie James, Tia Holt, Plog, Sriwong ...);
+    # 'Gld'/'G' is Gould Academy (Avery Rossow, as on MileSplit's Madison on the Dirt II)
+    ('Outdoor', 2012, 'telstarboys_may3'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
+    ('Outdoor', 2012, 'telstarboys_may7'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
+    ('Outdoor', 2012, 'telstarboys_may21'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
+    ('Outdoor', 2012, 'telstargirls_may3'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
+    ('Outdoor', 2012, 'telstargirls_may7'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
+    ('Outdoor', 2012, 'telstargirls_may21'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
+    # MVC Championship: Mt Abram's team is printed 'Destroyers' (Sadie James, Tia Holt, Emma Dock ...)
+    ('Outdoor', 2012, 'mvcchamps_may25'): {'Destroyers': 'me-hs-mt-abram'},
     ('Outdoor', 2013, 'greely_may10'):{'Gould': 'me-hs-ar-gould'},   # Dennis, Small, Kraus-Tracy, Adams: 'AR Gould' at Falmouth 5/2
     ('Outdoor', 2013, 'kvacbgirls'): {'OSHS': 'me-hs-oceanside'},   # o13d: Molly Tobin's 400 (Oceanside on her other sheets)
     ('Outdoor', 2013, 'andyvallesmschamps'): {'Vikings': 'me-ms-oxford-hills'},   # o13c: the sheet's code Vik = Oxford Hills MS (its 68 individuals); the 4 'Vikings' relays were split off
