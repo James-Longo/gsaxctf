@@ -3573,11 +3573,13 @@ def test_xc_whole_minute_time_far_behind_a_timed_field_is_an_estimate():
 
 def test_xc_class_glued_to_an_unplaced_rows_school():
     # 2018 Panther 2 miler: '--  Grace Carlson  FR Foxcroft Academy  DNF'
-    from backend.scraper_v2 import XC_GRADE_SCHOOL
-    assert XC_GRADE_SCHOOL.match('FR Foxcroft Academy').group(1) == 'FR'
-    assert XC_GRADE_SCHOOL.match('10 Mdi').group(1) == '10'
-    assert not XC_GRADE_SCHOOL.match('Foxcroft Academy')
-    assert not XC_GRADE_SCHOOL.match('St. Dominic')
+    from backend.scraper_v2 import GRADE_SCHOOL
+    assert GRADE_SCHOOL.match('FR Foxcroft Academy').group(1) == 'FR'
+    assert GRADE_SCHOOL.match('10 Mdi').group(1) == '10'
+    assert not GRADE_SCHOOL.match('Foxcroft Academy')
+    assert not GRADE_SCHOOL.match('St. Dominic')
+    assert GRADE_SCHOOL.match('SO Skowhegan').group(1) == 'SO'
+    assert not GRADE_SCHOOL.match('SO Portland')   # South Portland, not a sophomore
 
 def test_meet_report_keeps_an_unplaced_dnf():
     # Ellsworth Invitational 2024: '--   MAYHEW, Lillian   JR   Hermon High Scho   -   DNF ---   ---'
