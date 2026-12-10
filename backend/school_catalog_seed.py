@@ -2622,6 +2622,15 @@ FILE_CODES = {
     ('Outdoor', 2012, 'Almquist%20girls'): {'Hawks Track and Field Club': 'me-ms-hermon'},
     ('Outdoor', 2012, 'brewermsboys_may14'): {'Hawks Track and Field Club': 'me-ms-hermon'},
     ('Outdoor', 2012, 'brewermsgirls_may14'): {'Hawks Track and Field Club': 'me-ms-hermon'},
+    # o12e: Hermon's and Oceanside's relays, under names the sheets score with the 'Hermon' and
+    # 'Oceanside' (Rockland) individuals; 'Porltand' is the sheets' typo
+    ('Outdoor', 2012, 'Midcoast%20relays%20girls'): {'Hermon Track and Field Club': 'me-ms-hermon', 'Old Town Independents': 'me-ms-leonard'},
+    ('Outdoor', 2012, 'Midcoast%20relays%20boys'): {'Hermon Track and Field Club': 'me-ms-hermon', 'Old Town Independents': 'me-ms-leonard'},
+    ('Outdoor', 2012, 'caribougirls_may12'): {'SO FFD': 'me-hs-fort-fairfield', 'SR FFD': 'me-hs-fort-fairfield', 'FFD': 'me-hs-fort-fairfield'},
+    ('Outdoor', 2012, 'Troy%20Howard%20MS%204-26-2012%20girls'): {'Oceanside West': 'me-ms-rockland'},
+    ('Outdoor', 2012, 'Troy%20Howard%20MS%204-26-2012%20boys'): {'Oceanside West': 'me-ms-rockland'},
+    ('Outdoor', 2012, 'windham_may15'): {'Porltand High School': 'me-hs-portland'},
+    ('Outdoor', 2012, 'cumberlandcounty_may18'): {'Porltand High School': 'me-hs-portland'},
     # o12a: the 5/23 middle-school meet (telstarmsscores_may23.pdf's team columns)
     ('Outdoor', 2012, 'telstarmsboys_may23'): {'SpM': 'me-ms-spruce-mountain', 'B': 'me-ms-buckfield', 'D': 'me-ms-dirigo', 'SD': 'me-ms-st-dominic'},
     # MVC Championship: Mt Abram's team is printed 'Destroyers' (Sadie James, Tia Holt, Emma Dock ...)

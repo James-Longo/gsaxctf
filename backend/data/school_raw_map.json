@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2097313,
+"exact/alias": 2097301,
 "code": 259741,
 "truncation": 123784,
-"athlete-continuity": 52852,
+"athlete-continuity": 52807,
 "mascot": 28828,
 "bare name + level context": 28171,
-"manual (file rule)": 24359,
-"unresolved": 15820,
+"manual (file rule)": 24430,
+"unresolved": 15807,
 "co-op label": 15059,
 "state-tagged (auto entry)": 9843,
 "spelling (fuzzy)": 3477,
@@ -23,14 +23,14 @@
 },
 "methods_by_strings": {
 "exact/alias": 4284,
-"unresolved": 1706,
+"unresolved": 1701,
 "state-tagged (auto entry)": 1572,
 "debris-salvage": 851,
 "code": 698,
 "debris": 609,
 "truncation": 546,
 "athlete-continuity": 456,
-"manual (file rule)": 290,
+"manual (file rule)": 296,
 "spelling (fuzzy)": 289,
 "co-op label": 79,
 "bare name + level context": 78,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11535,
+"distinct_strings": 11536,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -11567,6 +11567,10 @@
 ],
 "id": "me-hs-fort-fairfield",
 "method": "athlete-continuity",
+"by_id": {
+"me-hs-fort-fairfield": 589
+},
+"context_dependent": true,
 "how": "athlete-continuity"
 },
 "Richmond High School": {
@@ -40050,14 +40054,14 @@
 2012,
 2013
 ],
-"id": "club-hermon-hawks-tc",
-"method": "exact",
+"id": "me-ms-hermon",
+"method": "manual (file rule)",
 "by_id": {
-"club-hermon-hawks-tc": 23,
-"me-ms-hermon": 11
+"me-ms-hermon": 24,
+"club-hermon-hawks-tc": 10
 },
 "context_dependent": true,
-"how": "exact/alias"
+"how": "manual (file rule)"
 },
 "9 Cheverus High School": {
 "rows": 34,
@@ -69236,9 +69240,15 @@
 2012,
 2012
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-ms-leonard",
+"method": "manual (file rule)",
+"by_id": {
+"None": 4,
+"me-ms-leonard": 4
+},
+"context_dependent": true,
+"unresolved_rows": 4,
+"how": "manual (file rule)"
 },
 "10 Madison Memorial High Sch": {
 "rows": 8,
@@ -85502,9 +85512,13 @@
 2012,
 2012
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-ms-rockland",
+"method": "manual (file rule)",
+"by_id": {
+"me-ms-rockland": 4
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Auburn Middle School 2012": {
 "rows": 4,
@@ -93121,9 +93135,13 @@
 2012,
 2012
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-portland",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-portland": 3
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "SR MCI": {
 "rows": 3,
@@ -134185,9 +134203,13 @@
 2012,
 2012
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-fort-fairfield",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-fort-fairfield": 1
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "JR Presque Isle": {
 "rows": 1,
@@ -134224,9 +134246,13 @@
 2012,
 2012
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-fort-fairfield",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-fort-fairfield": 1
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "FR Washburn": {
 "rows": 1,
@@ -134525,6 +134551,19 @@
 ],
 "id": "me-hs-nya",
 "method": "exact+lead-num",
+"how": "exact/alias"
+},
+"Gray New Gloucester High School": {
+"rows": 1,
+"seasons": {
+"Outdoor": 1
+},
+"years": [
+2012,
+2012
+],
+"id": "me-hs-gray-ng",
+"method": "exact",
 "how": "exact/alias"
 },
 "Dirigo - ME": {
@@ -184001,12 +184040,14 @@
 },
 "2011/Outdoor/aroostookboys": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Lim": "me-hs-limestone",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2011/Outdoor/aroostookgirls": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Lim": null,
 "Presque Isle": "me-hs-presque-isle"
@@ -184148,21 +184189,25 @@
 },
 "2011/Outdoor/caribouboys_may23": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2011/Outdoor/caribouboys_may9": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2011/Outdoor/caribougirls_may23": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2011/Outdoor/caribougirls_may9": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Lim": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle"
@@ -184939,6 +184984,7 @@
 "2011/Outdoor/pvc_track_presque%20_isle_5.21.11": {
 "Caribou": "me-hs-caribou",
 "Central": "me-hs-central",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Lim": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle"
@@ -187981,14 +188027,16 @@
 },
 "2012/Outdoor/Midcoast%20Field%20Relay%20results": {
 "Hermon Track and Field Club": "club-hermon-hawks-tc",
+"Old Town Independents": null,
 "Rockland": "me-ms-rockland",
 "Warrior Track Club": "club-warrior-tc"
 },
 "2012/Outdoor/Midcoast%20relays%20boys": {
 "Brewer": "me-ms-brewer",
 "Hermon": "me-ms-hermon",
-"Hermon Track and Field Club": "club-hermon-hawks-tc",
+"Hermon Track and Field Club": "me-ms-hermon",
 "Old Town": "me-ms-leonard",
+"Old Town Independents": "me-ms-leonard",
 "WTC": "club-warrior-tc",
 "Warrior Track Club": "club-warrior-tc",
 "Waterville": "me-ms-waterville",
@@ -187997,8 +188045,9 @@
 "2012/Outdoor/Midcoast%20relays%20girls": {
 "Brewer": "me-ms-brewer",
 "Hermon": "me-ms-hermon",
-"Hermon Track and Field Club": "club-hermon-hawks-tc",
+"Hermon Track and Field Club": "me-ms-hermon",
 "Old Town": "me-ms-leonard",
+"Old Town Independents": "me-ms-leonard",
 "WTC": "club-warrior-tc",
 "Warrior Track Club": "club-warrior-tc",
 "Waterville": "me-ms-waterville",
@@ -188035,11 +188084,13 @@
 },
 "2012/Outdoor/Troy%20Howard%20MS%204-26-2012%20boys": {
 "Medomak": "me-ms-medomak",
-"Oceanside": "me-ms-rockland"
+"Oceanside": "me-ms-rockland",
+"Oceanside West": "me-ms-rockland"
 },
 "2012/Outdoor/Troy%20Howard%20MS%204-26-2012%20girls": {
 "Medomak": "me-ms-medomak",
-"Oceanside": "me-ms-rockland"
+"Oceanside": "me-ms-rockland",
+"Oceanside West": "me-ms-rockland"
 },
 "2012/Outdoor/WatervilleJuniorHigh_april28": {
 "Carrabec": "me-ms-carrabec",
@@ -188056,6 +188107,7 @@
 "MAMS": "me-ms-mt-ararat"
 },
 "2012/Outdoor/bangor4_20_12-girlsREVISED": {
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -188063,6 +188115,7 @@
 "Orono": "me-hs-orono"
 },
 "2012/Outdoor/bangor_april_20_2012-boys": {
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -188305,24 +188358,30 @@
 },
 "2012/Outdoor/caribouboys_may12": {
 "Bucksport": "me-hs-bucksport",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2012/Outdoor/caribouboys_may4": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2012/Outdoor/caribougirls_may12": {
 "Bucksport": "me-hs-bucksport",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Limestone/MSSM": "coop-limestone-mssm",
-"Presque Isle": "me-hs-presque-isle"
+"Presque Isle": "me-hs-presque-isle",
+"SO FFD": "me-hs-fort-fairfield",
+"SR FFD": "me-hs-fort-fairfield"
 },
 "2012/Outdoor/caribougirls_may4": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle"
@@ -188539,18 +188598,21 @@
 },
 "2012/Outdoor/county%20boys": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2012/Outdoor/county%20girls": {
 "Caribou": "me-hs-caribou",
+"FFD": "me-hs-fort-fairfield",
 "Fort Kent": "me-hs-fort-kent",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2012/Outdoor/cumberlandcounty_may18": {
 "Gorham": "me-hs-gorham",
+"Porltand High School": "me-hs-portland",
 "Scarborough": "me-hs-scarborough",
 "South Portland": "me-hs-south-portland",
 "Westbrook": "me-hs-westbrook",
@@ -189370,6 +189432,7 @@
 },
 "2012/Outdoor/windham_may15": {
 "Hawks": "me-hs-marshwood",
+"Porltand High School": "me-hs-portland",
 "Tigers": "me-hs-biddeford",
 "Windham": "me-hs-windham"
 },
@@ -235843,7 +235906,7 @@
 "Elm Street School": "me-ms-elm-street",
 "Erskine Academy": "me-hs-erskine",
 "Exeter High School": "oos-nh-exeter-high-school",
-"FFD": null,
+"FFD": "me-hs-fort-fairfield",
 "Falmouth High School": "me-hs-falmouth",
 "Falmouth Middle School": "me-ms-falmouth",
 "Forest Hills Consolidated School": "me-hs-forest-hills",
@@ -241519,20 +241582,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Old Town Independents",
-"rows": 8,
-"seasons": {
-"Outdoor": 8
-},
-"years": [
-2012,
-2012
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "Middletown",
 "rows": 8,
 "seasons": {
@@ -244536,20 +244585,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Oceanside West",
-"rows": 4,
-"seasons": {
-"Outdoor": 4
-},
-"years": [
-2012,
-2012
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "Wahconah",
 "rows": 4,
 "seasons": {
@@ -246079,20 +246114,6 @@
 "years": [
 2011,
 2011
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Porltand High School",
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2012,
-2012
 ],
 "id": null,
 "method": "unresolved",
@@ -261721,34 +261742,6 @@
 },
 {
 "raw": "CHNA",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2012,
-2012
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "SO FFD",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2012,
-2012
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "SR FFD",
 "rows": 1,
 "seasons": {
 "Outdoor": 1
