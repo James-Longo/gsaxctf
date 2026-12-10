@@ -2095,6 +2095,8 @@ FILE_CODES = {
     ('Outdoor', 2011, 'aroostookboys'): {'Lim': 'me-hs-limestone'},
     ('Outdoor', 2011, 'pcms_may3'): {'Greenville Middl': 'me-hs-greenville'},
     ('Outdoor', 2011, 'aroostookgirls'): {'Lim': 'me-hs-limestone'},
+    ('Outdoor', 2011, 'caribougirls_may9'): {'Lim': 'me-hs-limestone'},
+    ('Outdoor', 2010, 'underthelights_may22'): {'OAK': 'me-hs-oak-hill'},   # Maggie Sabine
     ('Outdoor', 2011, 'kvacclassbgirls'): {'OAK': 'me-hs-oak-hill'},   # Stephanie Norwood
     # 2025 small-schools championship (elementary and middle-school girls): 'Deer Isle' is the elementary/middle school;
     # Belle Eaton ran for the high school only in the coastal meet
