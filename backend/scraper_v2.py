@@ -309,7 +309,8 @@ def _one_edit(a, b):
 
 
 XC_COACH = re.compile(r'(?i)^\s*coach\b|\bcoach\s*$')
-XC_GRADE_SCHOOL = re.compile(r'(FR|SO|JR|SR|9|10|11|12)\s+([A-Za-z].*)$')
+# ('SO Windsor-Ct' and 'SO Portland' are South Windsor and South Portland, not sophomores)
+GRADE_SCHOOL = re.compile(r'(?!SO\s+(?i:windsor|portland|aroostook|berwick))(FR|SO|JR|SR|9|10|11|12)\s+([A-Za-z].*)$')
 
 
 def xc_names_agree(a, b):
@@ -3220,8 +3221,8 @@ class Sub5ScraperV2:
                         if head_grade and not str(row_grade or '').strip() and \
                                 head_grades.get((athlete_name, school)) == {head_grade}:
                             row_grade = head_grade   # (a grade-division race: 'Girls 100 Meter Dash 7th grade')
-                        if season == 'XC' and not row_grade:
-                            m_gs = XC_GRADE_SCHOOL.match(str(school))
+                        if not row_grade and not is_relay:
+                            m_gs = GRADE_SCHOOL.match(str(school))
                             if m_gs:
                                 row_grade = m_gs.group(1)
                         mark = r.get("result") or r.get("mark") or ""

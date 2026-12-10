@@ -1496,6 +1496,7 @@ def main():
         # seeds were stored as marks (2023 Tripp MS, 2024 MVC at Hall-Dale, 2014 Bowdoin Relays)
         if re.search(r'(?m)^\s*(?:Meet Program|Heat Sheet|Psych Sheet)\s*$', '\n'.join(t.splitlines()[:12])):
             print('meet program, not results:', f['name']); programs.append(f['name']); continue
+        t=re.sub(r'(?m)(?<=\d-)(\d{1,2}) (1/4|1/2|3/4)(?=\s|$)',lambda x: x.group(1)+{'1/4':'.25','1/2':'.50','3/4':'.75'}[x.group(2)],t)   # '41-6 1/2': a printed fraction of an inch (hand-typed tables, WMC and SMAA 2012)
         t=re.sub(r'(?m)(?<=\d\.\d\d)a(?=[ \t]|$)','',t)   # '11.48a', '1:06.83a': a fully automatic time's flag (Wells/York/Traip 2026 varsity page)
         t=re.sub(r"(?<=[\w.)])((?:Mt\. )?[A-Z][\w.]*(?: [A-Z][\w.]*)* Track Hy-Tek's MEET MANAGER\t)",r'\n\1',t)   # page header glued to the last row/leg before the page break
         if sys.argv[4]!='XC' and '\t' not in t and len(re.findall(r'(?m)^\d{1,3}\s*$',t))>=10 and len(re.findall(r'(?m)^[ \t]*\d{1,3}[ \t]+\S',t))<3: t=cells_to_tab(t)
