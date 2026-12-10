@@ -2992,6 +2992,11 @@ def test_race_walk_title_and_dq_rule_note():
     p = Sub5ColumnParser('x.htm', text='')
     assert p.normalize_event_name('Boys 1 Mile Run Race Walk') == '1 Mile Race Walk'
     assert p.normalize_event_name('Boys 1 Mile Run') == '1 Mile Run'
+    # (Waterville Relays 2011-19: the heading's width cuts 'Race Walk')
+    assert p.normalize_event_name('Mixed 4x400 Meter Relay COED RACE WA') == '4x400 Meter Race Walk Relay'
+    assert p.normalize_event_name('Mixed 4x400 Meter Relay Co-ed Race W') == '4x400 Meter Race Walk Relay'
+    assert p.normalize_event_name('Mixed 4x400 Meter Relay Co-Ed RW') == '4x400 Meter Race Walk Relay'
+    assert p.normalize_event_name('Mixed 4x400 Meter Relay') == '4x400 Meter Relay'
     from backend.parsers.column import ColumnStrategyParser
     text = '\n'.join([
         'Event 6  Boys 55 Meter Hurdles',

@@ -321,7 +321,8 @@ class Sub5ColumnParser:
             if 'walk' in low and best_match.endswith(' Run'):
                 best_match = best_match[:-len(' Run')] + ' Race Walk'
             # "4x100 Meter Relay Race Walk" (Midcoast relays 2012): a walked relay, not the sprint relay
-            if 'walk' in low and best_match.endswith(' Relay'):
+            # ("Co-ed Race W", "COED RACE WA", "Co-Ed RW", Waterville Relays 2011-19: the heading's width cuts the word)
+            if best_match.endswith(' Relay') and re.search(r'walk|\brace\s*wa?l?$|\brw\b', low.strip()):
                 best_match = best_match[:-len(' Relay')] + ' Race Walk Relay'
             # "4x100 Meter Relay Throwers' Re" (EMITL 2019-20): the throwers' relay is its own event
             if best_match.endswith(' Relay') and 'thrower' in low:
