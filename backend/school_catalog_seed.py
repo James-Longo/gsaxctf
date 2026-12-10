@@ -2615,6 +2615,13 @@ FILE_CODES = {
     ('Outdoor', 2012, 'oxfordhillsboys_may3'): {'Dragons': 'me-hs-brunswick', 'MCS': 'me-hs-maranacook', 'OH': 'me-hs-oak-hill'},
     ('Outdoor', 2012, 'oxfordhillsgirls_may3'): {'Dragons': 'me-hs-brunswick', 'MCS': 'me-hs-maranacook'},
     ('Outdoor', 2012, 'thorntonboys_april25'): {'Rams': 'me-hs-deering'},
+    # o12c: OOB at the Triple C MS meet is Loranger (as in 2016; its girls' 4x100 is printed Loranger);
+    # the Almquist club-named relays' legs run as 'Hawks' = Hermon MS on the same sheets (as in 2013)
+    ('Outdoor', 2012, 'triplecmsinvite'): {'OOB': 'me-ms-loranger'},
+    ('Outdoor', 2012, 'Almquist%20boys'): {'Hawks Track and Field Club': 'me-ms-hermon'},
+    ('Outdoor', 2012, 'Almquist%20girls'): {'Hawks Track and Field Club': 'me-ms-hermon'},
+    ('Outdoor', 2012, 'brewermsboys_may14'): {'Hawks Track and Field Club': 'me-ms-hermon'},
+    ('Outdoor', 2012, 'brewermsgirls_may14'): {'Hawks Track and Field Club': 'me-ms-hermon'},
     # o12a: the 5/23 middle-school meet (telstarmsscores_may23.pdf's team columns)
     ('Outdoor', 2012, 'telstarmsboys_may23'): {'SpM': 'me-ms-spruce-mountain', 'B': 'me-ms-buckfield', 'D': 'me-ms-dirigo', 'SD': 'me-ms-st-dominic'},
     # MVC Championship: Mt Abram's team is printed 'Destroyers' (Sadie James, Tia Holt, Emma Dock ...)
