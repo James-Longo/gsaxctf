@@ -2093,6 +2093,9 @@ FILE_CODES = {
     ('XC', 2011, 'aroostookinviteboys_sept16'): {'LIM': 'me-hs-limestone'},
     ('XC', 2011, 'aroostookinvitegirls'): {'LIM': 'me-hs-limestone'},
     ('Outdoor', 2011, 'aroostookboys'): {'Lim': 'me-hs-limestone'},
+    ('Outdoor', 2011, 'pcms_may3'): {'Greenville Middl': 'me-hs-greenville'},
+    ('Outdoor', 2011, 'aroostookgirls'): {'Lim': 'me-hs-limestone'},
+    ('Outdoor', 2011, 'kvacclassbgirls'): {'OAK': 'me-hs-oak-hill'},   # Stephanie Norwood
     # 2025 small-schools championship (elementary and middle-school girls): 'Deer Isle' is the elementary/middle school;
     # Belle Eaton ran for the high school only in the coastal meet
     ('XC', 2025, 'small-school-girls.txt'): {'Deer Isle': 'me-ms-dis-elementary'},
