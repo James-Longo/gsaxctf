@@ -2096,6 +2096,8 @@ FILE_CODES = {
     ('Outdoor', 2011, 'pcms_may3'): {'Greenville Middl': 'me-hs-greenville'},
     ('Outdoor', 2011, 'aroostookgirls'): {'Lim': 'me-hs-limestone'},
     ('Outdoor', 2011, 'caribougirls_may9'): {'Lim': 'me-hs-limestone'},
+    ('Outdoor', 2011, 'middle_school_orono_boys_results_5.9.11'): {'SeDoMoCha/Dover': 'me-ms-sedomocha'},
+    ('Outdoor', 2011, 'middle_school_orono_girls_results_5.9.11'): {'SeDoMoCha/Dover': 'me-ms-sedomocha', 'LewisLibbySch-Milford': 'me-ms-lewis-libby'},
     ('Outdoor', 2011, 'york_may3'): {'T': 'me-hs-traip', 'C': 'me-hs-cape-elizabeth'},
     ('Outdoor', 2011, 'telstarboys_may17'): {'MtA': 'me-hs-mt-abram'},   # Sadie James, Emma Houston, Listowich: Mt. Abram on every other sheet
     ('Outdoor', 2011, 'telstarboys_may23'): {'MtA': 'me-hs-mt-abram'},
@@ -2628,6 +2630,10 @@ FILE_CODES = {
     # o12c: OOB at the Triple C MS meet is Loranger (as in 2016; its girls' 4x100 is printed Loranger);
     # the Almquist club-named relays' legs run as 'Hawks' = Hermon MS on the same sheets (as in 2013)
     ('Outdoor', 2012, 'triplecmsinvite'): {'OOB': 'me-ms-loranger'},
+    ('Outdoor', 2011, 'almquist_middle_school_boys_champ_5.23.11'): {'Hawks Track & Field Club': 'me-ms-hermon', 'Hawks Track and Field Club': 'me-ms-hermon'},
+    ('Outdoor', 2011, 'almquist_middle_school_girls_champ_5.23.11'): {'Hawks Track & Field Club': 'me-ms-hermon', 'Hawks Track and Field Club': 'me-ms-hermon'},
+    ('Outdoor', 2011, 'pcmsboys_middle_school_results_4.28.11'): {'Hawks Track & Field Club': 'me-ms-hermon', 'Hawks Track and Field Club': 'me-ms-hermon'},
+    ('Outdoor', 2011, 'pcmsgirls_middle_school_4.28.11'): {'Hawks Track & Field Club': 'me-ms-hermon', 'Hawks Track and Field Club': 'me-ms-hermon'},
     ('Outdoor', 2012, 'Almquist%20boys'): {'Hawks Track and Field Club': 'me-ms-hermon'},
     ('Outdoor', 2012, 'Almquist%20girls'): {'Hawks Track and Field Club': 'me-ms-hermon'},
     ('Outdoor', 2012, 'brewermsboys_may14'): {'Hawks Track and Field Club': 'me-ms-hermon'},
