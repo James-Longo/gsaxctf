@@ -1,14 +1,14 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2103763,
-"code": 259677,
+"exact/alias": 2103785,
+"code": 259683,
 "truncation": 123815,
 "athlete-continuity": 52828,
 "mascot": 28802,
 "bare name + level context": 28167,
-"manual (file rule)": 25274,
-"unresolved": 15529,
+"manual (file rule)": 25263,
+"unresolved": 15523,
 "co-op label": 15047,
 "state-tagged (auto entry)": 9843,
 "spelling (fuzzy)": 3480,
@@ -23,14 +23,14 @@
 },
 "methods_by_strings": {
 "exact/alias": 4357,
-"unresolved": 1624,
+"unresolved": 1623,
 "state-tagged (auto entry)": 1572,
 "debris-salvage": 840,
 "code": 697,
 "debris": 600,
 "truncation": 545,
 "athlete-continuity": 456,
-"manual (file rule)": 307,
+"manual (file rule)": 304,
 "spelling (fuzzy)": 289,
 "co-op label": 79,
 "bare name + level context": 77,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11518,
+"distinct_strings": 11514,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -248,10 +248,10 @@
 "how": "exact/alias"
 },
 "Lewiston": {
-"rows": 17727,
+"rows": 17730,
 "seasons": {
 "Indoor": 5762,
-"Outdoor": 8990,
+"Outdoor": 8993,
 "XC": 2975
 },
 "years": [
@@ -262,7 +262,7 @@
 "method": "exact",
 "by_id": {
 "me-hs-lewiston": 16936,
-"me-ms-lewiston": 791
+"me-ms-lewiston": 794
 },
 "context_dependent": true,
 "by_level": {
@@ -2719,10 +2719,10 @@
 "how": "exact/alias"
 },
 "Boothbay": {
-"rows": 5323,
+"rows": 5324,
 "seasons": {
 "Indoor": 52,
-"Outdoor": 3389,
+"Outdoor": 3390,
 "XC": 1882
 },
 "years": [
@@ -2732,7 +2732,7 @@
 "id": "me-hs-boothbay",
 "method": "exact",
 "by_id": {
-"me-hs-boothbay": 4159,
+"me-hs-boothbay": 4160,
 "me-ms-boothbay": 1164
 },
 "context_dependent": true,
@@ -2989,9 +2989,9 @@
 "how": "exact/alias"
 },
 "Winthrop High School": {
-"rows": 4758,
+"rows": 4763,
 "seasons": {
-"Outdoor": 3913,
+"Outdoor": 3918,
 "XC": 680,
 "Indoor": 165
 },
@@ -3592,9 +3592,9 @@
 "how": "exact/alias"
 },
 "Wiscasset": {
-"rows": 3647,
+"rows": 3650,
 "seasons": {
-"Outdoor": 2999,
+"Outdoor": 3002,
 "XC": 648
 },
 "years": [
@@ -3604,7 +3604,7 @@
 "id": "me-hs-wiscasset",
 "method": "exact",
 "by_id": {
-"me-hs-wiscasset": 2306,
+"me-hs-wiscasset": 2309,
 "me-ms-wiscasset": 1341
 },
 "context_dependent": true,
@@ -9176,11 +9176,11 @@
 "how": "exact/alias"
 },
 "D": {
-"rows": 949,
+"rows": 945,
 "seasons": {
 "Indoor": 19,
 "XC": 172,
-"Outdoor": 758
+"Outdoor": 754
 },
 "years": [
 2003,
@@ -9190,12 +9190,12 @@
 "method": "athlete-continuity",
 "by_id": {
 "me-hs-dirigo": 525,
-"None": 181,
 "me-hs-deering": 181,
+"None": 177,
 "me-ms-dirigo": 62
 },
 "context_dependent": true,
-"unresolved_rows": 181,
+"unresolved_rows": 177,
 "by_season": {
 "Indoor": "me-hs-deering",
 "XC": "me-hs-deering",
@@ -10300,29 +10300,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Auburn": {
-"rows": 747,
-"seasons": {
-"Outdoor": 541,
-"XC": 206
-},
-"years": [
-2011,
-2026
-],
-"id": "me-ms-auburn",
-"method": "exact+level-context",
-"by_id": {
-"me-ms-auburn": 739,
-"oos-auto-ma-auburn": 8
-},
-"context_dependent": true,
-"by_level": {
-"ms": "me-ms-auburn",
-"hs": "oos-auto-ma-auburn"
-},
-"how": "exact/alias"
-},
 "Bru 06-07": {
 "rows": 746,
 "seasons": {
@@ -10335,6 +10312,29 @@
 "id": "me-hs-brunswick",
 "method": "salvaged:code",
 "how": "debris-salvage"
+},
+"Auburn": {
+"rows": 744,
+"seasons": {
+"Outdoor": 538,
+"XC": 206
+},
+"years": [
+2011,
+2026
+],
+"id": "me-ms-auburn",
+"method": "exact+level-context",
+"by_id": {
+"me-ms-auburn": 736,
+"oos-auto-ma-auburn": 8
+},
+"context_dependent": true,
+"by_level": {
+"ms": "me-ms-auburn",
+"hs": "oos-auto-ma-auburn"
+},
+"how": "exact/alias"
 },
 "John Bapst Memorial HS": {
 "rows": 742,
@@ -12251,6 +12251,21 @@
 ],
 "how": "co-op label"
 },
+"Livermore Falls": {
+"rows": 509,
+"seasons": {
+"Outdoor": 477,
+"Indoor": 30,
+"XC": 2
+},
+"years": [
+2003,
+2011
+],
+"id": "me-hs-livermore-falls",
+"method": "exact",
+"how": "exact/alias"
+},
 "WE": {
 "rows": 509,
 "seasons": {
@@ -12317,21 +12332,6 @@
 2018
 ],
 "id": "me-hs-dexter",
-"method": "exact",
-"how": "exact/alias"
-},
-"Livermore Falls": {
-"rows": 501,
-"seasons": {
-"Outdoor": 469,
-"Indoor": 30,
-"XC": 2
-},
-"years": [
-2003,
-2011
-],
-"id": "me-hs-livermore-falls",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -17950,6 +17950,20 @@
 "method": "athlete-continuity",
 "how": "athlete-continuity"
 },
+"Boothbay Region HS": {
+"rows": 231,
+"seasons": {
+"Outdoor": 225,
+"XC": 6
+},
+"years": [
+2003,
+2019
+],
+"id": "me-hs-boothbay",
+"method": "exact",
+"how": "exact/alias"
+},
 "": {
 "rows": 231,
 "seasons": {
@@ -18027,20 +18041,6 @@
 2026
 ],
 "id": "col-lasell",
-"method": "exact",
-"how": "exact/alias"
-},
-"Boothbay Region HS": {
-"rows": 229,
-"seasons": {
-"Outdoor": 223,
-"XC": 6
-},
-"years": [
-2003,
-2019
-],
-"id": "me-hs-boothbay",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -18393,6 +18393,30 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"H-D": {
+"rows": 223,
+"seasons": {
+"XC": 21,
+"Indoor": 7,
+"Outdoor": 195
+},
+"years": [
+2006,
+2012
+],
+"id": "me-hs-hall-dale",
+"method": "code",
+"by_id": {
+"me-hs-hall-dale": 221,
+"me-ms-hall-dale": 2
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-hall-dale",
+"ms": "me-ms-hall-dale"
+},
+"how": "code"
+},
 "MORSE": {
 "rows": 223,
 "seasons": {
@@ -18741,30 +18765,6 @@
 "context_dependent": true,
 "unresolved_rows": 64,
 "how": "athlete-continuity"
-},
-"H-D": {
-"rows": 217,
-"seasons": {
-"XC": 21,
-"Indoor": 7,
-"Outdoor": 189
-},
-"years": [
-2006,
-2012
-],
-"id": "me-hs-hall-dale",
-"method": "code",
-"by_id": {
-"me-hs-hall-dale": 215,
-"me-ms-hall-dale": 2
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-hall-dale",
-"ms": "me-ms-hall-dale"
-},
-"how": "code"
 },
 "Friends School of Portland": {
 "rows": 216,
@@ -22430,6 +22430,20 @@
 },
 "how": "code"
 },
+"JAY": {
+"rows": 137,
+"seasons": {
+"Outdoor": 124,
+"XC": 13
+},
+"years": [
+2006,
+2011
+],
+"id": "me-hs-jay",
+"method": "exact",
+"how": "exact/alias"
+},
 "Edward Little Gi": {
 "rows": 137,
 "seasons": {
@@ -22554,20 +22568,6 @@
 2022
 ],
 "id": "me-hs-morse",
-"method": "exact",
-"how": "exact/alias"
-},
-"JAY": {
-"rows": 134,
-"seasons": {
-"Outdoor": 121,
-"XC": 13
-},
-"years": [
-2006,
-2011
-],
-"id": "me-hs-jay",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -80940,23 +80940,6 @@
 "method": "exact+lead-num",
 "how": "exact/alias"
 },
-"nthrop High School": {
-"rows": 5,
-"seasons": {
-"Outdoor": 5
-},
-"years": [
-2011,
-2011
-],
-"id": "me-hs-winthrop",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-winthrop": 5
-},
-"context_dependent": true,
-"how": "manual (file rule)"
-},
 "JV Hall-Dale": {
 "rows": 5,
 "seasons": {
@@ -86348,23 +86331,6 @@
 "id": "me-hs-monmouth",
 "method": "exact",
 "how": "exact/alias"
-},
-"vermore Falls": {
-"rows": 4,
-"seasons": {
-"Outdoor": 4
-},
-"years": [
-2011,
-2011
-],
-"id": "me-hs-livermore-falls",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-livermore-falls": 4
-},
-"context_dependent": true,
-"how": "manual (file rule)"
 },
 "Oceanside West": {
 "rows": 4,
@@ -104921,36 +104887,6 @@
 "id": "me-hs-madison",
 "method": "stem",
 "how": "exact/alias"
-},
-"othbay Region HS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2011,
-2011
-],
-"id": "me-hs-boothbay",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-boothbay": 2
-},
-"context_dependent": true,
-"how": "manual (file rule)"
-},
-"y": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2011,
-2011
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "JV Telstar": {
 "rows": 2,
@@ -185117,13 +185053,9 @@
 },
 "2011/Outdoor/wiscasset_may17": {
 "Boothbay": "me-hs-boothbay",
-"D": null,
 "H-D": "me-hs-hall-dale",
 "Winthrop": "me-hs-winthrop",
-"Wiscasset": "me-hs-wiscasset",
-"nthrop High School": "me-hs-winthrop",
-"othbay Region HS": "me-hs-boothbay",
-"vermore Falls": "me-hs-livermore-falls"
+"Wiscasset": "me-hs-wiscasset"
 },
 "2011/Outdoor/wmcresults11": {
 "CAPE": "me-hs-cape-elizabeth",
@@ -235927,7 +235859,7 @@
 "id": "coop-limestone-mssm",
 "held": {
 "coop-limestone-mssm": 3005,
-"me-hs-limestone": 339,
+"me-hs-limestone": 340,
 "me-hs-mssm": 21
 }
 },
@@ -248595,20 +248527,6 @@
 },
 {
 "raw": "YORK-A",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2011,
-2011
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "y",
 "rows": 2,
 "seasons": {
 "Outdoor": 2
