@@ -73,6 +73,10 @@ def test_surname_after_the_runner_graduated_is_not_her():
     groups = _runners(rows)
     assert not _together(groups, 'Lauren Lessard', 'Renee Lessard')
     assert not any('Lauren Lessard' in g and len([n for n in g if n == 'Lessard']) > 1 for g in groups)
+    # ... nor does the later 'Lessard' reach Lauren through the earlier one when no Renee is named
+    groups = _runners(lauren + rows[-2:])
+    assert not any('Lauren Lessard' in g and len([n for n in g if n == 'Lessard']) > 1 for g in groups)
+    assert _together(groups, 'Lauren Lessard', 'Lessard')
 
 def test_two_schools_starting_one_year_join_in_either_order():
     # Riggs Peterson: Woodland XC in the fall of 2021, Union 122 from the spring of 2022 on

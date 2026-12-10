@@ -1432,6 +1432,24 @@ def test_split_mark_sheet():
     assert all(e['gender'] == 'Boys' for e in r['events'])
 
 
+def test_split_mark_wrapped_relay_legs():
+    """Relay legs over two lines: the row is the last line."""
+    from backend.parsers.splitmark import SplitMarkParser
+    t = """ Place 3200 Relay             Team      Event       Min/Ft Sec/Inchs        Points
+       Ames, Bean,
+   1 Cole, Dodd                W      3200 Relay         12 20.2              10
+       Eck, Fisk, De
+   2 Gale, Hart (Alt: Ives)    D      3200 Relay         12 33.1               8
+       Judd, Kay             LF       High Jump             NHC
+   3 Lowe, Moss, Nye, Orr*     MV     3200 Relay         12 40.0               6
+   1 Pope, Pat                 MV     110 Hurdles          19.4              10
+"""
+    r = SplitMarkParser(None).parse(t, 'telstargirls_may7.pdf', 'Outdoor')
+    assert [x['athletes'] for x in r['events'][0]['results']] == [
+        ['Ames', 'Bean', 'Cole', 'Dodd'], ['Eck', 'Fisk', 'De Gale', 'Hart'], ['Lowe', 'Moss', 'Nye', 'Orr']]
+    assert (r['events'][1]['event'], r['events'][1]['gender']) == ('100 Meter Hurdles', 'Girls')
+
+
 def test_score_divisions_and_checker_races():
     """Divisions scored on their own keep one block each; the checker sums
     them. A prelim section is not a race when the event has finals, and a

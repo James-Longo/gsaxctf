@@ -12,7 +12,10 @@ Telstar (2010-2011) and Cheverus (2011) posted one sheet per meet and sex:
 
 The generic parsers took the seconds column for the mark and lost the
 minutes and feet ("9 04.0" stored as "04.0"), and read the event column as
-names. Here a mark is minutes:seconds (or seconds) for a race and
+names. Relay legs too long for the name column wrap, and the row itself is the
+last line ("Lewis, Ryerson, Griffin," over "1 Holt-Andrews  T  3200 Relay"):
+the lines above it are read with it. A girls' sheet's "110 Hurdles" is the
+boys' template's label for the girls' 100. Here a mark is minutes:seconds (or seconds) for a race and
 feet-inches for a field event; empty places ("8   Racewalk") are skipped.
 """
 
@@ -54,11 +57,20 @@ class SplitMarkParser(BaseParser):
         gender = 'Girls' if re.search(r'girl', meet_url or '', re.I) else \
             'Boys' if re.search(r'boy', meet_url or '', re.I) else ''
         events = {}
+        above = []                  # (the name lines printed over a relay's row)
         for line in re.sub(r'<[^>]+>', ' ', text).splitlines():
             m = ROW.match(line)
             if not m:
+                t = line.strip()
+                if ',' in t and not re.search(r'\d|\s{2,}', t):
+                    above.append(t)
+                elif t:
+                    above = []
                 continue
+            wrapped, above = above, []
             ev = _event(m.group('event'))
+            if gender == 'Girls' and ev == '110 Meter Hurdles':
+                ev = '100 Meter Hurdles'
             a, b = m.group('a'), m.group('b')
             field = bool(FIELD.search(ev))
             if field:
@@ -78,9 +90,10 @@ class SplitMarkParser(BaseParser):
             if m.group('pts'):
                 row['points'] = float(m.group('pts'))
             if relay:
-                row['athletes'] = [x.strip() for x in name.split(',') if x.strip()]
+                legs = re.sub(r'\s*\(\s*alt\b.*$', '', ' '.join(wrapped + [name]), flags=re.I)
+                row['athletes'] = [x for x in (y.strip(' .*') for y in legs.split(',')) if x]
             else:
-                row['athlete'] = name
+                row['athlete'] = name.rstrip('*')
                 row['grade'] = ''
             e['results'].append(row)
         return {'events': list(events.values()), 'date': None, 'team_rankings': []}

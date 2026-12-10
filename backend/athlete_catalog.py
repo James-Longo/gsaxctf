@@ -904,6 +904,16 @@ def resolve_by_roster(roster, pairs):
         if p['label'] == 'auto' and owner.get(p['a'], p['a']) != owner.get(p['b'], p['b']) \
                 and p['a'] in owner and p['b'] in owner:
             p['label'] = 'resolved'
+    # (nor are a placed short name and a season of it after that runner's class graduated:
+    # 'Johnston' 2010 is Sarah, class of 2011; 'Johnston' 2012 is someone else)
+    for p in pairs:
+        if p['label'] != 'auto':
+            continue
+        for x, y in ((p['a'], p['b']), (p['b'], p['a'])):
+            f = by_key.get(owner.get(x))
+            if f and y in by_key and _short_form(by_key[y]) and f['grads'] \
+                    and max(by_key[y]['ays']) > f['grads'].most_common(1)[0][0]:
+                p['label'] = 'resolved'
 
 
 # ---------------------------------------------------------------------------
@@ -1025,11 +1035,18 @@ def cluster(ents, pairs, decisions):
         if not same_name and any(ra_races & ents[y]['races'] for y in mb):
             refused.append((a, b, why, 'same race'))
             return
-        if why in ('auto', 'roster') and any(_short_form(ents[x]) and _two_in_one_race(ents[x]) for x in ma | mb):
+        if why in ('auto', 'roster', 'short') and any(_short_form(ents[x]) and _two_in_one_race(ents[x]) for x in ma | mb):
             # ('Swiatek' 19:27 and 'Swiatek' 23:25 for York in one race: two girls, one of them no Michaela)
             refused.append((a, b, why, 'two runners in one race'))
             return
-        if why == 'roster':
+        if why in ('roster', 'short'):
+            # ... nor outlives the runner's class: 'Johnston' 2012 is not Sarah Johnston, class of 2011
+            for m, n in ((ma, mb), (mb, ma)):
+                grads = sum((ents[x]['grads'] for x in m), collections.Counter())
+                late = max((max(ents[y]['ays']) for y in n if _short_form(ents[y])), default=0)
+                if grads and late > grads.most_common(1)[0][0]:
+                    refused.append((a, b, why, 'after graduation'))
+                    return
             # a short name placed by the roster never bridges two full-name
             # runners (a "Zuke" placed with Wyatt while another season is Joe's)
             fa = [ents[x] for x in ma if not _short_form(ents[x]) and len(ents[x]['toks']) >= 2]
@@ -1047,9 +1064,18 @@ def cluster(ents, pairs, decisions):
             union(a, b, 'reviewed')
     auto = [p for p in pairs if p['label'] == 'auto'
             and decisions.get(pair_key(p['a'], p['b']), {}).get('decision') not in ('same', 'different')]
-    # (roster placements last, so they meet the runners the names already made)
-    for p in sorted(auto, key=lambda p: 'roster context' in (p.get('detail') or '')):
-        union(p['a'], p['b'], 'roster' if 'roster context' in (p.get('detail') or '') else 'auto')
+    # (roster placements after the full names, so they meet the runners the names already made;
+    # then one short name's seasons, nearest first, so a season joins the runner its neighbors are)
+    def stage(p):
+        if 'roster context' in (p.get('detail') or ''):
+            return (1, 0)
+        a, b = ents[p['a']], ents[p['b']]
+        if _short_form(a) and _short_form(b):
+            return (2, min(abs(x - y) for x in a['ays'] for y in b['ays']))
+        return (0, 0)
+
+    for p in sorted(auto, key=stage):
+        union(p['a'], p['b'], ('auto', 'roster', 'short')[stage(p)[0]])
     # One store id is one runner: the site resolves a profile by it, so a
     # name filed under both genders (a race the parser read as the wrong
     # sex, a Mixed list) must not become two runners with one id. The

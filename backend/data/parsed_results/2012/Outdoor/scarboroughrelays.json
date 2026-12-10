@@ -319,7 +319,7 @@
             "meet_name": "SCARBOROUGH RELAYS - May/11/2012"
         },
         {
-            "event": "4x800 Meter Relay",
+            "event": "4x800 Meter Race Walk Relay",
             "gender": "Girls",
             "is_relay": true,
             "results": [
@@ -531,7 +531,7 @@
             "meet_name": "SCARBOROUGH RELAYS - May/11/2012"
         },
         {
-            "event": "Distance Medley",
+            "event": "Short Distance Medley Relay",
             "gender": "Girls",
             "is_relay": true,
             "results": [
@@ -765,66 +765,74 @@
         {
             "event": "Pole Vault",
             "gender": "Girls",
-            "is_relay": true,
+            "is_relay": false,
             "results": [
                 {
+                    "athlete": "Bailey, C",
                     "school": "Scarboro",
                     "result": "10-00.00",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 1,
                     "points": 3.33
                 },
                 {
+                    "athlete": "Houston, E",
                     "school": "McAuley",
                     "result": "8-06.00",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 2
                 },
                 {
+                    "athlete": "Swiatek, S",
                     "school": "Gorham",
                     "result": "8-06.00",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 2,
                     "points": 2.0
                 },
                 {
+                    "athlete": "Ledue, C",
                     "school": "Scarboro",
                     "result": "8-06.00",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 2,
                     "points": 3.33
                 },
                 {
+                    "athlete": "Little, M",
                     "school": "Hawks",
                     "result": "8-00.00",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 5,
                     "points": 2.66
                 },
                 {
+                    "athlete": "Hilton, K",
                     "school": "Thornton",
                     "result": "7-06.00",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 6
                 },
                 {
+                    "athlete": "Lillis, M",
                     "school": "Hawks",
                     "result": "7-06.00",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 6,
                     "points": 2.66
                 },
                 {
+                    "athlete": "Patterson, B",
                     "school": "Thornton",
                     "result": "7-06.00",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 6
                 }
@@ -916,51 +924,57 @@
         {
             "event": "Triple Jump",
             "gender": "Girls",
-            "is_relay": true,
+            "is_relay": false,
             "results": [
                 {
+                    "athlete": "Ellis, C",
                     "school": "SP Red Riots",
                     "result": "32-10.25",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 1,
                     "points": 2.66
                 },
                 {
+                    "athlete": "Pettaway, A",
                     "school": "Thornton",
                     "result": "32-08.25",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 2,
                     "points": 3.33
                 },
                 {
+                    "athlete": "Arnold, A",
                     "school": "Thornton",
                     "result": "31-10.50",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 3,
                     "points": 3.33
                 },
                 {
+                    "athlete": "Little, M",
                     "school": "Hawks",
                     "result": "31-05.00",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 4,
                     "points": 2.0
                 },
                 {
+                    "athlete": "Damron, H",
                     "school": "Windham",
                     "result": "31-03.25",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 5
                 },
                 {
+                    "athlete": "Costa, B",
                     "school": "Thornton",
                     "result": "30-05.25",
-                    "athletes": [],
+                    "grade": "",
                     "type": "Finals",
                     "place": 6,
                     "points": 3.33
@@ -1234,5 +1248,5 @@
         }
     ],
     "parser": "ColumnStrategyParser",
-    "notes": "2026-11-17: names cut at the sheet's name-column width restored to the full form printed elsewhere at the same school (cut form only ever printed at the column cap)"
+    "notes": "2026-11-17: names cut at the sheet's name-column width restored to the full form printed elsewhere at the same school (cut form only ever printed at the column cap) | 2026-12-09: o12a: block headed '4x800 RACEWALK' renamed 4x800 Meter Race Walk Relay (6 rows); the 4:39-5:08 'Girls Distance Medley' block renamed Short Distance Medley Relay (6 rows); Pole Vault (8) and Triple Jump (6) 'relays' made individual rows with the athlete names the sheet prints (each athlete's own mark); 'Meter Shuttle Hurdle' (no distance) left as it was"
 }

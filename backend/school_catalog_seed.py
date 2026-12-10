@@ -2600,16 +2600,18 @@ FILE_CODES = {
     ('Outdoor', 2013, 'ms-westbrook-middle-school-meet-1-2013'): {'SMC': 'me-ms-southern-maine-catholic'},
     # Telstar 4/24/12 (Dirigo, Lisbon, Mt Abram, Mt View at Telstar): 'MtA'/'MA' are Mt Abram
     # (Sadie James 'Mt. Abram' at Class C; MileSplit's MVC meets), 'G' is Gould (Avery Rossow)
-    ('Outdoor', 2012, '120424_Boys%20Meet_Dir_Lis_MtA_MtV_at%20Tel'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'G': 'me-hs-gould'},
+    ('Outdoor', 2012, '120424_Boys%20Meet_Dir_Lis_MtA_MtV_at%20Tel'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'G': 'me-hs-gould', 'BK': 'me-hs-buckfield'},
     ('Outdoor', 2012, '120424_Girls%20Meet_Dir_Lis_MtA_MtV_at%20Tel'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram'},
     # the other 2012 Telstar sheets use the same codes (Sadie James, Tia Holt, Plog, Sriwong ...);
     # 'Gld'/'G' is Gould Academy (Avery Rossow, as on MileSplit's Madison on the Dirt II)
     ('Outdoor', 2012, 'telstarboys_may3'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
     ('Outdoor', 2012, 'telstarboys_may7'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
-    ('Outdoor', 2012, 'telstarboys_may21'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
-    ('Outdoor', 2012, 'telstargirls_may3'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
-    ('Outdoor', 2012, 'telstargirls_may7'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
-    ('Outdoor', 2012, 'telstargirls_may21'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould'},
+    ('Outdoor', 2012, 'telstarboys_may21'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould', 'B': 'me-hs-buckfield'},
+    ('Outdoor', 2012, 'telstargirls_may3'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould', 'W': 'me-hs-winthrop'},
+    ('Outdoor', 2012, 'telstargirls_may7'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould', 'W': 'me-hs-winthrop', 'H': 'me-hs-hebron'},
+    ('Outdoor', 2012, 'telstargirls_may21'): {'MtA': 'me-hs-mt-abram', 'MA': 'me-hs-mt-abram', 'Gld': 'me-hs-gould', 'G': 'me-hs-gould', 'B': 'me-hs-buckfield'},
+    # o12a: the 5/23 middle-school meet (telstarmsscores_may23.pdf's team columns)
+    ('Outdoor', 2012, 'telstarmsboys_may23'): {'SpM': 'me-ms-spruce-mountain', 'B': 'me-ms-buckfield', 'D': 'me-ms-dirigo', 'SD': 'me-ms-st-dominic'},
     # MVC Championship: Mt Abram's team is printed 'Destroyers' (Sadie James, Tia Holt, Emma Dock ...)
     ('Outdoor', 2012, 'mvcchamps_may25'): {'Destroyers': 'me-hs-mt-abram'},
     ('Outdoor', 2013, 'greely_may10'):{'Gould': 'me-hs-ar-gould'},   # Dennis, Small, Kraus-Tracy, Adams: 'AR Gould' at Falmouth 5/2
