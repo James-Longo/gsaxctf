@@ -3791,6 +3791,12 @@ def test_milesplit_tab_sheet_read_by_its_header_columns():
         and r[0]['grade'] == '12' and r[0]['result'] == '52.64', r
 
 
+def test_milesplit_tab_sheet_feet_typed_with_an_apostrophe():
+    from backend.milesplit import parse_tab
+    ev, _ = parse_tab("Boys Shot Put\n1\tMike\tBurgess\tGreely\t52'2\n2\tJack\tFellows\tGreely\t50'9.5\"\n")
+    assert [r['result'] for r in ev[0]['results']] == ['52-2', '50-9.5'], ev
+
+
 def test_milesplit_senior_division_team_scores_are_not_results():
     from backend.milesplit import parse
     text = """Boys 55 Meter Hurdles Open Division

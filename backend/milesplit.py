@@ -400,6 +400,7 @@ def parse_tab(text):
             sec='Finals'; continue
         if cur is None or not ln.strip(): continue
         f=[x.strip() for x in ln.split(chr(9))]
+        f=[re.sub(r'''^(\d{1,3})['’]\s*(\d{1,2}(?:\.\d+)?)["”]?$''', r'\1-\2', x) for x in f]   # feet and inches typed 52'2 (2011 WMC at Greely)
         if re.match(r'\d\)',f[0]) and cur['results'] and cur['is_relay']:   # relay legs "1) Last, First <tab> 2) ..."
             cur['results'][-1]['athletes']+=[re.sub(r'^\d\)\s*','',x) for x in f if re.match(r'\d\)',x)]; continue
         if re.match(r'(pl|place)$',f[0],re.I):   # "PLACE NAME GRADE GENDER TEAM MARK HEAT WIND": read rows by these columns

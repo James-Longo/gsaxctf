@@ -2096,6 +2096,7 @@ FILE_CODES = {
     ('Outdoor', 2011, 'pcms_may3'): {'Greenville Middl': 'me-hs-greenville'},
     ('Outdoor', 2011, 'aroostookgirls'): {'Lim': 'me-hs-limestone'},
     ('Outdoor', 2011, 'caribougirls_may9'): {'Lim': 'me-hs-limestone'},
+    ('Outdoor', 2011, 'Triple%20C%20results_revised'): {'OOB': 'me-ms-loranger'},
     ('Outdoor', 2011, 'middle_school_orono_boys_results_5.9.11'): {'SeDoMoCha/Dover': 'me-ms-sedomocha'},
     ('Outdoor', 2011, 'middle_school_orono_girls_results_5.9.11'): {'SeDoMoCha/Dover': 'me-ms-sedomocha', 'LewisLibbySch-Milford': 'me-ms-lewis-libby'},
     ('Outdoor', 2011, 'york_may3'): {'T': 'me-hs-traip', 'C': 'me-hs-cape-elizabeth'},
