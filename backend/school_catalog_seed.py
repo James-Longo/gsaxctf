@@ -2622,6 +2622,11 @@ FILE_CODES = {
     ('Outdoor', 2012, 'Almquist%20girls'): {'Hawks Track and Field Club': 'me-ms-hermon'},
     ('Outdoor', 2012, 'brewermsboys_may14'): {'Hawks Track and Field Club': 'me-ms-hermon'},
     ('Outdoor', 2012, 'brewermsgirls_may14'): {'Hawks Track and Field Club': 'me-ms-hermon'},
+    # MileSplit's Waterville Freshman Invitational (codes checked against the runners' other meets) and
+    # the Caribou middle-school meet
+    ('Outdoor', 2012, 'ms-waterville-freshman-invitational-2012'): {'LAHS': 'me-hs-leavitt', "Mtb Track'12": 'me-hs-mt-blue', 'Bulldogs': 'me-hs-lawrence'},
+    ('Outdoor', 2012, 'ms-ms-caribou-2012'): {'Pims Girls': 'me-ms-presque-isle', 'Pims Boys': 'me-ms-presque-isle', 'PI Middle School - Girls': 'me-ms-presque-isle',
+        '122': 'me-ms-union-122', 'Vrms': 'me-ms-valley-rivers', 'FFMS': 'me-ms-fort-fairfield', 'Fort Fairfield Middle Hig': 'me-ms-fort-fairfield'},
     # o12e: Hermon's and Oceanside's relays, under names the sheets score with the 'Hermon' and
     # 'Oceanside' (Rockland) individuals; 'Porltand' is the sheets' typo
     ('Outdoor', 2012, 'Midcoast%20relays%20girls'): {'Hermon Track and Field Club': 'me-ms-hermon', 'Old Town Independents': 'me-ms-leonard'},

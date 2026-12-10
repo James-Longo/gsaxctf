@@ -4286,6 +4286,10 @@ def test_milesplit_spreadsheet_tables_and_one_cell_per_line():
     assert ms.tab_row("\tGirls' 80 meter hurdles\t\t\t\t") == 'Girls 80 meter hurdles'
     assert ms.tab_row('1 Amanda Morgan\tHyde 27-05') == '1\tAmanda Morgan\tHyde\t27-05'
     assert ms.tab_row('2 Elizabeth Madden Hebron 57-07') == '2\tElizabeth Madden\tHebron\t57-07'
+    # first and last name in two cells (WMC and SMAA duals 2012-13), the first sometimes blank
+    assert ms.tab_row('1\tKate\tHall\tLake Region\t14-3.50') == '1\tKate Hall\tLake Region\t14-3.50'
+    assert ms.tab_row('1\t\tMartin\tYork\t15.9') == '1\tMartin\tYork\t15.9'
+    assert ms.tab_row('9\tEva\tNiedermeyer\tCheverus\t\t30.90') == '9\tEva Niedermeyer\tCheverus\t30.90'
     text = 'x\n' + '\n'.join(ms.tab_row(l) for l in [
         'Girls 100 Meter Dash', '1\tAlanna Bachelder KH\t15.84', '2\tMaja Mulley\tHeb\t16.94',
         'Boys 800 Meter Run', 'Brayden Cole\tHyde\t2:35.34', 'Forest Pelletier Heb\t3:01.04',

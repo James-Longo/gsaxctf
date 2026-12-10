@@ -1443,6 +1443,9 @@ def tab_row(l):
     c=l.split('\t')
     a=re.fullmatch(r"(\d{1,3}) ([A-Z][\w'.-]+(?: [\w'.-]+)+) ([A-Z][A-Za-z]{0,9}) ((?:%s))"%MARK,l) if len(c)==1 else None
     if a: return '\t'.join(a.groups())   # the whole row in one cell: "1 Rose Jenkins KH 4-10" (MAISAD 2021)
+    if len(c)==6 and not c[4]: c=c[:4]+c[5:]
+    if len(c)==5 and re.fullmatch(r'\d{1,3}',c[0]) and c[2] and c[3] and not any(re.search(r'\d',x) for x in c[1:4]) and not re.fullmatch(r'(?i)fr|so|jr|sr|[mf]',c[2]) and len(c[1].split())<2 and re.fullmatch(MARK,re.sub(r' \d/\d$','',c[4])):
+        return '\t'.join([c[0],(c[1]+' '+c[2]).strip(),c[3],c[4]])   # first and last name in two cells: "1 / Kate / Hall / Lake Region / 14-3" (WMC, SMAA 2012-13: the surname alone was read)
     if len(c)==2:   # place, name and team, mark run together in two cells: "1 Amanda Morgan" / "Hyde 27-05" (MAISAD 2021)
         a=re.fullmatch(r'(\d{1,3}) (\S.*)',c[0]); b=re.fullmatch(r'(\S.*?) ((?:%s))'%MARK,c[1])
         if a and b: l='\t'.join([a.group(1),a.group(2),b.group(1),b.group(2)])
