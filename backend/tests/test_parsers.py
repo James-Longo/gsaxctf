@@ -3797,6 +3797,21 @@ def test_milesplit_tab_sheet_feet_typed_with_an_apostrophe():
     assert [r['result'] for r in ev[0]['results']] == ['52-2', '50-9.5'], ev
 
 
+def test_milesplit_tab_sheet_unplaced_row_with_empty_cells():
+    from backend.milesplit import parse_tab
+    ev, _ = parse_tab("Boys 800 Meter Run\n17\tSmith, Al\tGreely\t2:46.0\nJudge, Richard\t\tGreely\t2:47.7\n")
+    assert [(r['place'], r['athlete'], r['result']) for r in ev[0]['results']] == [(17, 'Smith, Al', '2:46.0'), (None, 'Judge, Richard', '2:47.7')], ev
+
+
+def test_milesplit_table_with_first_and_last_names_in_two_cells():
+    from backend.milesplit import parse_tab, names_table
+    t = names_table(["Varsity Girls 200m Dash\t\t\t\t\t", "Place\tFirst Name\tLast Name\tGrade\tTeam\tFinals",
+                     "1\tEmma\tTurton\t8\tPOL\t27.2", "2\t\tBartlett\t7\tKennebunk\t28.65", "3\t\t\t\t\t", "\tJane\tPryzant\t\tFHS\t32.4"])
+    ev, _ = parse_tab('x\n' + '\n'.join(t))
+    assert [(r['place'], r['athlete'], r['grade'], r['school'], r['result']) for r in ev[0]['results']] == [
+        (1, 'Emma Turton', '8', 'POL', '27.2'), (2, 'Bartlett', '7', 'Kennebunk', '28.65'), (None, 'Jane Pryzant', '', 'FHS', '32.4')], ev
+
+
 def test_milesplit_senior_division_team_scores_are_not_results():
     from backend.milesplit import parse
     text = """Boys 55 Meter Hurdles Open Division

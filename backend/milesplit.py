@@ -403,8 +403,8 @@ def parse_tab(text):
         f=[re.sub(r'''^(\d{1,3})['’]\s*(\d{1,2}(?:\.\d+)?)["”]?$''', r'\1-\2', x) for x in f]   # feet and inches typed 52'2 (2011 WMC at Greely)
         if re.match(r'\d\)',f[0]) and cur['results'] and cur['is_relay']:   # relay legs "1) Last, First <tab> 2) ..."
             cur['results'][-1]['athletes']+=[re.sub(r'^\d\)\s*','',x) for x in f if re.match(r'\d\)',x)]; continue
-        if re.match(r'(pl|place)$',f[0],re.I):   # "PLACE NAME GRADE GENDER TEAM MARK HEAT WIND": read rows by these columns
-            h=[x.upper() for x in f]
+        if re.match(r'(pl|place|rank)$',f[0],re.I):   # "PLACE NAME GRADE GENDER TEAM MARK HEAT WIND": read rows by these columns
+            h=[{'YEAR':'GRADE','FINALS':'MARK'}.get(x.upper(),x.upper()) for x in f]   # ("Rank Name Year Team Finals", 2024 GNG throws meet: the year was read as the mark)
             cols={k:h.index(k) for k in ('NAME','GRADE','TEAM','MARK') if k in h} if {'TEAM','MARK'}<=set(h) else None
             continue
         if re.match(r'\d{4}$',f[0]): continue
@@ -420,7 +420,9 @@ def parse_tab(text):
                        'grade':f[cols['GRADE']] if 'GRADE' in cols and f[cols['GRADE']].isdigit() else '','result':mk,'type':sec}
                 if mk_raw.startswith(('x','X')): r['exhibition']=True
                 cur['results'].append(r); continue
-        if not cur['is_relay'] and 2<=len(f)<=3 and re.match(r"[A-Z][\w'.-]+ ",f[0]) and f[-1] and re.fullmatch(MARK,f[-1].split()[0]):
+        g=[x for x in f if x]   # ("Judge, Richard", "", "Greely", "2:47.7": an unplaced row keeps its empty cells, 2011 WMC at Greely)
+        if len(f)>3 and len(g)==3 and re.search('[A-Za-z]{2}',g[1]) and not g[1].isdigit(): f=g
+        if not cur['is_relay'] and 2<=len(f)<=3 and re.match(r"[A-Z][\w'.-]+,? ",f[0]) and f[-1] and re.fullmatch(MARK,f[-1].split()[0]):
             # a row printed without its place (MAISAD 2021 boys 800): unplaced, as printed; "Forest Pelletier Heb" name and code in one cell
             gl=re.fullmatch(r"(.+) ([A-Z][A-Za-z]{1,3})",f[0]) if len(f)==2 else None
             if len(f)==3 or gl:
@@ -1435,6 +1437,35 @@ def cells_to_tab(t):
     return '\n'.join(out)
 
 
+def names_table(lines):
+    """A typed table whose names sit in two cells ("Place / First Name / Last Name / [Grade] / Team / Finals",
+    WMC and SMAA 2010-13) as "Place / Name / Grade / Team / Mark" lines; a row without a place keeps "--", and
+    the empty numbered rows go. Read by position alone the first name was lost and the grade taken for the school."""
+    out=[]; h=None; relay=False
+    for l in lines:
+        c=[x.strip() for x in l.split('\t')]; low=[x.lower() for x in c]; full=[x for x in c if x]
+        mk=[i for i,x in enumerate(low) if x in ('finals','final','mark','time','result')]
+        col=lambda *k: next((low.index(x) for x in k if x in low),None)
+        if mk and 'team' in low and ('last name' in low or 'full name' in low or (low[0]=='place' and 'grade' in low and 'name' not in low)):
+            h=dict(f=col('first name','full name'),l=col('last name'),g=col('grade'),t=col('team'),m=mk[0],n=len(low))
+            out.append('Place\tName\tGrade\tTeam\tMark'); continue
+        ev=next((x for x in full if re.match(r'(?i)(varsity |jv )?(girls|boys)\b.*[a-z\d]',x)),None)
+        if ev and len(full)<=2 and not (c[0].isdigit() and h):   # the event's line, its cell not always the first ("Place / Girls Discus")
+            h=None; relay=bool(re.search(r'(?i)relay|\dx\d',ev)); out.append(ev); continue
+        if h and len(c)<h['n'] and (not c[0] or c[0].isdigit()): c=c+['']*(h['n']-len(c))
+        if h and len(c)>=h['n'] and (not c[0] or re.fullmatch(r'\d{1,3}|--+',c[0])):
+            at=lambda k: c[h[k]] if h[k] is not None else ''
+            m=re.sub(r"""^"?(\d{1,3})['’]\s*(\d{1,2}(?:\.\d+)?)?["”]*$""",lambda x: x.group(1)+'-'+(x.group(2) or '0'),at('m'))   # "51'8""
+            m=re.sub(r'(?<=\d)-\.(?=\d)','-0.',m)
+            nm,tm=(at('f')+' '+at('l')).strip(),at('t')
+            if relay: nm,tm='',tm or nm   # a relay's team typed in the name cell
+            if m and (nm or tm): out.append('\t'.join([c[0] or '--',nm,at('g'),tm,m]))
+            continue
+        if full: h=None
+        out.append(l)
+    return out
+
+
 def tab_row(l):
     """A spreadsheet row shown as a table, as a tab line parse_tab reads: the empty row-number column and
     empty trailing cells cut, '1)' places as '1', "Girls' 80 meter hurdles" as a header (MAISAD 2022, CCC 2024)."""
@@ -1487,7 +1518,7 @@ def main():
             rows=re.findall(r'<tr[^>]*>(.*?)</tr>',body.group(1),re.S) if body else []
             if rows:
                 lines=['\t'.join(html.unescape(re.sub(r'<[^>]+>','',c)).strip() for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>',r_,re.S)) for r_ in rows]
-                lines=[tab_row(l) for l in lines]
+                lines=[tab_row(l) for l in names_table(lines)]
                 pre=[html.escape(f['name']+'\n'+'\n'.join(lines))]
             elif body and re.search(r'\n\s*\d+\.?\s*\S.*\d:\d\d', body.group(1)):   # sheet text straight in the results div, no <pre> (2010-2016 RaceTab/Hy-Tek files, "1. Name Br 12:10" lists)
                 pre=[re.sub(r'^\s*<pre\b(?:[^>\n]*>)?','',body.group(1))]   # an unclosed "<pre" or "<pre>" (2015, 2016 WMC girls) would eat the sheet up to its first '>' or hide it
@@ -1503,6 +1534,7 @@ def main():
         t=re.sub(r'(?m)(?<=\d-)(\d{1,2}) (1/4|1/2|3/4)(?=\s|$)',lambda x: x.group(1)+{'1/4':'.25','1/2':'.50','3/4':'.75'}[x.group(2)],t)   # '41-6 1/2': a printed fraction of an inch (hand-typed tables, WMC and SMAA 2012)
         t=re.sub(r'(?m)(?<=\d\.\d\d)a(?=[ \t]|$)','',t)   # '11.48a', '1:06.83a': a fully automatic time's flag (Wells/York/Traip 2026 varsity page)
         t=re.sub(r"(?<=[\w.)])((?:Mt\. )?[A-Z][\w.]*(?: [A-Z][\w.]*)* Track Hy-Tek's MEET MANAGER\t)",r'\n\1',t)   # page header glued to the last row/leg before the page break
+        if sys.argv[4]!='XC' and re.search(r'(?i)\t(last|full) name\t',t): t='\n'.join(names_table(t.split('\n')))
         if sys.argv[4]!='XC' and '\t' not in t and len(re.findall(r'(?m)^\d{1,3}\s*$',t))>=10 and len(re.findall(r'(?m)^[ \t]*\d{1,3}[ \t]+\S',t))<3: t=cells_to_tab(t)
         global XC_HINT
         XC_HINT=('Girls' if re.search(r'(?i)girl|women',f['name']) else 'Boys' if re.search(r'(?i)\bboy|\bmen\b',f['name']) else None)

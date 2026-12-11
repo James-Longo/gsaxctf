@@ -410,6 +410,7 @@ ME_HS = [
     ('me-hs-upper-kennebec', 'Upper Kennebec Valley Junior-Senior High School', 'Bingham', None,
      ['Upper Kennebec Valley', 'Upper Kennebec', 'Upper Kenneb', 'UK Valley High School'], [], [],
      {'successor': 'me-hs-valley', 'middle_grades': 'me-ms-upper-kennebec'}),
+    ('me-hs-lubec', 'Lubec High School', 'Lubec', None, ['Lubec', 'Lubec High School', 'Lubec High Schoo'], [], [], {'years': [None, 2010]}),   # closed June 2010
     ('me-hs-elan', 'Elan School', 'Poland', None,
      ['Elan', 'Elan School', 'The Elan School', 'ELAN School'], ['ELAN'], [],
      {'years': [None, 2010], 'notes': 'Elan School, Poland ME (residential; closed April 2011). Track 2003-2011 '
@@ -2684,7 +2685,14 @@ FILE_CODES = {
     ('Outdoor', 2016, 'PCMS-meet-girls'): {'War': 'club-warrior-tc'},   # (o16a: 74 rows sat in a raw 'War' folder)
     # (160426 boys: Duncan Forbes, Gould, printed 'G' in the 100)
     ('Outdoor', 2016, '160426_HS_Boys-Individual-Results'): {'G': 'me-hs-gould', 'Gld': 'me-hs-gould'},
-    ('Outdoor', 2010, 'foxcroftmiddlegirls_may13'): {'WTC': 'club-warrior-tc'},
+    # 'Sabers' at the Foxcroft middle-school meet: its relay prints 'Calvary Chapel Middle School' and all ten run for Calvary elsewhere
+    ('Outdoor', 2010, 'foxcroftmiddlegirls_may13'): {'WTC': 'club-warrior-tc', 'Sabers': 'me-hs-calvary-chapel'},
+    ('Outdoor', 2010, 'foxcroftmiddleboys_may13'): {'Sabers': 'me-hs-calvary-chapel'},
+    ('Outdoor', 2010, 'hebron_april24'): {'N': 'me-hs-nya'},
+    ('Outdoor', 2010, 'portlandboys_may17'): {'P': 'me-hs-portland'},   # SMAA at Fitzpatrick: SP, Cheverus, Deering, Portland
+    ('Outdoor', 2010, 'gardiner_may13'): {'OAK': 'me-hs-oak-hill'},   # Ashley Beauparlant
+    ('Outdoor', 2010, 'ms-smaa-boys-biddeford-marshwood-portland-windham-2010'): {'Porland': 'me-hs-portland'},
+    ('Outdoor', 2010, 'ms-kvac-camden-hills-rockland-lincoln-medomak-2010'): {'ICS': 'me-hs-islesboro'},   # Mahan, Schoppe, Cilley: the high school's
     # 'Ma' Pierce at the 2006 TA invitational is Massabesic (the sheet's relays print 'Massabesic'), not Mattanawcook
     ('Outdoor', 2006, 'TAACIgirls'): {'Ma': 'me-hs-massabesic'},
 }
