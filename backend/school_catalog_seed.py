@@ -2102,6 +2102,12 @@ FILE_CODES = {
     ('Outdoor', 2011, 'middle_school_orono_boys_results_5.9.11'): {'SeDoMoCha/Dover': 'me-ms-sedomocha'},
     ('Outdoor', 2011, 'middle_school_orono_girls_results_5.9.11'): {'SeDoMoCha/Dover': 'me-ms-sedomocha', 'LewisLibbySch-Milford': 'me-ms-lewis-libby'},
     ('Outdoor', 2011, 'york_may3'): {'T': 'me-hs-traip', 'C': 'me-hs-cape-elizabeth'},
+    ('Outdoor', 2010, 'telstarboys_april15'): {'MA': 'me-hs-mt-abram'},
+    ('Outdoor', 2010, 'telstargirls_april15'): {'MA': 'me-hs-mt-abram'},
+    ('Outdoor', 2010, 'telstarboys_may3'): {'MA': 'me-hs-mt-abram'},
+    ('Outdoor', 2010, 'telstargirls_may3'): {'MA': 'me-hs-mt-abram'},
+    ('Outdoor', 2010, 'telstarboys_may21'): {'MA': 'me-hs-mt-abram'},
+    ('Outdoor', 2010, 'telstargirls_may21'): {'MA': 'me-hs-mt-abram'},
     ('Outdoor', 2011, 'telstarboys_may17'): {'MtA': 'me-hs-mt-abram'},   # Sadie James, Emma Houston, Listowich: Mt. Abram on every other sheet
     ('Outdoor', 2011, 'telstarboys_may23'): {'MtA': 'me-hs-mt-abram'},
     ('Outdoor', 2011, 'telstargirls_may17'): {'MtA': 'me-hs-mt-abram'},
