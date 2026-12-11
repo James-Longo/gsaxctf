@@ -37,6 +37,7 @@ new layout prints NO EVENTS or ROW? on stderr.
 """
 import sys, re, json, html, time, subprocess, os
 import datetime as dt
+from backend import milesplit_news
 from collections import defaultdict
 
 
@@ -901,7 +902,49 @@ def parse_xc_lists(text):
             r = {'place': int(p.group(1)), 'athlete': xc_name(p.group(2)), 'school': p.group(3).strip(), 'grade': '', 'result': p.group(4), 'type': 'Finals'}
         cur[3].append(r)
     return xc_finish(evs, rk)
+def xc_misread(events):
+    """A third of the runners are numbers, or their schools are a sex and grade ("F 6 Windham") or a runner's name: the sheet's columns were misread."""
+    R = [r for e in events for r in e['results']]
+    bad = sum(1 for r in R if re.match(r'\d+(?:\s|$)', r.get('athlete') or '') or re.match(r'(?:[MF] \d+ |\d+(?:[:\s]|$)|HSB$)', r.get('school') or '') or ' Div ' in (r.get('school') or ''))
+    return bool(R) and bad >= len(R) / 3
+def xc_numbered_rows(t):
+    """A sheet whose rows carry a bib and team place before the name ("1  95  1  NAME  0  LISBON  17:29  5:38": MVC and
+    KVAC 2015-20), a sex and grade before the school ("F 6 Windham", Southern Maine MS Festival) or a division after it
+    (WMC 2017, 2021), rewritten as "place  name  grade  school  time" rows parse_xc reads."""
+    div = bool(re.search(r'(?i)School\s+Div\s+Time', t)); out = []; seen = False
+    g = re.search(r'(?i)\b(boys|girls)\b', '\n'.join(t.split('\n')[:14])); g = g.group(1).capitalize() if g else XC_HINT
+    dead = False
+    at = [m.start(1) for m in re.finditer(r'(?m)^ *\d+ +(?:\d+ +){1,2}[^\W\d].*?\S {2,}([^\W\d].*) +\d +\d+:\d\d', t)] if div else []
+    at = [x - t.rfind('\n', 0, x) - 1 for x in at]; sc0 = max(set(at), key=at.count) if at else 10 ** 6   # the column the schools start in
+    jv = div and re.search(r'(?i)\bJV\b|Junior Varsity', '\n'.join(t.split('\n')[:10]))
+    for ln in t.split('\n'):
+        m = div and len(ln) > sc0 and re.match(r'(\s*\d+)\s+(?:\d+\s+){1,2}([^\W\d].*)$', ln[:sc0])   # an 18-letter name fills its column, one space from the school
+        tm = m and re.match(r'([^\W\d].*?)\s+\d\s+(\d+:\d\d(?:\.\d+)?)', ln[sc0:])
+        if tm: ln = '%s  %s  %s  %s' % (m.group(1), m.group(2).strip(), tm.group(1), tm.group(2))
+        if jv and re.match(r'\s*(Boys|Girls) 5k Run\s*$', ln, re.I): ln = re.sub(r'(?i) 5k', ' JV 5k', ln)
+        if seen and re.match(r'\s*Place\s+TEAM\s+Points', ln, re.I): dead = True   # the team scores, then each team's runners over again (MVC 2016)
+        elif dead and xc_header(ln): dead = False
+        if dead: continue
+        if '\t' in ln.strip():   # "1 <tab> 47 <tab> 3.58 <tab> Name <tab> CAR <tab> 00:30.0 ... <tab> 0:16:56.46" (Caribou 2020: the last time is the runner's)
+            c = [x.strip() for x in ln.split('\t') if x.strip()]
+            nm = [x for x in c[1:] if re.search(r'[A-Za-z]{2}', x)]; tm = [x for x in c if re.fullmatch(r'(?:\d+:)?\d+:\d\d(?:\.\d+)?', x)]
+            if c and c[0].isdigit() and len(nm) >= 2 and tm: ln = '%4s  %s  %s  %s' % (c[0], nm[0], nm[1], re.sub(r'^0:', '', tm[-1]))
+        m = re.match(r"\s*(\d+)\s+(?:\d+\s+){0,2}(?:HSB\s+)?([^\W\d].*?)(?:\s{2,}|\s(?=[MFmf]\s+\d))(?:([MFmf])\s+)?(?:(\d{1,2})\s+)?([^\W\d].*?)\s+(?:([1-3])\s+)?(\d{1,2}:\d\d(?:\.\d+)?)(?:\s.*)?$", re.sub(r'(?<=\w)  (?=\w+ +[MF] \d)', ' ', ln).replace('\u2010', '-'))
+        if m and not (m.group(6) and not div):
+            if not seen and g and not any(xc_header(x) for x in out): out.append(g + ' 5k Run' if not re.search(r'(?i)1\.5 mile', t) else g + ' 1.5 Mile Run')
+            seen = True; gr = m.group(4) if m.group(4) and 4 <= int(m.group(4)) <= 12 else ''
+            out.append('  '.join(['%4s' % m.group(1), m.group(2).strip()] + ([gr] if gr else []) + [m.group(5).strip(), m.group(7)])); continue
+        if not re.match(r'\s*(?:PLC|PL|Place)\b.*\bName\b', ln, re.I): out.append(ln)
+    return '\n'.join(out)
 def parse_xc_any(t):
+    t = re.sub(r'(?m)^(\s*\d+\s.*\d:\d\d(?:\.\d)?)\s+\d+\.00\s*$', r'\1', t)   # a team place as "1.00" under PACE was read as the time (St. Dom's 2017)
+    t = re.sub(r'(?m)^(\s*)Boya\b', r'\1Boys', t)   # Freeport MS 2024's typo: the whole boys race was lost
+    ev_, rk_ = parse_xc_any0(t)
+    if xc_misread(ev_) or re.search(r'(?i)School\s+Div\s+Time', t):
+        e2, r2 = parse_xc_any0(xc_numbered_rows(t))
+        if sum(len(e['results']) for e in e2) >= 0.4 * sum(len(e['results']) for e in ev_) and not xc_misread(e2): return e2, r2
+    return ev_, rk_
+def parse_xc_any0(t):
     ev_, rk_ = _parse_xc_any(t)
     if not any(e['results'] for e in ev_):   # (a fallback's read replaces the strict one only when it found runners:
         from backend.parsers.rulertable import RulerTableParser   # a file of team scores alone keeps its blocks)
@@ -1494,7 +1537,7 @@ def main():
     date, files, title, h = meetinfo(slug)
     if cmd=='info':
         print(slug, date, title[:80], [(f['name'],f['id'],f['isMeetPro']) for f in files]); return
-    events=[]; rank=[]; urls=[]; paywalled=[]; head=['','']; HEADYEARS=set(); programs=[]
+    events=[]; rank=[]; urls=[]; paywalled=[]; head=['','']; HEADYEARS=set(); programs=[]; news=[]
     kept=superseded(files)
     # an "Updated" posting that is a fraction of the one it would replace adds an event, it does not replace the
     # meet: 2025 Greely-York @ Poland "POLAND Updated" holds only the pole vault beside the 36-event "POLAND"
@@ -1536,6 +1579,8 @@ def main():
         t=re.sub(r"(?<=[\w.)])((?:Mt\. )?[A-Z][\w.]*(?: [A-Z][\w.]*)* Track Hy-Tek's MEET MANAGER\t)",r'\n\1',t)   # page header glued to the last row/leg before the page break
         if sys.argv[4]!='XC' and re.search(r'(?i)\t(last|full) name\t',t): t='\n'.join(names_table(t.split('\n')))
         if sys.argv[4]!='XC' and '\t' not in t and len(re.findall(r'(?m)^\d{1,3}\s*$',t))>=10 and len(re.findall(r'(?m)^[ \t]*\d{1,3}[ \t]+\S',t))<3: t=cells_to_tab(t)
+        if sys.argv[4]!='XC' and milesplit_news.is_news(t):   # a newspaper summary: read after the other pages, and only for a sex they do not give
+            news.append((t,'Girls' if re.search(r'(?i)girl|women',f['name']+' '+' '.join(re.findall(r' - ([^-]*)\(Raw\)',ptitle))) else 'Boys' if re.search(r'(?i)\bboy|\bmen\b',f['name']+' '+' '.join(re.findall(r' - ([^-]*)\(Raw\)',ptitle))) else None,u)); continue
         global XC_HINT
         XC_HINT=('Girls' if re.search(r'(?i)girl|women',f['name']) else 'Boys' if re.search(r'(?i)\bboy|\bmen\b',f['name']) else None)
         e,r=(parse_xc_any(t) if sys.argv[4]=='XC' else parse_tab5(t) if '\tEvent\t' in t else parse_tab(t) if t.count('\t')>5 else parse_bib(t) if BIB_HEAD.search(t) else read_racetab_or_hytek(t));
@@ -1546,6 +1591,7 @@ def main():
                 if x.get('athlete') and '(' in x['athlete']: x['athlete'] = drop_nickname(MISSES.sub('', x['athlete']).strip())   # "Elena Owen (1 miss at 4-4)": a high-jump note typed after the name (CCC opener 2024)
                 if x.get('athletes'): x['athletes'] = [drop_nickname(re.sub(r'\s*#\s*\d+\b', '', a).strip()) if '(' in a else re.sub(r'\s*#\s*\d+\b', '', a).strip() for a in x['athletes']]
         e = drop_reposted(events, e)
+        for x_ in e+r: x_['_pg']=len(urls)
         events+=e; rank+=r; urls.append(u)
         cm=re.search(r'Class ([ABC])\b',f['name'])
         if cm and CLASSFILES:
@@ -1565,6 +1611,15 @@ def main():
         for hy in re.findall(r'(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+(\d{4})|\b\d{1,2}/\d{1,2}/(\d{4})\b',_hd):
             hy=hy[0] or hy[1]
             if date and hy!=date[:4] and not _near: HEADYEARS.add(hy)   # a sheet dated another year than MileSplit's listing: last year's file posted again?
+    for t,g,u in news:
+        if not g and re.search(r'(?i)\b(boys|girls)\b',slug): g=re.search(r'(?i)\b(boys|girls)\b',slug).group(1).title()
+        if not g and len(news)==2:   # the other summary is named for its sex
+            o=[x[1] for x in news if x[2]!=u][0]; g={'Boys':'Girls','Girls':'Boys'}.get(o)
+        if not g: print('newspaper summary of unknown sex, not read:',u); continue
+        if any(x['gender']==g for x in events): continue
+        e,un=milesplit_news.parse(t,g)
+        for x in e: x['_pg']=len(urls)
+        events+=e; urls.append(u); UNP.extend(un)
     names=set(re.sub(r'^Mt\.? ','Mount ',t['team']) for x in rank for t in x['teams'])|set(re.sub(r'^Mt\.? ','Mount ',r['school']) for e in events for r in e['results'])
     names=set(n for n in names if n)
     CODES={'BAN':'Bangor','OT':'Old Town','BRW':'Brewer','PEN':'Penquis','PCHS':'Piscataquis','NAR':'Narraguagus','MDI':'Mount Desert Island','MDIHS':'Mount Desert Island','HAM':'Hampden','CAL':'Calais','SUM':'Sumner','ELL':'Ellsworth','HOUL':'Houlton','GRNV':'Greenville','CAR':'Caribou','PI':'Presque Isle','FK':'Fort Kent','LIM':'Limestone','WSBN':'Woodland','HER':'Hermon','JB':'John Bapst','DEX':'Dexter','CEN':'Central','ORO':'Orono','FOX':'Foxcroft','GSA':'George Stevens','BUC':'Bucksport','MAT':'Mattanawcook','WA':'Washington Academy'}
@@ -1658,6 +1713,18 @@ def main():
         def _full(e):       # and of two equal lists the one with grades and whole names (a Hy-Tek copy cuts names at 20 characters)
             rs=e['results']
             return (sum(1 for r in rs if r.get('place')), sum(1 for r in rs if r.get('grade')), sum(len(r.get('athlete') or '') for r in rs), len(rs))
+        split_={}   # two races under one title (the sixth grade's and the seventh and eighth's "Boys 1.5 Mile Run", South Portland 2013): different runners, both stay
+        for e in sorted(events,key=lambda e:-len(e['results'])):
+            g_=split_.setdefault((e['gender'],e['event']),[]); nm_={(r.get('athlete') or '').lower() for r in e['results']}
+            if len(nm_)>=5 and not any(len(nm_&o[1])>=0.3*len(nm_) for o in g_): g_.append((e,nm_))
+        for (gd_,en_),g_ in split_.items():
+            if len(g_)<2: continue
+            top_=[max([int(r['grade']) for r in e['results'] if str(r.get('grade') or '').isdigit()] or [0]) for e,_ in g_]
+            for n_,(e,_) in enumerate(g_):
+                new_=en_+(' Junior' if 0<top_[n_]<=6 and max(top_)>6 else ' Senior' if len(g_)==2 and 0<min(top_)<=6<top_[n_] else ' Race %d'%(n_+1) if n_ else '')
+                for x in rank:
+                    if x.get('_pg')==e.get('_pg') and x['gender']==gd_ and x.get('event_header')==en_: x['event_header']=new_
+                e['event']=new_
         keep={}
         for i_,e in enumerate(events):
             k_=(e['gender'],e['event'])
@@ -1710,6 +1777,7 @@ def main():
         for x in rank:
             ix=[i_ for i_,e in enumerate(events) if e['gender']==x['gender'] and e['event']==x.get('event_header')]
             if len(ix)==1: x['event_idx']=ix[0]
+    for x_ in events+rank: x_.pop('_pg',None)
     n=sum(len(e['results']) for e in events)
     mname=re.sub(r'\s+Meet Manager\s*$','',title).strip()
     hd=[x for x in head if not re.search(r'MANAGER|Manager|Licensed',x)]

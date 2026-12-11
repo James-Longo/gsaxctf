@@ -1594,6 +1594,28 @@ def test_xc_course_model_keeps_milesplit_meets():
     assert cm.NON_HS_MEET.search('ms-madison-junior-high-cross-country-invitational-meet-2026')
 
 
+def test_milesplit_newspaper_summary():
+    """A newspaper's one-line-per-event summary: codes read off the score line, an ambiguous code by the runner's
+    other events, typed marks put right, the walk (no distance) and marks past the winner's left out."""
+    from backend import milesplit_news as n
+    t = """Marshwood 60, McAuley 40, Deering 50
+High jump 1. Nguyen (D) 4-8; 2. Little (Mar) 4-6.
+Triple jump 1. Little (M) 30-11 1/2; 2. Cole (D) 28-2.
+Long jump 1. Little (M) 15-1; 2. Nguyen (D) 14-0; 3. Moe (D) 19-3.
+400 1. Cole (D) 104.1; 2. Nguyen (D) 1:08.2.
+800 1. Moe (D) 2;38; 2. Cole (D) 2:40.1.
+1,600 1. Moe (D) 5.38; 2. Cole (D) 5:50.
+Racewalk 1. Moe (D) 8:10; 2. Cole (D) 9:00.
+3,200 relay 1. Deering, 11:04; 2. Marshwood, 11:08."""
+    assert n.is_news(t) and not n.is_news('1 Moe Deering 5:38')
+    ev, un = n.parse(t, 'Girls'); E = {e['event']: e['results'] for e in ev}
+    assert [(r['school'], r['result']) for r in E['Girls Triple Jump']] == [('Marshwood', '30-11.50'), ('Deering', '28-02.00')]
+    assert [r['result'] for r in E['Girls 400 Meter Dash']] == ['1:04.1', '1:08.2']
+    assert E['Girls 800 Meter Run'][0]['result'] == '2:38' and E['Girls 1600 Meter Run'][0]['result'] == '5:38'
+    assert E['Girls 4x800 Meter Relay'][0]['school'] == 'Deering' and len(E['Girls Long Jump']) == 2
+    assert 'Girls 1600 Meter Race Walk' not in E and any('better than the winner' in u for u in un)
+
+
 def test_milesplit_racetab_xc():
     """RaceTab sheets: the level leads the race title, points can carry a flag letter ("z7"), "--" marks a
     non-scoring runner, and "<title> Team Scores" heads that race's team block."""
@@ -3810,6 +3832,15 @@ def test_milesplit_table_with_first_and_last_names_in_two_cells():
     ev, _ = parse_tab('x\n' + '\n'.join(t))
     assert [(r['place'], r['athlete'], r['grade'], r['school'], r['result']) for r in ev[0]['results']] == [
         (1, 'Emma Turton', '8', 'POL', '27.2'), (2, 'Bartlett', '7', 'Kennebunk', '28.65'), (None, 'Jane Pryzant', '', 'FHS', '32.4')], ev
+
+
+def test_milesplit_xc_rows_with_bib_and_team_place_before_the_name():
+    from backend.milesplit import parse_xc_any
+    head = "Boys 5k Run\n=====\nPLC BIB   PTS  NAME                 TEAM          TIME     PACE\n=====\n"
+    ev, _ = parse_xc_any(head + " 1    95     1      NICHOLAS HARRIMAN      0     LISBON            17:29      5:38\n 2 159       2      JESSE STEVENS          0     WINTHROP          19:04      6:09\n")
+    assert [(r['place'], r['athlete'].upper(), r['school'], r['result']) for r in ev[0]['results']] == [(1, 'NICHOLAS HARRIMAN', 'LISBON', '17:29'), (2, 'JESSE STEVENS', 'WINTHROP', '19:04')], ev
+    ev, _ = parse_xc_any("Girls 1.5 Mile Run\n=====\nPlace No. Name                   Sex School              time\n    1  606 Anna Foster            F   6 Windham            9:18\n    2  299 Peyton Morton          F   6 Gorham             9:40\n")
+    assert [(r['athlete'], r['grade'], r['school'], r['result']) for r in ev[0]['results']] == [('Anna Foster', '6', 'Windham', '9:18'), ('Peyton Morton', '6', 'Gorham', '9:40')], ev
 
 
 def test_milesplit_senior_division_team_scores_are_not_results():

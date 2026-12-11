@@ -2517,11 +2517,12 @@ FILE_CODES = {
     # 2012/XC/polandboys_august31 "Poland Regional": F=Freeport (score 24 = ours; named in source+team block; surnames 19/20); P=Poland Regional (score 105 = ours; named in meet name+source+team block; surnames 9/9); W=Waynflete School (score 57 = ours; named in source+team block; surnames 9/10); Y=Yarmouth (score 53 = ours; named in source+team block; surnames 16/16)
     ('XC', 2012, 'polandboys_august31'): {'F': 'me-hs-freeport', 'P': 'me-hs-poland', 'W': 'me-hs-waynflete', 'Y': 'me-hs-yarmouth'},
     # 2012/XC/polandboys_sept28 "Poland Regional": F=Freeport (score 33 = ours; named in source+team block; surnames 18/19); P=Poland Regional (score 113 = ours; named in meet name+source+team block; surnames 7/7)
-    ('XC', 2012, 'polandboys_sept28'): {'F': 'me-hs-freeport', 'P': 'me-hs-poland'},
+    ('XC', 2012, 'polandboys_sept28'): {'F': 'me-hs-freeport', 'P': 'me-hs-poland', 'Y': 'me-hs-york'},   # Y = York (team block)
     # 2012/XC/polandgirls_august31 "Poland Regional": F=Freeport (score 57 = ours; named in source+team block; surnames 6/10); P=Poland Regional (score 84 ~ ours 86; named in meet name+source+team block; surnames 6/6); W=Waynflete School (score 73 ~ ours 72; named in source+team block; surnames 6/8)
     ('XC', 2012, 'polandgirls_august31'): {'F': 'me-hs-freeport', 'P': 'me-hs-poland', 'W': 'me-hs-waynflete'},
     # 2012/XC/polandgirls_sept28 "Poland Regiona": F=Freeport (score 34 = ours; named in source+team block; surnames 4/9); P=Poland Regional (score 79 ~ ours 77; named in meet name+source+team block; surnames 7/7)
-    ('XC', 2012, 'polandgirls_sept28'): {'F': 'me-hs-freeport', 'P': 'me-hs-poland'},
+    ('XC', 2016, 'ms-freeport-ms-xc-2016'): {'Fryeburg': 'me-ms-molly-ockett'},   # an all-middle-school meet
+    ('XC', 2012, 'polandgirls_sept28'): {'F': 'me-hs-freeport', 'P': 'me-hs-poland', 'Y': 'me-hs-york'},   # Y = York (team block)
     # 2012/XC/sanfordboys_sept14 "BONNY EAGLE@SANFORD": B=Bonny Eagle (named in meet name; surnames 12/12)
     ('XC', 2012, 'sanfordboys_sept14'): {'B': 'me-hs-bonny-eagle'},
     # 2012/XC/sanfordgirls_sept14 "MacAuley, Bonny Eagle @ Sanford": B=Bonny Eagle (named in meet name; surnames 13/13); M=Catherine McAuley (surnames 6/7); S=Sanford (score 46 = ours; named in meet name+team block; surnames 15/16)
