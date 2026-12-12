@@ -4721,6 +4721,17 @@ Boys Shot Put
     assert sp[1]['athlete'] == 'Tyler Slate' and sp[1]['grade'] == '' and sp[1]['result'] == '41-2.50'
 
 
+def test_exhibition_x_left_on_the_name():
+    from backend.scraper_v2 import exhibition_x_name
+    assert exhibition_x_name('X Hook') == ('Hook', True)
+    assert exhibition_x_name('x Gagnon') == ('Gagnon', True)
+    assert exhibition_x_name('X McLeod') == ('McLeod', True)
+    assert exhibition_x_name('Xavier Smith') == ('Xavier Smith', False)
+    assert exhibition_x_name('Chappin, x') == ('Chappin, x', False)
+    assert exhibition_x_name('Smith, X') == ('Smith, X', False)
+    assert exhibition_x_name('') == ('', False)
+
+
 if __name__ == '__main__':
     qaqc._ensure_team_mapping()
     failed = 0

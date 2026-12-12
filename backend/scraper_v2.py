@@ -297,6 +297,16 @@ def _name_words(name):
     return [t for t in w if len(t) > 1], [t for t in w if len(t) == 1]
 
 
+def exhibition_x_name(name):
+    """(name, exhibition) for a printed athlete name: MileSplit's exhibition marker left on the name
+    ('X Hook', 'x Gagnon', 'X Kennedy') is stripped and the row is exhibition. Only a lone X followed by a
+    capitalized word counts, so 'Xavier Smith' and 'Chappin, x' are left alone."""
+    m = re.match(r'^[xX]\s+(?=[A-Z])', name or '')
+    if m:
+        return name[m.end():], True
+    return name, False
+
+
 def _one_edit(a, b):
     if a == b:
         return True
@@ -3261,6 +3271,10 @@ class Sub5ScraperV2:
                             # (a period typed for the comma in a 'Last, First' sheet: 'Pecoraro. Aidan')
                             if comma_sheet:
                                 athlete_name = re.sub(r"^([^\W\d_][\w'-]{2,})\.\s+(?=[^\W\d_])", r'\1, ', athlete_name)
+                            # (MileSplit's exhibition 'X' kept on the name: 'X Hook' -> 'Hook', exhibition)
+                            athlete_name, _x_exh = exhibition_x_name(athlete_name)
+                            if _x_exh and not r.get('exhibition'):
+                                r = {**r, 'exhibition': True}
                             athlete_name = self.normalize_athlete_name(athlete_name)
                             # Reject leaked rows: individual athlete names never contain marks
                             if re.search(r'\d+[:.]\d+', athlete_name):
