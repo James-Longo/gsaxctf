@@ -3146,6 +3146,7 @@ class Sub5ScraperV2:
                             for r in eb.get('results') or [] if hg else []:
                                 if isinstance(r, dict):
                                     head_grades[(r.get('athlete') or r.get('athlete_name') or '', r.get('school') or r.get('team') or '')].add(hg)
+                event_dates = (file_data.get("event_dates") or {}) if isinstance(file_data, dict) else {}
                 for event_block in parsed_events:
                     if isinstance(event_block, dict) and "results" in event_block:
                         gender = event_block.get("gender", "")
@@ -3382,6 +3383,12 @@ class Sub5ScraperV2:
                         # (a surname-only or initial name: one id per season and sex)
                         athlete_id = store_athlete_id(athlete_name, team_norm, year, season, full_event, is_relay)
                         performance_date = f"{date}T12:00:00" if date != "Unknown" else "Unknown"
+                        # (events run on another day than the meet, named in the file's own
+                        # "event_dates": the 2011 small-school championship 3200 and 4x400 at
+                        # Bucksport 5/31 after the rest at Foxcroft 5/27; same year only)
+                        _ed = event_dates.get(str(event_block.get("event") or ''))
+                        if _ed and date != "Unknown" and str(_ed)[:4] == str(date)[:4]:
+                            performance_date = f"{str(_ed)[:10]}T12:00:00"
                         
                         p = {
                             'athlete_name': athlete_name,
