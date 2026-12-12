@@ -58,9 +58,20 @@ JUNK = re.compile(
 
 XC_TOKEN = re.compile(r'\bcc\b|cross\s*country|\bxc\b', re.I)
 K_DIST = re.compile(r'\b([2-9](?:\.\d)?)\s*k\b', re.I)
+# a freshman or frosh-soph relay run beside the varsity one at a relays meet ('Boys 4x100 Meter
+# Frosh-SophRelay', 'Girls 4x100 Meter Relay FRESH/SOPH', '1600 Sprint Medley FRESHMAN'): its own race
+FROSH_SOPH = re.compile(r'fresh\w*\s*/\s*soph|frosh\W*soph|\bfreshm[ae]n\b', re.I)
 
 
 def canonical_event(raw, gender, season=None, level=None, relay=False):
+    out = _canonical_event(raw, gender, season, level, relay)
+    if out and season != 'XC' and 'Relay' in out[1] and FROSH_SOPH.search(str(raw)):
+        div = 'Freshman/Sophomore' if re.search(r'(?i)soph', str(raw)) else 'Freshman'
+        return out[0], f'{out[1]} {div}'
+    return out
+
+
+def _canonical_event(raw, gender, season=None, level=None, relay=False):
     """Return (gender, canonical_event_name) or None to drop the row.
 
     `level` is the meet level ('hs', 'ms', 'college') when known. It only

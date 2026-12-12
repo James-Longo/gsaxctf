@@ -3557,6 +3557,16 @@ def test_bare_xc_race_too_fast_for_5k_is_not_a_5k():
     assert not xc_too_fast_for_5k([{'result': '18:21'}], 'Girls')
 
 
+def test_frosh_soph_relay_is_its_own_event():
+    # Westbrook Relays 2011: the frosh-soph 4x100 had been filed inside the varsity 4x100
+    from backend.event_canon import canonical_event
+    assert canonical_event('Boys 4x100 Meter Frosh-SophRelay', 'Boys', season='Outdoor') == ('Boys', '4x100 Meter Relay Freshman/Sophomore')
+    assert canonical_event('Girls 4x100 Meter Relay FRESH/SOPH', 'Girls', season='Outdoor') == ('Girls', '4x100 Meter Relay Freshman/Sophomore')
+    assert canonical_event('1600 Sprint Medley FRESHMAN', 'Boys', season='Outdoor') == ('Boys', '1600 Meter Sprint Medley Relay Freshman')
+    assert canonical_event('Boys 4x100 Meter Relay', 'Boys', season='Outdoor') == ('Boys', '4x100 Meter Relay')
+    assert canonical_event('Boys 55 meter Hurdles JV', 'Boys', season='Outdoor') == ('Boys', '55 Meter Hurdles')
+
+
 def test_whole_second_sprint_time_in_sort_order_is_a_hand_time():
     # Vacation Invitational 2021 girls 100: '15' and '16' between 14.6 and 16.1 are hand times
     from backend.scraper_v2 import whole_second_hand_times
