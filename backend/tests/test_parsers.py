@@ -3568,10 +3568,14 @@ def test_whole_second_sprint_time_in_sort_order_is_a_hand_time():
     # out of sort order: a leaked number, not a time
     rows = [{'result': t} for t in ['13.8', '30', '14.1']]
     assert not whole_second_hand_times(rows, 'Boys 100 Meter Dash')
-    # 400 m: '61' after 57.6 is a hand time; relays and 55 m are left alone
+    # 400 m: '61' after 57.6 is a hand time; 55 m and long relays are left alone
     rows = [{'result': t} for t in ['57.6', '61']]
     assert whole_second_hand_times(rows, 'Boys 400 Meter') == {id(rows[1])}
-    assert not whole_second_hand_times([{'result': '50.1'}, {'result': '52'}], 'Boys 4x100 Meter Relay')
+    # a 4x100 in sort order (Poland 2011: GNG 46, Freeport 46.3, NYA 49, Poland 52.0); points under the floor are not
+    rows = [{'result': t} for t in ['46', '46.3', '49', '52.0']]
+    assert whole_second_hand_times(rows, 'Boys 4x100 Meter Relay') == {id(rows[0]), id(rows[2])}
+    assert not whole_second_hand_times([{'result': '48.2'}, {'result': '15'}], 'Boys 4x100 Meter Relay')
+    assert not whole_second_hand_times([{'result': '3:58.0'}, {'result': '103'}], 'Girls 4x400 Meter Relay')
     assert not whole_second_hand_times([{'result': '7.1'}, {'result': '8'}], 'Boys 55 Meter Dash')
 
 

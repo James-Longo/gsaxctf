@@ -402,10 +402,15 @@ def whole_second_hand_times(results, event):
     seconds ('15', '61': a hand time with its '.0' left off, Vacation Invitational 2021, MVC Mt Abram 2014)
     that sits in sort order between the times around it and is no faster than the event allows. A bare
     integer is otherwise a parser artifact (a heat or place number: '5' in a 200 after 47.68) and stays out."""
+    # (a 4x100 or 4x200 relay too: Poland 2011 'Gray-New Gloucester 46', 'NYA 49' between 46.3 and 52.0)
+    rm = re.search(r'\b4\s*x\s*(100|200)\s*(?:m\b|meter)', str(event), re.I)
     m = re.search(r'\b(100|110|200|300|400)\s*(?:m\b|meter)', str(event), re.I)
-    if not m or 'relay' in str(event).lower():
+    if rm:
+        floor = 4 * int(rm.group(1)) * 0.095
+    elif not m or 'relay' in str(event).lower():
         return set()
-    floor = int(m.group(1)) * 0.095
+    else:
+        floor = int(m.group(1)) * 0.095
     rows = [r for r in results or [] if isinstance(r, dict)]
     out = set()
     for i, r in enumerate(rows):
