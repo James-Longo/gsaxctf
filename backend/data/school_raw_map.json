@@ -1,8 +1,8 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2116607,
-"code": 259624,
+"exact/alias": 2116594,
+"code": 259625,
 "truncation": 124001,
 "athlete-continuity": 52716,
 "mascot": 28802,
@@ -18,7 +18,7 @@
 "ambiguous": 622,
 "later-hs": 597,
 "company": 430,
-"blank": 186,
+"blank": 184,
 "co-op label -> host (co-op not active)": 183
 },
 "methods_by_strings": {
@@ -1112,10 +1112,10 @@
 "how": "exact/alias"
 },
 "Edward Little": {
-"rows": 9887,
+"rows": 9888,
 "seasons": {
 "Indoor": 2556,
-"Outdoor": 5317,
+"Outdoor": 5318,
 "XC": 2014
 },
 "years": [
@@ -2452,21 +2452,6 @@
 },
 "how": "exact/alias"
 },
-"Lisbon High School": {
-"rows": 5752,
-"seasons": {
-"Outdoor": 4390,
-"XC": 1256,
-"Indoor": 106
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-lisbon",
-"method": "exact",
-"how": "exact/alias"
-},
 "Lisbon": {
 "rows": 5745,
 "seasons": {
@@ -2489,6 +2474,21 @@
 "hs": "me-hs-lisbon",
 "ms": "me-ms-lisbon"
 },
+"how": "exact/alias"
+},
+"Lisbon High School": {
+"rows": 5743,
+"seasons": {
+"Outdoor": 4381,
+"XC": 1256,
+"Indoor": 106
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-lisbon",
+"method": "exact",
 "how": "exact/alias"
 },
 "Winthrop": {
@@ -4794,10 +4794,10 @@
 "how": "exact/alias"
 },
 "St. Dominic Academy": {
-"rows": 2672,
+"rows": 2668,
 "seasons": {
 "XC": 750,
-"Outdoor": 1265,
+"Outdoor": 1261,
 "Indoor": 657
 },
 "years": [
@@ -4807,7 +4807,7 @@
 "id": "me-hs-st-dominic",
 "method": "exact",
 "by_id": {
-"me-hs-st-dominic": 2654,
+"me-hs-st-dominic": 2650,
 "me-ms-st-dominic": 18
 },
 "context_dependent": true,
@@ -5872,11 +5872,11 @@
 "how": "code"
 },
 "EL": {
-"rows": 2064,
+"rows": 2066,
 "seasons": {
 "XC": 248,
 "Indoor": 1202,
-"Outdoor": 614
+"Outdoor": 616
 },
 "years": [
 2003,
@@ -6362,9 +6362,9 @@
 "how": "exact/alias"
 },
 "Carrabec": {
-"rows": 1823,
+"rows": 1824,
 "seasons": {
-"Outdoor": 1279,
+"Outdoor": 1280,
 "XC": 544
 },
 "years": [
@@ -6374,7 +6374,7 @@
 "id": "me-hs-carrabec",
 "method": "exact",
 "by_id": {
-"me-hs-carrabec": 1426,
+"me-hs-carrabec": 1427,
 "me-ms-carrabec": 397
 },
 "context_dependent": true,
@@ -7128,10 +7128,10 @@
 "how": "code"
 },
 "Car": {
-"rows": 1520,
+"rows": 1519,
 "seasons": {
 "XC": 134,
-"Outdoor": 1386
+"Outdoor": 1385
 },
 "years": [
 2003,
@@ -7140,7 +7140,7 @@
 "id": "me-hs-caribou",
 "method": "code",
 "by_id": {
-"me-hs-caribou": 1117,
+"me-hs-caribou": 1116,
 "me-ms-caribou": 361,
 "me-hs-carrabec": 42
 },
@@ -10486,21 +10486,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Wiscasset High School": {
-"rows": 713,
-"seasons": {
-"Outdoor": 510,
-"XC": 188,
-"Indoor": 15
-},
-"years": [
-2003,
-2025
-],
-"id": "me-hs-wiscasset",
-"method": "exact",
-"how": "exact/alias"
-},
 "Airline School": {
 "rows": 712,
 "seasons": {
@@ -10516,6 +10501,21 @@
 "flags": [
 "athletes contradict name match (me-ms-airline -> me-ms-cohen, 2/2)"
 ],
+"how": "exact/alias"
+},
+"Wiscasset High School": {
+"rows": 711,
+"seasons": {
+"Outdoor": 508,
+"XC": 188,
+"Indoor": 15
+},
+"years": [
+2003,
+2025
+],
+"id": "me-hs-wiscasset",
+"method": "exact",
 "how": "exact/alias"
 },
 "LAC": {
@@ -17935,29 +17935,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"": {
-"rows": 233,
-"seasons": {
-"XC": 193,
-"Indoor": 3,
-"Outdoor": 37
-},
-"years": [
-2003,
-2024
-],
-"id": "me-hs-ellsworth",
-"method": "athlete-continuity",
-"by_id": {
-"None": 186,
-"me-hs-ellsworth": 29,
-"me-hs-scarborough": 11,
-"me-hs-gray-ng": 7
-},
-"context_dependent": true,
-"unresolved_rows": 186,
-"how": "athlete-continuity"
-},
 "KHSIT": {
 "rows": 233,
 "seasons": {
@@ -18023,6 +18000,29 @@
 "id": "me-hs-boothbay",
 "method": "exact",
 "how": "exact/alias"
+},
+"": {
+"rows": 231,
+"seasons": {
+"XC": 193,
+"Indoor": 3,
+"Outdoor": 35
+},
+"years": [
+2003,
+2024
+],
+"id": "me-hs-ellsworth",
+"method": "athlete-continuity",
+"by_id": {
+"None": 184,
+"me-hs-ellsworth": 29,
+"me-hs-scarborough": 11,
+"me-hs-gray-ng": 7
+},
+"context_dependent": true,
+"unresolved_rows": 184,
+"how": "athlete-continuity"
 },
 "Biddeford High S": {
 "rows": 231,
@@ -179173,7 +179173,6 @@
 "Searsport": "me-hs-searsport"
 },
 "2010/Outdoor/morseboysresults_may4": {
-"": null,
 "Gardiner": "me-hs-gardiner",
 "Mt. View": "me-hs-mt-view"
 },
@@ -179639,7 +179638,7 @@
 },
 "2010/Outdoor/telstargirls_may3": {
 "C": "me-hs-carrabec",
-"Car": "me-hs-caribou",
+"Carrabec": "me-hs-carrabec",
 "M": "me-hs-madison",
 "MA": "me-hs-mt-abram",
 "Mad": "me-hs-madison",
