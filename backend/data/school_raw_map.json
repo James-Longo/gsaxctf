@@ -1,10 +1,10 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2116995,
+"exact/alias": 2117028,
 "code": 259622,
 "truncation": 124001,
-"athlete-continuity": 52715,
+"athlete-continuity": 52713,
 "mascot": 28802,
 "bare name + level context": 28254,
 "manual (file rule)": 25541,
@@ -14,8 +14,8 @@
 "spelling (fuzzy)": 3258,
 "file-expansion": 2321,
 "debris-salvage": 1695,
-"debris": 842,
-"ambiguous": 620,
+"debris": 830,
+"ambiguous": 601,
 "later-hs": 597,
 "company": 430,
 "blank": 184,
@@ -27,9 +27,9 @@
 "unresolved": 1520,
 "debris-salvage": 839,
 "code": 697,
-"debris": 561,
+"debris": 549,
 "truncation": 541,
-"athlete-continuity": 452,
+"athlete-continuity": 451,
 "manual (file rule)": 303,
 "spelling (fuzzy)": 281,
 "bare name + level context": 81,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11389,
+"distinct_strings": 11376,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -7816,6 +7816,21 @@
 "method": "truncation",
 "how": "truncation"
 },
+"Mount Desert Island High School": {
+"rows": 1310,
+"seasons": {
+"XC": 606,
+"Indoor": 138,
+"Outdoor": 566
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-mdi",
+"method": "exact",
+"how": "exact/alias"
+},
 "Y": {
 "rows": 1302,
 "seasons": {
@@ -7899,21 +7914,6 @@
 "id": "me-ms-valley-rivers",
 "method": "code+season-words",
 "how": "code"
-},
-"Mount Desert Island High School": {
-"rows": 1291,
-"seasons": {
-"XC": 606,
-"Indoor": 138,
-"Outdoor": 547
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-mdi",
-"method": "exact",
-"how": "exact/alias"
 },
 "Warrior TC": {
 "rows": 1287,
@@ -12282,6 +12282,20 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Schenck High School": {
+"rows": 510,
+"seasons": {
+"XC": 493,
+"Outdoor": 17
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-schenck",
+"method": "exact",
+"how": "exact/alias"
+},
 "WE": {
 "rows": 509,
 "seasons": {
@@ -12348,20 +12362,6 @@
 2018
 ],
 "id": "me-hs-dexter",
-"method": "exact",
-"how": "exact/alias"
-},
-"Schenck High School": {
-"rows": 501,
-"seasons": {
-"XC": 493,
-"Outdoor": 8
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-schenck",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -23137,25 +23137,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Mount": {
-"rows": 127,
-"seasons": {
-"Outdoor": 19,
-"Indoor": 108
-},
-"years": [
-2010,
-2013
-],
-"id": "me-hs-mt-view",
-"method": "ambiguous-truncation+athletes",
-"by_id": {
-"me-hs-mt-view": 108,
-"None": 19
-},
-"unresolved_rows": 19,
-"how": "athlete-continuity"
-},
 "Yarmouth HIGH School": {
 "rows": 127,
 "seasons": {
@@ -24972,6 +24953,19 @@
 "id": "me-ms-airline",
 "method": "exact",
 "how": "exact/alias"
+},
+"Mount": {
+"rows": 108,
+"seasons": {
+"Indoor": 108
+},
+"years": [
+2013,
+2013
+],
+"id": "me-hs-mt-view",
+"method": "ambiguous-truncation+athletes",
+"how": "athlete-continuity"
 },
 "Friends School": {
 "rows": 108,
@@ -31604,6 +31598,20 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Stearns High School": {
+"rows": 61,
+"seasons": {
+"Outdoor": 32,
+"XC": 29
+},
+"years": [
+2003,
+2010
+],
+"id": "me-hs-stearns",
+"method": "exact",
+"how": "exact/alias"
+},
 "CHEVERUS": {
 "rows": 61,
 "seasons": {
@@ -32580,20 +32588,6 @@
 2023
 ],
 "id": "me-hs-noble",
-"method": "exact",
-"how": "exact/alias"
-},
-"Stearns High School": {
-"rows": 56,
-"seasons": {
-"Outdoor": 27,
-"XC": 29
-},
-"years": [
-2003,
-2010
-],
-"id": "me-hs-stearns",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -103613,19 +103607,6 @@
 "method": "unresolved",
 "how": "unresolved"
 },
-"001": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2010,
-2010
-],
-"id": "me-hs-schenck",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
-},
 "Glenburn Elementary School": {
 "rows": 2,
 "seasons": {
@@ -128808,162 +128789,6 @@
 "id": "me-hs-edward-little",
 "method": "code+glued-gender",
 "how": "code"
-},
-"23.00": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"13.37": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"5:30.00": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"5:58.44": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"000": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"50.06": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"23.80": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"5-08.00": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"4-10.00": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"15-03.50": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"88-00": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"64-00": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
 },
 "a Curran/Caitie Smith": {
 "rows": 1,
@@ -178892,14 +178717,12 @@
 },
 "2010/Outdoor/hancockcountyboys": {
 "ELLS": "me-hs-ellsworth",
-"Mount": null,
 "Mount Desert": "me-hs-mdi",
 "Searsport": "me-hs-searsport",
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2010/Outdoor/hancockcountygirls": {
 "ELLS": "me-hs-ellsworth",
-"Mount": null,
 "Mount Desert": "me-hs-mdi",
 "Searsport": "me-hs-searsport",
 "Sumner Memorial High School": "me-hs-sumner"
@@ -179229,7 +179052,6 @@
 "Central": "me-hs-central",
 "Ellsworth": "me-hs-ellsworth",
 "HER": "me-hs-hermon",
-"Mount": null,
 "Mount Desert": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
 "Orono": "me-hs-orono",
@@ -179256,7 +179078,6 @@
 "Central": "me-hs-central",
 "Hermon": "me-hs-hermon",
 "Mattanawcook": "me-hs-mattanawcook",
-"Mount": null,
 "Mount Desert": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
 "Orono": "me-hs-orono",
@@ -179273,7 +179094,6 @@
 "Central": "me-hs-central",
 "Hermon": "me-hs-hermon",
 "Mattanawcook": "me-hs-mattanawcook",
-"Mount": null,
 "Mount Desert": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
 "Orono": "me-hs-orono",
@@ -179287,7 +179107,6 @@
 "Caribou": "me-hs-caribou",
 "Ellsworth": "me-hs-ellsworth",
 "Hermon": "me-hs-hermon",
-"Mount": null,
 "Mount Desert": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle"
@@ -179297,7 +179116,6 @@
 "Caribou": "me-hs-caribou",
 "Ellsworth": "me-hs-ellsworth",
 "Hermon": "me-hs-hermon",
-"Mount": null,
 "Mount Desert": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle"
@@ -234066,6 +233884,7 @@
 "id": null,
 "basis": "name only (no joined rows)"
 },
+"BER": null,
 "Bangor Christian Schools": "me-hs-bangor-christian",
 "Bangor Christian Schools middle grades": "me-ms-bangor-christian",
 "Bangor ChristianPenobscot Christian": "me-hs-bangor-christian",
@@ -255760,174 +255579,6 @@
 "oos-auto-vt-north-country-university"
 ],
 "how": "ambiguous"
-},
-{
-"raw": "23.00",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "13.37",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "5:30.00",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "5:58.44",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "000",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "50.06",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "23.80",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "5-08.00",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "4-10.00",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "15-03.50",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "88-00",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "64-00",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
 },
 {
 "raw": "a Curran/Caitie Smith",
