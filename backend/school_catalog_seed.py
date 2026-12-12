@@ -1271,6 +1271,8 @@ _OOS_SIMPLE = [
     ('MA', 'Andover High School', ['Andover']),
     ('MA', 'Landmark School', ['Landmark School', 'Landmark Sch', 'Landmark_School']),   # Prides Crossing, MA (2018 Phillips Exeter meet)
     ('MA', 'Austin Preparatory School', ['Austin Prep', 'Austin']),
+    ('MA', 'Deerfield Academy', ['Deerfield Academy', 'Deerfield']),   # 2011 Maine Distance Gala, 2011 Indoor
+    ('CT', "Miss Porter's School", ["Miss Porter's", "Miss Porter's School", 'Miss Porters']),   # 2011 Maine Distance Gala
     ('MA', 'Central Catholic High School', ['Central Catholic', 'Central Cath']),
     ('MA', 'Tewksbury Memorial High School', ['Tewksbury']),
     ('MA', 'Amherst-Pelham Regional High School', ['Amherst-Pelham']),
