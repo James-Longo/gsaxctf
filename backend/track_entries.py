@@ -992,7 +992,7 @@ def owen_estimate(g, ev, srcs):
         if not os.path.exists(p):
             return None
         d = json.load(gzip.open(p))
-        pts = {e: dict(map(tuple, v)) for e, v in d['events'].items()}
+        pts = {e: {(i, y): v for i, y, v in rows} for e, rows in d['events'].items()}   # athlete-seasons
         for k, f in d['fits'].items():
             if not k.startswith('Indoor '):
                 continue

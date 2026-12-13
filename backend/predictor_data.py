@@ -1,12 +1,22 @@
 """Owen's Predictor data: ui/public/data/predictor.json.gz.
 
-Every runner's best mark in each predictor event, over all teams, kept
-apart by season (an indoor 800 and an outdoor 800 are two events, keyed
-"Indoor Girls 800 Meter Run" and "Outdoor Girls 800 Meter Run"), with the spellings the athlete catalog merged counted as one
-runner and the entries it does not count as runners (field relay team
-totals filed under the individual event) left out; plus a least-squares line for every same-gender event pairing, indoor or
-outdoor on either side (so an outdoor 800 can be predicted from an indoor
-800), fit on every runner who has both events. The site only reads this file.
+Every runner's season best in each predictor event, each school year apart,
+over all teams, with indoor and outdoor kept apart (an indoor 800 and an
+outdoor 800 are two events, keyed "Indoor Girls 800 Meter Run" and
+"Outdoor Girls 800 Meter Run"), with the spellings the athlete catalog
+merged counted as one runner and the entries it does not count as runners
+(field relay team totals filed under the individual event) left out; plus a
+least-squares line for every same-gender event pairing, indoor or outdoor
+on either side, fit on every athlete-season with both events.
+
+An athlete-season is one runner in one school year: a season's year label
+is its school year (2024 Indoor is the winter of 2023-24, 2024 Outdoor the
+spring of 2024), so an indoor-outdoor pair is that winter with the spring
+after it, and its line carries the usual winter-to-spring gain. Lines on
+all-time bests paired marks from different years, so they mixed years of
+improvement into the event-to-event conversion (an indoor 400 run as a
+freshman against an outdoor 400 run as a senior). The site only reads this
+file.
 
 Rebuilt by athlete_catalog.apply (so by every resync) or on its own:
     python3 -m backend.predictor_data
@@ -89,7 +99,7 @@ def _runner_of():
 
 
 def collect_bests():
-    """{season event key: {runner id: best value}} and {runner id: name}."""
+    """{season event key: {(runner id, year): season best}} and {runner id: name}."""
     track = {s: {f'{g} {e}' for g in ('Boys', 'Girls') for e in EVENTS[s][0]} for s in SEASONS}
     field = {s: {f'{g} {e}' for g in ('Boys', 'Girls') for e in EVENTS[s][1]} for s in SEASONS}
     owner = _runner_of()
@@ -103,6 +113,7 @@ def collect_bests():
             season = next((s for s in SEASONS if key.endswith(s)), None)
             if season is None:
                 continue
+            year = int(key[:4])
             rows = js.enrich_rows(team, key, js._load_json(os.path.join(d, fn), []))
             for p in rows:
                 event = p.get('event')
@@ -117,9 +128,9 @@ def collect_bests():
                 rid, name = owner[p['athlete_id']]
                 names.setdefault(rid, name)
                 k = f'{season} {event}'
-                old = bests[k].get(rid)
+                old = bests[k].get((rid, year))
                 if old is None or (value < old if is_track else value > old):
-                    bests[k][rid] = value
+                    bests[k][(rid, year)] = value
     return bests, names
 
 
@@ -134,11 +145,12 @@ def fit(xs, ys):
 
 def build(quiet=False):
     bests, names = collect_bests()
-    for ev in [ev for ev, by in bests.items() if len(by) < MIN_RUNNERS]:
+    for ev in [ev for ev, by in bests.items() if len({r for r, _ in by}) < MIN_RUNNERS]:
         del bests[ev]
-    runners = sorted({r for ev in bests.values() for r in ev})
+    runners = sorted({r for ev in bests.values() for r, _ in ev})
     index = {r: i for i, r in enumerate(runners)}
-    events = {ev: sorted([index[r], round(v, 2)] for r, v in by.items())
+    # [runner index, school year, season best]
+    events = {ev: sorted([index[r], y, round(v, 2)] for (r, y), v in by.items())
               for ev, by in sorted(bests.items())}
     fits = {}
     order = [ev for s in SEASONS for ev in keys(s, 'all') if ev in bests]
@@ -159,7 +171,8 @@ def build(quiet=False):
                names=[names[r] for r in runners], events=events, fits=fits)
     js._atomic_write(DEST, out)
     if not quiet:
-        print(f'{DEST}: {len(runners)} runners, {len(fits)} event pairings')
+        print(f'{DEST}: {len(runners)} runners, '
+              f'{sum(len(v) for v in events.values())} season bests, {len(fits)} event pairings')
     return out
 
 
