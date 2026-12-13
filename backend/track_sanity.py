@@ -28,7 +28,7 @@ FIELD = re.compile(r'Jump|Vault|Put|Throw\b|Discus|Javelin|Hammer')   # (not 'Th
 FIELD_MARK = re.compile(r'^\d{1,3}-\d{1,2}(\.\d+)?$|^\d{1,2}\.\d{2}m?$')
 FT_IN = re.compile(r'^\d{1,3}-\d{1,2}(\.\d+)?$')
 BARE = re.compile(r'^\d{1,2}\.\d{2}$')
-TIME_MARK = re.compile(r'^(\d{1,2}:)?\d{1,2}:\d{2}(\.\d+)?$|^\d{1,3}\.\d{1,3}$')
+TIME_MARK = re.compile(r'^(\d{1,2}:)?\d{1,2}:\d{2}(\.\d+)?[hH]?$|^\d{1,3}\.\d{1,3}[hH]?$')   # 'h': hand time (json_store strips it)
 BAD_NAME = re.compile(r'\d|\bunknown\b|\bcoach\b|^\W|\(|\)|,|\b(relay|team|school|academy|high)\b', re.I)
 
 

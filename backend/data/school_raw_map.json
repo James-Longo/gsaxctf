@@ -2,7 +2,7 @@
 "_meta": {
 "methods_by_rows": {
 "exact/alias": 2117278,
-"code": 259625,
+"code": 259628,
 "truncation": 123914,
 "athlete-continuity": 52623,
 "mascot": 28802,
@@ -14,7 +14,7 @@
 "spelling (fuzzy)": 3258,
 "file-expansion": 2321,
 "debris-salvage": 1695,
-"debris": 830,
+"debris": 829,
 "ambiguous": 599,
 "later-hs": 597,
 "company": 430,
@@ -26,8 +26,8 @@
 "state-tagged (auto entry)": 1572,
 "unresolved": 1514,
 "debris-salvage": 839,
-"code": 697,
-"debris": 549,
+"code": 696,
+"debris": 548,
 "truncation": 541,
 "athlete-continuity": 450,
 "manual (file rule)": 301,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11366,
+"distinct_strings": 11364,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -1082,9 +1082,9 @@
 "how": "exact/alias"
 },
 "MCI": {
-"rows": 10220,
+"rows": 10222,
 "seasons": {
-"Outdoor": 7405,
+"Outdoor": 7407,
 "Indoor": 2254,
 "XC": 561
 },
@@ -1368,9 +1368,9 @@
 "how": "exact/alias"
 },
 "Nokomis": {
-"rows": 8739,
+"rows": 8740,
 "seasons": {
-"Outdoor": 8093,
+"Outdoor": 8094,
 "XC": 236,
 "Indoor": 410
 },
@@ -1381,7 +1381,7 @@
 "id": "me-hs-nokomis",
 "method": "exact",
 "by_id": {
-"me-hs-nokomis": 7790,
+"me-hs-nokomis": 7791,
 "me-ms-nokomis": 901,
 "me-ms-rsu19": 48
 },
@@ -3994,9 +3994,9 @@
 "how": "truncation"
 },
 "Hall-Dale High School": {
-"rows": 3190,
+"rows": 3189,
 "seasons": {
-"Outdoor": 2671,
+"Outdoor": 2670,
 "XC": 481,
 "Indoor": 38
 },
@@ -13577,6 +13577,19 @@
 "method": "code",
 "how": "code"
 },
+"LEAV": {
+"rows": 410,
+"seasons": {
+"Outdoor": 410
+},
+"years": [
+2009,
+2010
+],
+"id": "me-hs-leavitt",
+"method": "code",
+"how": "code"
+},
 "Mt. Ararat Middl": {
 "rows": 410,
 "seasons": {
@@ -13641,19 +13654,6 @@
 "id": "me-ms-mt-view",
 "method": "exact",
 "how": "exact/alias"
-},
-"LEAV": {
-"rows": 408,
-"seasons": {
-"Outdoor": 408
-},
-"years": [
-2009,
-2010
-],
-"id": "me-hs-leavitt",
-"method": "code",
-"how": "code"
 },
 "LEAVITT": {
 "rows": 407,
@@ -128817,32 +128817,6 @@
 "id": null,
 "method": "unresolved",
 "how": "unresolved"
-},
-"LEAV, 16.3h. 2, Smith, Kyle, LEAV, 17.9h. 3, Shaefer, Felix, Nokomis": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": "me-hs-leavitt",
-"method": "code+comma-tail",
-"how": "code"
-},
-"MCI, J19.3h. 5, Patterson, Colby, MCI": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
 },
 "Brewster Academy": {
 "rows": 1,
@@ -255474,20 +255448,6 @@
 "id": null,
 "method": "unresolved",
 "how": "unresolved"
-},
-{
-"raw": "MCI, J19.3h. 5, Patterson, Colby, MCI",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "debris",
-"how": "debris"
 },
 {
 "raw": "Brewster Academy",
