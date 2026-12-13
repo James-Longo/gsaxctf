@@ -1,10 +1,12 @@
 """Owen's Predictor data: ui/public/data/predictor.json.gz.
 
-Every runner's best mark in each predictor event, over all teams and both
-track seasons, with the spellings the athlete catalog merged counted as one
+Every runner's best mark in each predictor event, over all teams, kept
+apart by season (an indoor 800 and an outdoor 800 are two events, keyed
+"Indoor Girls 800 Meter Run" and "Outdoor Girls 800 Meter Run"), with the spellings the athlete catalog merged counted as one
 runner and the entries it does not count as runners (field relay team
-totals filed under the individual event) left out; plus a least-squares line for every same-gender event pairing, fit
-on every runner who has both events. The site only reads this file.
+totals filed under the individual event) left out; plus a least-squares line for every same-gender event pairing, indoor or
+outdoor on either side (so an outdoor 800 can be predicted from an indoor
+800), fit on every runner who has both events. The site only reads this file.
 
 Rebuilt by athlete_catalog.apply (so by every resync) or on its own:
     python3 -m backend.predictor_data
@@ -19,7 +21,16 @@ DEST = os.path.join(js.DATA_DIR, 'predictor.json.gz')
 TRACK = ['55 Meter Dash', '200 Meter Dash', '400 Meter Dash', '800 Meter Run',
          '1 Mile Run', '2 Mile Run', '55 Meter Hurdles']
 FIELD = ['Long Jump', 'Triple Jump', 'Shot Put', 'High Jump', 'Pole Vault']
+OUTDOOR_TRACK = ['100 Meter Dash', '200 Meter Dash', '400 Meter Dash', '800 Meter Run',
+                 '1600 Meter Run', '3200 Meter Run', '100 Meter Hurdles', '110 Meter Hurdles',
+                 '300 Meter Hurdles']
+OUTDOOR_FIELD = ['Long Jump', 'Triple Jump', 'Shot Put', 'Discus', 'Javelin', 'High Jump', 'Pole Vault']
 SEASONS = ('Indoor', 'Outdoor')
+# season -> (track events, field events)
+EVENTS = {'Indoor': (TRACK, FIELD), 'Outdoor': (OUTDOOR_TRACK, OUTDOOR_FIELD)}
+# An event needs this many runners to be offered: drops a handful of rows
+# filed under the other gender's hurdles (Girls 110 Meter Hurdles).
+MIN_RUNNERS = 100
 
 
 # What a middle or high school athlete can really do, from a beginner's
@@ -36,17 +47,34 @@ BOUNDS = {
     '1 Mile Run': (240.0, 720.0),
     '2 Mile Run': (520.0, 1500.0),
     '55 Meter Hurdles': (7.0, 20.0),
+    '100 Meter Dash': (10.0, 30.0),
+    '1600 Meter Run': (240.0, 720.0),
+    '3200 Meter Run': (520.0, 1500.0),
+    '100 Meter Hurdles': (13.5, 40.0),
+    '110 Meter Hurdles': (13.0, 40.0),
+    '300 Meter Hurdles': (36.0, 110.0),
     'Long Jump': (36.0, 312.0),
     'Triple Jump': (120.0, 600.0),
     'Shot Put': (60.0, 780.0),
     'High Jump': (30.0, 90.0),
     'Pole Vault': (36.0, 204.0),
+    'Discus': (120.0, 2700.0),
+    'Javelin': (120.0, 2700.0),
 }
 
 
 def _valid(event, value):
+    """event: a store event name ("Girls 800 Meter Run")."""
     lo, hi = BOUNDS[event.split(' ', 1)[1]]
     return lo <= value <= hi
+
+
+def keys(season, kind):
+    """The predictor's event keys for a season: kind 'track', 'field' or 'all',
+    in display order ("Indoor Boys 55 Meter Dash", "Indoor Girls 55 Meter Dash", ...)."""
+    track, field = EVENTS[season]
+    evs = track if kind == 'track' else field if kind == 'field' else track + field
+    return [f'{season} {g} {e}' for e in evs for g in ('Boys', 'Girls')]
 
 
 def _runner_of():
@@ -61,9 +89,9 @@ def _runner_of():
 
 
 def collect_bests():
-    """{event: {runner id: best value}} and {runner id: name}."""
-    track = {f'{g} {e}' for g in ('Boys', 'Girls') for e in TRACK}
-    field = {f'{g} {e}' for g in ('Boys', 'Girls') for e in FIELD}
+    """{season event key: {runner id: best value}} and {runner id: name}."""
+    track = {s: {f'{g} {e}' for g in ('Boys', 'Girls') for e in EVENTS[s][0]} for s in SEASONS}
+    field = {s: {f'{g} {e}' for g in ('Boys', 'Girls') for e in EVENTS[s][1]} for s in SEASONS}
     owner = _runner_of()
     bests = collections.defaultdict(dict)
     names = {}
@@ -72,24 +100,26 @@ def collect_bests():
         if not os.path.isdir(d):
             continue
         for key, fn in js._chunk_files(d):
-            if not key.endswith(SEASONS):
+            season = next((s for s in SEASONS if key.endswith(s)), None)
+            if season is None:
                 continue
             rows = js.enrich_rows(team, key, js._load_json(os.path.join(d, fn), []))
             for p in rows:
                 event = p.get('event')
-                if event not in track and event not in field:
+                is_track = event in track[season]
+                if not is_track and event not in field[season]:
                     continue
                 value, _ = js.parse_mark_value(p.get('mark'), event)
-                is_track = event in track
                 if value is None or not _valid(event, value):
                     continue
                 if p['athlete_id'] not in owner:
                     continue  # a team entry ("Brewer A": a field relay's total), not a runner
                 rid, name = owner[p['athlete_id']]
                 names.setdefault(rid, name)
-                old = bests[event].get(rid)
+                k = f'{season} {event}'
+                old = bests[k].get(rid)
                 if old is None or (value < old if is_track else value > old):
-                    bests[event][rid] = value
+                    bests[k][rid] = value
     return bests, names
 
 
@@ -104,13 +134,16 @@ def fit(xs, ys):
 
 def build(quiet=False):
     bests, names = collect_bests()
+    for ev in [ev for ev, by in bests.items() if len(by) < MIN_RUNNERS]:
+        del bests[ev]
     runners = sorted({r for ev in bests.values() for r in ev})
     index = {r: i for i, r in enumerate(runners)}
     events = {ev: sorted([index[r], round(v, 2)] for r, v in by.items())
               for ev, by in sorted(bests.items())}
     fits = {}
+    order = [ev for s in SEASONS for ev in keys(s, 'all') if ev in bests]
     for g in ('Boys', 'Girls'):
-        evs = [f'{g} {e}' for e in TRACK + FIELD if f'{g} {e}' in bests]
+        evs = [ev for ev in order if ev.split(' ')[1] == g]
         for y_ev in evs:
             for x_ev in evs:
                 if x_ev == y_ev:
@@ -121,8 +154,8 @@ def build(quiet=False):
                 slope, intercept = fit([bests[x_ev][r] for r in both], [bests[y_ev][r] for r in both])
                 fits[f'{y_ev}|{x_ev}'] = dict(n=len(both), slope=round(slope, 6),
                                               intercept=round(intercept, 4))
-    out = dict(order=[f'{g} {e}' for e in TRACK + FIELD for g in ('Boys', 'Girls')],
-               track=[f'{g} {e}' for g in ('Boys', 'Girls') for e in TRACK],
+    out = dict(seasons=list(SEASONS), order=order,
+               track=[ev for s in SEASONS for ev in keys(s, 'track') if ev in bests],
                names=[names[r] for r in runners], events=events, fits=fits)
     js._atomic_write(DEST, out)
     if not quiet:
