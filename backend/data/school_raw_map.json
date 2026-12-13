@@ -1,7 +1,7 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2117182,
+"exact/alias": 2117169,
 "code": 259623,
 "truncation": 123914,
 "athlete-continuity": 52627,
@@ -820,10 +820,10 @@
 "how": "exact/alias"
 },
 "Scarborough High School": {
-"rows": 12260,
+"rows": 12277,
 "seasons": {
 "Indoor": 4441,
-"Outdoor": 5960,
+"Outdoor": 5977,
 "XC": 1859
 },
 "years": [
@@ -1513,6 +1513,21 @@
 },
 "how": "exact/alias"
 },
+"Sanford High School": {
+"rows": 8285,
+"seasons": {
+"Outdoor": 5546,
+"XC": 2365,
+"Indoor": 374
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-sanford",
+"method": "exact",
+"how": "exact/alias"
+},
 "Winslow": {
 "rows": 8272,
 "seasons": {
@@ -1537,21 +1552,6 @@
 },
 "how": "exact/alias"
 },
-"Sanford High School": {
-"rows": 8272,
-"seasons": {
-"Outdoor": 5533,
-"XC": 2365,
-"Indoor": 374
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-sanford",
-"method": "exact",
-"how": "exact/alias"
-},
 "Brewer High School": {
 "rows": 8140,
 "seasons": {
@@ -1568,10 +1568,10 @@
 "how": "exact/alias"
 },
 "Bonny Eagle High School": {
-"rows": 8109,
+"rows": 8120,
 "seasons": {
 "Indoor": 2442,
-"Outdoor": 3844,
+"Outdoor": 3855,
 "XC": 1823
 },
 "years": [
@@ -2882,9 +2882,9 @@
 "how": "exact/alias"
 },
 "Winthrop High School": {
-"rows": 5026,
+"rows": 5012,
 "seasons": {
-"Outdoor": 4135,
+"Outdoor": 4121,
 "XC": 726,
 "Indoor": 165
 },
@@ -5068,21 +5068,6 @@
 "context_dependent": true,
 "how": "exact/alias"
 },
-"Boothbay Region High School": {
-"rows": 2551,
-"seasons": {
-"XC": 498,
-"Outdoor": 1704,
-"Indoor": 349
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-boothbay",
-"method": "exact",
-"how": "exact/alias"
-},
 "Cape Elizabe": {
 "rows": 2545,
 "seasons": {
@@ -5111,6 +5096,21 @@
 "Indoor": "me-hs-cape-elizabeth"
 },
 "how": "truncation"
+},
+"Boothbay Region High School": {
+"rows": 2532,
+"seasons": {
+"XC": 498,
+"Outdoor": 1685,
+"Indoor": 349
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-boothbay",
+"method": "exact",
+"how": "exact/alias"
 },
 "Marshwood Hi": {
 "rows": 2524,
@@ -10469,21 +10469,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Wiscasset High School": {
-"rows": 711,
-"seasons": {
-"Outdoor": 508,
-"XC": 188,
-"Indoor": 15
-},
-"years": [
-2003,
-2025
-],
-"id": "me-hs-wiscasset",
-"method": "exact",
-"how": "exact/alias"
-},
 "LAC": {
 "rows": 711,
 "seasons": {
@@ -10529,6 +10514,21 @@
 "id": "me-hs-scarborough",
 "method": "code",
 "how": "code"
+},
+"Wiscasset High School": {
+"rows": 704,
+"seasons": {
+"Outdoor": 501,
+"XC": 188,
+"Indoor": 15
+},
+"years": [
+2003,
+2025
+],
+"id": "me-hs-wiscasset",
+"method": "exact",
+"how": "exact/alias"
 },
 "Dexter Regional High School": {
 "rows": 703,
@@ -17111,20 +17111,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Jay": {
-"rows": 256,
-"seasons": {
-"Outdoor": 223,
-"XC": 33
-},
-"years": [
-2003,
-2011
-],
-"id": "me-hs-jay",
-"method": "exact",
-"how": "exact/alias"
-},
 "Mt Desert": {
 "rows": 256,
 "seasons": {
@@ -17329,6 +17315,20 @@
 "id": "me-hs-brunswick",
 "method": "athlete-continuity",
 "how": "athlete-continuity"
+},
+"Jay": {
+"rows": 251,
+"seasons": {
+"Outdoor": 218,
+"XC": 33
+},
+"years": [
+2003,
+2011
+],
+"id": "me-hs-jay",
+"method": "exact",
+"how": "exact/alias"
 },
 "Rockland District High School": {
 "rows": 251,
@@ -32619,20 +32619,6 @@
 "method": "unresolved",
 "how": "unresolved"
 },
-"Livermore": {
-"rows": 56,
-"seasons": {
-"Outdoor": 46,
-"Indoor": 10
-},
-"years": [
-2004,
-2010
-],
-"id": "me-hs-livermore-falls",
-"method": "exact",
-"how": "exact/alias"
-},
 "CAMC": {
 "rows": 56,
 "seasons": {
@@ -34928,6 +34914,20 @@
 2004
 ],
 "id": "x-unattached",
+"method": "exact",
+"how": "exact/alias"
+},
+"Livermore": {
+"rows": 47,
+"seasons": {
+"Outdoor": 37,
+"Indoor": 10
+},
+"years": [
+2004,
+2010
+],
+"id": "me-hs-livermore-falls",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -233912,14 +233912,7 @@
 "basis": "name only (no joined rows)"
 },
 "Concord": "oos-auto-nh-concord",
-"Conners Emerson School": {
-"id": "me-ms-conners-emerson",
-"held": {
-"me-ms-conners-emerson": 682,
-"me-ms-mdi-elementary": 89,
-"me-hs-mdi": 3
-}
-},
+"Conners Emerson School": "me-ms-conners-emerson",
 "Cony High School": "me-hs-cony",
 "Cony Middle School": "me-ms-cony",
 "Cony Recreation Augusta youth": "club-cony-rec",
