@@ -1616,6 +1616,48 @@ Racewalk 1. Moe (D) 8:10; 2. Cole (D) 9:00.
     assert 'Girls 1600 Meter Race Walk' not in E and any('better than the winner' in u for u in un)
 
 
+def test_milesplit_news_bare_racewalk_is_1600_walk_outdoors():
+    """A recap's bare 'Racewalk' line (no distance printed, 2010 WMC @ Sacopee Valley) is the 1600 m walk at a
+    high-school Outdoor meet, as event_canon reads it; at a middle-school meet it stays out, as before."""
+    from backend import milesplit_news as n
+    t = """Wells 70, Lake Region 50, Gray-New Gloucester 40
+High jump 1. Smith (W) 5-8; 2. Jones (LR) 5-6.
+Long jump 1. Smith (W) 19-1; 2. Jones (LR) 18-0.
+400 1. Brown (W) 54.1; 2. Green (GNG) 55.2.
+800 1. Brown (W) 2:08; 2. Green (GNG) 2:10.1.
+1,600 1. White (LR) 4:48; 2. Black (W) 4:50.
+Racewalk 1. Eldridge (W) 9:10; 2. Roche (LR) 9:40.
+3,200 relay 1. Wells, 9:04; 2. Lake Region, 9:08."""
+    ev, un = n.parse(t, 'Boys', season='Outdoor')
+    E = {e['event']: e['results'] for e in ev}
+    assert [(r['athlete'], r['school'], r['result']) for r in E['Boys 1600 Meter Race Walk']] == \
+        [('Eldridge', 'Wells', '9:10'), ('Roche', 'Lake Region', '9:40')]
+    assert not any('race walk' in u for u in un)
+    ev, un = n.parse(t, 'Boys', season='Outdoor', level='ms')
+    assert not any('Walk' in e['event'] for e in ev) and 'race walk (no distance printed)' in un
+
+
+def test_milesplit_tab_hms_time_is_mm_ss_hh():
+    """A typed table time printed h:mm:ss for mm:ss.hh ("5:04:00" in a 1600, "3:55:00" in a 4x400; 2013 Greely and
+    Sacopee MileSplit tables) is read as 5:04.00, the first and last name cells joined; a field mark is untouched."""
+    from backend import milesplit as ms
+    lines = ['Varsity Boys 1600m', 'Place\tFirst Name\tLast Name\tTeam\tFinals\t',
+             '1\tLiam\tCampbell\tGreely\t4:38.1\t', '2\tConnor\tRog\tGreely\t5:04:00\t',
+             'Varsity Boys 4x400m Relay', 'Place\tFirst Name\tLast Name\tTeam\tFinals\t',
+             '1\t\t\tLisbon\t3:50.2\t', '2\t\t\tSacopee Valley\t3:55:00\t',
+             'Varsity Boys Long Jump', 'Place\tFirst Name\tLast Name\tTeam\tFinals\t',
+             '1\tKyle\tParker\tWells\t20-01\t', '2\tAl\tBee\tWells\t19:10:00\t']
+    t = 'Results\n' + '\n'.join(ms.tab_row(l) for l in ms.names_table(lines))
+    ev, _ = ms.parse_tab(t); E = {e['event']: e['results'] for e in ev}
+    run = [k for k in E if '1600' in k][0]; rel = [k for k in E if '4x400' in k][0]; lj = [k for k in E if 'Long' in k][0]
+    assert [(r['athlete'], r['school'], r['result']) for r in E[run]] == [('Liam Campbell', 'Greely', '4:38.1'), ('Connor Rog', 'Greely', '5:04.00')]
+    assert [(r['school'], r['result']) for r in E[rel]] == [('Lisbon', '3:50.2'), ('Sacopee Valley', '3:55.00')]
+    assert [r['result'] for r in E[lj]] == ['20-01']
+    t2 = 'Event 3  Girls 400 Meter Dash\n1\tAnn Keys\tNoble\t1:03:00\n2\tBea Pratt\tNoble\t1:11.00'
+    ev2, _ = ms.parse_tab(t2)
+    assert [r['result'] for r in ev2[0]['results']] == ['1:03.00', '1:11.00']
+
+
 def test_milesplit_racetab_xc():
     """RaceTab sheets: the level leads the race title, points can carry a flag letter ("z7"), "--" marks a
     non-scoring runner, and "<title> Team Scores" heads that race's team block."""

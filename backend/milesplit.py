@@ -82,6 +82,9 @@ def meetinfo(slug):
     return (date.group(1) if date else None), (json.loads(files.group(1)) if hasattr(files,'group') else files), html.unescape(title), h
 MARK = r"[xXjJ]?(?:\d+:)?\d+(?:\.\d+)?[a-zA-Z]?|[xXjJ]?\d+-\d+(?:\.\d+)?[a-zA-Z]?|[xX]?(?:DQ|DNF|DNS|NH|FOUL|FAIL|ND|NT|SCR|DNQ|FS)"
 STAT = {'DQ','DNF','NH','FOUL','FAIL','ND','NT','DNQ','FS'}   # (FS: a false start; the mark before it is the seed)
+HMS = r'(\d{1,2}):(\d\d):(\d\d)'   # a track time typed h:mm:ss for mm:ss.hh ("11:22:00" = 11:22.00, "1:03:00" in a 400 = 1:03.00)
+FIELD_EV = re.compile(r'(?i)jump|vault|put|throw|shot|discus|javelin|hammer|weight')
+
 def clean_mark(m):
     m = re.sub(r'^[xXjJ](?=\d)','',m)
     m = re.sub(r'(?<=\d)[FR]$', '', m)   # meet/facility record flag
@@ -402,6 +405,7 @@ def parse_tab(text):
         if cur is None or not ln.strip(): continue
         f=[x.strip() for x in ln.split(chr(9))]
         f=[re.sub(r'''^(\d{1,3})['’]\s*(\d{1,2}(?:\.\d+)?)["”]?$''', r'\1-\2', x) for x in f]   # feet and inches typed 52'2 (2011 WMC at Greely)
+        if not FIELD_EV.search(cur['event']): f=[re.sub('^%s$'%HMS, r'\1:\2.\3', x) for x in f]   # a time typed h:mm:ss for mm:ss.hh: "5:04:00" in a 1600, "3:55:00" in a 4x400 (2013 Greely, Sacopee; 2010 SMAA/WMC)
         if re.match(r'\d\)',f[0]) and cur['results'] and cur['is_relay']:   # relay legs "1) Last, First <tab> 2) ..."
             cur['results'][-1]['athletes']+=[re.sub(r'^\d\)\s*','',x) for x in f if re.match(r'\d\)',x)]; continue
         if re.match(r'(pl|place|rank)$',f[0],re.I):   # "PLACE NAME GRADE GENDER TEAM MARK HEAT WIND": read rows by these columns
@@ -1519,7 +1523,7 @@ def tab_row(l):
     a=re.fullmatch(r"(\d{1,3}) ([A-Z][\w'.-]+(?: [\w'.-]+)+) ([A-Z][A-Za-z]{0,9}) ((?:%s))"%MARK,l) if len(c)==1 else None
     if a: return '\t'.join(a.groups())   # the whole row in one cell: "1 Rose Jenkins KH 4-10" (MAISAD 2021)
     if len(c)==6 and not c[4]: c=c[:4]+c[5:]
-    if len(c)==5 and re.fullmatch(r'\d{1,3}',c[0]) and c[2] and c[3] and not any(re.search(r'\d',x) for x in c[1:4]) and not re.fullmatch(r'(?i)fr|so|jr|sr|[mf]',c[2]) and len(c[1].split())<2 and re.fullmatch(MARK,re.sub(r' \d/\d$','',c[4])):
+    if len(c)==5 and re.fullmatch(r'\d{1,3}',c[0]) and c[2] and c[3] and not any(re.search(r'\d',x) for x in c[1:4]) and not re.fullmatch(r'(?i)fr|so|jr|sr|[mf]',c[2]) and len(c[1].split())<2 and (re.fullmatch(MARK,re.sub(r' \d/\d$','',c[4])) or re.fullmatch(HMS,c[4])):
         return '\t'.join([c[0],(c[1]+' '+c[2]).strip(),c[3],c[4]])   # first and last name in two cells: "1 / Kate / Hall / Lake Region / 14-3" (WMC, SMAA 2012-13: the surname alone was read)
     if len(c)==2:   # place, name and team, mark run together in two cells: "1 Amanda Morgan" / "Hyde 27-05" (MAISAD 2021)
         a=re.fullmatch(r'(\d{1,3}) (\S.*)',c[0]); b=re.fullmatch(r'(\S.*?) ((?:%s))'%MARK,c[1])
@@ -1617,7 +1621,7 @@ def main():
             o=[x[1] for x in news if x[2]!=u][0]; g={'Boys':'Girls','Girls':'Boys'}.get(o)
         if not g: print('newspaper summary of unknown sex, not read:',u); continue
         if any(x['gender']==g for x in events): continue
-        e,un=milesplit_news.parse(t,g)
+        e,un=milesplit_news.parse(t,g,season=sys.argv[4],level='ms' if os.environ.get('MSMODE') else None)
         for x in e: x['_pg']=len(urls)
         events+=e; urls.append(u); UNP.extend(un)
     names=set(re.sub(r'^Mt\.? ','Mount ',t['team']) for x in rank for t in x['teams'])|set(re.sub(r'^Mt\.? ','Mount ',r['school']) for e in events for r in e['results'])

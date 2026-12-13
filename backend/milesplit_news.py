@@ -4,10 +4,12 @@
     High jump 1. Nguyen (D) 5-8; 2. Davis (Y) 5-8; 3. Saucier (D) 5-6.
     3,200 relay 1. Yarmouth, 9:04; 2. Deering, 9:08.
 
-Schools are codes read off the score line. The race walk prints no distance and is
-not stored; a mark that cannot be read, or that beats the winner's by a tenth, is left out and noted.
+Schools are codes read off the score line. The race walk prints no distance: at a
+high-school outdoor meet it is the 1600 m walk (event_canon), elsewhere it is not stored; a mark that cannot be read, or that beats the winner's by a tenth, is left out and noted.
 """
 import re
+
+from backend.event_canon import canonical_event
 
 EVENT = re.compile(r"(?i)^\s*(?P<ev>(?:[348],?[02]00|1,?600|[148]00|200|100|110|300|long|high|triple|pole|shot|discus|javelin|race ?walk)"
                    r"(?:[ -]*(?:relay|hurdles|jump|vault|put|walk))?)\s*:?\s+1[.,]\s*(?P<rest>\S.*)$")
@@ -50,8 +52,9 @@ def _val(m):
     return x
 
 
-def parse(t, gender):
-    """(events, unread): the summary's events in milesplit.py's form, and what it could not read."""
+def parse(t, gender, season=None, level=None):
+    """(events, unread): the summary's events in milesplit.py's form, and what it could not read.
+    `season` and `level` ('ms' for a middle-school meet) decide what a walk with no distance is."""
     L = [l.strip() for l in t.split('\n') if l.strip()]
     schools = []
     for l in L[:6]:
@@ -68,8 +71,12 @@ def parse(t, gender):
     for l in L:
         m = EVENT.match(l)
         if not m: continue
-        if re.match('(?i)race', m.group('ev')): unread.append('race walk (no distance printed)'); continue
-        ev = _event(m.group('ev'), gender); relay = bool(ev) and 'Relay' in ev
+        if re.match('(?i)race', m.group('ev')):   # a walk printed with no distance: the 1600 m walk at a high-school outdoor meet (event_canon)
+            cw = canonical_event(m.group('ev'), gender, season=season, level=level)
+            if not cw: unread.append('race walk (no distance printed)'); continue
+            ev = cw[1]
+        else: ev = _event(m.group('ev'), gender)
+        relay = bool(ev) and 'Relay' in ev
         if not ev: unread.append(l[:60]); continue
         out, place = [], 1
         # ("2;18": a semicolon typed inside a time does not end the entry)
