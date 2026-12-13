@@ -31,9 +31,10 @@ function EventSelect({ data, value, onChange }) {
 }
 
 /**
- * Owen's Predictor: predict one event's best from another's. Fits and every
- * runner's bests come from backend/predictor_data.py (all teams, Indoor and
- * Outdoor kept apart, runners merged across spellings); nothing is computed here.
+ * Owen's Predictor: predict one event's season best from another's. Fits and
+ * every athlete's season bests come from backend/predictor_data.py (all teams,
+ * Indoor and Outdoor kept apart, runners merged across spellings, each school
+ * year its own point); nothing is computed here.
  */
 export default function ResultPredictor() {
     const [data, setData] = useState(null);
@@ -50,10 +51,12 @@ export default function ResultPredictor() {
         const fit = data?.fits[`${event1}|${event2}`];
         if (!fit) return null;
 
-        const ys = new Map(data.events[event1]);
+        // one point per athlete-season: the same runner in the same school year
+        const ys = new Map(data.events[event1].map(([i, yr, v]) => [`${i}|${yr}`, v]));
         const points = [];
-        for (const [i, x] of data.events[event2]) {
-            if (ys.has(i)) points.push({ x, y: ys.get(i), name: data.names[i] });
+        for (const [i, yr, x] of data.events[event2]) {
+            const y = ys.get(`${i}|${yr}`);
+            if (y !== undefined) points.push({ x, y, name: data.names[i], year: yr });
         }
         const step = Math.max(1, Math.ceil(points.length / MAX_POINTS));
         const shown = points.filter((_, k) => k % step === 0);
@@ -161,7 +164,7 @@ export default function ResultPredictor() {
             const data = payload[0].payload;
             return (
                 <div style={{ backgroundColor: '#fff', padding: '10px', border: '1px solid #ccc', borderRadius: '4px', color: '#333' }}>
-                    <p style={{ fontWeight: 'bold', margin: '0 0 5px 0' }}>{data.name}</p>
+                    <p style={{ fontWeight: 'bold', margin: '0 0 5px 0' }}>{data.name}, {data.year - 1}-{String(data.year).slice(2)}</p>
                     <p style={{ margin: '0' }}>{label(event2)}: {format2(data.x)}</p>
                     <p style={{ margin: '0' }}>{label(event1)}: {format1(data.y)}</p>
                 </div>
@@ -207,7 +210,7 @@ export default function ResultPredictor() {
                             {prediction}
                         </div>
                         <div style={{ color: '#64748b', fontSize: '0.9em' }}>
-                            <p style={{ margin: '0 0 5px 0' }}>Model built from <strong>{analysisData.n.toLocaleString()}</strong> athletes matching both events{analysisData.originalData.length < analysisData.n ? ` (chart shows ${analysisData.originalData.length.toLocaleString()} of them)` : ''}.</p>
+                            <p style={{ margin: '0 0 5px 0' }}>Model built from <strong>{analysisData.n.toLocaleString()}</strong> athlete-seasons with both events: each point is one athlete's season bests in the same school year{analysisData.originalData.length < analysisData.n ? ` (chart shows ${analysisData.originalData.length.toLocaleString()} of them)` : ''}.</p>
                             <p style={{ margin: '0' }}>Equation: y = {analysisData.slope.toFixed(4)}x + {analysisData.intercept.toFixed(4)}</p>
                         </div>
                     </div>
