@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine, Label } from 'recharts';
+import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip, ResponsiveContainer, Label } from 'recharts';
 import { parseMark, formatTime, formatDistance, asset, fetchGz } from './utils';
 
-// Most points the chart draws; the line is fit on every runner regardless.
-const MAX_POINTS = 2000;
 
 // Event keys carry their season ("Outdoor Girls 800 Meter Run"): an indoor
 // and an outdoor 800 are separate events.
@@ -58,13 +56,10 @@ export default function ResultPredictor() {
             const y = ys.get(`${i}|${yr}`);
             if (y !== undefined) points.push({ x, y, name: data.names[i], year: yr });
         }
-        const step = Math.max(1, Math.ceil(points.length / MAX_POINTS));
-        const shown = points.filter((_, k) => k % step === 0);
-        // the line spans the points drawn: past them it would leave the axes and not be drawn
-        const xs = shown.map(d => d.x);
+        const xs = points.map(d => d.x);
 
         return {
-            originalData: shown,
+            originalData: points,
             slope: fit.slope,
             intercept: fit.intercept,
             minX: Math.min(...xs),
@@ -159,19 +154,60 @@ export default function ResultPredictor() {
         );
     }
 
-    const renderTooltip = ({ active, payload }) => {
-        if (active && payload && payload.length) {
-            const data = payload[0].payload;
-            return (
-                <div style={{ backgroundColor: '#fff', padding: '10px', border: '1px solid #ccc', borderRadius: '4px', color: '#333' }}>
-                    <p style={{ fontWeight: 'bold', margin: '0 0 5px 0' }}>{data.name}, {data.year - 1}-{String(data.year).slice(2)}</p>
-                    <p style={{ margin: '0' }}>{label(event2)}: {format2(data.x)}</p>
-                    <p style={{ margin: '0' }}>{label(event1)}: {format1(data.y)}</p>
-                </div>
-            );
-        }
-        return null;
-    };
+    // the chart redraws only when the events change, not on every keystroke
+    // (a pairing can have 20,000 points)
+    const chart = useMemo(() => {
+        if (!analysisData) return null;
+        const renderTooltip = ({ active, payload }) => {
+            if (active && payload && payload.length) {
+                const data = payload[0].payload;
+                return (
+                    <div style={{ backgroundColor: '#fff', padding: '10px', border: '1px solid #ccc', borderRadius: '4px', color: '#333' }}>
+                        <p style={{ fontWeight: 'bold', margin: '0 0 5px 0' }}>{data.name}, {data.year - 1}-{String(data.year).slice(2)}</p>
+                        <p style={{ margin: '0' }}>{label(event2)}: {format2(data.x)}</p>
+                        <p style={{ margin: '0' }}>{label(event1)}: {format1(data.y)}</p>
+                    </div>
+                );
+            }
+            return null;
+        };
+        return (
+            <div style={{ width: '100%', height: 400, backgroundColor: 'white', padding: '20px', borderRadius: '8px', border: '1px solid #ccc' }}>
+                <ResponsiveContainer width="100%" height="100%">
+                    <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 10 }}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis 
+                            type="number" 
+                            dataKey="x" 
+                            name={event2} 
+                            domain={['auto', 'auto']}
+                            tickFormatter={(val) => format2(val)}
+                        >
+                            <Label value={label(event2)} offset={-10} position="insideBottom" />
+                        </XAxis>
+                        <YAxis 
+                            type="number" 
+                            dataKey="y" 
+                            name={event1} 
+                            width={78}
+                            domain={['auto', 'auto']}
+                            tickFormatter={(val) => format1(val)}
+                        >
+                            <Label value={label(event1)} angle={-90} position="left" offset={0} style={{ textAnchor: 'middle' }} />
+                        </YAxis>
+                        <Tooltip content={renderTooltip} />
+                        <ZAxis range={[analysisData.originalData.length > 3000 ? 12 : 30, analysisData.originalData.length > 3000 ? 12 : 30]} />
+                        <Scatter name="Athletes" data={analysisData.originalData} fill="#0ea5e9" opacity={0.5} isAnimationActive={false} />
+                        {/* the fit line: a two-point series after the dots, so it is drawn on top of them and always inside the axes */}
+                        <Scatter data={[
+                            { x: analysisData.minX, y: analysisData.slope * analysisData.minX + analysisData.intercept },
+                            { x: analysisData.maxX, y: analysisData.slope * analysisData.maxX + analysisData.intercept }
+                        ]} line={{ stroke: '#ef4444', strokeWidth: 2 }} shape={() => null} tooltipType="none" legendType="none" isAnimationActive={false} />
+                    </ScatterChart>
+                </ResponsiveContainer>
+            </div>
+        );
+    }, [analysisData, event1, event2, format1, format2]);
 
     return (
         <div style={{ padding: '0 20px' }}>
@@ -210,46 +246,12 @@ export default function ResultPredictor() {
                             {prediction}
                         </div>
                         <div style={{ color: '#64748b', fontSize: '0.9em' }}>
-                            <p style={{ margin: '0 0 5px 0' }}>Model built from <strong>{analysisData.n.toLocaleString()}</strong> athlete-seasons with both events: each point is one athlete's season bests in the same school year{analysisData.originalData.length < analysisData.n ? ` (chart shows ${analysisData.originalData.length.toLocaleString()} of them)` : ''}.</p>
+                            <p style={{ margin: '0 0 5px 0' }}>Model built from <strong>{analysisData.n.toLocaleString()}</strong> athlete-seasons with both events: each point is one athlete's season bests in the same school year.</p>
                             <p style={{ margin: '0' }}>Equation: y = {analysisData.slope.toFixed(4)}x + {analysisData.intercept.toFixed(4)}</p>
                         </div>
                     </div>
 
-                    <div style={{ width: '100%', height: 400, backgroundColor: 'white', padding: '20px', borderRadius: '8px', border: '1px solid #ccc' }}>
-                        <ResponsiveContainer width="100%" height="100%">
-                            <ScatterChart margin={{ top: 20, right: 30, bottom: 20, left: 30 }}>
-                                <CartesianGrid strokeDasharray="3 3" />
-                                <XAxis 
-                                    type="number" 
-                                    dataKey="x" 
-                                    name={event2} 
-                                    domain={['auto', 'auto']}
-                                    tickFormatter={(val) => format2(val)}
-                                >
-                                    <Label value={label(event2)} offset={-10} position="insideBottom" />
-                                </XAxis>
-                                <YAxis 
-                                    type="number" 
-                                    dataKey="y" 
-                                    name={event1} 
-                                    domain={['auto', 'auto']}
-                                    tickFormatter={(val) => format1(val)}
-                                >
-                                    <Label value={label(event1)} angle={-90} position="insideLeft" style={{ textAnchor: 'middle' }} />
-                                </YAxis>
-                                <Tooltip content={renderTooltip} />
-                                <Scatter name="Athletes" data={analysisData.originalData} fill="#0ea5e9" opacity={0.6} />
-                                <ReferenceLine 
-                                    segment={[
-                                        { x: analysisData.minX, y: analysisData.slope * analysisData.minX + analysisData.intercept },
-                                        { x: analysisData.maxX, y: analysisData.slope * analysisData.maxX + analysisData.intercept }
-                                    ]} 
-                                    stroke="#ef4444" 
-                                    strokeWidth={2}
-                                />
-                            </ScatterChart>
-                        </ResponsiveContainer>
-                    </div>
+                    {chart}
                 </div>
             ) : (
                 <div style={{ padding: '40px', textAlign: 'center', backgroundColor: '#f1f5f9', borderRadius: '8px' }}>
