@@ -228,6 +228,12 @@ def _canonical_event(raw, gender, season=None, level=None, relay=False):
 
     # distance + type
     m = DIST_RE.search(s)
+    # a high-school outdoor race walk printed with no distance ('Racewalk', 'Race Walk', 'RW'; SMAA
+    # recaps, Greely and Poland 2010 score sheets) is the 1600 m walk Maine schools run; a middle-school
+    # one is often 800 m (Lewiston MS 2011, 4:13-6:32), so it stays distance-unknown
+    if not m and season == 'Outdoor' and level != 'ms' and \
+            re.fullmatch(r'\s*(?:race\s*walk|racewalk|walk|rw)\s*', s, re.I):
+        return gender, '1600 Meter Race Walk'
     if not m:
         return None
     dist = int(m.group(1))

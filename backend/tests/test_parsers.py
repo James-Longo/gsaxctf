@@ -4018,6 +4018,28 @@ def test_mile_race_walk_is_not_the_mile_run():
     assert canonical_event('Girls 1 Mile Run', 'Girls', season='Indoor') == ('Girls', '1 Mile Run')
 
 
+def test_bare_race_walk_is_the_1600_walk_outdoors():
+    """A high-school outdoor race walk printed with no distance ('Racewalk' on the 2010 SMAA recaps,
+    'Race Walk' on the Greely sheets, 'RW' at Poland) is the 1600 m walk; a middle-school one (Lewiston
+    MS 2011, 4:13-6:32, an 800) and an indoor one stay distance-unknown; labels with a distance, walk
+    relays, and school or name strings with 'walk' in them are unchanged."""
+    from backend.event_canon import canonical_event
+    for lab in ('Racewalk', 'Race Walk', 'Walk', 'RW', 'Girls Racewalk', 'Girls Race Walk', 'race walk'):
+        assert canonical_event(lab, 'Girls', season='Outdoor') == ('Girls', '1600 Meter Race Walk'), lab
+        assert canonical_event(lab, 'Girls', season='Outdoor', level='hs') == ('Girls', '1600 Meter Race Walk'), lab
+    assert canonical_event('Boys Race Walk', 'Girls', season='Outdoor') == ('Boys', '1600 Meter Race Walk')
+    for lab in ('Racewalk', 'Race Walk', 'Walk', 'RW', 'Girls Racewalk'):
+        assert canonical_event(lab, 'Girls', season='Outdoor', level='ms') is None, lab
+        assert canonical_event(lab, 'Girls', season='Indoor') is None, lab
+    for lab in ("Walker M  90'", 'Maine Race Walkers', 'Norwalk', 'Race Walk Fun', 'Sidewalk'):
+        assert canonical_event(lab, 'Boys', season='Outdoor') is None, lab
+    assert canonical_event('800 Meter Race Walk', 'Boys', season='Outdoor') == ('Boys', '800 Meter Race Walk')
+    assert canonical_event('1600 Meter Race Walk', 'Boys', season='Outdoor') == ('Boys', '1600 Meter Race Walk')
+    assert canonical_event('1 Mile Race Walk', 'Boys', season='Outdoor') == ('Boys', '1 Mile Race Walk')
+    assert canonical_event('4x800 Meter Relay RACEWALK', 'Girls', season='Outdoor') == ('Girls', '4x800 Meter Race Walk Relay')
+    assert canonical_event('3000 Meter Race Walk', 'Girls', season='Outdoor') == ('Girls', '3000 Meter Race Walk')
+
+
 def test_yard_race_marks_are_checked_for_impossible_times():
     """2018 Triple C: a 240 Yard Dash '7.70', a 1000 Yard Run '44.90' and a 240 Yard Dash '48:01.00'
     are no race times; real yard marks and a colon-loss '2.42' 1000 yards (2:42) stay."""
