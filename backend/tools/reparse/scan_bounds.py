@@ -2,8 +2,8 @@
 import collections, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 from backend import json_store as js
-from backend.predictor_data import BOUNDS, TRACK, FIELD
-EV = {f'{g} {e}' for g in ('Boys', 'Girls') for e in TRACK + FIELD}
+from backend.predictor_data import BOUNDS, EVENTS
+EV = {s: {f'{g} {e}' for g in ('Boys', 'Girls') for e in sum(EVENTS[s], [])} for s in EVENTS}
 out = []
 total = collections.Counter()
 for team in js.list_teams():
@@ -11,11 +11,12 @@ for team in js.list_teams():
     if not os.path.isdir(d):
         continue
     for key, fn in js._chunk_files(d):
-        if not key.endswith(('Indoor', 'Outdoor')):
+        season = next((s for s in EVENTS if key.endswith(s)), None)
+        if season is None:
             continue
         for p in js.enrich_rows(team, key, js._load_json(os.path.join(d, fn), [])):
             ev = p.get('event')
-            if ev not in EV:
+            if ev not in EV[season]:
                 continue
             v, _ = js.parse_mark_value(p.get('mark'), ev)
             if v is None:

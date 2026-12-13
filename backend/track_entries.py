@@ -994,6 +994,8 @@ def owen_estimate(g, ev, srcs):
         d = json.load(gzip.open(p))
         pts = {e: dict(map(tuple, v)) for e, v in d['events'].items()}
         for k, f in d['fits'].items():
+            if not k.startswith('Indoor '):
+                continue
             yev, xev = k.split('|')
             both = pts[xev].keys() & pts[yev].keys()
             r = [math.log(pts[yev][i] / (f['intercept'] + f['slope'] * pts[xev][i])) for i in both
@@ -1001,7 +1003,7 @@ def owen_estimate(g, ev, srcs):
             _OWEN[k] = (f, float(np.std(r)) if len(r) > 20 else None)
     best = None
     for x, p in srcs.items():
-        f, sd = _OWEN.get(f'{g} {ev}|{g} {x}', (None, None))
+        f, sd = _OWEN.get(f'Indoor {g} {ev}|Indoor {g} {x}', (None, None))   # indoor lines only
         if f is None or sd is None:
             continue
         v = math.exp(-p) if tp.is_field(x) else math.exp(p)
