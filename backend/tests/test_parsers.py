@@ -3663,6 +3663,8 @@ def test_xc_class_glued_to_an_unplaced_rows_school():
     assert not GRADE_SCHOOL.match('St. Dominic')
     assert GRADE_SCHOOL.match('SO Skowhegan').group(1) == 'SO'
     assert not GRADE_SCHOOL.match('SO Portland')   # South Portland, not a sophomore
+    assert not GRADE_SCHOOL.match('SO Maine Catholi')   # Southern Maine Catholic MS team (2010 SMAA MS invite)
+    assert GRADE_SCHOOL.match('SO Maine Cathlol').group(1) == 'SO'   # 2011 XC: mapped via 'Maine Cathlol' seed rule
 
 def test_meet_report_keeps_an_unplaced_dnf():
     # Ellsworth Invitational 2024: '--   MAYHEW, Lillian   JR   Hermon High Scho   -   DNF ---   ---'

@@ -319,8 +319,9 @@ def _one_edit(a, b):
 
 
 XC_COACH = re.compile(r'(?i)^\s*coach\b|\bcoach\s*$')
-# ('SO Windsor-Ct' and 'SO Portland' are South Windsor and South Portland, not sophomores)
-GRADE_SCHOOL = re.compile(r'(?!SO\s+(?i:windsor|portland|aroostook|berwick))(FR|SO|JR|SR|9|10|11|12)\s+([A-Za-z].*)$')
+# ('SO Windsor-Ct' and 'SO Portland' are South Windsor and South Portland, not sophomores; 'SO Maine Catholi'
+#  is the Southern Maine Catholic middle-school team at the 2010 SMAA MS invitational)
+GRADE_SCHOOL = re.compile(r'(?!SO\s+(?i:windsor|portland|aroostook|berwick|maine\s+catholi))(FR|SO|JR|SR|9|10|11|12)\s+([A-Za-z].*)$')
 
 
 def xc_names_agree(a, b):
