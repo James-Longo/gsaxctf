@@ -1030,7 +1030,7 @@
                 {
                     "athlete": "Gabby Ouellette",
                     "school": "LISB",
-                    "result": "14-00.50",
+                    "result": "14-00",
                     "grade": "",
                     "type": "Finals"
                 },
@@ -1628,6 +1628,86 @@
                     "result": "12:38.70",
                     "grade": "",
                     "type": "Finals"
+                }
+            ]
+        },
+        {
+            "event": "800 Meter Sprint Medley Relay",
+            "gender": "Girls",
+            "is_relay": true,
+            "results": [
+                {
+                    "school": "South Portland",
+                    "result": "2:00.95",
+                    "athletes": [
+                        "Jenacee Bradbury",
+                        "Cheyenne Coombs",
+                        "Sophia Desjardins",
+                        "Angela Tirabassi"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 1
+                },
+                {
+                    "school": "Mt. Ararat",
+                    "result": "2:03.59",
+                    "athletes": [],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 2
+                },
+                {
+                    "school": "GORHAM HIGH SCHOOL",
+                    "result": "2:07.44",
+                    "athletes": [
+                        "Caitlin Childress",
+                        "Amber Holivan",
+                        "Amy McCarty",
+                        "Quincy Shaw"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 3
+                },
+                {
+                    "school": "Lisbon",
+                    "result": "2:08.54",
+                    "athletes": [
+                        "Kayla Angelico",
+                        "Chelsea Huston",
+                        "Gabby Ouellette",
+                        "Kaitlyn Doustou"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 4
+                },
+                {
+                    "school": "Scarborough High School",
+                    "result": "2:11.72",
+                    "athletes": [
+                        "Courtney Alofs",
+                        "Sonia DiAZ",
+                        "Larae Discatio",
+                        "Emily Perry"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 5
+                },
+                {
+                    "school": "Nokomis",
+                    "result": "2:12.48",
+                    "athletes": [
+                        "Erica Smith",
+                        "Emily Paige",
+                        "Kaylee Kershner",
+                        "Abbi Donaldson"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 6
                 }
             ]
         },
@@ -3485,10 +3565,111 @@
                     "type": "Finals"
                 }
             ]
+        },
+        {
+            "event": "800 Meter Sprint Medley Relay",
+            "gender": "Boys",
+            "is_relay": true,
+            "results": [
+                {
+                    "school": "Scarborough High School",
+                    "result": "1:46.11",
+                    "athletes": [
+                        "Robert Hall",
+                        "Merrick Madden",
+                        "Alec James",
+                        "Jake Alofs"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 1
+                },
+                {
+                    "school": "Mt. Ararat",
+                    "result": "1:47.61",
+                    "athletes": [
+                        "Keith Becker",
+                        "Colton Burne",
+                        "Ryan Smith",
+                        "Zach O'Connor"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 2
+                },
+                {
+                    "school": "Brunswick High School",
+                    "result": "1:48.40",
+                    "athletes": [
+                        "Kyle Milbourn",
+                        "Alex Nichols",
+                        "Burton Rabinowitz",
+                        "Jamie Ross"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 3
+                },
+                {
+                    "school": "Cheverus High School",
+                    "result": "1:50.81",
+                    "athletes": [],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 4
+                },
+                {
+                    "school": "Nokomis",
+                    "result": "1:52.05",
+                    "athletes": [
+                        "Devan Morse",
+                        "Lucas Hayden",
+                        "Tim Choiniere"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 5
+                },
+                {
+                    "school": "South Portland",
+                    "result": "1:54.03",
+                    "athletes": [
+                        "Ryan Tuttle",
+                        "Joseph Feely",
+                        "Maxwell Knutsen",
+                        "Austin Gotts"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 6
+                },
+                {
+                    "school": "GORHAM HIGH SCHOOL",
+                    "result": "1:54.65",
+                    "athletes": [
+                        "Matt McKenney",
+                        "Troy Lambert",
+                        "Tyler Fredericks",
+                        "Connor Dunn"
+                    ],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 7
+                },
+                {
+                    "school": "Freeport High School",
+                    "result": "1:58.12",
+                    "athletes": [],
+                    "grade": "",
+                    "type": "Finals",
+                    "place": 8
+                }
+            ]
         }
     ],
     "date": "2010-06-01",
     "meet_name": "2010 Freshmen Championships Entry - 6/1/2010",
     "team_rankings": [],
-    "parser": "ParagraphNewsParser"
+    "parser": "ParagraphNewsParser",
+    "notes": "2026-12-12: Girls long jump: Gabby Ouellette (Lisbon) 14-00 as printed (she was stored with Celia Ouellette's 14-00.50). The 'Women 800 Sprint Medley' (6 teams) and 'Men 800 Sprint Medley' (8 teams) were not parsed: added as '800 Meter Sprint Medley Relay' with places and legs as printed (Mt. Ararat girls, Cheverus and Freeport boys print no legs; Nokomis boys print three). The three Nokomis girls printed without a name (100 17.42, 400 1:27.63, LJ 9-09.50) stay out."
 }

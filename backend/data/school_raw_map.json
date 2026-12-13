@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2117173,
+"exact/alias": 2117182,
 "code": 259623,
-"truncation": 124001,
-"athlete-continuity": 52716,
+"truncation": 123914,
+"athlete-continuity": 52627,
 "mascot": 28802,
 "bare name + level context": 28254,
-"manual (file rule)": 25539,
+"manual (file rule)": 25720,
 "unresolved": 15059,
 "co-op label": 15047,
 "state-tagged (auto entry)": 9841,
@@ -737,10 +737,10 @@
 "how": "exact/alias"
 },
 "South Portland": {
-"rows": 14407,
+"rows": 14409,
 "seasons": {
 "Indoor": 6961,
-"Outdoor": 5115,
+"Outdoor": 5117,
 "XC": 2331
 },
 "years": [
@@ -750,7 +750,7 @@
 "id": "me-hs-south-portland",
 "method": "exact",
 "by_id": {
-"me-hs-south-portland": 14295,
+"me-hs-south-portland": 14297,
 "me-ms-south-portland": 112
 },
 "context_dependent": true,
@@ -820,10 +820,10 @@
 "how": "exact/alias"
 },
 "Scarborough High School": {
-"rows": 12258,
+"rows": 12260,
 "seasons": {
 "Indoor": 4441,
-"Outdoor": 5958,
+"Outdoor": 5960,
 "XC": 1859
 },
 "years": [
@@ -1368,9 +1368,9 @@
 "how": "exact/alias"
 },
 "Nokomis": {
-"rows": 8737,
+"rows": 8739,
 "seasons": {
-"Outdoor": 8091,
+"Outdoor": 8093,
 "XC": 236,
 "Indoor": 410
 },
@@ -1381,7 +1381,7 @@
 "id": "me-hs-nokomis",
 "method": "exact",
 "by_id": {
-"me-hs-nokomis": 7788,
+"me-hs-nokomis": 7790,
 "me-ms-nokomis": 901,
 "me-ms-rsu19": 48
 },
@@ -1621,10 +1621,10 @@
 "how": "exact/alias"
 },
 "Brunswick High School": {
-"rows": 7940,
+"rows": 7941,
 "seasons": {
 "Indoor": 2924,
-"Outdoor": 3901,
+"Outdoor": 3902,
 "XC": 1115
 },
 "years": [
@@ -1656,11 +1656,11 @@
 "how": "exact/alias"
 },
 "Freeport High School": {
-"rows": 7907,
+"rows": 7908,
 "seasons": {
 "XC": 2178,
 "Indoor": 2951,
-"Outdoor": 2778
+"Outdoor": 2779
 },
 "years": [
 2003,
@@ -1669,7 +1669,7 @@
 "id": "me-hs-freeport",
 "method": "exact",
 "by_id": {
-"me-hs-freeport": 7904,
+"me-hs-freeport": 7905,
 "me-ms-freeport": 3
 },
 "context_dependent": true,
@@ -2078,10 +2078,10 @@
 "how": "exact/alias"
 },
 "Cheverus High School": {
-"rows": 6795,
+"rows": 6796,
 "seasons": {
 "Indoor": 2026,
-"Outdoor": 3285,
+"Outdoor": 3286,
 "XC": 1484
 },
 "years": [
@@ -2453,9 +2453,9 @@
 "how": "exact/alias"
 },
 "Lisbon": {
-"rows": 5745,
+"rows": 5746,
 "seasons": {
-"Outdoor": 4006,
+"Outdoor": 4007,
 "XC": 1597,
 "Indoor": 142
 },
@@ -2466,7 +2466,7 @@
 "id": "me-hs-lisbon",
 "method": "exact",
 "by_id": {
-"me-hs-lisbon": 4889,
+"me-hs-lisbon": 4890,
 "me-ms-lisbon": 856
 },
 "context_dependent": true,
@@ -2557,10 +2557,10 @@
 "how": "exact/alias"
 },
 "Mt. Ararat": {
-"rows": 5548,
+"rows": 5550,
 "seasons": {
 "Indoor": 1197,
-"Outdoor": 1772,
+"Outdoor": 1774,
 "XC": 2579
 },
 "years": [
@@ -2570,7 +2570,7 @@
 "id": "me-hs-mt-ararat",
 "method": "exact",
 "by_id": {
-"me-hs-mt-ararat": 5185,
+"me-hs-mt-ararat": 5187,
 "me-ms-mt-ararat": 363
 },
 "context_dependent": true,
@@ -11694,15 +11694,19 @@
 2004,
 2018
 ],
-"id": "me-hs-mdi",
+"id": "me-ms-mdi-elementary",
 "method": "truncation",
 "by_id": {
-"me-hs-mdi": 316,
-"me-ms-mdi-elementary": 121,
-"me-ms-conners-emerson": 113,
-"me-ms-mt-desert-elementary": 25
+"me-ms-mdi-elementary": 297,
+"me-hs-mdi": 229,
+"me-ms-mt-desert-elementary": 25,
+"me-ms-conners-emerson": 24
 },
 "context_dependent": true,
+"by_season": {
+"XC": "me-hs-mdi",
+"Outdoor": "me-ms-mdi-elementary"
+},
 "flags": [
 "athletes contradict name match (me-hs-mdi -> me-ms-conners-emerson, 3/4)",
 "athletes contradict name match (me-hs-mdi -> me-ms-mt-desert-elementary, 3/3)"
@@ -23482,8 +23486,8 @@
 "id": "me-hs-mdi",
 "method": "exact",
 "by_id": {
-"me-hs-mdi": 95,
-"me-ms-mdi-elementary": 26
+"me-hs-mdi": 90,
+"me-ms-mdi-elementary": 31
 },
 "context_dependent": true,
 "by_season": {
@@ -24283,6 +24287,19 @@
 },
 "how": "code"
 },
+"GORHAM HIGH SCHOOL": {
+"rows": 114,
+"seasons": {
+"Outdoor": 114
+},
+"years": [
+2005,
+2021
+],
+"id": "me-hs-gorham",
+"method": "exact",
+"how": "exact/alias"
+},
 "Cape Eliz": {
 "rows": 114,
 "seasons": {
@@ -24507,19 +24524,6 @@
 "id": "me-hs-south-portland",
 "method": "code",
 "how": "code"
-},
-"GORHAM HIGH SCHOOL": {
-"rows": 112,
-"seasons": {
-"Outdoor": 112
-},
-"years": [
-2005,
-2021
-],
-"id": "me-hs-gorham",
-"method": "exact",
-"how": "exact/alias"
 },
 "Alumni": {
 "rows": 112,
@@ -178077,8 +178081,8 @@
 "Central": "me-ms-central",
 "Ellsworth": "me-ms-ellsworth",
 "MJH": "me-ms-mattanawcook",
-"Mount Desert Isl": "me-hs-mdi",
-"Mount Desert Island": "me-hs-mdi",
+"Mount Desert Isl": "me-ms-mdi-elementary",
+"Mount Desert Island": "me-ms-mdi-elementary",
 "Newport": "me-ms-nokomis",
 "Warrior Track Club": "club-warrior-tc"
 },
@@ -178088,8 +178092,8 @@
 "Central": "me-ms-central",
 "Ellsworth": "me-ms-ellsworth",
 "MJH": "me-ms-mattanawcook",
-"Mount Desert Isl": "me-ms-conners-emerson",
-"Mount Desert Island": "me-hs-mdi",
+"Mount Desert Isl": "me-ms-mdi-elementary",
+"Mount Desert Island": "me-ms-mdi-elementary",
 "Newport": "me-ms-nokomis",
 "Warrior Track Club": "club-warrior-tc"
 },
@@ -178436,15 +178440,20 @@
 "2010/Outdoor/cmfrosh.txt": {
 "BBR": "me-hs-boothbay",
 "FREE": "me-hs-freeport",
+"Freeport High School": "me-hs-freeport",
 "GNG": "me-hs-gray-ng",
 "GORH": "me-hs-gorham",
 "LEW": "me-hs-lewiston",
 "LISB": "me-hs-lisbon",
+"Lisbon": "me-hs-lisbon",
 "MAR": "me-hs-maranacook",
 "MTA": "me-hs-mt-ararat",
+"Mt. Ararat": "me-hs-mt-ararat",
+"Nokomis": "me-hs-nokomis",
 "POL": "me-hs-poland",
 "SCAR": "me-hs-scarborough",
 "SP": "me-hs-south-portland",
+"South Portland": "me-hs-south-portland",
 "WIND": "me-hs-windham"
 },
 "2010/Outdoor/cony_may4": {
@@ -178505,8 +178514,8 @@
 "Bucksport": "me-ms-bucksport",
 "CEN": "me-ms-central",
 "Ellsworth": "me-ms-ellsworth",
-"Mount Desert Isl": "me-hs-mdi",
-"Mount Desert Island": "me-hs-mdi"
+"Mount Desert Isl": "me-ms-mdi-elementary",
+"Mount Desert Island": "me-ms-mdi-elementary"
 },
 "2010/Outdoor/ellsworthmiddleboys_may18": {
 "Brewer": "me-ms-brewer",
@@ -178519,8 +178528,8 @@
 "Bucksport": "me-ms-bucksport",
 "CEN": "me-ms-central",
 "Ellsworth": "me-ms-ellsworth",
-"Mount Desert Isl": "me-ms-conners-emerson",
-"Mount Desert Island": "me-hs-mdi"
+"Mount Desert Isl": "me-ms-mdi-elementary",
+"Mount Desert Island": "me-ms-mdi-elementary"
 },
 "2010/Outdoor/ellsworthmiddlegirls_may18": {
 "Brewer": "me-ms-brewer",
@@ -233903,7 +233912,14 @@
 "basis": "name only (no joined rows)"
 },
 "Concord": "oos-auto-nh-concord",
-"Conners Emerson School": "me-ms-conners-emerson",
+"Conners Emerson School": {
+"id": "me-ms-conners-emerson",
+"held": {
+"me-ms-conners-emerson": 682,
+"me-ms-mdi-elementary": 89,
+"me-hs-mdi": 3
+}
+},
 "Cony High School": "me-hs-cony",
 "Cony Middle School": "me-ms-cony",
 "Cony Recreation Augusta youth": "club-cony-rec",
@@ -234247,10 +234263,6 @@
 "North Haven Central School": null,
 "North Haven Community School": "me-hs-north-haven",
 "North Haven Community School middle grades": "me-ms-north-haven",
-"North Middle": {
-"id": null,
-"basis": "name only (no joined rows)"
-},
 "North Yarmouth Academy": "me-hs-nya",
 "North Yarmouth Academy middle school": "me-ms-nya",
 "North YarmouthMaine Coast Waldorf": {

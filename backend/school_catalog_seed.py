@@ -1973,6 +1973,10 @@ FILE_RULES = [
     (['Mount Desert Island'], 'Outdoor', (2019, 2019), r'^(ellsworthms|Almquist-|MDI-MS$)', 'me-ms-mdi-elementary'),
     # (2018 MS meets the same: Ellsworth MS 5/14 relays 53.90/56.67, MDI MS meet 5/8)
     (['Mount Desert Island'], 'Outdoor', (2018, 2018), r'^(Ellsworth-MS|Ellsowrth-MS|(boys|girls)_results_mdi_middleschool)', 'me-ms-mdi-elementary'),
+    # (2010 MS meets too, o10e: Almquist and Ellsworth MS 5/10 print the island team 'Mount Desert Isl', its relays
+    # 'Mount Desert Island'; the boys had been filed under the high school, the girls under Conners Emerson)
+    (['Mount Desert Isl', 'Mount Desert Island'], 'Outdoor', (2010, 2010),
+     r'^(almquist(boys|girls)|ellsworthmiddle(boys|girls)_may10)$', 'me-ms-mdi-elementary'),
     # Aroostook MS championships 2013: 'Washburn Middle' (Tori Koch, Washburn District in 2013 XC and 2014 Outdoor;
     # no separate Washburn middle school in the catalog) had fallen to a typo folder 'Washburn HIgh School'
     (['Washburn Middle'], 'Outdoor', (2013, 2013), r'^aroostookmschamps$', 'me-hs-washburn'),
