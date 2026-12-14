@@ -926,9 +926,13 @@ def suggest(meet_id, team=TEAM, asof=None, plan_path=None, scratch=(), force=(),
 # marks): a sprinter's first shot put lands 12% short of the conversion, a
 # first pole vault 8%, a sprinter's first 2 mile 3% slow; a distance runner's
 # new distance event lands on it. Owen's Predictor (predictor.json.gz lines,
-# best source by its spread) did about as well (median error 3.7 vs 3.6%
-# cross-family, 3.2 vs 2.9% same family), so its estimate is printed beside
-# each try-out as a check. An athlete with the event in an earlier season (not
+# best source by its spread) is printed beside each try-out as a check.
+# Re-measured 2026-12-14 with its same-school-year lines (17,568 try-outs,
+# 2015-2026: each athlete's first indoor season in an event with marks in
+# other events before it; lines refit without the try-out's school year):
+# median error 3.48% for Owen's and for the conversion (2.75 vs 2.80% from
+# the same event group, 5.01 vs 4.79% from another); the all-time-best lines
+# it replaced had 3.59%. An athlete with the event in an earlier season (not
 # a try-out) keeps the predictor's own estimate.
 #
 # Field sizes: the entry model's chances, summed, run small at EMITL Small
@@ -1053,9 +1057,14 @@ def tryout_mark(fz, aid, g, ev, year, cutoff, champ_date):
     mark = best[1] + bias
     if ow and abs(ow[0] - mark) > OWEN_APART:
         # 2015-2026 try-outs where Owen's line and the conversion (bias applied)
-        # were 5%+ apart: spread 12% instead of 7%; 1.5% worse where Owen's was worse
+        # were 5%+ apart (17%): the conversion's errors spread 12% instead of 6%,
+        # and the mark landed toward Owen's either way (2.9% slower than the
+        # conversion where Owen's was slower, 4.7% faster where it was faster,
+        # medians). Halfway to Owen's: median error 3.46 -> 3.33% over all
+        # try-outs, 6.63 -> 5.42% on these (2015-2020 and 2021-2026 alike).
+        # It replaced +1.5% where Owen's was slower, nothing where faster.
         sd = max(sd, 0.12)
-        mark += 0.015 if ow[0] > mark else 0.0
+        mark += 0.5 * (ow[0] - mark)
     return mark, float(np.hypot(sd, tp.DRIFT * best[2])), best[3], best[4], ow
 
 
