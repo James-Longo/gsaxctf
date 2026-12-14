@@ -1,10 +1,10 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2117277,
+"exact/alias": 2117297,
 "code": 259626,
 "truncation": 123914,
-"athlete-continuity": 52623,
+"athlete-continuity": 52603,
 "mascot": 28802,
 "bare name + level context": 28254,
 "manual (file rule)": 25725,
@@ -22,14 +22,14 @@
 "co-op label -> host (co-op not active)": 183
 },
 "methods_by_strings": {
-"exact/alias": 4388,
+"exact/alias": 4389,
 "state-tagged (auto entry)": 1572,
 "unresolved": 1514,
 "debris-salvage": 839,
 "code": 696,
 "debris": 548,
 "truncation": 541,
-"athlete-continuity": 450,
+"athlete-continuity": 449,
 "manual (file rule)": 301,
 "spelling (fuzzy)": 281,
 "bare name + level context": 81,
@@ -1796,10 +1796,10 @@
 },
 "flags": [
 "athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 11/13)",
+"athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 12/14)",
 "athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 2/2)",
 "athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 20/21)",
-"athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 22/22)",
-"athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 4/4)"
+"athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 22/22)"
 ],
 "how": "exact/alias"
 },
@@ -26994,9 +26994,7 @@
 "id": "x-unattached",
 "method": "exact+lead-num",
 "flags": [
-"athletes contradict name match (x-unattached -> me-hs-scarborough, 6/11)",
-"athletes contradict name match (x-unattached -> me-ms-scarborough, 13/22)",
-"athletes contradict name match (x-unattached -> me-ms-scarborough, 7/11)"
+"athletes contradict name match (x-unattached -> me-hs-scarborough, 6/11)"
 ],
 "how": "exact/alias"
 },
@@ -49966,12 +49964,9 @@
 2009,
 2009
 ],
-"id": "me-ms-scarborough",
-"method": "athlete-continuity (overrode exact)",
-"flags": [
-"athletes contradict name match (me-hs-scarborough -> me-ms-scarborough, 3/4)"
-],
-"how": "athlete-continuity"
+"id": "me-hs-scarborough",
+"method": "exact",
+"how": "exact/alias"
 },
 "Leavitt Area High Schoolo": {
 "rows": 20,
