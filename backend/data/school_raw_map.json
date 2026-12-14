@@ -1,15 +1,15 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2120562,
-"code": 259624,
+"exact/alias": 2120559,
+"code": 259623,
 "truncation": 123914,
-"athlete-continuity": 52603,
+"athlete-continuity": 52611,
 "mascot": 28802,
 "bare name + level context": 28255,
 "manual (file rule)": 25725,
 "co-op label": 15141,
-"unresolved": 15052,
+"unresolved": 15048,
 "state-tagged (auto entry)": 9841,
 "spelling (fuzzy)": 3258,
 "file-expansion": 2321,
@@ -24,7 +24,7 @@
 "methods_by_strings": {
 "exact/alias": 4389,
 "state-tagged (auto entry)": 1572,
-"unresolved": 1514,
+"unresolved": 1513,
 "debris-salvage": 839,
 "code": 696,
 "debris": 548,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 11365,
+"distinct_strings": 11364,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -83,10 +83,10 @@
 "how": "exact/alias"
 },
 "Falmouth": {
-"rows": 25822,
+"rows": 25826,
 "seasons": {
 "Indoor": 10085,
-"Outdoor": 9335,
+"Outdoor": 9339,
 "XC": 6402
 },
 "years": [
@@ -97,7 +97,7 @@
 "method": "exact",
 "by_id": {
 "me-hs-falmouth": 23778,
-"me-ms-falmouth": 2044
+"me-ms-falmouth": 2048
 },
 "context_dependent": true,
 "by_level": {
@@ -1097,10 +1097,10 @@
 "how": "code"
 },
 "Falmouth High School": {
-"rows": 9998,
+"rows": 9994,
 "seasons": {
 "Indoor": 3045,
-"Outdoor": 4131,
+"Outdoor": 4127,
 "XC": 2822
 },
 "years": [
@@ -1783,9 +1783,9 @@
 "how": "exact/alias"
 },
 "CAPE": {
-"rows": 7515,
+"rows": 7519,
 "seasons": {
-"Outdoor": 1965,
+"Outdoor": 1969,
 "XC": 384,
 "Indoor": 5166
 },
@@ -1797,7 +1797,7 @@
 "method": "exact",
 "by_id": {
 "me-hs-cape-elizabeth": 6574,
-"me-ms-cape-elizabeth": 941
+"me-ms-cape-elizabeth": 945
 },
 "context_dependent": true,
 "by_level": {
@@ -1811,7 +1811,7 @@
 },
 "flags": [
 "athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 11/13)",
-"athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 13/15)",
+"athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 14/16)",
 "athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 2/2)",
 "athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 20/21)",
 "athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 22/22)"
@@ -3230,9 +3230,9 @@
 "how": "exact/alias"
 },
 "Fryeburg": {
-"rows": 4321,
+"rows": 4318,
 "seasons": {
-"Outdoor": 2570,
+"Outdoor": 2567,
 "XC": 278,
 "Indoor": 1473
 },
@@ -3243,7 +3243,7 @@
 "id": "me-hs-fryeburg",
 "method": "exact",
 "by_id": {
-"me-hs-fryeburg": 4199,
+"me-hs-fryeburg": 4196,
 "me-ms-molly-ockett": 122
 },
 "context_dependent": true,
@@ -7942,9 +7942,9 @@
 "how": "truncation"
 },
 "FRYE": {
-"rows": 1279,
+"rows": 1282,
 "seasons": {
-"Outdoor": 658,
+"Outdoor": 661,
 "Indoor": 554,
 "XC": 67
 },
@@ -7956,7 +7956,7 @@
 "method": "code",
 "by_id": {
 "me-hs-fryeburg": 1205,
-"me-ms-molly-ockett": 74
+"me-ms-molly-ockett": 77
 },
 "context_dependent": true,
 "flags": [
@@ -11170,41 +11170,6 @@
 ],
 "how": "later-hs"
 },
-"MV": {
-"rows": 633,
-"seasons": {
-"XC": 83,
-"Outdoor": 550
-},
-"years": [
-2003,
-2019
-],
-"id": "me-hs-mountain-valley",
-"method": "code",
-"by_id": {
-"me-hs-mountain-valley": 431,
-"me-ms-mountain-valley": 113,
-"me-hs-medomak": 89
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-mountain-valley",
-"ms": "me-ms-mountain-valley"
-},
-"by_season": {
-"XC": "me-hs-medomak",
-"Outdoor": "me-hs-mountain-valley"
-},
-"flags": [
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 10/10)",
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 11/11)",
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 12/12)",
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 5/5)",
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 6/7)"
-],
-"how": "code"
-},
 "PORT": {
 "rows": 633,
 "seasons": {
@@ -11230,6 +11195,41 @@
 ],
 "id": "me-hs-kennebunk",
 "method": "code+season-words",
+"how": "code"
+},
+"MV": {
+"rows": 632,
+"seasons": {
+"XC": 83,
+"Outdoor": 549
+},
+"years": [
+2003,
+2019
+],
+"id": "me-hs-mountain-valley",
+"method": "code",
+"by_id": {
+"me-hs-mountain-valley": 430,
+"me-ms-mountain-valley": 113,
+"me-hs-medomak": 89
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-mountain-valley",
+"ms": "me-ms-mountain-valley"
+},
+"by_season": {
+"XC": "me-hs-medomak",
+"Outdoor": "me-hs-mountain-valley"
+},
+"flags": [
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 10/10)",
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 11/11)",
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 12/12)",
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 5/5)",
+"athletes contradict name match (me-hs-mountain-valley -> me-hs-medomak, 6/7)"
+],
 "how": "code"
 },
 "Mta": {
@@ -20479,6 +20479,19 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"J": {
+"rows": 172,
+"seasons": {
+"Outdoor": 172
+},
+"years": [
+2010,
+2011
+],
+"id": "me-hs-jay",
+"method": "athlete-continuity",
+"how": "athlete-continuity"
+},
 "The Governor": {
 "rows": 172,
 "seasons": {
@@ -20547,19 +20560,6 @@
 "id": "me-hs-mcauley",
 "method": "exact",
 "how": "exact/alias"
-},
-"J": {
-"rows": 171,
-"seasons": {
-"Outdoor": 171
-},
-"years": [
-2010,
-2011
-],
-"id": "me-hs-jay",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
 },
 "Brunswick CC 2010": {
 "rows": 171,
@@ -86023,19 +86023,6 @@
 "id": "me-ms-gray-ng",
 "method": "exact+season-words",
 "how": "exact/alias"
-},
-"Cape Eliz. Middle School": {
-"rows": 4,
-"seasons": {
-"Outdoor": 4
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "Jv Boothbay": {
 "rows": 4,
@@ -179149,7 +179136,6 @@
 "CAPE": "me-ms-cape-elizabeth",
 "FRYE": "me-ms-molly-ockett",
 "Falmouth": "me-ms-falmouth",
-"Fryeburg": "me-hs-fryeburg",
 "Lake Region": "me-ms-lake-region",
 "NYA": "me-ms-nya",
 "North Yarmouth Academy": "me-ms-nya",
@@ -242222,20 +242208,6 @@
 "years": [
 2009,
 2009
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Cape Eliz. Middle School",
-"rows": 4,
-"seasons": {
-"Outdoor": 4
-},
-"years": [
-2010,
-2010
 ],
 "id": null,
 "method": "unresolved",
