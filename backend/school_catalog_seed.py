@@ -1932,6 +1932,9 @@ FILE_RULES = [
     # 'Warriors'
     (['Warriors', 'WARRIORS'], None, (2003, 2006), r'wmc|classb|falmouth5_9|classc04', 'me-hs-wells'),
     (['Warriors', 'WARRIORS'], 'Outdoor', (2009, 2009), r'foxcroft_may1', 'me-hs-fort-kent'),
+    # 'ICS' in two 2009 high-school meets is Islesboro's high school (Gerard Scherr, Jason Hatch, Holden Rogers
+    # have 2008 HS rows); the MileSplit KVAC file's athletes otherwise pull the code to the middle grades
+    (['ICS'], 'Outdoor', (2009, 2009), r'^(camden_may15|ms-kvac-week-2-meet-6-2009)$', 'me-hs-islesboro'),
     (['Warriors', 'WARRIORS'], 'Outdoor', (2016, 2019), r'.', 'me-ms-rsu19'),
     # 2019 Eastern Maine MS meets: the relays print the long name 'Warrior Track Club' (legs are the
     # 'Warriors' individuals: Yang, Vardaros, Connolly, Cookson); MDI relays print 'Mount Desert Island'
