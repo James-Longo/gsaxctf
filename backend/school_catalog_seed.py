@@ -2737,7 +2737,8 @@ FILE_CODES = {
     # 2009/Outdoor/thorntongirls_april22: B=Biddeford High School (10/12); K=Kennebunk High School (7/8)
     ('Outdoor', 2009, 'thorntongirls_april22'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk'},
     # 2009/Outdoor/thorntongirls_may12: M=Marshwood High School (7/9)
-    ('Outdoor', 2009, 'thorntongirls_may12'): {'M': 'me-hs-marshwood'},
+    # o09g: W=Windham (Windham, TA, Marshwood, South Portland; MileSplit's copy is SMAA girls week 3 meet 2; no Westbrook)
+    ('Outdoor', 2009, 'thorntongirls_may12'): {'M': 'me-hs-marshwood', 'W': 'me-hs-windham'},
     # 2009/Outdoor/windhamboys_may13: M=Marshwood High School (6/7); W=Windham High School (11/12)
     ('Outdoor', 2009, 'windhamboys_may13'): {'M': 'me-hs-marshwood', 'W': 'me-hs-windham'},
     # 2016/Outdoor/Results (middle-school meet): the sheet prints DUR apart from Freeport; its 24 runners are Durham
