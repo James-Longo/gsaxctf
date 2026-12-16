@@ -4969,12 +4969,14 @@ def test_excel_place_grid_sheets():
     ng = page([['Event', '1st Place (8)', '2nd Place (6)', '3rd Place (4)'],
                ['110 HH', 'Ethers W 18.5', 'Champi C 18.7', 'Palluso W 19.1'],
                ['100m', 'Lyons C 12.9', '(t) Sorrell N- 11.3, Amerman N- 11.3', 'Shannon C 13.8'],
-               ['Shot Put', "Grigware B 32' 7", 'Bennett K 32 1.25', "Morin TA 31' 9"]])
+               ['Shot Put', "Grigware B 32' 7", 'Bennett K 32 1.25', "Morin TA 31' 9"],
+               ['Javelin', 'Giddinge C 96-3/4', 'Wise C 87-10', 'Shapiro C 84-03.5']])
     ev = {(e['gender'], e['event']): e for e in ExcelGridParser(None).parse(ng, 'noblegirls_may4.htm', 'Outdoor')['events']}
     assert ('Girls', '100 Meter Hurdles') in ev
     assert [(r['place'], r['athlete'], r['school']) for r in ev[('Girls', '100 Meter Dash')]['results']] == [
         (1, 'Lyons', 'C'), (2, 'Sorrell', 'N'), (2, 'Amerman', 'N'), (3, 'Shannon', 'C')]
     assert [r['result'] for r in ev[('Girls', 'Shot Put')]['results']] == ['32-07', '32-01.25', '31-09']
+    assert [r['result'] for r in ev[('Girls', 'Javelin')]['results']] == ['96-00.75', '87-10', '84-03.50']
 
     # 'Name-CODE' cells, 'First (6)' headers, 'Racewak', 'Mile', 'Triple Jum p', fractions of an inch, '11:3 5'
     wb = page([['Event', 'First (6)', 'Second (4)', 'Third (3)'],

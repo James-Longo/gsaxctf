@@ -135,6 +135,7 @@ def split_cell(cell, field):
         cell = re.sub(r"(?<![\d'.])(\d{2,3})\s+(\d{1,2}(?:\.\d{1,2})?)\s*$", r"\1' \2", cell)   # 'Bennett K 32 1.25' (no foot mark)
     cell = re.sub(r'\s?\b([13])/4(?=\s*"?\s*$)', lambda m: '.25' if m.group(1) == '1' else '.75', cell)   # "37'1/4\"", "35'7 3/4 \""
     cell = re.sub(r'\s?\b1/2(?=\s*"?\s*$)', '.5', cell)
+    cell = re.sub(r"([-'])\.(\d)", r'\g<1>0.\2', cell)    # 'Giddinge C 96-3/4' -> 96-.75 -> 96-0.75 (Noble girls 5/4/2009)
     cell = re.sub(r'(\d)\.\s+(\d)(?![\d:.])', r'\1.\2', cell)          # '5:18. 3', "28'10. 5" (wrapped cell)
     cell = re.sub(r'(:\d\d)\s+\.(\d)', r'\1.\2', cell)             # '11:07 .9'
     cell = re.sub(r'(\d:\d)\s(\d)(?![\d.:])', r'\1\2', cell)          # 'Shanessy-W 11:3 5' (wrapped cell)
