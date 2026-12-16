@@ -4,12 +4,12 @@
 "exact/alias": 2126454,
 "code": 260415,
 "truncation": 123914,
-"athlete-continuity": 52805,
+"athlete-continuity": 52806,
 "mascot": 28802,
 "bare name + level context": 28362,
 "manual (file rule)": 27828,
 "co-op label": 15141,
-"unresolved": 13545,
+"unresolved": 13544,
 "state-tagged (auto entry)": 9879,
 "spelling (fuzzy)": 3279,
 "file-expansion": 2322,
@@ -5409,9 +5409,9 @@
 "how": "exact/alias"
 },
 "MON": {
-"rows": 2344,
+"rows": 2343,
 "seasons": {
-"Outdoor": 2322,
+"Outdoor": 2321,
 "XC": 22
 },
 "years": [
@@ -5421,7 +5421,7 @@
 "id": "me-hs-monmouth",
 "method": "code",
 "by_id": {
-"me-hs-monmouth": 2207,
+"me-hs-monmouth": 2206,
 "me-ms-monmouth": 137
 },
 "context_dependent": true,
@@ -9544,10 +9544,10 @@
 "how": "exact/alias"
 },
 "MAD": {
-"rows": 881,
+"rows": 882,
 "seasons": {
 "XC": 76,
-"Outdoor": 805
+"Outdoor": 806
 },
 "years": [
 2005,
@@ -9556,7 +9556,7 @@
 "id": "me-hs-madison",
 "method": "code+athletes",
 "by_id": {
-"me-hs-madison": 809,
+"me-hs-madison": 810,
 "me-hs-madawaska": 72
 },
 "context_dependent": true,
@@ -10639,12 +10639,25 @@
 },
 "how": "exact/alias"
 },
-"C": {
+"GLEN": {
 "rows": 701,
+"seasons": {
+"Outdoor": 701
+},
+"years": [
+2011,
+2019
+],
+"id": "me-ms-glenburn",
+"method": "code",
+"how": "code"
+},
+"C": {
+"rows": 700,
 "seasons": {
 "Indoor": 10,
 "XC": 363,
-"Outdoor": 328
+"Outdoor": 327
 },
 "years": [
 2003,
@@ -10653,7 +10666,7 @@
 "id": "me-hs-cheverus",
 "method": "athlete-continuity",
 "by_id": {
-"me-hs-cheverus": 323,
+"me-hs-cheverus": 322,
 "me-hs-carrabec": 179,
 "me-hs-cape-elizabeth": 145,
 "None": 27,
@@ -10669,19 +10682,6 @@
 "Outdoor": "me-hs-carrabec"
 },
 "how": "athlete-continuity"
-},
-"GLEN": {
-"rows": 701,
-"seasons": {
-"Outdoor": 701
-},
-"years": [
-2011,
-2019
-],
-"id": "me-ms-glenburn",
-"method": "code",
-"how": "code"
 },
 "NOK": {
 "rows": 698,
@@ -12657,7 +12657,7 @@
 "flags": [
 "athletes disagree with file rule (me-ms-nokomis -> club-warrior-tc, 10/26)",
 "athletes disagree with file rule (me-ms-nokomis -> club-warrior-tc, 13/13)",
-"athletes disagree with file rule (me-ms-nokomis -> club-warrior-tc, 14/17)",
+"athletes disagree with file rule (me-ms-nokomis -> club-warrior-tc, 13/16)",
 "athletes disagree with file rule (me-ms-nokomis -> club-warrior-tc, 3/3)",
 "athletes disagree with file rule (me-ms-nokomis -> club-warrior-tc, 5/26)"
 ],
@@ -16540,7 +16540,7 @@
 "Outdoor": "me-ms-caribou"
 },
 "flags": [
-"athletes contradict name match (me-hs-caribou -> me-hs-carrabec, 6/7)"
+"athletes contradict name match (me-hs-caribou -> me-hs-carrabec, 8/8)"
 ],
 "how": "code"
 },
@@ -21269,8 +21269,8 @@
 "id": "club-warrior-tc",
 "method": "exact",
 "flags": [
-"athletes contradict name match (club-warrior-tc -> me-ms-nokomis, 16/16)",
-"athletes contradict name match (club-warrior-tc -> me-ms-nokomis, 17/17)"
+"athletes contradict name match (club-warrior-tc -> me-ms-nokomis, 15/15)",
+"athletes contradict name match (club-warrior-tc -> me-ms-nokomis, 16/16)"
 ],
 "how": "exact/alias"
 },
@@ -23172,6 +23172,26 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"BB": {
+"rows": 126,
+"seasons": {
+"Outdoor": 111,
+"XC": 15
+},
+"years": [
+2005,
+2010
+],
+"id": "me-hs-boothbay",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-boothbay": 112,
+"None": 14
+},
+"context_dependent": true,
+"unresolved_rows": 14,
+"how": "athlete-continuity"
+},
 "Scarborough HIGH SCHOOL": {
 "rows": 126,
 "seasons": {
@@ -23211,26 +23231,6 @@
 "id": "me-hs-cony",
 "method": "code",
 "how": "code"
-},
-"BB": {
-"rows": 125,
-"seasons": {
-"Outdoor": 110,
-"XC": 15
-},
-"years": [
-2005,
-2010
-],
-"id": "me-hs-boothbay",
-"method": "athlete-continuity",
-"by_id": {
-"me-hs-boothbay": 111,
-"None": 14
-},
-"context_dependent": true,
-"unresolved_rows": 14,
-"how": "athlete-continuity"
 },
 "Bonney Eagle": {
 "rows": 125,
@@ -35317,6 +35317,24 @@
 "method": "bare-name",
 "how": "bare name + level context"
 },
+"Mc": {
+"rows": 46,
+"seasons": {
+"Outdoor": 41,
+"XC": 5
+},
+"years": [
+2004,
+2009
+],
+"id": "me-hs-mcauley",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-mcauley": 46
+},
+"context_dependent": true,
+"how": "manual (file rule)"
+},
 "Mt. Valley": {
 "rows": 46,
 "seasons": {
@@ -35567,24 +35585,6 @@
 "id": "me-hs-gardiner",
 "method": "exact",
 "how": "exact/alias"
-},
-"Mc": {
-"rows": 45,
-"seasons": {
-"Outdoor": 40,
-"XC": 5
-},
-"years": [
-2004,
-2009
-],
-"id": "me-hs-mcauley",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-mcauley": 45
-},
-"context_dependent": true,
-"how": "manual (file rule)"
 },
 "Thorton Academy": {
 "rows": 45,
@@ -55076,19 +55076,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Booth Bay": {
-"rows": 15,
-"seasons": {
-"Outdoor": 15
-},
-"years": [
-2007,
-2009
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
 "Isleford": {
 "rows": 15,
 "seasons": {
@@ -56706,6 +56693,19 @@
 "id": "me-hs-gray-ng",
 "method": "code",
 "how": "code"
+},
+"Booth Bay": {
+"rows": 14,
+"seasons": {
+"Outdoor": 14
+},
+"years": [
+2007,
+2007
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
 },
 "GLASTONBURY-CT": {
 "rows": 14,
@@ -235632,20 +235632,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Booth Bay",
-"rows": 15,
-"seasons": {
-"Outdoor": 15
-},
-"years": [
-2007,
-2009
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "B-",
 "rows": 15,
 "seasons": {
@@ -235813,6 +235799,20 @@
 "years": [
 2007,
 2008
+],
+"id": null,
+"method": "unresolved",
+"how": "unresolved"
+},
+{
+"raw": "Booth Bay",
+"rows": 14,
+"seasons": {
+"Outdoor": 14
+},
+"years": [
+2007,
+2007
 ],
 "id": null,
 "method": "unresolved",
