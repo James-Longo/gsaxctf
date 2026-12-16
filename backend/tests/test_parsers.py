@@ -4964,6 +4964,30 @@ def test_excel_place_grid_sheets():
     assert [(r['athlete'], r['school']) for r in ev[('Girls', '80 Meter Hurdles')]['results']] == [
         ('Hankins', 'Yar'), ('Ladd', 'Fal'), ('Vail', 'NYA')]
 
+    # '1st Place (8)' headers; a girls' sheet (by its file name) that labels its hurdles '110 HH'; two tied entries in
+    # one cell; a shot mark typed without the foot mark
+    ng = page([['Event', '1st Place (8)', '2nd Place (6)', '3rd Place (4)'],
+               ['110 HH', 'Ethers W 18.5', 'Champi C 18.7', 'Palluso W 19.1'],
+               ['100m', 'Lyons C 12.9', '(t) Sorrell N- 11.3, Amerman N- 11.3', 'Shannon C 13.8'],
+               ['Shot Put', "Grigware B 32' 7", 'Bennett K 32 1.25', "Morin TA 31' 9"]])
+    ev = {(e['gender'], e['event']): e for e in ExcelGridParser(None).parse(ng, 'noblegirls_may4.htm', 'Outdoor')['events']}
+    assert ('Girls', '100 Meter Hurdles') in ev
+    assert [(r['place'], r['athlete'], r['school']) for r in ev[('Girls', '100 Meter Dash')]['results']] == [
+        (1, 'Lyons', 'C'), (2, 'Sorrell', 'N'), (2, 'Amerman', 'N'), (3, 'Shannon', 'C')]
+    assert [r['result'] for r in ev[('Girls', 'Shot Put')]['results']] == ['32-07', '32-01.25', '31-09']
+
+    # 'Name-CODE' cells, 'First (6)' headers, 'Racewak', 'Mile', 'Triple Jum p', fractions of an inch, '11:3 5'
+    wb = page([['Event', 'First (6)', 'Second (4)', 'Third (3)'],
+               ['Racewak', 'Brochu-M 8:03', 'Hart-M 9:33', 'Hannon-W 10:30'],
+               ['Mile', 'Tinkham-M 4:47', 'Cook-P 5:04', 'Gendron-M 5:07'],
+               ['3200M', 'Crokett-P 10:19', 'Shanessy-W 11:3 5', 'Moody-M 11:37'],
+               ['Triple Jum p', 'Ciez-W 37\'1/4"', 'Clements-W 36\'9"', 'Stanton-N 35\'7 3/4 "']])
+    ev = {(e['gender'], e['event']): e for e in ExcelGridParser(None).parse(wb, 'windhamboys5_7.htm', 'Outdoor')['events']}
+    assert [(r['athlete'], r['school']) for r in ev[('Boys', '1600 Meter Race Walk')]['results']][0] == ('Brochu', 'M')
+    assert ('Boys', '1600 Meter Run') in ev
+    assert [r['result'] for r in ev[('Boys', '3200 Meter Run')]['results']] == ['10:19', '11:35', '11:37']
+    assert [r['result'] for r in ev[('Boys', 'Triple Jump')]['results']] == ['37-00.25', '36-09', '35-07.75']
+
 
 if __name__ == '__main__':
     qaqc._ensure_team_mapping()

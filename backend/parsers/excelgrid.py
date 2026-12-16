@@ -22,7 +22,7 @@ import re
 
 from .base import BaseParser
 
-PLACE = re.compile(r'^(1st|2nd|3rd|4th|5th|6th|first|second|third|fourth|fifth|sixth)$', re.I)
+PLACE = re.compile(r'^(1st|2nd|3rd|4th|5th|6th|first|second|third|fourth|fifth|sixth)(\s*place)?(\s*\(\d+\))?$', re.I)   # '1st Place (8)'
 MARKROW = re.compile(r'^(per\s*/\s*sc|perf?s?\.?|marks?|times?|results?|per/score|perf/sc|score)$', re.I)
 TIME = re.compile(r'^\d{1,2}(?::\d{2}(?:\.\d{1,2})?|\.\d{1,2})$|^\d{1,2}:\d{2}$')
 FEET = re.compile(r"""^(\d{1,3})\s*['`]\s*(\d{0,2}\.\d{1,2}|\d{1,2})?\s*(?:"|'')?$""")
@@ -39,12 +39,13 @@ EVENTS = [
     (r'^(4\s*x\s*8|4x800|4\s*x\s*800)', '4x800 Meter Relay'),
     (r'^(4\s*x\s*4|4x400|4\s*x\s*400)', '4x400 Meter Relay'),
     (r'^(4\s*x\s*1|4x100|4\s*x\s*100)', '4x100 Meter Relay'),
-    (r'^(rw|race\s*walk|1600\s*(m\s*)?(race\s*)?walk|walk)', '1600 Meter Race Walk'),
+    (r'^(rw|race\s*wa?l?k|1600\s*(m\s*)?(race\s*)?walk|walk)', '1600 Meter Race Walk'),   # 'Racewak' (Windham 5/7/2007)
     (r'^80\s*m?\s*(h\b|hh|hurdles)', '80 Meter Hurdles'),     # middle-school sheets
     (r'^(100\s*m?\s*hh?|hh|high\s*hurdles|100\s*h(urdles)?|110\s*m?\s*(hh|h|hurdles)?)$', 'HH'),
     (r'^(300\s*m?\s*(lh|ih|h|hurdles)?|lh|ih|int\.?\s*hurdles)$', '300 Meter Hurdles'),
     (r'^(lj|long\s*jump)', 'Long Jump'),
-    (r'^(t\s*j\b|triple\s*jump)', 'Triple Jump'),
+    (r'^(t\s*j\b|triple\s*ju)', 'Triple Jump'),          # 'Triple Jum p'
+    (r'^mile$', '1600 Meter Run'),              # 'Mile' on a 1600 m dual meet (Windham 5/7/2007)
     (r'^(h\s*j\b|high\s*j(u)?mp)', 'High Jump'),
     (r'^(pv|pole\s*va)', 'Pole Vault'),          # ('Pole Valult' on Cape 5/2/2008)
     (r'^(sp|shot(\s*put)?)', 'Shot Put'),
@@ -131,8 +132,12 @@ def split_cell(cell, field):
         cell = re.sub(r"(\d{1,3});\s*(?=\d)", r"\1' ", cell)      # "19; 3" (shifted ' key)
         cell = re.sub(r'(\d)=(\d)', r'\1-\2', cell)                 # '107=10.5'
         cell = re.sub(r'(\d)\s+\.(\d)', r'\1.\2', cell)             # "40' 5 .75"
+        cell = re.sub(r"(?<![\d'.])(\d{2,3})\s+(\d{1,2}(?:\.\d{1,2})?)\s*$", r"\1' \2", cell)   # 'Bennett K 32 1.25' (no foot mark)
+    cell = re.sub(r'\s?\b([13])/4(?=\s*"?\s*$)', lambda m: '.25' if m.group(1) == '1' else '.75', cell)   # "37'1/4\"", "35'7 3/4 \""
+    cell = re.sub(r'\s?\b1/2(?=\s*"?\s*$)', '.5', cell)
     cell = re.sub(r'(\d)\.\s+(\d)(?![\d:.])', r'\1.\2', cell)          # '5:18. 3', "28'10. 5" (wrapped cell)
     cell = re.sub(r'(:\d\d)\s+\.(\d)', r'\1.\2', cell)             # '11:07 .9'
+    cell = re.sub(r'(\d:\d)\s(\d)(?![\d.:])', r'\1\2', cell)          # 'Shanessy-W 11:3 5' (wrapped cell)
     cell = re.sub(r'\b(\d{1,2}:\d{2}):(\d)\b', r'\1.\2', cell)        # '6:29:0'
     if not field:   # a time typed without its colon: 'SP-107.9' = 1:07.9, '515.7' = 5:15.7 (seconds part under 60)
         cell = re.sub(r'(?<![\d.:])(\d{1,2})([0-5]\d\.\d{1,2})(?![\d.:])', r'\1:\2', cell)
@@ -170,6 +175,7 @@ def who_list(who, codes=()):
         return [(mc.group(1).strip(), mc.group(2).rstrip('.'))]        # 'Polichronopolous, MW, 55.'
     who = re.sub(r'\s+-\s+|:', ' ', who).strip()                      # 'Cook - Y:' / 'Vogel: Y:' -> 'Cook Y'
     who = re.sub(r'([a-z])([A-Z]{1,3})$', r'\1 \2', who.strip())     # 'SchroeterTA' -> 'Schroeter TA'
+    who = re.sub(r"([a-z.'])-([A-Z][A-Za-z]{0,2})$", r'\1 \2', who)    # 'Ciez-W', 'J.Pooler-N' (Windham 5/7/2007)
     for part in re.split(r'\s*(?:/|&|\band\b|(?<=\w)\s+tie\s+(?=\w))\s*', who):
         part = re.sub(r'-(?=\s|$)', ' ', TIE.sub(' ', part).replace('*', ' ')).strip(' ,;-')   # 'Bass- CE', '22.6*' record mark
         part = re.sub(r'([A-Za-z]{5,}) ([a-z]{1,2})\b', r'\1\2', part)   # a name wrapped in its cell: 'Chamberlai n', 'Foehrenba ch'
@@ -271,6 +277,8 @@ class ExcelGridParser(BaseParser):
         b_, g_ = re.search(r'\bboys?\b', flat, re.I), re.search(r'\bgirls?\b', flat, re.I)
         if bool(b_) != bool(g_):
             gender = 'Boys' if b_ else 'Girls'      # the sheet says which (a boys' sheet may label '100 Hurdles')
+        elif re.search(r'girls', low) != re.search(r'boys', low) and re.search(r'girls|boys', low):
+            gender = 'Girls' if 'girls' in low else 'Boys'   # 'noblegirls_may4' labels its hurdles '110 HH'
         elif re.search(r'(^| \| )100\s*m?\s*(hh|h\b|hurdles)', labels) and not re.search(r'(^| \| )110', labels):
             gender = 'Girls'      # 100 m hurdles: a girls' sheet
         elif re.search(r'(^| \| )110', labels):
@@ -353,7 +361,14 @@ class ExcelGridParser(BaseParser):
                                         'grade': '', 'type': 'Finals'})
                 i += 2
             else:
-                for k, c in enumerate(cells):
+                subcells = []
+                for k, c0 in enumerate(cells):
+                    # a tie printed as two entries in one cell: '(t) Sorrell N- 11.3, Amerman N- 11.3' (Noble 5/13/2009)
+                    if c0 and len(MARK_IN.findall(c0)) >= 2 and re.search(r'\d\s*,\s*\D', c0):
+                        subcells += [(k, p) for p in re.split(r'(?<=\d)\s*,\s*(?=\D)', c0)]
+                    else:
+                        subcells.append((k, c0))
+                for k, c in subcells:
                     sp = split_cell(c, field) if c else None
                     if not sp:
                         continue

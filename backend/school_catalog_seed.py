@@ -2683,6 +2683,15 @@ FILE_CODES = {
     ('Outdoor', 2007, 'spgirls5_2'): {'McC': 'me-hs-mcauley'},
     ('Outdoor', 2017, 'falmouthmsmay5'): {'Fal-C': 'me-ms-falmouth', 'Dur': 'me-ms-durham'},
     # So. Portland girls 5/4/2009 (score columns SP, BE, Kenn, Scar; final 44/64/32/150)
+    # Noble girls 5/4/2009 (relay lines: Cheverus, Noble, McAuley, Windham, Massabesic) and Kennebunk boys 5/18/2009 (Sanford,
+    # Marshwood, Kennebunk, Noble relays): single-letter codes
+    ('Outdoor', 2009, 'noblegirls_may4'): {'C': 'me-hs-cheverus', 'N': 'me-hs-noble', 'Mc': 'me-hs-mcauley', 'W': 'me-hs-windham',
+                                         'Ms': 'me-hs-massabesic'},
+    ('Outdoor', 2007, 'windhamboys5_7'): {'W': 'me-hs-windham', 'M': 'me-hs-massabesic', 'P': 'me-hs-portland', 'N': 'me-hs-noble'},
+    ('Outdoor', 2008, 'noblegirls5_1'): {'N': 'me-hs-noble', 'SP': 'me-hs-south-portland', 'B': 'me-hs-biddeford', 'W': 'me-hs-windham'},
+    ('Outdoor', 2009, 'nobleboys_may13'): {'G': 'me-hs-gorham', 'D': 'me-hs-deering', 'B': 'me-hs-bonny-eagle', 'BE': 'me-hs-bonny-eagle',
+                                         'N': 'me-hs-noble'},
+    ('Outdoor', 2009, 'kennebunkboys_may18'): {'S': 'me-hs-sanford', 'M': 'me-hs-marshwood', 'K': 'me-hs-kennebunk', 'N': 'me-hs-noble'},
     ('Outdoor', 2009, 'southportlandgirls_may4'): {'SC': 'me-hs-scarborough', 'Sc': 'me-hs-scarborough', 'Scar': 'me-hs-scarborough',
                                                  'SP': 'me-hs-south-portland', 'Sp': 'me-hs-south-portland', 'K': 'me-hs-kennebunk',
                                                  'Kenn': 'me-hs-kennebunk', 'Ken': 'me-hs-kennebunk', 'BE': 'me-hs-bonny-eagle'},
