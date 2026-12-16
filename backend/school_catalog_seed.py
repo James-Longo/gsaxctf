@@ -2682,6 +2682,10 @@ FILE_CODES = {
     # and Durham Community School 'DUR' at the Falmouth MS meet 5/5/2017)
     ('Outdoor', 2007, 'spgirls5_2'): {'McC': 'me-hs-mcauley'},
     ('Outdoor', 2017, 'falmouthmsmay5'): {'Fal-C': 'me-ms-falmouth', 'Dur': 'me-ms-durham'},
+    # So. Portland girls 5/4/2009 (score columns SP, BE, Kenn, Scar; final 44/64/32/150)
+    ('Outdoor', 2009, 'southportlandgirls_may4'): {'SC': 'me-hs-scarborough', 'Sc': 'me-hs-scarborough', 'Scar': 'me-hs-scarborough',
+                                                 'SP': 'me-hs-south-portland', 'Sp': 'me-hs-south-portland', 'K': 'me-hs-kennebunk',
+                                                 'Kenn': 'me-hs-kennebunk', 'Ken': 'me-hs-kennebunk', 'BE': 'me-hs-bonny-eagle'},
     # 2008/Outdoor/bonnyeagleboys_may14: MW=Marshwood High School (7/8); WI=Windham High School (10/13)
     ('Outdoor', 2008, 'bonnyeagleboys_may14'): {'MW': 'me-hs-marshwood', 'WI': 'me-hs-windham'},
     # 2008/Outdoor/cabegirls_may2: Y=York High School (14/16)

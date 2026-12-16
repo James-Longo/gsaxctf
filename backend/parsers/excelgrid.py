@@ -134,6 +134,8 @@ def split_cell(cell, field):
     cell = re.sub(r'(\d)\.\s+(\d)(?![\d:.])', r'\1.\2', cell)          # '5:18. 3', "28'10. 5" (wrapped cell)
     cell = re.sub(r'(:\d\d)\s+\.(\d)', r'\1.\2', cell)             # '11:07 .9'
     cell = re.sub(r'\b(\d{1,2}:\d{2}):(\d)\b', r'\1.\2', cell)        # '6:29:0'
+    if not field:   # a time typed without its colon: 'SP-107.9' = 1:07.9, '515.7' = 5:15.7 (seconds part under 60)
+        cell = re.sub(r'(?<![\d.:])(\d{1,2})([0-5]\d\.\d{1,2})(?![\d.:])', r'\1:\2', cell)
     cell = re.sub(r'\b(\d{2,3})\.(?=\s*$)', r'\1', cell)              # '55.'
     best = None
     for m in MARK_IN.finditer(cell):
@@ -168,7 +170,7 @@ def who_list(who, codes=()):
         return [(mc.group(1).strip(), mc.group(2).rstrip('.'))]        # 'Polichronopolous, MW, 55.'
     who = re.sub(r'\s+-\s+|:', ' ', who).strip()                      # 'Cook - Y:' / 'Vogel: Y:' -> 'Cook Y'
     who = re.sub(r'([a-z])([A-Z]{1,3})$', r'\1 \2', who.strip())     # 'SchroeterTA' -> 'Schroeter TA'
-    for part in re.split(r'\s*(?:/|&|\band\b)\s*', who):
+    for part in re.split(r'\s*(?:/|&|\band\b|(?<=\w)\s+tie\s+(?=\w))\s*', who):
         part = re.sub(r'-(?=\s|$)', ' ', TIE.sub(' ', part).replace('*', ' ')).strip(' ,;-')   # 'Bass- CE', '22.6*' record mark
         part = re.sub(r'([A-Za-z]{5,}) ([a-z]{1,2})\b', r'\1\2', part)   # a name wrapped in its cell: 'Chamberlai n', 'Foehrenba ch'
         if not part:
@@ -230,8 +232,14 @@ class ExcelGridParser(BaseParser):
             return False
         labels = ' | '.join((r[0] or '') for r in rows[h + 1:] if r)
         head = ' '.join(' '.join(r) for r in rows[:h + 1])
-        if re.search(r'\b(dmr|shuttle|4\s*x\s*1600|medley|\d+\s*mr)\b', labels, re.I) or re.search(r'\brelays\b', head, re.I):
+        if re.search(r'\b(dmr|shuttle|4\s*x\s*1600|medley|\d+\s*mr)\b', labels, re.I):
             return False    # relay carnival: field events are team sums
+        if re.search(r'\brelays\b', head, re.I):
+            # 'Relays' over a points column ('6-4-2', So. Portland 5/4/2009) is a dual meet when its field events print
+            # names over a mark row; a relay carnival prints 'Scar 44' 7' team sums
+            field = [r for r in evrows if event_of(r[0]) in FIELD | THROW]
+            if not field or sum(1 for r in field if any(re.search(r'\d', c or '') for c in r[1:4])) > len(field) / 2:
+                return False
         # a relay carnival prints team codes only, even in the field events (team totals): not this layout
         named = total = 0
         for r in evrows:
@@ -324,7 +332,7 @@ class ExcelGridParser(BaseParser):
                     if not sp:
                         continue
                     pre, mk, post = sp
-                    codes = [c for c in re.split(r'[\s/]+', (pre + ' ' + post).strip()) if c.strip('-') and not TIE.fullmatch(c.strip('-'))]
+                    codes = [c.strip('-') for c in re.split(r'[\s/]+', (pre + ' ' + post).strip()) if c.strip('-') and not TIE.fullmatch(c.strip('-'))]
                     if relay:
                         team = who.strip() or (codes[0] if codes else '')
                         if team:

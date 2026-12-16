@@ -4889,6 +4889,26 @@ def test_excel_place_grid_sheets():
     assert len(ev['100 Meter Dash']['results']) == 5
     assert [(r['athlete'], r['school']) for r in ev['Long Jump']['results']][1] == ('Bass', 'CE')
 
+    # 'Relays' over a points column on a dual meet; times typed without the colon; 'Spencer tie Murphy'; 'Scar- 1:01.9'
+    spg = page([['4-May-09', '', 'at South Portland', 'Relays', '', '', 'Score'],
+                ['Event', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'SP', 'BE'],
+                ['4x100 relay', 'Scar', 'BE', 'Kenn', 'SP', '', '0', '4'], ['', '52.1', '52.6', '57.6', '59.0'],
+                ['400', 'Chick', 'Tagershell', 'Wilkes', 'Ouellette', 'Kepron', '5', '1'],
+                ['', 'Scar- 1:01.9', 'K-1:05.4', 'SP-107.9', 'SP-108.3', 'BE-109.8'],
+                ['800', 'Chamberlain', 'Dostie', 'Sumerson', 'Simmons', 'Libby', '0', '6'],
+                ['', 'Sc 2:20.4', 'BE 2:38.0', 'Sc 2:43.8', 'BE 2:47.1', 'Sc 2:53.6'],
+                ['200', 'Greene', 'Kirk', 'Carrier', 'Costa', 'Armishaw', '0', '5'],
+                ['', 'Sc 27.0', 'Sc 27.4', 'BE 27.5', 'BE 27.6', 'Sc 30.3'],
+                ['High Jump', 'Thompson', 'Dostie', 'Rogers', 'Spencer tie Murphy', '', '0', '4'],
+                ['', 'K - 4-8', 'BE 4-8', 'Sc 4-4', 'Sc 4-2'],
+                ['Shot Put', 'Manning', 'Bennett', 'Wallace', 'Carrier', 'Albert', '0', '5'],
+                ['', 'Sc 35-4', 'K 33-1.5', 'BE 28-2.5', 'BE 27-4', 'K 26-3']])
+    assert ExcelGridParser.matches(spg)
+    ev = {e['event']: e for e in ExcelGridParser().parse(spg, 'southportlandgirls_may4.htm', 'Outdoor')['events']}
+    assert [(r['school'], r['result']) for r in ev['400 Meter Dash']['results']] == [
+        ('Scar', '1:01.9'), ('K', '1:05.4'), ('SP', '1:07.9'), ('SP', '1:08.3'), ('BE', '1:09.8')]
+    assert [(r['place'], r['athlete']) for r in ev['High Jump']['results']][3:] == [(4, 'Spencer'), (4, 'Murphy')]
+
     # cells wrapped by the sheet's narrow columns (So. Portland girls 5/2/2007)
     wrap = page([['place', '1st', '2nd', '3rd', '4th', '5th', 'TA', 'SP'],
                  ['100', 'Mendez', 'Snyder', 'Vam Damm', 'Ermold', 'Broder,Soul e', '1', '1'],
