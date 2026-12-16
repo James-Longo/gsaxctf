@@ -4319,6 +4319,10 @@ def test_smaa_55_yard_hurdle_qualifier_is_55_meters():
     from backend.event_canon import canonical_event
     assert canonical_event('55 Yard Hurdles qualifier Open Division', 'Boys', 'Indoor') == ('Boys', '55 Meter Hurdles')
     assert canonical_event('55 Yard Hurdles', 'Boys', 'Indoor') == ('Boys', '55 Meter Hurdles')
+    # (SMAA middle-school championships 2008-09 run 65 m hurdles in three age heats)
+    assert canonical_event('65 Meter Hurdles SENIOR', 'Boys', 'Outdoor', level='ms') == ('Boys', '65 Meter Hurdles')
+    assert canonical_event('65-69 Weight Throw', 'Boys', 'Indoor') is None
+    assert canonical_event('2.65 Mile Run CC', 'Boys', 'XC') == ('Boys', '2.65 Mile Cross Country')
     assert canonical_event('45 Yard Hurdles', 'Girls', 'Indoor') == ('Girls', '45 Yard Hurdles')
 
 
@@ -4989,6 +4993,39 @@ def test_excel_place_grid_sheets():
     assert ('Boys', '1600 Meter Run') in ev
     assert [r['result'] for r in ev[('Boys', '3200 Meter Run')]['results']] == ['10:19', '11:35', '11:37']
     assert [r['result'] for r in ev[('Boys', 'Triple Jump')]['results']] == ['37-00.25', '36-09', '35-07.75']
+
+
+def test_looselist_seed_finals_ruler_takes_the_finals():
+    # (Central Maine freshman championships 2008-09, pdftotext of a Hy-Tek PDF: the column parser can't read it; the
+    # loose reader had stored the Seed mark and left seeds in the school)
+    from backend.parsers.looselist import LooseListParser
+    text = '\n'.join([
+        '  Boys Shot Put',
+        '=' * 60,
+        '  Name                Year School         Seed Finals Points',
+        '=' * 60,
+        ' 2 Olsen, Cam              Cheverus             31-08.00 8',
+        ' 3 Peaco, Cory             Poland H. S.   73-09.00 31-07.75 6',
+        ' 5 Rayder, Nick          NorthYarmputh Ac 5-02.00 4-08.00 1.50',
+        '  Girls 300 Meter Hurdles',
+        '  Name             Year School           Seed Finals H# Points',
+        ' 3 Robbins, Emily        Scarborough,ME, ME 53.92      55.38 2 6',
+        '  ....Girls 300 Meter Hurdles',
+        '6 Wirth, Alex         Cheverus       1:04.27 1:02.09 1 1',
+        '  Boys Discus Throw',
+        ' 9 Peaco, Cory            Poland H. S.         31-04     74-01',
+        '  Boys 100 Meter Dash',
+        '  Name                Year School         Seed Finals Points',
+        ' 1 Smith, Joe           Lewiston         11.95   12.31   10',
+    ])
+    evs = LooseListParser().parse(text, 'cmfroshchamps.pdf', 'Outdoor')['events']
+    got = [(e['event'], [(r['athlete'], r['school'], r['result']) for r in e['results']]) for e in evs]
+    assert got[0] == ('Shot Put', [('Olsen, Cam', 'Cheverus', '31-08.00'), ('Peaco, Cory', 'Poland H. S.', '31-07.75'),
+                                   ('Rayder, Nick', 'NorthYarmputh Ac', '4-08.00')]), got[0]
+    assert got[1][1] == [('Robbins, Emily', 'Scarborough,ME, ME', '55.38')], got[1]
+    assert got[2][1] == [('Wirth, Alex', 'Cheverus', '1:02.09')], got[2]        # a page break keeps the ruler
+    assert got[3][1] == [('Peaco, Cory', 'Poland H. S. 31-04', '74-01')], got[3]   # no ruler: unchanged reading
+    assert got[4][1] == [('Smith, Joe', 'Lewiston', '12.31')], got[4]
 
 
 if __name__ == '__main__':

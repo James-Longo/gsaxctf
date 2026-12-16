@@ -123,6 +123,7 @@ class LooseListParser(BaseParser):
 
         events = []
         current = None
+        self._two_marks = False
         section_gender = default_gender
         in_scores = False
 
@@ -157,6 +158,10 @@ class LooseListParser(BaseParser):
                     events.append(current)
                 gender, ev_name = header
                 in_scores = False
+                # (Hy-Tek repeats an event over a page break as '  ....Girls 300 Meter Hurdles' with no ruler: its
+                # columns are still the ruler's above)
+                if not re.match(r'^\.{2,}', s):
+                    self._two_marks = False
                 current = {
                     'event': canon_event(ev_name),
                     'gender': gender or section_gender or 'Girls',
@@ -175,6 +180,12 @@ class LooseListParser(BaseParser):
                 # scores FIRST: "Team Scores / Lisbon 35 ... / Place Name ...")
                 in_scores = False
             if current is None or in_scores:
+                continue
+            # a Hy-Tek ruler with two mark columns ("Name Year School Seed Finals Points"): the row's
+            # last mark is the Finals (cmfroshchamps 2009: 'Peaco, Cory  Poland H. S.  73-09.00 31-07.75 6')
+            if re.search(r'\b(?:seed|prelims?)\s+finals?\b', s, re.I) and \
+                    re.search(r'\b(?:name|school|team)\b', s, re.I):
+                self._two_marks = True
                 continue
 
             row = self._parse_row(s, current['is_relay'])
@@ -398,13 +409,28 @@ class LooseListParser(BaseParser):
                     mark_idx += 1
             if mark_idx and mark_idx >= 1:
                 mark = clean_mark(parts[mark_idx].split()[0])
+                start = mark_idx
+                if getattr(self, '_two_marks', False):
+                    # under a Seed/Finals ruler: the cell's last mark is the Finals ('73-09.00 31-07.75 6'),
+                    # and a seed cell before it ('31-04     74-01') is no part of the school
+                    marks = [t for t in parts[mark_idx].split() if is_mark(t)]
+                    # (a tie's split points after the Finals: '13.30 14.08 0.50'; no race here is under 11 s)
+                    if len(marks) >= 2 and re.fullmatch(r'\d{1,2}\.\d{1,2}', marks[-1]) and float(marks[-1]) <= 10:
+                        marks = marks[:-1]
+                    mark = clean_mark(marks[-1]) if marks else mark
+                    while start - 1 >= 2 and all(is_mark(t) for t in parts[start - 1].split()):
+                        start -= 1
                 if is_relay:
                     school = re.sub(r"\s+['\"]?[A-D]['\"]?$", '', parts[0]).strip()
                     return {'school': self._resolve_school(school), 'result': mark, 'athletes': [],
                             'grade': '', 'type': 'Finals'}
                 if mark_idx >= 2:
                     name = parts[0]
-                    school = ' '.join(parts[1:mark_idx])
+                    school = ' '.join(parts[1:start])
+                    if getattr(self, '_two_marks', False):
+                        # (a seed typed one space from the school: 'Scarborough,ME, ME 13.30')
+                        while ' ' in school and is_mark(school.rsplit(' ', 1)[1]):
+                            school = school.rsplit(' ', 1)[0]
                     grade = ''
                     g = re.match(r'^(7|8|9|10|11|12|FR|SO|JR|SR)\s+(.*)$', school, re.I)
                     if g:
@@ -433,9 +459,13 @@ class LooseListParser(BaseParser):
         # a tie's split points after the mark ("4-00.00 0.5")
         if mark_idx >= 2 and re.fullmatch(r'\d{1,2}\.5', toks[mark_idx]) and is_mark(toks[mark_idx - 1]):
             mark_idx -= 1
+        # (under a Seed/Finals ruler, any points decimal after the Finals: '5-02.00 4-08.00 1.50')
+        elif getattr(self, '_two_marks', False) and mark_idx >= 2 and re.fullmatch(r'\d{1,2}\.\d{1,2}', toks[mark_idx]) \
+                and float(toks[mark_idx]) <= 10 and is_mark(toks[mark_idx - 1]):
+            mark_idx -= 1
         # "14-02.75 8 13-04.75": the Finals mark, its points, then a second (prelim) mark
         if mark_idx >= 3 and re.fullmatch(r'\d{1,2}', toks[mark_idx - 1]) and is_mark(toks[mark_idx - 2]) \
-                and '-' in toks[mark_idx] and '-' in toks[mark_idx - 2]:
+                and '-' in toks[mark_idx] and '-' in toks[mark_idx - 2] and not getattr(self, '_two_marks', False):
             mark_idx -= 2
         mark = clean_mark(toks[mark_idx])
         # earlier mark tokens (seed) get excluded from the school text

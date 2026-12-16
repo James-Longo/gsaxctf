@@ -1981,6 +1981,12 @@ FILE_RULES = [
     # 'Mount Desert Island'; the boys had been filed under the high school, the girls under Conners Emerson)
     (['Mount Desert Isl', 'Mount Desert Island'], 'Outdoor', (2010, 2010),
      r'^(almquist(boys|girls)|ellsworthmiddle(boys|girls)_may10)$', 'me-ms-mdi-elementary'),
+    # (2009 Almquist the same, o09e: its MDI individuals had gone to Mt Desert Elementary (boys) and Conners Emerson
+    # (girls), its relays to the high school; 'CEN' and 'Matt' there are the middle schools, as at every other
+    # middle-school meet that prints them, not the high schools)
+    (['Mount Desert Isl', 'Mount Desert Island'], 'Outdoor', (2009, 2009), r'^almquist(boys|girls)$', 'me-ms-mdi-elementary'),
+    (['CEN'], 'Outdoor', (2009, 2009), r'^almquist(boys|girls)$', 'me-ms-central'),
+    (['Matt'], 'Outdoor', (2009, 2009), r'^almquist(boys|girls)$', 'me-ms-mattanawcook'),
     # Aroostook MS championships 2013: 'Washburn Middle' (Tori Koch, Washburn District in 2013 XC and 2014 Outdoor;
     # no separate Washburn middle school in the catalog) had fallen to a typo folder 'Washburn HIgh School'
     (['Washburn Middle'], 'Outdoor', (2013, 2013), r'^aroostookmschamps$', 'me-hs-washburn'),
@@ -2601,6 +2607,9 @@ FILE_CODES = {
     # 2010/Outdoor/cmfrosh.txt "2010 Freshmen Championships" at Bowdoin: BBR=Boothbay Region (Caroline Knapp, Alex
     # Owen, Kade Smith: Boothbay at the 2010 MVC meets), POL=Poland (Johanna Moody, Deirdre Ball: Poland 2010-11)
     ('Outdoor', 2010, 'cmfrosh.txt'): {'BBR': 'me-hs-boothbay', 'POL': 'me-hs-poland'},
+    # o09e: 'BRHS' at the 2009 freshman meet is Boothbay (Bailey, Andrews, Chartur, Wyatt Anthony, Goode: all Boothbay
+    # on their other 2008-2010 rows, none Brewer); the 9 rows had gone unresolved
+    ('Outdoor', 2009, 'cmfroshchamps'): {'BRHS': 'me-hs-boothbay'},
     # 2006/Indoor/january11jumpmeet.txt: 'Katie Bol\x03\xeaa  Gorham' (garbled name byte runs into the school)
     ('Indoor', 2006, 'january11jumpmeet.txt'): {'a Gorham': 'me-hs-gorham'},
     # 2008/Outdoor Scarborough SMAA girls meets print mascots; each meet's score sheet names the team:
