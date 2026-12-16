@@ -1557,6 +1557,11 @@ def _parse_one_file(args):
         from backend.parsers.rulertable import RulerTableParser
         if RulerTableParser.matches(re.sub(r'<[^>]+>', '', text[:200000])):
             chain.insert(0, RulerTableParser(_WORKER_DETECTOR.scraper))
+        # SMAA dual-meet Excel pages: an Event x Place table of 'Name CODE mark' cells (or names over a
+        # 'per/sc' row of marks); every text parser loses field events and relays on them
+        from backend.parsers.excelgrid import ExcelGridParser
+        if season_label != 'XC' and not filename.lower().endswith('.pdf') and ExcelGridParser.matches(text):
+            chain.insert(0, ExcelGridParser(_WORKER_DETECTOR.scraper))
         if not isinstance(parser_instance, ColumnStrategyParser):
             chain.append(ColumnStrategyParser(_WORKER_DETECTOR.scraper))
         if not filename.lower().endswith('.pdf'):

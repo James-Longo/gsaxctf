@@ -4798,6 +4798,153 @@ def test_exhibition_x_left_on_the_name():
     assert exhibition_x_name('') == ('', False)
 
 
+def test_excel_place_grid_sheets():
+    """SMAA dual-meet Excel pages (2004-2018): one-row 'Name CODE mark' cells, 'Name mark CODE', 'Name - CODE: mark',
+    and the two-row form (names over a 'per/sc' row of 'mark CODE'); feet-inch marks typed with a space."""
+    from backend.parsers.excelgrid import ExcelGridParser
+
+    def page(rows):
+        return '<table>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '</table>'
+
+    one = page([['Boys 5/18/05', '', '', ''],
+                ['Event', '1st', '2nd', '3rd', 'TA', 'B'],
+                ['HH', 'D. Belanger B 14.6', 'Roy BE 14.8', 'Heathcock M 15.7', '1', '8'],
+                ['LJ', "D. Belanger B 19' 5", "Lancaster BE 18' 8", "Heathcock M 17' .5", '2', '7'],
+                ['PV', "Hoseit TA 10' 0 tie", "tie Elliot M 10' 0", "Moravick B/Mason TA 9' 0", '1', '1'],
+                ['Jav.', 'Quigley 140.2 W', "Sok S 136' 6 1/2\"", 'Melo TA &amp; Born W 130.1', '1', '1'],
+                ['4x1', 'BE 46.2', '47.8 S', 'TA 49.8', '1', '1'],
+                ['800', 'Cook - Y: 2:01.0', 'Vogel: Y: 2:06.8', 'SchroeterTA2:13:2', '1', '1'],
+                ['3200 Relay', 'SP 9:11', 'Kennebunk 9:28', '', '1', '1'],
+                ['400', 'Polichronopolous, MW, 55.', 'Quentin TA 2:2.9', 'E. Fisk 56.1', '1', '1'],
+                ['Discus', 'Charles, WI, 107=10.5', "Chick Sc 40' 5 .75", 'Moulin S 6:29:0', '1', '1'],
+                ['300 H', 'Lambert T 43.9', 'Pierpont, J TA 44.0', "Moore D 132' 78", '1', '1'],
+                ['T J', "Ruginski BE 45' 3", "Smith M 1' 10", "Doehler BE 39' 4", '1', '1'],
+                ['3200', 'Pierce M 11:43.9', 'Cronin BE 5:32.6', 'Cyr B 14:07.1', '1', '1'],
+                ['Shot Put', "Doehler BE 53' 3", "Martel !9' 6", "Green B 16' 4", '1', '1']])
+    assert ExcelGridParser.matches(one)
+    ev = {e['event']: e for e in ExcelGridParser().parse(one, 'x.htm', 'Outdoor')['events']}
+    assert {e['gender'] for e in ev.values()} == {'Boys'}
+    assert [(r['athlete'], r['school'], r['result']) for r in ev['110 Meter Hurdles']['results']][0] == ('D. Belanger', 'B', '14.6')
+    assert [r['result'] for r in ev['Long Jump']['results']] == ['19-05', '18-08', '17-00.50']
+    assert [(r['place'], r['athlete'], r['school']) for r in ev['Pole Vault']['results']] == [
+        (1, 'Hoseit', 'TA'), (2, 'Elliot', 'M'), (3, 'Moravick', 'B'), (3, 'Mason', 'TA')]
+    assert [(r['athlete'], r['result']) for r in ev['Javelin']['results']] == [
+        ('Quigley', '140-02'), ('Sok', '136-06.50'), ('Melo', '130-01'), ('Born', '130-01')]
+    assert [(r['school'], r['result']) for r in ev['4x100 Meter Relay']['results']] == [('BE', '46.2'), ('S', '47.8'), ('TA', '49.8')]
+    assert [(r['athlete'], r['school']) for r in ev['800 Meter Run']['results']][:2] == [('Cook', 'Y'), ('Vogel', 'Y')]
+    assert ev['4x800 Meter Relay']['results'][0]['school'] == 'SP'
+    # typing slips: 'Name, CODE, mark', '55.', '=' for '-', "5 .75", and an unreadable '2:2.9' (no row)
+    assert [(r['place'], r['athlete'], r['school'], r['result']) for r in ev['400 Meter Dash']['results']] == [
+        (1, 'Polichronopolous', 'MW', '55'), (3, 'E. Fisk', 'Unknown', '56.1')]
+    assert [(r['athlete'], r['school'], r['result']) for r in ev['Discus']['results']] == [
+        ('Charles', 'WI', '107-10.50'), ('Chick', 'Sc', '40-05.75')]
+    from backend.parsers.excelgrid import who_list
+    cols = ('ta', 'bi', 'be', 'ma')
+    assert who_list('Ibekilo, TA', cols) == [('Ibekilo', 'TA')]
+    assert who_list('McCoubrie Mass.', cols) == [('McCoubrie', 'Mass')]
+    assert who_list('Murphy, Bidd.', cols) == [('Murphy', 'Bidd')]
+    assert who_list('Nakanishi, S,', ('b', 'k', 'sc')) == [('Nakanishi', 'S')]
+    assert who_list('Coyne, La.', ('ta', 'we', 'sa', 'mc')) == [('Coyne, La.', '')]
+    assert who_list('Barankvich, Ly', ()) == [('Barankvich, Ly', '')]
+    # a bare 'T' is a team code, not a tie; 'Surname, I CODE'
+    assert [(r['athlete'], r['school'], r['result']) for r in ev['300 Meter Hurdles']['results']] == [
+        ('Lambert', 'T', '43.9'), ('Pierpont, J', 'TA', '44.0')]
+    # 'T J' label; impossible marks (typing slips) give no row; '!' typed for '1'
+    assert [(r['athlete'], r['result']) for r in ev['Triple Jump']['results']] == [('Ruginski', '45-03'), ('Doehler', '39-04')]
+    assert [(r['athlete'], r['result']) for r in ev['3200 Meter Run']['results']] == [('Pierce', '11:43.9'), ('Cyr', '14:07.1')]
+    assert [(r['athlete'], r['result']) for r in ev['Shot Put']['results']] == [('Doehler', '53-03'), ('Martel', '19-06'), ('Green', '16-04')]
+
+    two = page([['place', '1st', '2nd', '3rd', 'TA', 'SP'],
+                ['high jump', 'Hall', '�Tangney/tie', 'Lachance /Hackney', '1', '1'],
+                ['per/sc', 'TA 5\'0"', '4\'4" TA', "M/M 4'4", '', ''],
+                ['100m HH', 'Hall', 'Roberts', 'Wiley', '1', '1'],
+                ['per/sc', '17.1 TA', '17.6 TA', '!7.9 TA', '', ''],
+                ['1600', 'Flatley', 'Letourneau', 'Owens', '1', '1'],
+                ['per/sc', '5:59.9 W', '6"12.3 SP', '6:12,5 SP', '', ''],
+                ['4x100', 'TA', 'Wi', 'SP', '1', '1'],
+                ['per/sc', '52.7', '57.3', '1:02', '', ''],
+                ['LJ', 'Barankvich, Ly', 'Fisher, J', 'Swett', '1', '1'],
+                ['per/sc', "14' 1 W", "14' 0 SP", "13' 9.5 TA", '', ''],
+                ['3200', 'Clement', 'Clemmer/t', 'ie/Aubert', '1', '1'],
+                ['per/sc', 'SP 10:12.3', 'W 11:15.2', 'M 11:15.2', '', '']])
+    assert ExcelGridParser.matches(two)
+    ev = {e['event']: e for e in ExcelGridParser().parse(two, 'x.htm', 'Outdoor')['events']}
+    assert ev['100 Meter Hurdles']['gender'] == 'Girls'
+    assert [(r['place'], r['athlete'], r['school'], r['result']) for r in ev['High Jump']['results']] == [
+        (1, 'Hall', 'TA', '5-00'), (2, 'Tangney', 'TA', '4-04'), (3, 'Lachance', 'M', '4-04'), (3, 'Hackney', 'M', '4-04')]
+    assert [r['result'] for r in ev['100 Meter Hurdles']['results']] == ['17.1', '17.6', '17.9']
+    assert [r['result'] for r in ev['1600 Meter Run']['results']] == ['5:59.9', '6:12.3', '6:12.5']
+    assert [(r['school'], r['result']) for r in ev['4x100 Meter Relay']['results']] == [('TA', '52.7'), ('Wi', '57.3'), ('SP', '1:02')]
+    assert [r['athlete'] for r in ev['Long Jump']['results']] == ['Barankvich, Ly', 'Fisher, J', 'Swett']
+    assert [(r['athlete'], r['school']) for r in ev['3200 Meter Run']['results']] == [('Clement', 'SP'), ('Clemmer', 'W'), ('Aubert', 'M')]
+
+    # 'Name - Team: mark' with whole team names as the columns (Cape 5/1/2009), places 'First'..'Fifth'
+    cape = page([['Event', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'CE', 'Free', 'Wells'],
+                 ['100M', 'Rich - Wells: 11.1', 'Hodgkins - Wells: 11.7', 'Collet - Free: 11.8', 'Bass - CE: 12.0', 'Brown - Wells: 12.0', '2', '4', '15'],
+                 ['200M', 'Rich - Wells: 22.6*', 'Brown - Wells: 24.5', 'Hodgkins - Wells: 24.9', 'Collet - Free: 25.2', 'Ames - Free: 25.5', '0', '3', '18'],
+                 ['400M', 'Moulton - Wells: 56.1', 'Wold - Free: 56.7', 'Horor - Way: 61.2', 'Rubin - Way: 61.5', 'Dib - Wells: 62.1', '0', '6', '9'],
+                 ['Long Jump', 'Rich - Wells: 19\'3"', 'Bass- CE: 18\'3"', 'Wajler - Way: 17\'2"', '', '', '9', '0', '9']])
+    ev = {e['event']: e for e in ExcelGridParser().parse(cape, 'capeboys_may1.htm', 'Outdoor')['events']}
+    assert [(r['athlete'], r['school']) for r in ev['200 Meter Dash']['results']][:2] == [('Rich', 'Wells'), ('Brown', 'Wells')]
+    assert len(ev['100 Meter Dash']['results']) == 5
+    assert [(r['athlete'], r['school']) for r in ev['Long Jump']['results']][1] == ('Bass', 'CE')
+
+    # cells wrapped by the sheet's narrow columns (So. Portland girls 5/2/2007)
+    wrap = page([['place', '1st', '2nd', '3rd', '4th', '5th', 'TA', 'SP'],
+                 ['100', 'Mendez', 'Snyder', 'Vam Damm', 'Ermold', 'Broder,Soul e', '1', '1'],
+                 ['', 'TA 13.2', 'Scar 13.4', 'Scar 13.6', 'TA 13.9', 'Mca 14.5 SP', ''],
+                 ['400', 'Mendez', 'Durkin', 'Chamberlai n', 'Hill', 'Ek', '1', '1'],
+                 ['', 'TA 59.5', 'McA 60.2', 'Scar 64.5', 'TA 66.3', 'Scar 68.5', ''],
+                 ['1600', 'Saldanha', 'Lemay', 'Mckenzie', 'Bakke', 'Mckenney', '1', '1'],
+                 ['', 'Scar 5:18. 3', 'TA 5:26.4', 'Mca 5:50.4', 'SP 5:58.1', 'Mca 6:02.0', ''],
+                 ['3200', 'Hendry', 'LeMay', 'Fecteau', 'Glean', 'Moulin', '1', '1'],
+                 ['', 'SP 12:10.6', 'TA 12:11.4', 'McA 12:32. 4', 'TA 12:51.6', 'Scar 13:43 .8', '']])
+    ev = {e['event']: e for e in ExcelGridParser().parse(wrap, 'spgirls5_2.htm', 'Outdoor')['events']}
+    assert [r['athlete'] for r in ev['100 Meter Dash']['results']] == ['Mendez', 'Snyder', 'Vam Damm', 'Ermold', 'Broder', 'Soule']
+    assert [r['school'] for r in ev['100 Meter Dash']['results']][-2:] == ['Mca', 'SP']
+    assert ev['400 Meter Dash']['results'][2]['athlete'] == 'Chamberlain'
+    assert ev['1600 Meter Run']['results'][0]['result'] == '5:18.3'
+    assert [r['result'] for r in ev['3200 Meter Run']['results']][2::2] == ['12:32.4', '13:43.8']
+
+    # a relay carnival prints team sums in the field events: not this layout
+    carnival = page([['Event', '1st', '2nd', '3rd'], ['HJ', "BE 14' 8", "TA 14' 4", "Sc. 13' 6"],
+                     ['LJ', "San. 44' 7", "TA 43' 1", "Gor 42' 11"], ['SP', "TA 102' 11", "MD 83' 1", "Ke 74' 9"],
+                     ['DMR', 'McA 13:09.3', 'Ma 13:34.3', 'BE 13:43.0'], ['4 x 100', 'TA 53.0', 'Sc 53.1', 'Go 54.5'],
+                     ['4 x 400', 'Go 4:20.0', 'Ke 4:20.1', 'Sc 4:20.9']])
+    assert not ExcelGridParser.matches(carnival)
+
+    # a middle-school sheet with both halves: boys' events, a 'Girls' row, the same events again; 80 m hurdles
+    both = page([['Falmouth MS Boys and Girls', '', '', ''], ['Event', '1st', '2nd', '3rd'],
+                 ['80m Hurdles', 'Ames FMS 13.9', 'Bell DUR 14.2', 'Cole NYA 14.8'],
+                 ['100m', 'Ames FMS 12.9', 'Dow DUR 13.2', 'Eck NYA 13.4'],
+                 ['200m', 'Fox FMS 26.9', 'Gay DUR 27.2', 'Hay NYA 27.4'],
+                 ['400m', 'Ivy FMS 61.9', 'Joy DUR 63.2', 'Kay NYA 64.4'],
+                 ['Shot Put', "Lee FMS 30' 1", "May DUR 29' 2", "Ney NYA 28' 4"],
+                 ['Girls', '', '', ''],
+                 ['80m Hurdles', 'Oak FMS 14.9', 'Pye DUR 15.2', 'Que NYA 15.8'],
+                 ['100m', 'Rae FMS 13.9', 'Sue DUR 14.2', 'Tia NYA 14.4']])
+    ev = {(e['gender'], e['event']): e for e in ExcelGridParser(None).parse(both, 'falmouthmsmay5.html', 'Outdoor')['events']}
+    assert [r['athlete'] for r in ev[('Boys', '100 Meter Dash')]['results']] == ['Ames', 'Dow', 'Eck']
+    assert [r['athlete'] for r in ev[('Girls', '100 Meter Dash')]['results']] == ['Rae', 'Sue', 'Tia']
+    assert [r['athlete'] for r in ev[('Girls', '80 Meter Hurdles')]['results']] == ['Oak', 'Pye', 'Que']
+    # two-row middle-school form: a gender row carrying the weather, team names as columns, 'Lu, Fal' over '15.9'
+    ms = page([['Boys', 'cool, windy', 'Falmouth, Yarmouth, NYA', '', '', '6', '4', '3'],
+               ['', '1st', '2nd', '3rd', 'Falmouth', 'NYA', 'Yarmouth'],
+               ['80m Hurdles', 'Lu, Fal', 'Cobb, NYA', 'Angers, Fal', '9', '5', ''], ['', '15.9', '16', '17.7'],
+               ['100m', 'Clark, Yar', 'Pye, NYA', 'Dee, Fal', '1', '1', '1'], ['', '14.0-Tie', '14.0-Tie', '14.2'],
+               ['200m', 'Gray, Fal', 'Ames, Fal', 'Bee, Yar', '1', '1', '1'], ['', '27.6', '28.8', '29.3'],
+               ['400m', 'Owen, Yar', 'Bell, Yar', 'Rose, Fal', '1', '1', '1'], ['', '68.9', '71.9', '76'],
+               ['800m', 'Ford, Fal', 'Lu, Fal', 'Moe, NYA', '1', '1', '1'], ['', '02:36.8', '02:38.8', '02:47.9'],
+               ['Girls', 'cool, windy', 'Falmouth, Yarmouth, NYA', '', '', '6', '4', '3'],
+               ['', '1st', '2nd', '3rd', 'Falmouth', 'NYA', 'Yarmouth'],
+               ['80m Hurdles', 'Hankins, Yar', 'Ladd, Fal', 'Vail, NYA', '6', '3', '6'], ['', '16.8', '17.2', '18']])
+    ev = {(e['gender'], e['event']): e for e in ExcelGridParser(None).parse(ms, '180430MS.html', 'Outdoor')['events']}
+    assert [(r['athlete'], r['school'], r['result']) for r in ev[('Boys', '100 Meter Dash')]['results']] == [
+        ('Clark', 'Yar', '14.0'), ('Pye', 'NYA', '14.0'), ('Dee', 'Fal', '14.2')]
+    assert [(r['athlete'], r['school']) for r in ev[('Girls', '80 Meter Hurdles')]['results']] == [
+        ('Hankins', 'Yar'), ('Ladd', 'Fal'), ('Vail', 'NYA')]
+
+
 if __name__ == '__main__':
     qaqc._ensure_team_mapping()
     failed = 0

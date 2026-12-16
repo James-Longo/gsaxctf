@@ -1935,6 +1935,7 @@ FILE_RULES = [
     # 'ICS' in two 2009 high-school meets is Islesboro's high school (Gerard Scherr, Jason Hatch, Holden Rogers
     # have 2008 HS rows); the MileSplit KVAC file's athletes otherwise pull the code to the middle grades
     (['ICS'], 'Outdoor', (2009, 2009), r'^(camden_may15|ms-kvac-week-2-meet-6-2009)$', 'me-hs-islesboro'),
+    (['McA', 'Mca', 'McAu'], 'Outdoor', (2007, 2007), r'^(kennebunkrelays|spgirls5_2)$', 'me-hs-mcauley'),   # SP girls 5/2 sheet: McAuley's Durkin, 'McA 57.8'; relays filed under a team 'McA'
     (['Warriors', 'WARRIORS'], 'Outdoor', (2016, 2019), r'.', 'me-ms-rsu19'),
     # 2019 Eastern Maine MS meets: the relays print the long name 'Warrior Track Club' (legs are the
     # 'Warriors' individuals: Yang, Vardaros, Connolly, Cookson); MDI relays print 'Mount Desert Island'
@@ -2606,6 +2607,117 @@ FILE_CODES = {
     # 5/5 'Hawks' = Marshwood ("Masrshwood High School MSWD 53"), 5/13 'Rams' = Kennebunk ("Kennebunk High School KENN 33")
     ('Outdoor', 2008, 'scarboroughgirls_may5'): {'Hawks': 'me-hs-marshwood'},
     ('Outdoor', 2008, 'scarboroughgirls_may13'): {'Rams': 'me-hs-kennebunk'},
+    # Biddeford girls 5/20/2008: M = Massabesic (the Pierces, Cadorette, Allaire; relays printed 'Massabesic'); the
+    # place-grid re-parse added Hawkins M, which pulled the athlete-continuity reading away (2026-12-15)
+    ('Outdoor', 2008, 'biddefordgirls_may20'): {'M': 'me-hs-massabesic'},
+    # 'Surname, CODE' place-grid sheets: the sheets' final scores name the teams (Biddeford 100, Scarborough 70 1/2,
+    # Kennebunk 28; TA, Sanford, Westbrook; TA, Bonny Eagle, Biddeford, Massabesic)
+    ('Outdoor', 2007, 'kennebunkboys4_24'): {'B': 'me-hs-biddeford', 'S': 'me-hs-scarborough', 'K': 'me-hs-kennebunk'},
+    ('Outdoor', 2008, 'thorntonboys_may14'): {'S': 'me-hs-sanford', 'San': 'me-hs-sanford', 'Sa': 'me-hs-sanford',
+                                             'West': 'me-hs-westbrook'},
+    ('Outdoor', 2008, 'thorntonboys_may21'): {'Bidd': 'me-hs-biddeford', 'B': 'me-hs-biddeford', 'Mass': 'me-hs-massabesic'},
+    # Place-grid sheets 2004-2009 (ExcelGridParser, 2026-12-15) print one- or two-letter codes the catalog could not
+    # read; each code is the school whose same-season rosters (Outdoor, Indoor, XC) hold its surnames (hits/surnames),
+    # or the sheet's own team header. Manchester NH ('M' at TAACI 4/22/2009) stays unmapped.
+    # 2004/Outdoor/bidd21may04b: M=Massabesic High School (8/10)
+    ('Outdoor', 2004, 'bidd21may04b'): {'M': 'me-hs-massabesic'},
+    # 2004/Outdoor/deer5may04: D=Deering High School (9/9); K=Kennebunk High School (10/12)
+    ('Outdoor', 2004, 'deer5may04'): {'D': 'me-hs-deering', 'K': 'me-hs-kennebunk'},
+    # 2004/Outdoor/sanford12may04b: D=Deering High School (18/18); S=Sanford High School (12/14)
+    ('Outdoor', 2004, 'sanford12may04b'): {'D': 'me-hs-deering', 'S': 'me-hs-sanford'},
+    # 2004/Outdoor/ta12may04b: N=Noble High School (sheet header); No=Noble High School (sheet header); Sc=Scarborough High School (16/22); W=Windham High School (sheet header); Wi=Windham High School (sheet header)
+    ('Outdoor', 2004, 'ta12may04b'): {'N': 'me-hs-noble', 'No': 'me-hs-noble', 'Sc': 'me-hs-scarborough', 'W': 'me-hs-windham', 'Wi': 'me-hs-windham'},
+    # 2004/Outdoor/ta13may04g: Mc=Catherine McAuley High School (6/6); Sa=Sanford High School (5/7); We=Westbrook High School (12/14)
+    ('Outdoor', 2004, 'ta13may04g'): {'Mc': 'me-hs-mcauley', 'Sa': 'me-hs-sanford', 'We': 'me-hs-westbrook'},
+    # 2004/Outdoor/ta19may04: Bi=Biddeford High School (10/10); M=Massabesic High School (10/13)
+    ('Outdoor', 2004, 'ta19may04'): {'Bi': 'me-hs-biddeford', 'M': 'me-hs-massabesic'},
+    # 2004/Outdoor/ta25may04b: S=Sanford High School (17/17); W=Westbrook High School (14/16)
+    ('Outdoor', 2004, 'ta25may04b'): {'S': 'me-hs-sanford', 'W': 'me-hs-westbrook'},
+    # 2005/Outdoor/TAACI%20boys%2005: K=Kennebunk High School (5/6); S=Sanford High School (13/15)
+    ('Outdoor', 2005, 'TAACI%20boys%2005'): {'K': 'me-hs-kennebunk', 'S': 'me-hs-sanford'},
+    # 2005/Outdoor/TAACI%20girls%2005: B=Biddeford High School (7/8); K=Kennebunk High School (6/6); S=Sanford High School (3/4); Sa=Sanford High School (2/2)
+    ('Outdoor', 2005, 'TAACI%20girls%2005'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk', 'S': 'me-hs-sanford', 'Sa': 'me-hs-sanford'},
+    # 2005/Outdoor/marshwood4_26boys: D=Deering High School (14/16); Md=Marshwood High School (11/12); Wi=Windham High School (9/9)
+    ('Outdoor', 2005, 'marshwood4_26boys'): {'D': 'me-hs-deering', 'Md': 'me-hs-marshwood', 'Wi': 'me-hs-windham'},
+    # 2005/Outdoor/massabesic5_18: M=Massabesic High School (8/8)
+    ('Outdoor', 2005, 'massabesic5_18'): {'M': 'me-hs-massabesic'},
+    # 2005/Outdoor/noble5_12_05: C=Cheverus High School (15/18); SC=Scarborough High School (2/2); Sc=Scarborough High School (9/9)
+    ('Outdoor', 2005, 'noble5_12_05'): {'C': 'me-hs-cheverus', 'SC': 'me-hs-scarborough', 'Sc': 'me-hs-scarborough'},
+    # 2005/Outdoor/portland5_3b: K=Kennebunk High School (7/8)
+    ('Outdoor', 2005, 'portland5_3b'): {'K': 'me-hs-kennebunk'},
+    # 2005/Outdoor/sanford4_27g: C=Cheverus High School (5/7); S=Sanford High School (6/7)
+    ('Outdoor', 2005, 'sanford4_27g'): {'C': 'me-hs-cheverus', 'S': 'me-hs-sanford'},
+    # 2005/Outdoor/southportland5_4g: K=Kennebunk High School (12/15)
+    ('Outdoor', 2005, 'southportland5_4g'): {'K': 'me-hs-kennebunk'},
+    # 2005/Outdoor/thornton4_29g: M=Marshwood High School (2/3)
+    ('Outdoor', 2005, 'thornton4_29g'): {'M': 'me-hs-marshwood', 'Win': 'me-hs-windham'},
+    # 2005/Outdoor/westbrook5_10: M=Catherine McAuley High School (7/7); S=Sanford High School (5/5); W=Westbrook High School (7/9)
+    ('Outdoor', 2005, 'westbrook5_10'): {'M': 'me-hs-mcauley', 'S': 'me-hs-sanford', 'W': 'me-hs-westbrook'},
+    # 2006/Outdoor/massabesic5_17boys: B=Biddeford High School (9/10); M=Massabesic High School (5/5)
+    ('Outdoor', 2006, 'massabesic5_17boys'): {'B': 'me-hs-biddeford', 'M': 'me-hs-massabesic'},
+    # 2006/Outdoor/massabesicgirls5_18: B=Biddeford High School (5/5)
+    ('Outdoor', 2006, 'massabesicgirls5_18'): {'B': 'me-hs-biddeford'},
+    # 2006/Outdoor/thornton4_26girls: C=Cheverus High School (5/9); G=Gorham High School (13/18); K=Kennebunk High School (6/9); Mc=Catherine McAuley High School (5/6)
+    ('Outdoor', 2006, 'thornton4_26girls'): {'C': 'me-hs-cheverus', 'G': 'me-hs-gorham', 'K': 'me-hs-kennebunk', 'Mc': 'me-hs-mcauley'},
+    # 2006/Outdoor/thorntonboys5_11: W=Windham High School (9/10)
+    ('Outdoor', 2006, 'thorntonboys5_11'): {'W': 'me-hs-windham', 'Windam': 'me-hs-windham'},
+    # 2006/Outdoor/thorntonboys5_8_06: D=Deering High School (9/12); M=Marshwood High School (5/8); S=Scarborough High School (9/10)
+    ('Outdoor', 2006, 'thorntonboys5_8_06'): {'D': 'me-hs-deering', 'M': 'me-hs-marshwood', 'S': 'me-hs-scarborough'},
+    # 2006/Outdoor/westbrookgirls5_22: S=Sanford High School (14/19)
+    ('Outdoor', 2006, 'westbrookgirls5_22'): {'S': 'me-hs-sanford'},
+    # 2007/Outdoor/bonnyeagleboys5_17: B=Biddeford High School (13/14); M=Massabesic High School (2/4)
+    ('Outdoor', 2007, 'bonnyeagleboys5_17'): {'B': 'me-hs-biddeford', 'M': 'me-hs-massabesic'},
+    # 2007/Outdoor/bonnyeaglegirls5_21: Bi=Biddeford High School (10/11)
+    ('Outdoor', 2007, 'bonnyeaglegirls5_21'): {'Bi': 'me-hs-biddeford'},
+    # 2007/Outdoor/deeringgirls4_25: D=Deering High School (9/11); S=Sanford High School (9/15); W=Windham High School (6/9)
+    ('Outdoor', 2007, 'deeringgirls4_25'): {'D': 'me-hs-deering', 'S': 'me-hs-sanford', 'W': 'me-hs-windham'},
+    # 2007/Outdoor/thornton5_1: Sc=Scarborough High School (12/13)
+    ('Outdoor', 2007, 'thornton5_1'): {'Sc': 'me-hs-scarborough'},
+    # 2007/Outdoor/thorntonboys4_26: D=Deering High School (12/13); S=Sanford High School (8/11); W=Windham High School (5/5); Wi=Windham High School (2/2)
+    ('Outdoor', 2007, 'thorntonboys4_26'): {'D': 'me-hs-deering', 'S': 'me-hs-sanford', 'W': 'me-hs-windham', 'Wi': 'me-hs-windham'},
+    # 2007/Outdoor/thorntongirls5_8: C=Cheverus High School (8/13); K=Kennebunk High School (8/9); We=Westbrook High School (4/5)
+    ('Outdoor', 2007, 'thorntongirls5_8'): {'C': 'me-hs-cheverus', 'K': 'me-hs-kennebunk', 'We': 'me-hs-westbrook', 'K (B)': 'me-hs-kennebunk'},
+    # o09a grid re-parse: codes the sheets print once (Waynflete's 'Wayne' 4x800 at Cape 5/1/2009, whose score line says
+    # 'Wayneflete'; McAuley's 'McC' 4x800 at So. Portland 5/2/2007; 'Windam' 4x100 at Thornton 5/11/2006; Falmouth MS 'Fal-C'
+    # and Durham Community School 'DUR' at the Falmouth MS meet 5/5/2017)
+    ('Outdoor', 2007, 'spgirls5_2'): {'McC': 'me-hs-mcauley'},
+    ('Outdoor', 2017, 'falmouthmsmay5'): {'Fal-C': 'me-ms-falmouth', 'Dur': 'me-ms-durham'},
+    # 2008/Outdoor/bonnyeagleboys_may14: MW=Marshwood High School (7/8); WI=Windham High School (10/13)
+    ('Outdoor', 2008, 'bonnyeagleboys_may14'): {'MW': 'me-hs-marshwood', 'WI': 'me-hs-windham'},
+    # 2008/Outdoor/cabegirls_may2: Y=York High School (14/16)
+    ('Outdoor', 2008, 'cabegirls_may2'): {'Y': 'me-hs-york'},
+    # 2008/Outdoor/capeboys_may2: Y=York High School (12/13)
+    ('Outdoor', 2008, 'capeboys_may2'): {'Y': 'me-hs-york'},
+    # 2008/Outdoor/kennebunkboys_may6: K=Kennebunk High School (8/8)
+    ('Outdoor', 2008, 'kennebunkboys_may6'): {'K': 'me-hs-kennebunk'},
+    # 2008/Outdoor/portlandboys4_30: C=Cheverus High School (9/11); Sa=Sanford High School (5/6); Sc=Scarborough High School (18/21)
+    ('Outdoor', 2008, 'portlandboys4_30'): {'C': 'me-hs-cheverus', 'Sa': 'me-hs-sanford', 'Sc': 'me-hs-scarborough'},
+    # 2008/Outdoor/taboys4_23: B=Biddeford High School (7/8); K=Kennebunk High School (5/5); Sa=Sanford High School (4/4)
+    ('Outdoor', 2008, 'taboys4_23'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk', 'Sa': 'me-hs-sanford'},
+    # 2008/Outdoor/tagirls4_23: B=Biddeford High School (6/7); K=Kennebunk High School (6/7); Sa=Sanford High School (5/6)
+    ('Outdoor', 2008, 'tagirls4_23'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk', 'Sa': 'me-hs-sanford'},
+    # 2008/Outdoor/westbrookgirls_may13: Mc=Catherine McAuley High School (7/8); S=Sanford High School (12/12); W=Westbrook High School (3/4)
+    ('Outdoor', 2008, 'westbrookgirls_may13'): {'Mc': 'me-hs-mcauley', 'S': 'me-hs-sanford', 'W': 'me-hs-westbrook'},
+    # 2009/Outdoor/bonnyeagleboys_may18: B=Biddeford High School (6/7); M=Massabesic High School (10/11)
+    ('Outdoor', 2009, 'bonnyeagleboys_may18'): {'B': 'me-hs-biddeford', 'M': 'me-hs-massabesic'},
+    # 2009/Outdoor/bonnyeaglegirls_may18: B=Biddeford High School (10/10); M=Massabesic High School (10/13)
+    ('Outdoor', 2009, 'bonnyeaglegirls_may18'): {'B': 'me-hs-biddeford', 'M': 'me-hs-massabesic'},
+    # 2009/Outdoor/capeboys_may1: We=Wells High School (2/2)
+    ('Outdoor', 2009, 'capeboys_may1'): {'We': 'me-hs-wells', 'Wells': 'me-hs-wells', 'Wayne': 'me-hs-waynflete'},
+    # 2009/Outdoor/deeringgirls_may4: D=Deering High School (17/19); S=Sanford High School (9/10); W=Westbrook High School (4/4)
+    ('Outdoor', 2009, 'deeringgirls_may4'): {'D': 'me-hs-deering', 'S': 'me-hs-sanford', 'W': 'me-hs-westbrook'},
+    # 2009/Outdoor/portlandgirls_april28: N=Noble High School (sheet header)
+    ('Outdoor', 2009, 'portlandgirls_april28'): {'N': 'me-hs-noble'},
+    # 2009/Outdoor/thorntonboys_april22: B=Biddeford High School (13/13); K=Kennebunk High School (7/7)
+    ('Outdoor', 2009, 'thorntonboys_april22'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk'},
+    # 2009/Outdoor/thorntonboys_may6: D=Deering High School (6/10); S=Sanford High School (9/10); T=Thornton Academy (19/22); W=Westbrook High School (10/11)
+    ('Outdoor', 2009, 'thorntonboys_may6'): {'D': 'me-hs-deering', 'S': 'me-hs-sanford', 'T': 'me-hs-thornton', 'W': 'me-hs-westbrook'},
+    # 2009/Outdoor/thorntongirls_april22: B=Biddeford High School (10/12); K=Kennebunk High School (7/8)
+    ('Outdoor', 2009, 'thorntongirls_april22'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk'},
+    # 2009/Outdoor/thorntongirls_may12: M=Marshwood High School (7/9)
+    ('Outdoor', 2009, 'thorntongirls_may12'): {'M': 'me-hs-marshwood'},
+    # 2009/Outdoor/windhamboys_may13: M=Marshwood High School (6/7); W=Windham High School (11/12)
+    ('Outdoor', 2009, 'windhamboys_may13'): {'M': 'me-hs-marshwood', 'W': 'me-hs-windham'},
     # 2016/Outdoor/Results (middle-school meet): the sheet prints DUR apart from Freeport; its 24 runners are Durham
     # Community School in 2015/2016 XC (Durham kids run with Freeport MS indoors, RSU 5's combined team). Pinned
     # 2026-11-07 after the 2016 SMMSAC Indoor meets made the athlete-continuity reading ambiguous.
