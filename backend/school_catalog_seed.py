@@ -2725,7 +2725,8 @@ FILE_CODES = {
     # 2009/Outdoor/bonnyeaglegirls_may18: B=Biddeford High School (10/10); M=Massabesic High School (10/13)
     ('Outdoor', 2009, 'bonnyeaglegirls_may18'): {'B': 'me-hs-biddeford', 'M': 'me-hs-massabesic'},
     # 2009/Outdoor/capeboys_may1: We=Wells High School (2/2)
-    ('Outdoor', 2009, 'capeboys_may1'): {'We': 'me-hs-wells', 'Wells': 'me-hs-wells', 'Wayne': 'me-hs-waynflete'},
+    ('Outdoor', 2009, 'capeboys_may1'): {'We': 'me-hs-wells', 'Wells': 'me-hs-wells', 'Wayne': 'me-hs-waynflete', 'W': 'me-hs-wells', 'Way': 'me-hs-waynflete', 'GPC': 'me-hs-greater-portland-christian'},   # o09h: W = Tomascewski of Wells (MileSplit's copy); WAY/GPC had been stored as their own teams
+    ('Outdoor', 2009, 'capegirls_may1'): {'Way': 'me-hs-waynflete', 'GPC': 'me-hs-greater-portland-christian'},   # o09h
     # 2009/Outdoor/deeringgirls_may4: D=Deering High School (17/19); S=Sanford High School (9/10); W=Westbrook High School (4/4)
     ('Outdoor', 2009, 'deeringgirls_may4'): {'D': 'me-hs-deering', 'S': 'me-hs-sanford', 'W': 'me-hs-westbrook'},
     # 2009/Outdoor/portlandgirls_april28: N=Noble High School (sheet header)
@@ -2735,7 +2736,7 @@ FILE_CODES = {
     # 2009/Outdoor/thorntonboys_may6: D=Deering High School (6/10); S=Sanford High School (9/10); T=Thornton Academy (19/22); W=Westbrook High School (10/11)
     ('Outdoor', 2009, 'thorntonboys_may6'): {'D': 'me-hs-deering', 'S': 'me-hs-sanford', 'T': 'me-hs-thornton', 'W': 'me-hs-westbrook'},
     # 2009/Outdoor/thorntongirls_april22: B=Biddeford High School (10/12); K=Kennebunk High School (7/8)
-    ('Outdoor', 2009, 'thorntongirls_april22'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk'},
+    ('Outdoor', 2009, 'thorntongirls_april22'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk', 'M': 'oos-auto-ct-manchester'},   # o09h: M = Manchester (the sheet's relays and MileSplit's copy)
     # 2009/Outdoor/thorntongirls_may12: M=Marshwood High School (7/9)
     # o09g: W=Windham (Windham, TA, Marshwood, South Portland; MileSplit's copy is SMAA girls week 3 meet 2; no Westbrook)
     ('Outdoor', 2009, 'thorntongirls_may12'): {'M': 'me-hs-marshwood', 'W': 'me-hs-windham'},
