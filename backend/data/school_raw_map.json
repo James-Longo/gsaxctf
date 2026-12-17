@@ -1,7 +1,7 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2126769,
+"exact/alias": 2126770,
 "code": 260320,
 "truncation": 123959,
 "athlete-continuity": 52736,
@@ -9,7 +9,7 @@
 "bare name + level context": 28362,
 "manual (file rule)": 28059,
 "co-op label": 15141,
-"unresolved": 13501,
+"unresolved": 13500,
 "state-tagged (auto entry)": 9879,
 "spelling (fuzzy)": 3282,
 "file-expansion": 2322,
@@ -24,7 +24,7 @@
 "methods_by_strings": {
 "exact/alias": 4385,
 "state-tagged (auto entry)": 1572,
-"unresolved": 1357,
+"unresolved": 1356,
 "code": 691,
 "truncation": 540,
 "debris": 523,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 10837,
+"distinct_strings": 10836,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -30275,6 +30275,19 @@
 "method": "code",
 "how": "code"
 },
+"Calvary": {
+"rows": 70,
+"seasons": {
+"Outdoor": 70
+},
+"years": [
+2004,
+2010
+],
+"id": "me-hs-calvary-chapel",
+"method": "exact",
+"how": "exact/alias"
+},
 "SCARBORO": {
 "rows": 70,
 "seasons": {
@@ -30472,19 +30485,6 @@
 },
 "context_dependent": true,
 "how": "manual (file rule)"
-},
-"Calvary": {
-"rows": 69,
-"seasons": {
-"Outdoor": 69
-},
-"years": [
-2004,
-2010
-],
-"id": "me-hs-calvary-chapel",
-"method": "exact",
-"how": "exact/alias"
 },
 "Mt. Ararat,Topsham,": {
 "rows": 69,
@@ -120785,19 +120785,6 @@
 "id": "club-lakers-tc",
 "method": "exact+lead-num",
 "how": "exact/alias"
-},
-"Calvary Chapel Middle School": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2009,
-2009
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "Falmouth:": {
 "rows": 1,
@@ -227329,10 +227316,6 @@
 "Burrillville High School": "oos-ri-burrillville-high-school",
 "Calais High School": "me-hs-calais",
 "Calvary Chapel Christian School": "me-hs-calvary-chapel",
-"Calvary Chapel Middle School": {
-"id": null,
-"basis": "name only (no joined rows)"
-},
 "Camden Hills Regional High School": "me-hs-camden-hills",
 "CamdenRockport Middle School": "me-ms-camden-rockport",
 "Canton CT": "oos-auto-ct-canton",
@@ -245529,20 +245512,6 @@
 },
 {
 "raw": "Greater Long",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2009,
-2009
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Calvary Chapel Middle School",
 "rows": 1,
 "seasons": {
 "Outdoor": 1
