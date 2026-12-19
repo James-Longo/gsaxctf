@@ -665,6 +665,33 @@ def initial_only(name):
     return len(first.rstrip('.')) == 1
 
 
+def twin_drop_rule(drop_meets, winner_of, by_season, collector):
+    """Return dropped(p) for the meets posted twice: a dropped copy's row goes only when
+    a kept copy holds its race. A MileSplit copy leaves out races 'already held from' the
+    sub5 sheet, so dropping the sheet whole lost them (Portland girls 4/28/2009: race walk,
+    javelin, 400). A combined copy can have several twins (PVC 2005: one file for both
+    the boys' and the girls' sheet), so every kept meet sharing 3+ rows with it counts.
+    XC always drops whole: its copies split one race into sections under other names.
+    winner_of maps loser -> set of kept twins and is widened in place."""
+    for loser in winner_of:
+        r0 = dict(by_season[loser[:2]])[loser]
+        winner_of[loser] |= {k for k, r in by_season[loser[:2]]
+                             if k != loser and k not in drop_meets and len(r0 & r) >= 3}
+    events = {}
+    for perfs in collector.values():
+        for p in perfs:
+            events.setdefault((p['year'], p['season'], p['meet_name']), set()).add(p['event'])
+
+    def dropped(p):
+        m = (p['year'], p['season'], p['meet_name'])
+        if m not in drop_meets:
+            return False
+        ws = winner_of.get(m)
+        return (ws is None or p['season'] == 'XC'
+                or any(p['event'] in events.get(w, ()) for w in ws))
+    return dropped
+
+
 class _MostRowsParser:
     """Run several parsers, keep the result with the most rows (the first
     parser wins ties)."""
@@ -3705,6 +3732,7 @@ class Sub5ScraperV2:
             if len(rows) >= 20:
                 by_season.setdefault(key[:2], []).append((key, rows))
         drop_meets = set()
+        winner_of = {}
         # A file that contains two or more other meets is a combined
         # re-ranking (the New England qualifier list pools the Class A/B/C
         # state races), not a race: drop it and keep the races themselves.
@@ -3744,15 +3772,22 @@ class Sub5ScraperV2:
                         t2 = (len(r2), -meet_initials[k2], meet_fine[k2], k2[2])
                         loser = k1 if t1 < t2 else k2
                         drop_meets.add(loser)
+                        winner_of[loser] = {k2 if loser == k1 else k1}
+        # A dropped copy keeps the races its twins do not hold: a MileSplit copy
+        # leaves out races 'already held from' the sub5 sheet, so dropping the sheet
+        # whole lost them (Portland girls 4/28/2009: race walk, javelin, 400). A
+        # combined copy can have several twins (PVC 2005: one file for both the boys'
+        # and the girls' sheet), so every kept meet sharing rows with it counts.
+        dropped = twin_drop_rule(drop_meets, winner_of, by_season, collector)
         for m in drop_meets:
             SYNC_DROPS[(f'{m[0]}_{m[1]}_{m[2]}', 'meet posted twice (other copy kept)')] += \
-                len(meet_rows.get(m, ()))
+                sum(1 for perfs in collector.values() for p in perfs
+                    if (p['year'], p['season'], p['meet_name']) == m and dropped(p))
         if drop_meets:
             self.report_progress(f'Dropping {len(drop_meets)} double-ingested meets '
                                  f'(e.g. {sorted(m[2] for m in drop_meets)[:3]})')
             for team in collector:
-                collector[team] = [p for p in collector[team]
-                                   if (p['year'], p['season'], p['meet_name']) not in drop_meets]
+                collector[team] = [p for p in collector[team] if not dropped(p)]
 
         # One XC runner, one race: the same runner (team, name in any order) at the same time (within a
         # second) on the same day in two files is one result posted twice -- a team-score page beside its

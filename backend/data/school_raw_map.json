@@ -1,15 +1,15 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2126778,
+"exact/alias": 2126829,
 "code": 260321,
 "truncation": 123959,
 "athlete-continuity": 52736,
 "mascot": 28802,
 "bare name + level context": 28362,
-"manual (file rule)": 28065,
+"manual (file rule)": 28058,
 "co-op label": 15141,
-"unresolved": 13497,
+"unresolved": 13454,
 "state-tagged (auto entry)": 9879,
 "spelling (fuzzy)": 3282,
 "file-expansion": 2322,
@@ -200,11 +200,11 @@
 "how": "bare name + level context"
 },
 "Scarborough": {
-"rows": 19867,
+"rows": 19907,
 "seasons": {
 "Indoor": 9392,
 "XC": 3412,
-"Outdoor": 7063
+"Outdoor": 7103
 },
 "years": [
 2003,
@@ -213,7 +213,7 @@
 "id": "me-hs-scarborough",
 "method": "exact",
 "by_id": {
-"me-hs-scarborough": 17839,
+"me-hs-scarborough": 17879,
 "me-ms-scarborough": 2028
 },
 "context_dependent": true,
@@ -382,9 +382,9 @@
 "how": "exact/alias"
 },
 "Noble": {
-"rows": 16760,
+"rows": 16767,
 "seasons": {
-"Outdoor": 7673,
+"Outdoor": 7680,
 "XC": 699,
 "Indoor": 8388
 },
@@ -395,7 +395,7 @@
 "id": "me-hs-noble",
 "method": "exact",
 "by_id": {
-"me-hs-noble": 16384,
+"me-hs-noble": 16391,
 "me-ms-noble": 376
 },
 "context_dependent": true,
@@ -1912,10 +1912,10 @@
 "how": "exact/alias"
 },
 "Portland": {
-"rows": 7269,
+"rows": 7273,
 "seasons": {
 "Indoor": 3400,
-"Outdoor": 1938,
+"Outdoor": 1942,
 "XC": 1931
 },
 "years": [
@@ -9066,37 +9066,6 @@
 "method": "exact",
 "how": "co-op label"
 },
-"S": {
-"rows": 982,
-"seasons": {
-"XC": 559,
-"Outdoor": 423
-},
-"years": [
-2003,
-2021
-],
-"id": "me-hs-sanford",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-sanford": 446,
-"me-hs-scarborough": 282,
-"None": 86,
-"me-hs-spruce-mountain": 78,
-"me-hs-skowhegan": 31,
-"me-hs-south-portland": 25,
-"me-ms-shapleigh": 17,
-"me-ms-saco": 9,
-"me-hs-schenck": 8
-},
-"context_dependent": true,
-"unresolved_rows": 86,
-"by_season": {
-"XC": "me-hs-scarborough",
-"Outdoor": "me-hs-sanford"
-},
-"how": "manual (file rule)"
-},
 "Windsor MS": {
 "rows": 981,
 "seasons": {
@@ -9263,6 +9232,37 @@
 "id": "me-ms-jefferson",
 "method": "exact",
 "how": "exact/alias"
+},
+"S": {
+"rows": 944,
+"seasons": {
+"XC": 559,
+"Outdoor": 385
+},
+"years": [
+2003,
+2021
+],
+"id": "me-hs-sanford",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-sanford": 446,
+"me-hs-scarborough": 282,
+"me-hs-spruce-mountain": 78,
+"None": 48,
+"me-hs-skowhegan": 31,
+"me-hs-south-portland": 25,
+"me-ms-shapleigh": 17,
+"me-ms-saco": 9,
+"me-hs-schenck": 8
+},
+"context_dependent": true,
+"unresolved_rows": 48,
+"by_season": {
+"XC": "me-hs-scarborough",
+"Outdoor": "me-hs-sanford"
+},
+"how": "manual (file rule)"
 },
 "Oxford Hills Middle School": {
 "rows": 943,
@@ -12879,33 +12879,6 @@
 },
 "how": "code"
 },
-"P": {
-"rows": 448,
-"seasons": {
-"XC": 334,
-"Indoor": 10,
-"Outdoor": 104
-},
-"years": [
-2003,
-2019
-],
-"id": "me-hs-portland",
-"method": "athlete-continuity",
-"by_id": {
-"me-hs-portland": 214,
-"me-hs-poland": 186,
-"None": 48
-},
-"context_dependent": true,
-"unresolved_rows": 48,
-"by_season": {
-"XC": "me-hs-poland",
-"Indoor": "me-hs-portland",
-"Outdoor": "me-hs-portland"
-},
-"how": "athlete-continuity"
-},
 "Peninsula School": {
 "rows": 448,
 "seasons": {
@@ -12986,6 +12959,33 @@
 "id": "me-ms-mountain-view-pvmscc",
 "method": "exact+level-context",
 "how": "exact/alias"
+},
+"P": {
+"rows": 444,
+"seasons": {
+"XC": 334,
+"Indoor": 10,
+"Outdoor": 100
+},
+"years": [
+2003,
+2019
+],
+"id": "me-hs-portland",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-portland": 214,
+"me-hs-poland": 186,
+"None": 44
+},
+"context_dependent": true,
+"unresolved_rows": 44,
+"by_season": {
+"XC": "me-hs-poland",
+"Indoor": "me-hs-portland",
+"Outdoor": "me-hs-portland"
+},
+"how": "athlete-continuity"
 },
 "BUC": {
 "rows": 443,
@@ -16673,28 +16673,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Sc": {
-"rows": 273,
-"seasons": {
-"XC": 133,
-"Indoor": 8,
-"Outdoor": 132
-},
-"years": [
-2003,
-2017
-],
-"id": "me-hs-scarborough",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-scarborough": 242,
-"me-ms-scarborough": 20,
-"None": 11
-},
-"context_dependent": true,
-"unresolved_rows": 11,
-"how": "manual (file rule)"
-},
 "L": {
 "rows": 273,
 "seasons": {
@@ -16753,6 +16731,28 @@
 "id": "me-hs-washburn",
 "method": "exact",
 "how": "exact/alias"
+},
+"Sc": {
+"rows": 272,
+"seasons": {
+"XC": 133,
+"Indoor": 8,
+"Outdoor": 131
+},
+"years": [
+2003,
+2017
+],
+"id": "me-hs-scarborough",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-scarborough": 242,
+"me-ms-scarborough": 20,
+"None": 10
+},
+"context_dependent": true,
+"unresolved_rows": 10,
+"how": "manual (file rule)"
 },
 "Greenville H": {
 "rows": 272,
@@ -17403,28 +17403,6 @@
 },
 "how": "exact/alias"
 },
-"N": {
-"rows": 251,
-"seasons": {
-"Outdoor": 98,
-"XC": 153
-},
-"years": [
-2004,
-2021
-],
-"id": "me-hs-noble",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-noble": 174,
-"me-ms-noble": 59,
-"None": 15,
-"me-hs-nya": 3
-},
-"context_dependent": true,
-"unresolved_rows": 15,
-"how": "manual (file rule)"
-},
 "SAC": {
 "rows": 251,
 "seasons": {
@@ -17606,6 +17584,28 @@
 "id": "col-une",
 "method": "exact",
 "how": "exact/alias"
+},
+"N": {
+"rows": 244,
+"seasons": {
+"Outdoor": 91,
+"XC": 153
+},
+"years": [
+2004,
+2021
+],
+"id": "me-hs-noble",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-noble": 167,
+"me-ms-noble": 59,
+"None": 15,
+"me-hs-nya": 3
+},
+"context_dependent": true,
+"unresolved_rows": 15,
+"how": "manual (file rule)"
 },
 "Lea outdoor": {
 "rows": 244,
@@ -168550,12 +168550,9 @@
 "Poland": "me-hs-poland"
 },
 "2009/Outdoor/portlandgirls_april28": {
-"N": "me-hs-noble",
 "Noble": "me-hs-noble",
-"P": null,
-"S": null,
-"Sc": null,
 "Scar": "me-hs-scarborough",
+"Scarborough": "me-hs-scarborough",
 "TA": "me-hs-thornton"
 },
 "2009/Outdoor/presqueisle_may12": {
