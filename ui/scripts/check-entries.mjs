@@ -18,6 +18,7 @@ test('neighbouring running events are back to back', () => {
     assert.ok(backToBack(INDOOR, 'Girls 800m Run', 'Girls 400m Dash'))
     assert.ok(!backToBack(INDOOR, 'Boys 1 Mile Run', 'Boys 800m Run'))
     assert.ok(!backToBack(INDOOR, 'Boys Shot Put', 'Boys Long Jump'))
+    assert.ok(backToBack(OUTDOOR, 'Boys 1600m Run', 'Boys 400m Dash'))   // only a relay between
 })
 
 test('short hurdles into the dash and the race walk are not', () => {

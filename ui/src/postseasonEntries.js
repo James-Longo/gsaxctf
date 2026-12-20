@@ -13,16 +13,19 @@ export function eventSlot(events, event) {
 
 const SHORT_HURDLES = /^(55|100|110)m Hurdles$/, SHORT_DASH = /^(55|100)m Dash$/
 
-/** Whether two individual events are run back to back: neighbours in the meet order
- * `events`, both running events. Athletes rarely double that way. Of those at a championship
- * (2006-2026) whose season bests would score in both, 0-16% ran both (mile into the 400 0%,
- * 400 into the 800 12%, 400 into the 300 hurdles 10%, 800 into the 200 16%), against 50-78%
- * for events further apart. The short hurdles into the dash are doubled as usual (48%), and
- * so is the race walk into the 1600 (few cases). */
+/** Whether two individual events are run back to back: both running events with no other
+ * individual running event between them in the meet order `events` (a relay between the two
+ * gives no rest: the outdoor 1600 and 400 have only the 4x100 between them). Athletes rarely
+ * double that way. Of those at a championship (2006-2026) whose season bests would score in
+ * both, few ran both: mile into the 400 0%, 1600 into the 400 4%, 400 into the 300 hurdles
+ * 10%, 400 into the 800 12%, 800 into the 200 16%; sprint doubles further apart run 62-78%.
+ * The short hurdles into the dash are doubled as usual (48%), and so is the race walk into
+ * the 1600 (few cases). */
 export function backToBack(events, a, b) {
     const [x, y] = [base(a), base(b)]
     if ([x, y].some(e => isDistanceEvent(e) || /Race Walk/.test(e))) return false
-    if (Math.abs(eventSlot(events, a) - eventSlot(events, b)) !== 1) return false
+    const order = events.filter(e => !/Relay/.test(e))
+    if (Math.abs(eventSlot(order, a) - eventSlot(order, b)) !== 1) return false
     return !((SHORT_HURDLES.test(x) && SHORT_DASH.test(y)) || (SHORT_HURDLES.test(y) && SHORT_DASH.test(x)))
 }
 
@@ -67,7 +70,13 @@ export function chooseEntries(individual, relays, limit, clash) {
     }
     individual.forEach(e => add(e.pvcTeam, e.athlete_name, { entry: e, pts: e.potentialPts, rank: e.tempRank || 999 }))
     relays.forEach(r => legs.get(r).forEach(n => add(r.pvcTeam, n, { entry: r, leg: true, pts: r.potentialPts, rank: r.tempRank || 999 })))
-    const fits = (a, b) => a.leg || b.leg || !clash(a.entry.event, b.entry.event)
+    const clashes = new Map()   // by event pair: asked for every pair of every set tried
+    const fits = (a, b) => {
+        if (a.leg || b.leg) return true
+        const k = `${a.entry.event}|${b.entry.event}`
+        if (!clashes.has(k)) clashes.set(k, clash(a.entry.event, b.entry.event))
+        return !clashes.get(k)
+    }
 
     const out = new Set()     // relays that cannot run
     const pick = new Map()
