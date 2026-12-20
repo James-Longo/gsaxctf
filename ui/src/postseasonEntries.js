@@ -1,5 +1,5 @@
 // Which entries the Postseason Simulator gives each athlete (PerformanceList.jsx).
-import { isDistanceEvent } from './utils.js'
+import { isDistanceEvent, parseMark, formatTime } from './utils.js'
 
 const base = (event) => event.replace(/^(Boys|Girls) /, '')
 
@@ -16,8 +16,9 @@ const SHORT_HURDLES = /^(55|100|110)m Hurdles$/, SHORT_DASH = /^(55|100)m Dash$/
 /** Whether two individual events are run back to back: both running events with no other
  * individual running event between them in the meet order `events` (a relay between the two
  * gives no rest: the outdoor 1600 and 400 have only the 4x100 between them). Two doubles do
- * not count, being run as usual: the short hurdles into the dash (48% of athletes who would
- * score in both ran both) and the race walk into the 1600 (few cases). */
+ * not count: the short hurdles into the dash, which costs no time (0.0 +/- 0.1% over 10,219
+ * races) and is run as usual (48% of athletes who would score in both ran both), and the
+ * race walk into the 1600 (few cases). */
 export function backToBack(events, a, b) {
     const [x, y] = [base(a), base(b)]
     if ([x, y].some(e => isDistanceEvent(e) || /Race Walk/.test(e))) return false
@@ -26,62 +27,72 @@ export function backToBack(events, a, b) {
     return Math.abs(eventSlot(order, a) - eventSlot(order, b)) === 1
 }
 
-/** At how many meets this season an athlete ran both of two events: returns
- * (entryA, entryB) => meets. `rows` are the season's results (athlete_id, pvcTeam, date) and
- * `eventOf(row)` names a row's event as the entries do.
- *
- * That count says who doubles back to back at a championship. Athletes at the meet
- * (2006-2026) whose season bests would score in both events ran both, by meets doubled:
- *                                never   1 meet   2 meets   3 or more
- *   400 and 800, 400 and 300H,
- *   800 and 200, 300H and 800      5%     16%      47%       70%
- *   mile or 1600, then the 400     0%      7%       -         -
- * against 62-78% for sprint doubles further apart. It is the best athletes who double back
- * to back, not the slow ones (indoor 400 and 800: 14% of those top 3 in both, 1% of those
- * nowhere near scoring). The simulator enters a back-to-back pair for an athlete who ran it
- * at two or more meets: the scoring entries that adds were really entered 71% of the time
- * (20 of 28), and asking for three meets drops entries that were real 65%. The short hurdles
- * and dash rise the same way (15% / 26% / 38% / 80%) but stay free of the rule: holding them
- * to it ties at the championship and costs a little early in a season, before any athlete
- * can have doubled twice (two meets in: winner called -1.3 +/- 0.6 points). */
-export function meetDoubles(rows, eventOf) {
-    const days = new Map()    // athlete and day -> events run
+/** How much slower (a fraction) the second of two back-to-back races is run at a
+ * championship, by the second race. Championships 2006-2026, athletes seeded in the top 16
+ * whose season best was set on a day without the race before, against the athletes who did
+ * not run the race before: the 800 after the 400 +2.9 +/- 1.0% (25), the 300 hurdles after the
+ * 400 +2.7 +/- 0.6% (26), the 400 after the 1600 +1.7 +/- 1.0% (15), all pairs +2.7 +/- 0.4%
+ * (82). That is 0.6 of the cost over every meet (the same athlete's other races in the event
+ * that season: 800 after the 400 +6.4%, after the 300 hurdles +5.2%, 300 hurdles after the 400
+ * +4.4%, 400 after the mile or 1600 +2.6%, 200 after the 800 +1.8%), which gives the pairs
+ * with few championship cases. An athlete whose season best was itself run right after the
+ * race before loses nothing more (+0.4 +/- 0.4%, 38). */
+const SLOWDOWN = { '800m Run': 0.03, '300m Hurdles': 0.025, '400m Dash': 0.015, '200m Dash': 0.01 }
+const OTHER_SLOWDOWN = 0.005     // a distance race right after a dash
+
+/** For two entries of one athlete: null, or [the later entry, the fraction slower it is run]
+ * when the two are back to back in the meet order `events`. The slower time is SLOWDOWN on
+ * the athlete's best from a day without the race before, or their best from a day with it
+ * when that is faster (0 when that is the season best). `rows` are the season's results
+ * (athlete_id, pvcTeam, date, mark) and `eventOf(row)` names a row's event as the entries do. */
+export function slowAfter(events, rows, eventOf) {
+    const days = new Map()    // athlete -> day -> event -> best time that day (null: no time)
     rows.forEach(r => {
         const day = (r.date || '').slice(0, 10)
         if (r.isRelay || !/^\d{4}-\d\d-\d\d$/.test(day)) return
-        const k = `${r.athlete_id}|${r.pvcTeam}|${day}`
-        if (!days.has(k)) days.set(k, new Set())
-        days.get(k).add(eventOf(r))
-    })
-    const meets = new Map()
-    days.forEach((evs, k) => {
-        const who = k.slice(0, -11)
-        evs.forEach(x => evs.forEach(y => { if (x < y) meets.set(`${who}|${x}|${y}`, (meets.get(`${who}|${x}|${y}`) || 0) + 1) }))
+        const who = `${r.athlete_id}|${r.pvcTeam}`
+        if (!days.has(who)) days.set(who, new Map())
+        if (!days.get(who).has(day)) days.get(who).set(day, new Map())
+        const evs = days.get(who).get(day), ev = eventOf(r), p = parseMark(r.mark)
+        const t = p.valid && p.isTime && p.value > 0 ? p.value : null
+        evs.set(ev, t != null && (evs.get(ev) ?? Infinity) > t ? t : evs.get(ev) ?? null)
     })
     return (a, b) => {
-        const [x, y] = a.event < b.event ? [a.event, b.event] : [b.event, a.event]
-        return meets.get(`${a.athlete_id}|${a.pvcTeam}|${x}|${y}`) || 0
+        if (!backToBack(events, a.event, b.event)) return null
+        const [first, second] = eventSlot(events, a.event) < eventSlot(events, b.event) ? [a, b] : [b, a]
+        const cost = SLOWDOWN[base(second.event)] ?? OTHER_SLOWDOWN
+        let after = Infinity, fresh = Infinity
+        days.get(`${second.athlete_id}|${second.pvcTeam}`)?.forEach(d => {
+            const t = d.get(second.event)
+            if (t == null) return
+            if (d.has(first.event)) after = Math.min(after, t)
+            else fresh = Math.min(fresh, t)
+        })
+        const best = Math.min(after, fresh)
+        return [second, best === Infinity ? cost : Math.min(after, fresh * (1 + cost)) / best - 1]
     }
 }
 
-/** The best of one athlete's possible entries: the most points, then the most entries, then
- * the best ranks, with `limit` entries at most and every pair passing `fits`. */
-function bestSet(cands, limit, fits) {
+/** The best of one athlete's possible entries, `limit` at most: the most points, then the
+ * fewest back-to-back pairs, then the most entries, then the best ranks. `value(set)` gives
+ * a set's { pts, pairs, rank }. */
+function bestSet(cands, limit, value) {
     cands.sort((a, b) => b.pts - a.pts || a.rank - b.rank)
     let top = { pts: -1 }
     const cur = []
-    const go = (from, pts, rank) => {
-        if (pts > top.pts || (pts === top.pts && (cur.length > top.set.length || (cur.length === top.set.length && rank < top.rank))))
-            top = { pts, rank, set: cur.slice() }
+    const go = (from) => {
+        const v = value(cur)
+        if (v.pts > top.pts || (v.pts === top.pts && (v.pairs < top.pairs || (v.pairs === top.pairs
+            && (cur.length > top.set.length || (cur.length === top.set.length && v.rank < top.rank))))))
+            top = { ...v, set: cur.slice() }
         if (cur.length === limit) return
         for (let j = from; j < cands.length; j++) {
-            if (!cur.every(c => fits(c, cands[j]))) continue
             cur.push(cands[j])
-            go(j + 1, pts + cands[j].pts, rank + cands[j].rank)
+            go(j + 1)
             cur.pop()
         }
     }
-    go(0, 0, 0)
+    go(0)
     return top.set
 }
 
@@ -90,12 +101,25 @@ const runners = (relay) => [...new Set((relay.athlete_name || '').split(',').map
     .filter(n => n && !/school|relay/i.test(n)))]
 
 /** The entries that run: each athlete's best set of at most `limit` events, relay legs
- * included, with no two individual entries that `clash(entryA, entryB)`; a relay runs when
- * every runner of its season-best lineup keeps the leg. Entries carry pvcTeam, athlete_name,
- * event, and potentialPts / tempRank (points and rank with everyone entered everywhere).
- * Relay legs never clash: a leg next to an individual event is run as often as any other
- * (4x100 leg and the 400: 55% both, 4x100 leg and the 100: 70%). */
-export function chooseEntries(individual, relays, limit, clash) {
+ * included; a relay runs when every runner of its season-best lineup keeps the leg. Entries
+ * carry pvcTeam, athlete_name, event, mark, and potentialPts / tempRank (points and rank
+ * with everyone entered everywhere).
+ *
+ * The second of two back-to-back individual races is run slower: `after(entryA, entryB)`
+ * gives null, or [the later entry, the fraction slower] (slowAfter), and the entry scores
+ * the points of that slower time against every athlete's season best (`table(entry)`: points
+ * by place). The pair is entered only when it is worth it: more points than the athlete's
+ * best set without it. Such an entry is returned as a copy with `slow` (the fraction),
+ * `after` (the race before), `simMark` (the slower time) and the slower time's potentialPts
+ * and tempRank. Relay legs slow nothing: a leg next to an individual event is run as often
+ * as any other (4x100 leg and the 400: 55% both, 4x100 leg and the 100: 70%).
+ *
+ * Worth the points is not the same as run. On 320 championships (2006-2026) the pairs this
+ * enters for athletes at the meet were really run 20% of the time (24 of 119), by how many
+ * meets that season the athlete had run both at: never 9%, one 20%, two or more 67%; the
+ * points the pair adds say little (1-2 points 13%, 7 or more 29%). Team predictions tie with
+ * no back-to-back pairs at all (winner called -0.6 +/- 0.4 points, podium teams -0.1 +/- 0.2). */
+export function chooseEntries(individual, relays, limit, { after, table } = {}) {
     const legs = new Map(relays.map(r => [r, runners(r)]))
     const cands = new Map()   // 'team|name' -> the athlete's possible entries
     const add = (team, name, c) => {
@@ -105,11 +129,33 @@ export function chooseEntries(individual, relays, limit, clash) {
     }
     individual.forEach(e => add(e.pvcTeam, e.athlete_name, { entry: e, pts: e.potentialPts, rank: e.tempRank || 999 }))
     relays.forEach(r => legs.get(r).forEach(n => add(r.pvcTeam, n, { entry: r, leg: true, pts: r.potentialPts, rank: r.tempRank || 999 })))
-    const fits = (a, b) => a.leg || b.leg || !clash(a.entry, b.entry)
+
+    // an entry's points and rank at a time `pct` slower than its season best
+    const fields = new Map()  // event -> every athlete's season best, in seconds
+    const field = (event) => {
+        if (!fields.has(event)) fields.set(event, individual.filter(e => e.event === event).map(e => parseMark(e.mark)).filter(p => p.valid).map(p => p.value))
+        return fields.get(event)
+    }
+    const slowed = (c, pct) => {
+        const t = parseMark(c.entry.mark).value * (1 + pct)
+        const rank = 1 + field(c.entry.event).filter(x => x < t - 1e-9).length - (pct > 0 ? 1 : 0)
+        return { pct, t, rank, pts: table(c.entry)[rank - 1] || 0 }
+    }
+    // each entry of a set as it would be run: [candidate, null or its slower run and the race before]
+    const runs = (set) => set.map(c => {
+        let hit = null
+        if (after && !c.leg) set.forEach(d => {
+            const a = d === c || d.leg ? null : after(d.entry, c.entry)
+            if (a && a[0] === c.entry && (!hit || a[1] > hit.pct)) hit = { ...slowed(c, a[1]), first: d.entry }
+        })
+        return [c, hit]
+    })
+    const value = (set) => runs(set).reduce((v, [c, hit]) => ({ pts: v.pts + (hit ? hit.pts : c.pts), pairs: v.pairs + (hit ? 1 : 0), rank: v.rank + (hit ? hit.rank : c.rank) }),
+        { pts: 0, pairs: 0, rank: 0 })
 
     const out = new Set()     // relays that cannot run
     const pick = new Map()
-    const solve = (k) => pick.set(k, bestSet(cands.get(k).filter(c => !out.has(c.entry)), limit, fits))
+    const solve = (k) => pick.set(k, bestSet(cands.get(k).filter(c => !out.has(c.entry)), limit, value))
     cands.forEach((_, k) => solve(k))
     for (;;) {
         const kept = new Map()
@@ -121,5 +167,7 @@ export function chooseEntries(individual, relays, limit, clash) {
         out.add(drop)
         legs.get(drop).forEach(n => solve(`${drop.pvcTeam}|${n}`))
     }
-    return [...[...pick.values()].flat().filter(c => !c.leg).map(c => c.entry), ...relays.filter(r => !out.has(r))]
+    const entered = [...pick.values()].flatMap(set => runs(set).filter(([c]) => !c.leg)
+        .map(([c, hit]) => hit ? { ...c.entry, slow: hit.pct, after: hit.first.event, simMark: formatTime(hit.t), potentialPts: hit.pts, tempRank: hit.rank } : c.entry))
+    return [...entered, ...relays.filter(r => !out.has(r))]
 }

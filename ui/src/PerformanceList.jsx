@@ -2,7 +2,7 @@ import { Fragment, useState, useMemo, useEffect } from 'react'
 import { parseMark, normalizeEvent, isDistanceEvent, asset, fetchGz } from './utils'
 import './App.css'
 import Tip from './Tip'
-import { eventSlot, backToBack, meetDoubles, chooseEntries } from './postseasonEntries'
+import { eventSlot, slowAfter, chooseEntries } from './postseasonEntries'
 
 // Typical championship mark vs the mean of an athlete's two best marks that season, as a
 // log-scale spread by event family: robust SD of the misses over 164 PVC/EMITL and state
@@ -570,11 +570,12 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
         calculatePoints([...individualEntries, ...relayEntries]);
 
-        // 3. Each athlete's entries: EVENT_LIMIT at most, relay legs included; two individual
-        // running events back to back only for an athlete who ran both at two or more meets
-        const doubled = meetDoubles(filteredData, p => normalizeEvent(p.event, filterSeason));
-        const finalEntries = chooseEntries(individualEntries, relayEntries, EVENT_LIMIT,
-            (a, b) => backToBack(SCORING_EVENTS, a.event, b.event) && doubled(a, b) < 2);
+        // 3. Each athlete's entries: EVENT_LIMIT at most, relay legs included; the second of two
+        // back-to-back races is run slower (simMark) and entered only if it still adds points
+        const finalEntries = chooseEntries(individualEntries, relayEntries, EVENT_LIMIT, {
+            after: slowAfter(SCORING_EVENTS, filteredData, p => normalizeEvent(p.event, filterSeason)),
+            table: e => rulesFor(SCORING_TABLES, e.event, e.isRelay),
+        });
 
         // 4. Re-rank based on optimized selections
         const finalGroups = {};
@@ -585,7 +586,8 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         });
 
         Object.values(finalGroups).forEach(results => {
-            results.sort((a, b) => isBetter(a.mark, b.mark) ? -1 : isBetter(b.mark, a.mark) ? 1 : 0);
+            const run = r => r.simMark || r.mark;   // a back-to-back second race at its slower time
+            results.sort((a, b) => isBetter(run(a), run(b)) ? -1 : isBetter(run(b), run(a)) ? 1 : 0);
             const scoringRules = results.length ? rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay) : []
 
             let effectiveRank = 1;
@@ -600,7 +602,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                     continue;
                 }
 
-                if (validCount > 0 && results[i].mark !== lastValidMark) {
+                if (validCount > 0 && run(results[i]) !== lastValidMark) {
                     effectiveRank = validCount + 1;
                 }
 
@@ -611,7 +613,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                     let tieCount = 1;
                     let j = i + 1;
                     // Only count ties for VALID marks
-                    while (j < results.length && results[j].mark === results[i].mark && parseMark(results[j].mark).valid) {
+                    while (j < results.length && run(results[j]) === run(results[i]) && parseMark(results[j].mark).valid) {
                         tieCount++;
                         j++;
                     }
@@ -629,12 +631,12 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                     // Increment loop index and validCount by the number of people tied
                     // but we need to handle the loop index increment correctly
                     const jump = tieCount - 1;
-                    lastValidMark = results[i].mark;
+                    lastValidMark = run(results[i]);
                     validCount += tieCount;
                     i += jump;
                 } else {
                     results[i].optimizedPts = 0;
-                    lastValidMark = results[i].mark;
+                    lastValidMark = run(results[i]);
                     validCount++;
                 }
             }
@@ -699,7 +701,8 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
     // Each team's chance of finishing 1st, 2nd, 3rd and 4th or lower: the predicted entries'
     // meet run SIMS times, each mark drawn around the mean of the athlete's two best marks
-    // with the event family's championship-day spread (CHAMP_SPREAD).
+    // (a back-to-back second race that much slower) with the event family's championship-day
+    // spread (CHAMP_SPREAD).
     const placeOdds = useMemo(() => {
         const out = { boys: {}, girls: {}, exp: {} }   // exp: team -> event -> mean points
         if (loadingState.isLoading) return out   // once, when every team's results are in
@@ -714,7 +717,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             const rows = results.map(r => {
                 const own = (seasonMarks[`${r.event}|${r.isRelay ? r.pvcTeam : `${r.athlete_id}|${r.pvcTeam}`}`] || []).slice().sort((a, b) => a - b)
                 const best = own.length ? own.slice(0, 2) : [logMark(r.mark, r.event)]
-                return best[0] == null ? null : { team: r.pvcTeam, mu: (best[0] + (best[1] ?? best[0])) / 2 }
+                return best[0] == null ? null : { team: r.pvcTeam, mu: (best[0] + (best[1] ?? best[0])) / 2 + Math.log(1 + (r.slow || 0)) }
             }).filter(Boolean)
             if (rows.length) events.push({ key: results[0].event, sd, rows, tab: rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay) })
         })
@@ -870,7 +873,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             <div className="xs-bar ps-tabs">
                 <div className="xs-seg" role="group" aria-label="View">
                     <Tip styled className={view === 'entries' ? 'active' : ''} onClick={() => setView('entries')}
-                        tip={`Each team's entries from this season's marks, relay legs included (${EVENT_LIMIT} events at most; running events back to back only if run together at 2 meets)`}>Entries</Tip>
+                        tip={`Each team's entries from this season's marks, relay legs included (${EVENT_LIMIT} events at most; a race right after another is slowed, and entered only if it still adds points)`}>Entries</Tip>
                     <Tip styled className={view === 'outcomes' ? 'active' : ''} onClick={() => setView('outcomes')}
                         tip="Team and event results simulated from this season's marks">Outcomes</Tip>
                 </div>
@@ -1047,7 +1050,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                                             <td className="athlete-name-cell">{res ? res.athlete_name : a.n}
                                                 {!res && <Tip glue className="xs-chip" tip="Scored, but not among the predicted entries">not predicted</Tip>}</td>
                                             <td>{res ? res.pvcTeam : a.team}</td>
-                                            <td className="mark-cell">{res ? res.mark : ''}</td>
+                                            <td className="mark-cell">{res ? res.mark : ''}{res && <SlowChip r={res} />}</td>
                                             <td className="points-cell">
                                                 {res && res.optimizedPts > 0 ? `+${res.optimizedPts.toFixed(1)}` : '-'}
                                             </td>
@@ -1072,10 +1075,17 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
     );
 }
 
+/** The slowdown of an entry run right after the athlete's race before ('+3%'). */
+function SlowChip({ r }) {
+    if (r.slow == null) return null
+    const before = r.after.replace(/^(Boys|Girls) /, '')
+    return <Tip glue className="xs-chip" tip={r.slow > 0 ? `Right after the ${before}: ${r.simMark}` : `Season best run right after the ${before}`}>
+        +{+(100 * r.slow).toFixed(1)}%</Tip>
+}
+
 /** One team's entries from this season's marks: every athlete and event (relay legs
- * included, within the event limit, back-to-back running events only where the athlete
- * has run both at two meets), each cell the
- * season best that earned the entry;
+ * included, within the event limit), each cell the season best that earned the entry, with
+ * the slowdown of a race run right after another;
  * for a meet already run, a check where the athlete (or relay) entered. */
 function SeasonEntries({ data, ofGender, teams, targetTeam, order, actual, squash, meet }) {
     const sections = Object.values(data).filter(rs => rs.length && ofGender(rs[0].event))
@@ -1138,7 +1148,7 @@ function SeasonEntries({ data, ofGender, teams, targetTeam, order, actual, squas
                                     {events.map(ev => {
                                         const r = athletes[n][ev]
                                         const v = r && !r.leg ? ran(ev, n) : null   // (relay legs: the file names no legs)
-                                        return <td key={ev} className={`num ${v ? 'ps-in' : ''}`}>{r && <Tip tip={tip(r, v)}>{r.leg ? 'leg' : r.mark}{check(v)}</Tip>}</td>
+                                        return <td key={ev} className={`num ${v ? 'ps-in' : ''}`}>{r && <Tip tip={tip(r, v)}>{r.leg ? 'leg' : r.mark}{check(v)}</Tip>}{r && !r.leg && <SlowChip r={r} />}</td>
                                     })}
                                 </tr>
                             ))}

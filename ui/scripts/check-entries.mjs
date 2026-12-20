@@ -3,15 +3,19 @@
 //   npm --prefix ui run check:entries
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { backToBack, meetDoubles, chooseEntries } from '../src/postseasonEntries.js'
+import { backToBack, slowAfter, chooseEntries } from '../src/postseasonEntries.js'
 
 const INDOOR = ['4x800m Relay', '55m Hurdles', '55m Dash', '1 Mile Run', '400m Dash', '800m Run', '200m Dash', '2 Mile Run', '4x200m Relay',
     'Shot Put', 'Long Jump']
 const OUTDOOR = ['4x800m Relay', '100m/110m Hurdles', '100m Dash', '1600m Race Walk', '1600m Run', '4x100m Relay', '400m Dash']
-const clash = (a, b) => backToBack(INDOOR, a.event, b.event)
-const ind = (name, event, pts, rank = 1) => ({ pvcTeam: 'GSA', athlete_name: name, event: `Boys ${event}`, potentialPts: pts, tempRank: rank })
+const TABLE = [10, 8, 6, 4, 2, 1]
+const ind = (name, event, pts, rank = 1, mark = '') => ({ pvcTeam: 'GSA', athlete_id: name, athlete_name: name, event: `Boys ${event}`, mark, potentialPts: pts, tempRank: rank })
 const relay = (event, names, pts) => ({ pvcTeam: 'GSA', athlete_name: names, event: `Boys ${event}`, potentialPts: pts, tempRank: 1, isRelay: true })
+const row = (id, date, event, mark) => ({ athlete_id: id, pvcTeam: 'GSA', date: `${date}T12:00:00`, event: `Boys ${event}`, mark })
 const events = (entries, name) => entries.filter(e => !e.isRelay && e.athlete_name === name).map(e => e.event.replace('Boys ', '')).sort()
+// the 800 field: A's 2:00.00 leads, then 2:02, 2:05, 2:10
+const field800 = [ind('B', '800m Run', 8, 2, '2:02.00'), ind('C', '800m Run', 6, 3, '2:05.00'), ind('D', '800m Run', 4, 4, '2:10.00')]
+const slow = rows => ({ after: slowAfter(INDOOR, rows, r => r.event), table: () => TABLE })
 
 test('neighbouring running events are back to back', () => {
     assert.ok(backToBack(INDOOR, 'Boys 1 Mile Run', 'Boys 400m Dash'))
@@ -27,35 +31,53 @@ test('short hurdles into the dash and the race walk are not', () => {
     assert.ok(!backToBack(OUTDOOR, 'Girls 1600m Race Walk', 'Girls 1600m Run'))
 })
 
-test('a back-to-back pair stands for an athlete who ran it at two meets', () => {
-    const row = (id, date, event) => ({ athlete_id: id, pvcTeam: 'GSA', date: `${date}T12:00:00`, event: `Boys ${event}` })
-    const doubled = meetDoubles([row('a', '2027-01-02', '400m Dash'), row('a', '2027-01-02', '800m Run'),
-        row('a', '2027-01-09', '800m Run'), row('a', '2027-01-09', '400m Dash'),
-        row('b', '2027-01-02', '400m Dash'), row('b', '2027-01-02', '800m Run'), row('b', '2027-01-09', '800m Run')], r => r.event)
-    const rule = (x, y) => clash(x, y) && doubled(x, y) < 2
-    const entries = id => [{ ...ind(id, '400m Dash', 10), athlete_id: id }, { ...ind(id, '800m Run', 8), athlete_id: id }]
-    assert.equal(doubled(...entries('a')), 2)
-    assert.equal(doubled(...entries('b')), 1)
-    assert.deepEqual(events(chooseEntries(entries('a'), [], 3, rule), 'a'), ['400m Dash', '800m Run'])
-    assert.deepEqual(events(chooseEntries(entries('b'), [], 3, rule), 'b'), ['400m Dash'])
+test('the second race is slowed from the best run without the race before', () => {
+    const a400 = ind('A', '400m Dash', 10, 1, '52.00'), a800 = ind('A', '800m Run', 10, 1, '2:00.00'), aMile = ind('A', '1 Mile Run', 8, 2, '4:40.00')
+    const pct = rows => slowAfter(INDOOR, rows, r => r.event)(a800, a400)
+    assert.equal(slowAfter(INDOOR, [], r => r.event)(a800, aMile), null)                     // the 400 is between
+    const fresh = [row('A', '2027-01-02', '800m Run', '2:00.00')]
+    assert.equal(pct(fresh)[0], a800)
+    assert.ok(Math.abs(pct(fresh)[1] - 0.03) < 1e-9)                                         // 3% on the season best
+    // best 800 on a day with the 400: 2:02 beats 2:00 slowed 3% (2:03.60)
+    const both = [...fresh, row('A', '2027-01-09', '400m Dash', '52.00'), row('A', '2027-01-09', '800m Run', '2:02.00')]
+    assert.ok(Math.abs(pct(both)[1] - 2 / 120) < 1e-9)
+    // the season best itself run after the 400: nothing added
+    assert.equal(pct([row('A', '2027-01-09', '400m Dash', '52.00'), row('A', '2027-01-09', '800m Run', '2:00.00')])[1], 0)
 })
 
-test('an athlete gets the best set with no back-to-back pair', () => {
-    // the 400 alone is worth less than the mile and the 800 it sits between
-    const got = chooseEntries([ind('A', '400m Dash', 10), ind('A', '1 Mile Run', 8), ind('A', '800m Run', 8), ind('A', 'Shot Put', 0, 9)], [], 3, clash)
-    assert.deepEqual(events(got, 'A'), ['1 Mile Run', '800m Run', 'Shot Put'])
+test('a back-to-back pair is entered when the slower second race still adds points', () => {
+    // 2:00.00 slowed 3% is 2:03.60: second behind B's 2:02.00, 8 points
+    const got = chooseEntries([ind('A', '400m Dash', 10, 1, '52.00'), ind('A', '800m Run', 10, 1, '2:00.00'), ...field800], [], 3, slow([]))
+    assert.deepEqual(events(got, 'A'), ['400m Dash', '800m Run'])
+    const second = got.find(e => e.athlete_name === 'A' && e.event === 'Boys 800m Run')
+    assert.equal(second.simMark, '2:03.60')
+    assert.equal(second.after, 'Boys 400m Dash')
+    assert.equal(second.potentialPts, 8)
+    assert.equal(got.find(e => e.athlete_name === 'A' && e.event === 'Boys 400m Dash').slow, undefined)
+})
+
+test('and left out when another event is worth as much or the slower race scores nothing', () => {
+    // the long jump's 8 points match the slowed 800's 8: no back-to-back pair
+    const tie = chooseEntries([ind('A', '55m Dash', 10, 1, '6.80'), ind('A', '400m Dash', 10, 1, '52.00'), ind('A', '800m Run', 10, 1, '2:00.00'),
+        ind('A', 'Long Jump', 8, 2, '20-00'), ...field800], [], 3, slow([]))
+    assert.deepEqual(events(tie, 'A'), ['400m Dash', '55m Dash', 'Long Jump'])
+    // sixth in the 800 by 0.1 s: slowed, seventh and no points
+    const deep = [2, 3, 4, 5, 6].map(i => ind(`R${i}`, '800m Run', TABLE[i - 2], i - 1, `2:0${i}.00`))
+    const out = chooseEntries([ind('A', '400m Dash', 10, 1, '52.00'), ind('A', '800m Run', 1, 6, '2:06.50'), ...deep,
+        ind('R7', '800m Run', 0, 7, '2:06.60')], [], 3, slow([]))
+    assert.deepEqual(events(out, 'A'), ['400m Dash'])
 })
 
 test('the event limit counts relay legs, and a leg next to an individual event stands', () => {
     const got = chooseEntries([ind('A', '2 Mile Run', 10), ind('A', '1 Mile Run', 8), ind('A', 'Long Jump', 1, 6)],
-        [relay('4x200m Relay', 'A, B, C, D', 6)], 3, clash)
+        [relay('4x200m Relay', 'A, B, C, D', 6)], 3)
     assert.deepEqual(events(got, 'A'), ['1 Mile Run', '2 Mile Run'])
     assert.equal(got.filter(e => e.isRelay).length, 1)
 })
 
 test('a relay a runner has no room for does not run', () => {
     const got = chooseEntries([ind('A', '55m Dash', 10), ind('A', '200m Dash', 10), ind('A', 'Long Jump', 10), ind('B', '55m Dash', 0, 9)],
-        [relay('4x200m Relay', 'A, B, C, D', 2)], 3, clash)
+        [relay('4x200m Relay', 'A, B, C, D', 2)], 3)
     assert.equal(got.filter(e => e.isRelay).length, 0)
     assert.deepEqual(events(got, 'A'), ['200m Dash', '55m Dash', 'Long Jump'])
     assert.deepEqual(events(got, 'B'), ['55m Dash'])
