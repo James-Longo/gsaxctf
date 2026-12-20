@@ -1,15 +1,15 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2130188,
-"code": 259275,
+"exact/alias": 2130194,
+"code": 259295,
 "truncation": 123950,
-"athlete-continuity": 52670,
+"athlete-continuity": 52675,
 "mascot": 28802,
 "bare name + level context": 28362,
 "manual (file rule)": 27737,
 "co-op label": 15157,
-"unresolved": 13283,
+"unresolved": 13280,
 "state-tagged (auto entry)": 9879,
 "spelling (fuzzy)": 3232,
 "file-expansion": 2322,
@@ -24,7 +24,7 @@
 "methods_by_strings": {
 "exact/alias": 4374,
 "state-tagged (auto entry)": 1572,
-"unresolved": 1307,
+"unresolved": 1306,
 "code": 676,
 "truncation": 538,
 "debris": 498,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 10726,
+"distinct_strings": 10725,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -464,10 +464,10 @@
 "how": "exact/alias"
 },
 "MTA": {
-"rows": 16296,
+"rows": 16305,
 "seasons": {
 "Indoor": 7026,
-"Outdoor": 7772,
+"Outdoor": 7781,
 "XC": 1498
 },
 "years": [
@@ -477,7 +477,7 @@
 "id": "me-hs-mt-ararat",
 "method": "code",
 "by_id": {
-"me-hs-mt-ararat": 14537,
+"me-hs-mt-ararat": 14546,
 "me-ms-mt-ararat": 1159,
 "me-hs-mt-abram": 600
 },
@@ -1007,6 +1007,26 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"WTVL": {
+"rows": 10655,
+"seasons": {
+"Outdoor": 5855,
+"Indoor": 4712,
+"XC": 88
+},
+"years": [
+2004,
+2018
+],
+"id": "me-hs-waterville",
+"method": "code",
+"by_id": {
+"me-hs-waterville": 10541,
+"me-ms-waterville": 114
+},
+"context_dependent": true,
+"how": "code"
+},
 "Oxford Hills": {
 "rows": 10653,
 "seasons": {
@@ -1034,26 +1054,6 @@
 "athletes contradict name match (me-ms-oxford-hills -> me-hs-oxford-hills, 14/43)"
 ],
 "how": "exact/alias"
-},
-"WTVL": {
-"rows": 10652,
-"seasons": {
-"Outdoor": 5852,
-"Indoor": 4712,
-"XC": 88
-},
-"years": [
-2004,
-2018
-],
-"id": "me-hs-waterville",
-"method": "code",
-"by_id": {
-"me-hs-waterville": 10538,
-"me-ms-waterville": 114
-},
-"context_dependent": true,
-"how": "code"
 },
 "Lake Region": {
 "rows": 10324,
@@ -1618,10 +1618,10 @@
 "how": "exact/alias"
 },
 "Brunswick High School": {
-"rows": 8171,
+"rows": 8174,
 "seasons": {
 "Indoor": 2924,
-"Outdoor": 4132,
+"Outdoor": 4135,
 "XC": 1115
 },
 "years": [
@@ -3445,6 +3445,35 @@
 },
 "how": "exact/alias"
 },
+"CONY": {
+"rows": 3884,
+"seasons": {
+"Outdoor": 3045,
+"Indoor": 611,
+"XC": 228
+},
+"years": [
+2004,
+2025
+],
+"id": "me-hs-cony",
+"method": "exact",
+"by_id": {
+"me-hs-cony": 3665,
+"me-ms-cony": 219
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-cony",
+"ms": "me-ms-cony"
+},
+"by_season": {
+"Outdoor": "me-hs-cony",
+"Indoor": "me-hs-cony",
+"XC": "me-ms-cony"
+},
+"how": "exact/alias"
+},
 "Foxcroft Academy": {
 "rows": 3882,
 "seasons": {
@@ -3458,35 +3487,6 @@
 ],
 "id": "me-hs-foxcroft",
 "method": "exact",
-"how": "exact/alias"
-},
-"CONY": {
-"rows": 3880,
-"seasons": {
-"Outdoor": 3041,
-"Indoor": 611,
-"XC": 228
-},
-"years": [
-2004,
-2025
-],
-"id": "me-hs-cony",
-"method": "exact",
-"by_id": {
-"me-hs-cony": 3661,
-"me-ms-cony": 219
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-cony",
-"ms": "me-ms-cony"
-},
-"by_season": {
-"Outdoor": "me-hs-cony",
-"Indoor": "me-hs-cony",
-"XC": "me-ms-cony"
-},
 "how": "exact/alias"
 },
 "George Steve": {
@@ -8980,9 +8980,9 @@
 "how": "exact/alias"
 },
 "WIN1": {
-"rows": 1037,
+"rows": 1038,
 "seasons": {
-"Outdoor": 856,
+"Outdoor": 857,
 "Indoor": 181
 },
 "years": [
@@ -18151,6 +18151,20 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"LEA": {
+"rows": 229,
+"seasons": {
+"Indoor": 95,
+"Outdoor": 134
+},
+"years": [
+2006,
+2008
+],
+"id": "me-hs-leavitt",
+"method": "code",
+"how": "code"
+},
 "Mahoney Middle School": {
 "rows": 229,
 "seasons": {
@@ -18449,20 +18463,6 @@
 "id": "me-hs-gray-ng",
 "method": "exact",
 "how": "exact/alias"
-},
-"LEA": {
-"rows": 224,
-"seasons": {
-"Indoor": 95,
-"Outdoor": 129
-},
-"years": [
-2006,
-2008
-],
-"id": "me-hs-leavitt",
-"method": "code",
-"how": "code"
 },
 "H-D": {
 "rows": 224,
@@ -21613,6 +21613,25 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"CH": {
+"rows": 153,
+"seasons": {
+"XC": 144,
+"Outdoor": 9
+},
+"years": [
+2006,
+2016
+],
+"id": "me-hs-camden-hills",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-camden-hills": 151,
+"None": 2
+},
+"unresolved_rows": 2,
+"how": "athlete-continuity"
+},
 "01unatt-MAINE": {
 "rows": 153,
 "seasons": {
@@ -21723,25 +21742,6 @@
 "id": "me-hs-dexter",
 "method": "code",
 "how": "code"
-},
-"CH": {
-"rows": 152,
-"seasons": {
-"XC": 144,
-"Outdoor": 8
-},
-"years": [
-2006,
-2016
-],
-"id": "me-hs-camden-hills",
-"method": "athlete-continuity",
-"by_id": {
-"me-hs-camden-hills": 150,
-"None": 2
-},
-"unresolved_rows": 2,
-"how": "athlete-continuity"
 },
 "Surry": {
 "rows": 152,
@@ -25072,6 +25072,20 @@
 },
 "how": "athlete-continuity"
 },
+"ROC": {
+"rows": 107,
+"seasons": {
+"Indoor": 86,
+"Outdoor": 21
+},
+"years": [
+2008,
+2008
+],
+"id": "me-hs-rockland",
+"method": "athlete-continuity",
+"how": "athlete-continuity"
+},
 "Nekomis": {
 "rows": 107,
 "seasons": {
@@ -25180,20 +25194,6 @@
 "id": "me-hs-bucksport",
 "method": "exact",
 "how": "exact/alias"
-},
-"ROC": {
-"rows": 106,
-"seasons": {
-"Indoor": 86,
-"Outdoor": 20
-},
-"years": [
-2008,
-2008
-],
-"id": "me-hs-rockland",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
 },
 "Sahs": {
 "rows": 106,
@@ -28472,29 +28472,6 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
-"Unknown": {
-"rows": 79,
-"seasons": {
-"XC": 18,
-"Outdoor": 59,
-"Indoor": 2
-},
-"years": [
-2003,
-2026
-],
-"id": "x-unknown",
-"method": "exact",
-"by_id": {
-"x-unknown": 77,
-"me-hs-thornton": 2
-},
-"context_dependent": true,
-"flags": [
-"athletes contradict name match (x-unknown -> me-hs-thornton, 2/2)"
-],
-"how": "exact/alias"
-},
 "Mon": {
 "rows": 79,
 "seasons": {
@@ -28759,6 +28736,29 @@
 ],
 "id": "me-hs-shead",
 "method": "exact",
+"how": "exact/alias"
+},
+"Unknown": {
+"rows": 78,
+"seasons": {
+"XC": 18,
+"Outdoor": 58,
+"Indoor": 2
+},
+"years": [
+2003,
+2026
+],
+"id": "x-unknown",
+"method": "exact",
+"by_id": {
+"x-unknown": 76,
+"me-hs-thornton": 2
+},
+"context_dependent": true,
+"flags": [
+"athletes contradict name match (x-unknown -> me-hs-thornton, 2/2)"
+],
 "how": "exact/alias"
 },
 "FFHSq": {
@@ -29488,6 +29488,19 @@
 },
 "how": "bare name + level context"
 },
+"BRU$": {
+"rows": 74,
+"seasons": {
+"Outdoor": 74
+},
+"years": [
+2008,
+2008
+],
+"id": "me-hs-brunswick",
+"method": "code",
+"how": "code"
+},
 "Waterville Middle School": {
 "rows": 74,
 "seasons": {
@@ -30085,19 +30098,6 @@
 },
 "context_dependent": true,
 "how": "manual (file rule)"
-},
-"BRU$": {
-"rows": 71,
-"seasons": {
-"Outdoor": 71
-},
-"years": [
-2008,
-2008
-],
-"id": "me-hs-brunswick",
-"method": "code",
-"how": "code"
 },
 "Bru 10": {
 "rows": 71,
@@ -52614,6 +52614,19 @@
 "method": "exact+state-tail",
 "how": "exact/alias"
 },
+"MTVW": {
+"rows": 17,
+"seasons": {
+"Outdoor": 17
+},
+"years": [
+2008,
+2008
+],
+"id": "me-hs-mt-view",
+"method": "athlete-continuity",
+"how": "athlete-continuity"
+},
 "John Bapst Outdoor Track": {
 "rows": 17,
 "seasons": {
@@ -55000,19 +55013,6 @@
 "id": "me-hs-brunswick",
 "method": "exact",
 "how": "exact/alias"
-},
-"MTVW": {
-"rows": 15,
-"seasons": {
-"Outdoor": 15
-},
-"years": [
-2008,
-2008
-],
-"id": "me-hs-mt-view",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
 },
 "Isleboro Central": {
 "rows": 15,
@@ -92418,19 +92418,6 @@
 "id": "me-hs-vinalhaven",
 "method": "truncation",
 "how": "truncation"
-},
-"Brunswick 2008-Sprin": {
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2008,
-2008
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "ony High School": {
 "rows": 3,
@@ -162553,7 +162540,6 @@
 "CONY": "me-hs-cony",
 "Cony High School": "me-hs-cony",
 "MTA": "me-hs-mt-ararat",
-"Unknown": "x-unknown",
 "WTVL": "me-hs-waterville",
 "ahs outdoor": "me-hs-leavitt",
 "aterville HS": "me-hs-waterville",
@@ -235108,20 +235094,6 @@
 "years": [
 2008,
 2009
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Brunswick 2008-Sprin",
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2008,
-2008
 ],
 "id": null,
 "method": "unresolved",

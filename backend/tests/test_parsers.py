@@ -3207,7 +3207,7 @@ def test_one_decimal_hand_time_under_ten_is_the_mark_not_wind():
     res = Sub5ColumnParser('bucksport_ms.htm', text=HAND_SHORT).parse()
     ev = res['events'][0]
     assert [(r['athlete'], r['result']) for r in ev['results']] == [
-        ('Addison Elliot', '7.7'), ('Eve Wiles', '8.0'), ('Alexis Lane', '10.1')]
+        ('Addison Elliot', '7.7h'), ('Eve Wiles', '8.0h'), ('Alexis Lane', '10.1h')]
 
 
 def test_wheel_chair_in_two_words_is_the_wheelchair_division():

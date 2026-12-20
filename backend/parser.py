@@ -2169,7 +2169,8 @@ class Sub5ColumnParser:
                                 if not (is_standard or is_numeric):
                                     cleaned = re.sub(r'[^0-9:.-]', '', res_val)
                                     if cleaned:
-                                        res_val = cleaned
+                                        # (a hand time keeps its printed "h": "18.6h")
+                                        res_val = cleaned + ('h' if re.search(r'\d[hH]$', res_val) else '')
                                         warnings.append(f"Original result: {original_res}")
                                     else:
                                         warnings.append(f"Result contains unusual characters: {original_res}")
@@ -2315,7 +2316,8 @@ class Sub5ColumnParser:
                                 if not (is_standard or is_numeric):
                                     cleaned = re.sub(r'[^0-9:.-]', '', res_val)
                                     if cleaned:
-                                        res_val = cleaned
+                                        # (a hand time keeps its printed "h": "11:15.9h")
+                                        res_val = cleaned + ('h' if re.search(r'\d[hH]$', res_val) else '')
                                         warnings.append(f"Original result: {original_res}")
                                     else:
                                         warnings.append(f"Result contains unusual characters: {original_res}")
