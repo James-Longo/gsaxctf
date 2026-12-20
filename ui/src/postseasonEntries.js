@@ -15,18 +15,53 @@ const SHORT_HURDLES = /^(55|100|110)m Hurdles$/, SHORT_DASH = /^(55|100)m Dash$/
 
 /** Whether two individual events are run back to back: both running events with no other
  * individual running event between them in the meet order `events` (a relay between the two
- * gives no rest: the outdoor 1600 and 400 have only the 4x100 between them). Athletes rarely
- * double that way. Of those at a championship (2006-2026) whose season bests would score in
- * both, few ran both: mile into the 400 0%, 1600 into the 400 4%, 400 into the 300 hurdles
- * 10%, 400 into the 800 12%, 800 into the 200 16%; sprint doubles further apart run 62-78%.
- * The short hurdles into the dash are doubled as usual (48%), and so is the race walk into
- * the 1600 (few cases). */
+ * gives no rest: the outdoor 1600 and 400 have only the 4x100 between them). Two doubles do
+ * not count, being run as usual: the short hurdles into the dash (48% of athletes who would
+ * score in both ran both) and the race walk into the 1600 (few cases). */
 export function backToBack(events, a, b) {
     const [x, y] = [base(a), base(b)]
     if ([x, y].some(e => isDistanceEvent(e) || /Race Walk/.test(e))) return false
+    if ((SHORT_HURDLES.test(x) && SHORT_DASH.test(y)) || (SHORT_HURDLES.test(y) && SHORT_DASH.test(x))) return false
     const order = events.filter(e => !/Relay/.test(e))
-    if (Math.abs(eventSlot(order, a) - eventSlot(order, b)) !== 1) return false
-    return !((SHORT_HURDLES.test(x) && SHORT_DASH.test(y)) || (SHORT_HURDLES.test(y) && SHORT_DASH.test(x)))
+    return Math.abs(eventSlot(order, a) - eventSlot(order, b)) === 1
+}
+
+/** At how many meets this season an athlete ran both of two events: returns
+ * (entryA, entryB) => meets. `rows` are the season's results (athlete_id, pvcTeam, date) and
+ * `eventOf(row)` names a row's event as the entries do.
+ *
+ * That count says who doubles back to back at a championship. Athletes at the meet
+ * (2006-2026) whose season bests would score in both events ran both, by meets doubled:
+ *                                never   1 meet   2 meets   3 or more
+ *   400 and 800, 400 and 300H,
+ *   800 and 200, 300H and 800      5%     16%      47%       70%
+ *   mile or 1600, then the 400     0%      7%       -         -
+ * against 62-78% for sprint doubles further apart. It is the best athletes who double back
+ * to back, not the slow ones (indoor 400 and 800: 14% of those top 3 in both, 1% of those
+ * nowhere near scoring). The simulator enters a back-to-back pair for an athlete who ran it
+ * at two or more meets: the scoring entries that adds were really entered 71% of the time
+ * (20 of 28), and asking for three meets drops entries that were real 65%. The short hurdles
+ * and dash rise the same way (15% / 26% / 38% / 80%) but stay free of the rule: holding them
+ * to it ties at the championship and costs a little early in a season, before any athlete
+ * can have doubled twice (two meets in: winner called -1.3 +/- 0.6 points). */
+export function meetDoubles(rows, eventOf) {
+    const days = new Map()    // athlete and day -> events run
+    rows.forEach(r => {
+        const day = (r.date || '').slice(0, 10)
+        if (r.isRelay || !/^\d{4}-\d\d-\d\d$/.test(day)) return
+        const k = `${r.athlete_id}|${r.pvcTeam}|${day}`
+        if (!days.has(k)) days.set(k, new Set())
+        days.get(k).add(eventOf(r))
+    })
+    const meets = new Map()
+    days.forEach((evs, k) => {
+        const who = k.slice(0, -11)
+        evs.forEach(x => evs.forEach(y => { if (x < y) meets.set(`${who}|${x}|${y}`, (meets.get(`${who}|${x}|${y}`) || 0) + 1) }))
+    })
+    return (a, b) => {
+        const [x, y] = a.event < b.event ? [a.event, b.event] : [b.event, a.event]
+        return meets.get(`${a.athlete_id}|${a.pvcTeam}|${x}|${y}`) || 0
+    }
 }
 
 /** The best of one athlete's possible entries: the most points, then the most entries, then
@@ -55,7 +90,7 @@ const runners = (relay) => [...new Set((relay.athlete_name || '').split(',').map
     .filter(n => n && !/school|relay/i.test(n)))]
 
 /** The entries that run: each athlete's best set of at most `limit` events, relay legs
- * included, with no two individual events that `clash(eventA, eventB)`; a relay runs when
+ * included, with no two individual entries that `clash(entryA, entryB)`; a relay runs when
  * every runner of its season-best lineup keeps the leg. Entries carry pvcTeam, athlete_name,
  * event, and potentialPts / tempRank (points and rank with everyone entered everywhere).
  * Relay legs never clash: a leg next to an individual event is run as often as any other
@@ -70,13 +105,7 @@ export function chooseEntries(individual, relays, limit, clash) {
     }
     individual.forEach(e => add(e.pvcTeam, e.athlete_name, { entry: e, pts: e.potentialPts, rank: e.tempRank || 999 }))
     relays.forEach(r => legs.get(r).forEach(n => add(r.pvcTeam, n, { entry: r, leg: true, pts: r.potentialPts, rank: r.tempRank || 999 })))
-    const clashes = new Map()   // by event pair: asked for every pair of every set tried
-    const fits = (a, b) => {
-        if (a.leg || b.leg) return true
-        const k = `${a.entry.event}|${b.entry.event}`
-        if (!clashes.has(k)) clashes.set(k, clash(a.entry.event, b.entry.event))
-        return !clashes.get(k)
-    }
+    const fits = (a, b) => a.leg || b.leg || !clash(a.entry, b.entry)
 
     const out = new Set()     // relays that cannot run
     const pick = new Map()

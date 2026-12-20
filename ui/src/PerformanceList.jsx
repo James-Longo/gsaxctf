@@ -2,7 +2,7 @@ import { Fragment, useState, useMemo, useEffect } from 'react'
 import { parseMark, normalizeEvent, isDistanceEvent, asset, fetchGz } from './utils'
 import './App.css'
 import Tip from './Tip'
-import { eventSlot, backToBack, chooseEntries } from './postseasonEntries'
+import { eventSlot, backToBack, meetDoubles, chooseEntries } from './postseasonEntries'
 
 // Typical championship mark vs the mean of an athlete's two best marks that season, as a
 // log-scale spread by event family: robust SD of the misses over 164 PVC/EMITL and state
@@ -570,10 +570,11 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
         calculatePoints([...individualEntries, ...relayEntries]);
 
-        // 3. Each athlete's entries: EVENT_LIMIT at most, relay legs included, and no two
-        // individual running events back to back
+        // 3. Each athlete's entries: EVENT_LIMIT at most, relay legs included; two individual
+        // running events back to back only for an athlete who ran both at two or more meets
+        const doubled = meetDoubles(filteredData, p => normalizeEvent(p.event, filterSeason));
         const finalEntries = chooseEntries(individualEntries, relayEntries, EVENT_LIMIT,
-            (x, y) => backToBack(SCORING_EVENTS, x, y));
+            (a, b) => backToBack(SCORING_EVENTS, a.event, b.event) && doubled(a, b) < 2);
 
         // 4. Re-rank based on optimized selections
         const finalGroups = {};
@@ -641,7 +642,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
         Object.keys(finalGroups).forEach(k => { if (!finalGroups[k].length) delete finalGroups[k] });
         return finalGroups;
-    }, [groupedData, filterYear, filterSeason, isBetter, EVENT_LIMIT, SCORING_TABLES, SCORING_EVENTS]);
+    }, [groupedData, filteredData, filterYear, filterSeason, isBetter, EVENT_LIMIT, SCORING_TABLES, SCORING_EVENTS]);
 
     const optimizedTeamScores = useMemo(() => {
         if (filterYear === 'All' || filterSeason === 'All') return { incomplete: true };
@@ -869,7 +870,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             <div className="xs-bar ps-tabs">
                 <div className="xs-seg" role="group" aria-label="View">
                     <Tip styled className={view === 'entries' ? 'active' : ''} onClick={() => setView('entries')}
-                        tip={`Each team's entries from this season's marks, relay legs included (${EVENT_LIMIT} events at most, no two running events back to back)`}>Entries</Tip>
+                        tip={`Each team's entries from this season's marks, relay legs included (${EVENT_LIMIT} events at most; running events back to back only if run together at 2 meets)`}>Entries</Tip>
                     <Tip styled className={view === 'outcomes' ? 'active' : ''} onClick={() => setView('outcomes')}
                         tip="Team and event results simulated from this season's marks">Outcomes</Tip>
                 </div>
@@ -1072,7 +1073,8 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 }
 
 /** One team's entries from this season's marks: every athlete and event (relay legs
- * included, within the event limit, no two running events back to back), each cell the
+ * included, within the event limit, back-to-back running events only where the athlete
+ * has run both at two meets), each cell the
  * season best that earned the entry;
  * for a meet already run, a check where the athlete (or relay) entered. */
 function SeasonEntries({ data, ofGender, teams, targetTeam, order, actual, squash, meet }) {
