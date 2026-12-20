@@ -22,7 +22,7 @@
 "co-op label -> host (co-op not active)": 183
 },
 "methods_by_strings": {
-"exact/alias": 4373,
+"exact/alias": 4372,
 "state-tagged (auto entry)": 1572,
 "unresolved": 1304,
 "code": 676,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 10715,
+"distinct_strings": 10714,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -1618,10 +1618,10 @@
 "how": "exact/alias"
 },
 "Brunswick High School": {
-"rows": 8178,
+"rows": 8177,
 "seasons": {
 "Indoor": 2924,
-"Outdoor": 4139,
+"Outdoor": 4138,
 "XC": 1115
 },
 "years": [
@@ -3310,9 +3310,9 @@
 "how": "truncation"
 },
 "Oxford Hills High School": {
-"rows": 4039,
+"rows": 4038,
 "seasons": {
-"Outdoor": 3220,
+"Outdoor": 3219,
 "XC": 668,
 "Indoor": 151
 },
@@ -10869,6 +10869,33 @@
 ],
 "how": "code"
 },
+"Valley": {
+"rows": 670,
+"seasons": {
+"Outdoor": 457,
+"XC": 213
+},
+"years": [
+2003,
+2025
+],
+"id": "me-hs-valley",
+"method": "exact",
+"by_id": {
+"me-hs-valley": 510,
+"me-ms-upper-kennebec": 160
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-valley",
+"ms": "me-ms-upper-kennebec"
+},
+"by_season": {
+"Outdoor": "me-hs-valley",
+"XC": "me-ms-upper-kennebec"
+},
+"how": "exact/alias"
+},
 "Mad": {
 "rows": 670,
 "seasons": {
@@ -10891,33 +10918,6 @@
 "Outdoor": "me-hs-madison"
 },
 "how": "code"
-},
-"Valley": {
-"rows": 669,
-"seasons": {
-"Outdoor": 456,
-"XC": 213
-},
-"years": [
-2003,
-2025
-],
-"id": "me-hs-valley",
-"method": "exact",
-"by_id": {
-"me-hs-valley": 509,
-"me-ms-upper-kennebec": 160
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-valley",
-"ms": "me-ms-upper-kennebec"
-},
-"by_season": {
-"Outdoor": "me-hs-valley",
-"XC": "me-ms-upper-kennebec"
-},
-"how": "exact/alias"
 },
 "MOR": {
 "rows": 666,
@@ -32703,6 +32703,20 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
+"Rockland High School": {
+"rows": 56,
+"seasons": {
+"Indoor": 23,
+"Outdoor": 33
+},
+"years": [
+2007,
+2008
+],
+"id": "me-hs-rockland",
+"method": "stem",
+"how": "exact/alias"
+},
 "Bangor CHR": {
 "rows": 56,
 "seasons": {
@@ -33219,20 +33233,6 @@
 ],
 "id": "me-hs-scarborough",
 "method": "exact+state-tail",
-"how": "exact/alias"
-},
-"Rockland High School": {
-"rows": 54,
-"seasons": {
-"Indoor": 23,
-"Outdoor": 31
-},
-"years": [
-2007,
-2008
-],
-"id": "me-hs-rockland",
-"method": "stem",
 "how": "exact/alias"
 },
 "Durham Middle School": {
@@ -118802,19 +118802,6 @@
 ],
 "id": "me-hs-mdi",
 "method": "exact+season-words",
-"how": "exact/alias"
-},
-"UK Valley High School": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2008,
-2008
-],
-"id": "me-hs-upper-kennebec",
-"method": "exact",
 "how": "exact/alias"
 },
 "Bangor Christinian School": {
