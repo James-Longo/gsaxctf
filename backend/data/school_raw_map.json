@@ -1,15 +1,15 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2130194,
-"code": 259295,
+"exact/alias": 2130235,
+"code": 259259,
 "truncation": 123950,
 "athlete-continuity": 52675,
 "mascot": 28802,
 "bare name + level context": 28362,
 "manual (file rule)": 27737,
 "co-op label": 15157,
-"unresolved": 13280,
+"unresolved": 13274,
 "state-tagged (auto entry)": 9879,
 "spelling (fuzzy)": 3232,
 "file-expansion": 2322,
@@ -24,7 +24,7 @@
 "methods_by_strings": {
 "exact/alias": 4374,
 "state-tagged (auto entry)": 1572,
-"unresolved": 1306,
+"unresolved": 1303,
 "code": 676,
 "truncation": 538,
 "debris": 498,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 10725,
+"distinct_strings": 10722,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -464,10 +464,10 @@
 "how": "exact/alias"
 },
 "MTA": {
-"rows": 16305,
+"rows": 16308,
 "seasons": {
 "Indoor": 7026,
-"Outdoor": 7781,
+"Outdoor": 7784,
 "XC": 1498
 },
 "years": [
@@ -477,7 +477,7 @@
 "id": "me-hs-mt-ararat",
 "method": "code",
 "by_id": {
-"me-hs-mt-ararat": 14546,
+"me-hs-mt-ararat": 14549,
 "me-ms-mt-ararat": 1159,
 "me-hs-mt-abram": 600
 },
@@ -1618,10 +1618,10 @@
 "how": "exact/alias"
 },
 "Brunswick High School": {
-"rows": 8174,
+"rows": 8175,
 "seasons": {
 "Indoor": 2924,
-"Outdoor": 4135,
+"Outdoor": 4136,
 "XC": 1115
 },
 "years": [
@@ -3229,33 +3229,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Fryeburg": {
-"rows": 4317,
-"seasons": {
-"Outdoor": 2566,
-"XC": 278,
-"Indoor": 1473
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-fryeburg",
-"method": "exact",
-"by_id": {
-"me-hs-fryeburg": 4195,
-"me-ms-molly-ockett": 122
-},
-"context_dependent": true,
-"flags": [
-"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 11/11)",
-"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 2/4)",
-"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 4/4)",
-"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 4/5)",
-"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 5/6)"
-],
-"how": "exact/alias"
-},
 "Skowhegan Area High School": {
 "rows": 4306,
 "seasons": {
@@ -3293,6 +3266,33 @@
 "athletes contradict name match (me-hs-scarborough -> me-ms-scarborough, 29/29)"
 ],
 "how": "code"
+},
+"Fryeburg": {
+"rows": 4259,
+"seasons": {
+"Outdoor": 2508,
+"XC": 278,
+"Indoor": 1473
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-fryeburg",
+"method": "exact",
+"by_id": {
+"me-hs-fryeburg": 4137,
+"me-ms-molly-ockett": 122
+},
+"context_dependent": true,
+"flags": [
+"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 11/11)",
+"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 2/4)",
+"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 4/4)",
+"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 4/5)",
+"athletes contradict name match (me-hs-fryeburg -> me-ms-molly-ockett, 5/6)"
+],
+"how": "exact/alias"
 },
 "John Bapst M": {
 "rows": 4096,
@@ -7017,7 +7017,7 @@
 "id": "me-ms-bath",
 "method": "file-expansion (was code)",
 "flags": [
-"athletes contradict name match (me-ms-bucksport -> me-ms-bath, 3/3)",
+"athletes contradict name match (me-ms-bucksport -> me-ms-bath, 4/4)",
 "file expansion: me-ms-bucksport -> me-ms-bath"
 ],
 "how": "file-expansion"
@@ -9809,26 +9809,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"OOB": {
-"rows": 844,
-"seasons": {
-"Outdoor": 774,
-"Indoor": 21,
-"XC": 49
-},
-"years": [
-2004,
-2023
-],
-"id": "me-hs-old-orchard",
-"method": "code",
-"by_id": {
-"me-hs-old-orchard": 745,
-"me-ms-loranger": 99
-},
-"context_dependent": true,
-"how": "code"
-},
 "K": {
 "rows": 841,
 "seasons": {
@@ -10038,6 +10018,26 @@
 "context_dependent": true,
 "unresolved_rows": 64,
 "how": "manual (file rule)"
+},
+"OOB": {
+"rows": 805,
+"seasons": {
+"Outdoor": 735,
+"Indoor": 21,
+"XC": 49
+},
+"years": [
+2004,
+2023
+],
+"id": "me-hs-old-orchard",
+"method": "code",
+"by_id": {
+"me-hs-old-orchard": 706,
+"me-ms-loranger": 99
+},
+"context_dependent": true,
+"how": "code"
 },
 "OHMS": {
 "rows": 802,
@@ -11362,6 +11362,23 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Molly Ockett Middle School": {
+"rows": 624,
+"seasons": {
+"Outdoor": 512,
+"XC": 112
+},
+"years": [
+2008,
+2026
+],
+"id": "me-ms-molly-ockett",
+"method": "exact",
+"flags": [
+"athletes contradict name match (me-ms-molly-ockett -> me-hs-fryeburg, 4/4)"
+],
+"how": "exact/alias"
+},
 "Sacopee Valley MS": {
 "rows": 622,
 "seasons": {
@@ -11767,23 +11784,6 @@
 ],
 "id": "me-ms-mt-ararat",
 "method": "exact",
-"how": "exact/alias"
-},
-"Molly Ockett Middle School": {
-"rows": 566,
-"seasons": {
-"XC": 112,
-"Outdoor": 454
-},
-"years": [
-2010,
-2026
-],
-"id": "me-ms-molly-ockett",
-"method": "exact",
-"flags": [
-"athletes contradict name match (me-ms-molly-ockett -> me-hs-fryeburg, 4/4)"
-],
 "how": "exact/alias"
 },
 "Tufts": {
@@ -12884,9 +12884,9 @@
 "how": "code"
 },
 "Old Orchard Beach": {
-"rows": 449,
+"rows": 448,
 "seasons": {
-"Outdoor": 330,
+"Outdoor": 329,
 "XC": 119
 },
 "years": [
@@ -12897,7 +12897,7 @@
 "method": "exact",
 "by_id": {
 "me-hs-old-orchard": 440,
-"me-ms-loranger": 9
+"me-ms-loranger": 8
 },
 "context_dependent": true,
 "by_level": {
@@ -23818,6 +23818,19 @@
 ],
 "how": "athlete-continuity"
 },
+"Sacope Valley hi": {
+"rows": 118,
+"seasons": {
+"Outdoor": 118
+},
+"years": [
+2008,
+2011
+],
+"id": "me-hs-sacopee",
+"method": "stem",
+"how": "exact/alias"
+},
 "ELHS-BOYS": {
 "rows": 118,
 "seasons": {
@@ -24115,19 +24128,6 @@
 "me-ms-gray-ng": 4
 },
 "context_dependent": true,
-"how": "exact/alias"
-},
-"Sacope Valley hi": {
-"rows": 116,
-"seasons": {
-"Outdoor": 116
-},
-"years": [
-2008,
-2011
-],
-"id": "me-hs-sacopee",
-"method": "stem",
 "how": "exact/alias"
 },
 "Sedomocha Middle": {
@@ -27051,6 +27051,20 @@
 2007
 ],
 "id": "me-hs-medomak",
+"method": "exact",
+"how": "exact/alias"
+},
+"Loranger Memorial School": {
+"rows": 90,
+"seasons": {
+"Outdoor": 40,
+"XC": 50
+},
+"years": [
+2008,
+2026
+],
+"id": "me-ms-loranger",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -34265,19 +34279,6 @@
 "id": null,
 "method": "unresolved",
 "how": "unresolved"
-},
-"Loranger Memorial School": {
-"rows": 50,
-"seasons": {
-"XC": 50
-},
-"years": [
-2016,
-2026
-],
-"id": "me-ms-loranger",
-"method": "exact",
-"how": "exact/alias"
 },
 "Smith Colleg": {
 "rows": 50,
@@ -55027,19 +55028,6 @@
 "method": "fuzzy+athletes",
 "how": "spelling (fuzzy)"
 },
-"Richmone Middle": {
-"rows": 15,
-"seasons": {
-"Outdoor": 15
-},
-"years": [
-2008,
-2008
-],
-"id": "me-ms-richmond",
-"method": "exact",
-"how": "exact/alias"
-},
 "H-W": {
 "rows": 15,
 "seasons": {
@@ -56664,6 +56652,19 @@
 "id": null,
 "method": "unresolved",
 "how": "unresolved"
+},
+"Richmone Middle": {
+"rows": 14,
+"seasons": {
+"Outdoor": 14
+},
+"years": [
+2008,
+2008
+],
+"id": "me-ms-richmond",
+"method": "exact",
+"how": "exact/alias"
 },
 "Yarmouth HS,Yarmout": {
 "rows": 14,
@@ -92466,19 +92467,6 @@
 "method": "stem",
 "how": "exact/alias"
 },
-"S0 MTA": {
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2008,
-2008
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
 "Bb Jv1": {
 "rows": 3,
 "seasons": {
@@ -101918,19 +101906,6 @@
 "id": "me-hs-searsport",
 "method": "stem",
 "how": "exact/alias"
-},
-"Noah Sacope Valley hi": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2008,
-2008
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "Camden Hills Regional H.S.": {
 "rows": 2,
@@ -118923,19 +118898,6 @@
 "how": "exact/alias"
 },
 "HS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2008,
-2008
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Brunswick 2008-Spring": {
 "rows": 1,
 "seasons": {
 "Outdoor": 1
@@ -163283,11 +163245,8 @@
 "2008/Outdoor/triplec_june5": {
 "CAPE": "me-ms-cape-elizabeth",
 "Falmouth": "me-ms-falmouth",
-"Fryeburg": "me-hs-fryeburg",
 "Greely": "me-ms-greely",
 "Lake Region": "me-ms-lake-region",
-"OOB": "me-hs-old-orchard",
-"Old Orchard Beach": "me-ms-loranger",
 "Sacopee Valley": "me-ms-sacopee"
 },
 "2008/Outdoor/utl_may20": {
@@ -226167,7 +226126,10 @@
 "Narraguagus High School": "me-hs-narraguagus",
 "Nashua High School North": "oos-nh-nashua-high-school-north",
 "Newport": "oos-auto-nh-newport",
-"Noah Sacope Valley hi": null,
+"Noah Sacope Valley hi": {
+"id": null,
+"basis": "name only (no joined rows)"
+},
 "Noble High School": "me-hs-noble",
 "Noble Middle School": "me-ms-noble",
 "Nokomis High School": {
@@ -235100,20 +235062,6 @@
 "how": "unresolved"
 },
 {
-"raw": "S0 MTA",
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2008,
-2008
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "NE Thunder SR",
 "rows": 3,
 "seasons": {
@@ -237136,20 +237084,6 @@
 },
 {
 "raw": "01-Scarborough Track Club",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2008,
-2008
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Noah Sacope Valley hi",
 "rows": 2,
 "seasons": {
 "Outdoor": 2
@@ -242760,20 +242694,6 @@
 },
 {
 "raw": "HS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2008,
-2008
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Brunswick 2008-Spring",
 "rows": 1,
 "seasons": {
 "Outdoor": 1
