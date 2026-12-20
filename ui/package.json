@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:boards": "node scripts/check-boards.mjs"
+    "check:boards": "node scripts/check-boards.mjs",
+    "check:entries": "node --test scripts/check-entries.mjs"
   },
   "dependencies": {
     "@oddbird/popover-polyfill": "^0.7.3",

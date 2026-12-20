@@ -2,6 +2,7 @@ import { Fragment, useState, useMemo, useEffect } from 'react'
 import { parseMark, normalizeEvent, isDistanceEvent, asset, fetchGz } from './utils'
 import './App.css'
 import Tip from './Tip'
+import { eventSlot, backToBack, chooseEntries } from './postseasonEntries'
 
 // Typical championship mark vs the mean of an athlete's two best marks that season, as a
 // log-scale spread by event family: robust SD of the misses over 164 PVC/EMITL and state
@@ -400,11 +401,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         return indoor;
     }, [filterSeason]);
 
-    const eventOrder = key => {
-        const b = key.replace(/^(Boys|Girls) /, '')
-        const i = SCORING_EVENTS.indexOf(/^1[01]0m Hurdles$/.test(b) ? '100m/110m Hurdles' : b)
-        return i < 0 ? 99 : i
-    }
+    const eventOrder = key => eventSlot(SCORING_EVENTS, key)
 
     const groupedData = useMemo(() => {
         const groups = {};
@@ -573,93 +570,12 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
         calculatePoints([...individualEntries, ...relayEntries]);
 
-        // 3. Optimization Logic (season-aware event limit: 3 for Indoor, 4 for Outdoor)
-        const eventLimit = EVENT_LIMIT;
-        // An athlete's event count = sum(individual events) + sum(relay participations)
-        const athleteCounts = {}; // athlete_name -> count
-        const athleteEntries = {}; // athlete_name -> [ {entry, pts} ]
-
-        individualEntries.forEach(e => {
-            const name = e.athlete_name || "Unknown";
-            if (!athleteEntries[name]) athleteEntries[name] = [];
-            athleteEntries[name].push(e);
-        });
-
-        relayEntries.forEach(e => {
-            // Relays usually have athlete names like "A, B, C, D"
-            const nameStr = e.athlete_name || "";
-            const members = nameStr.split(',').map(n => n.trim()).filter(Boolean);
-            members.forEach(m => {
-                if (!athleteEntries[m]) athleteEntries[m] = [];
-                athleteEntries[m].push({ ...e, isRelayLeg: true, relayRef: e });
-            });
-        });
-
-        // Greedy Selection: Keep picking top entries until limits hit or no more points possible
-        const selectedEntries = new Set(); // entry id or unique key
-        // const athleteUsage = {}; // name -> count -- merged below
-
-
-        const allPossibleScoringActions = [];
-        individualEntries.forEach(e => {
-            allPossibleScoringActions.push({
-                type: 'ind',
-                entry: e,
-                pts: e.potentialPts,
-                athlete: e.athlete_name,
-                rank: e.tempRank || 999
-            });
-        });
-        relayEntries.forEach(e => {
-            const nameStr = e.athlete_name || "";
-            const members = nameStr.split(',').map(n => n.trim()).filter(Boolean);
-            allPossibleScoringActions.push({
-                type: 'rel',
-                entry: e,
-                pts: e.potentialPts,
-                athletes: members,
-                rank: e.tempRank || 999
-            });
-        });
-
-        // Sort actions by points descending, then by rank ascending
-        allPossibleScoringActions.sort((a, b) => {
-            if (b.pts !== a.pts) return b.pts - a.pts;
-            return a.rank - b.rank;
-        });
-
-        const activeIndividualChoices = [];
-        const activeRelayChoices = [];
-        const athleteUsage = {}; // name -> count
-
-        allPossibleScoringActions.forEach(action => {
-            if (action.type === 'ind') {
-                const usage = athleteUsage[action.athlete] || 0;
-                if (usage < eventLimit) {
-                    athleteUsage[action.athlete] = usage + 1;
-                    activeIndividualChoices.push(action.entry);
-                }
-            } else {
-                const members = action.athletes.filter(m => m && !m.toLowerCase().includes('school') && !m.toLowerCase().includes('relay'));
-                if (members.length === 0) {
-                    activeRelayChoices.push(action.entry);
-                } else {
-                    let canFit = true;
-                    members.forEach(m => {
-                        if ((athleteUsage[m] || 0) >= eventLimit) canFit = false;
-                    });
-                    if (canFit) {
-                        members.forEach(m => {
-                            athleteUsage[m] = (athleteUsage[m] || 0) + 1;
-                        });
-                        activeRelayChoices.push(action.entry);
-                    }
-                }
-            }
-        });
+        // 3. Each athlete's entries: EVENT_LIMIT at most, relay legs included, and no two
+        // individual running events back to back
+        const finalEntries = chooseEntries(individualEntries, relayEntries, EVENT_LIMIT,
+            (x, y) => backToBack(SCORING_EVENTS, x, y));
 
         // 4. Re-rank based on optimized selections
-        const finalEntries = [...activeIndividualChoices, ...activeRelayChoices];
         const finalGroups = {};
         Object.keys(groupedData).forEach(k => { finalGroups[k] = [] });   // meet order
         finalEntries.forEach(e => {
@@ -725,7 +641,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
         Object.keys(finalGroups).forEach(k => { if (!finalGroups[k].length) delete finalGroups[k] });
         return finalGroups;
-    }, [groupedData, filterYear, filterSeason, isBetter, EVENT_LIMIT, SCORING_TABLES]);
+    }, [groupedData, filterYear, filterSeason, isBetter, EVENT_LIMIT, SCORING_TABLES, SCORING_EVENTS]);
 
     const optimizedTeamScores = useMemo(() => {
         if (filterYear === 'All' || filterSeason === 'All') return { incomplete: true };
@@ -953,7 +869,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             <div className="xs-bar ps-tabs">
                 <div className="xs-seg" role="group" aria-label="View">
                     <Tip styled className={view === 'entries' ? 'active' : ''} onClick={() => setView('entries')}
-                        tip={`Each team's entries from this season's marks, relay legs included (${EVENT_LIMIT} events at most)`}>Entries</Tip>
+                        tip={`Each team's entries from this season's marks, relay legs included (${EVENT_LIMIT} events at most, no two running events back to back)`}>Entries</Tip>
                     <Tip styled className={view === 'outcomes' ? 'active' : ''} onClick={() => setView('outcomes')}
                         tip="Team and event results simulated from this season's marks">Outcomes</Tip>
                 </div>
@@ -1156,7 +1072,8 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 }
 
 /** One team's entries from this season's marks: every athlete and event (relay legs
- * included, within the event limit), each cell the season best that earned the entry;
+ * included, within the event limit, no two running events back to back), each cell the
+ * season best that earned the entry;
  * for a meet already run, a check where the athlete (or relay) entered. */
 function SeasonEntries({ data, ofGender, teams, targetTeam, order, actual, squash, meet }) {
     const sections = Object.values(data).filter(rs => rs.length && ofGender(rs[0].event))
