@@ -1,7 +1,7 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2132220,
+"exact/alias": 2132219,
 "code": 258794,
 "truncation": 123950,
 "athlete-continuity": 52656,
@@ -146,10 +146,10 @@
 "how": "exact/alias"
 },
 "York": {
-"rows": 21054,
+"rows": 21053,
 "seasons": {
 "Indoor": 11562,
-"Outdoor": 7133,
+"Outdoor": 7132,
 "XC": 2359
 },
 "years": [
@@ -159,7 +159,7 @@
 "id": "me-hs-york",
 "method": "exact",
 "by_id": {
-"me-hs-york": 20714,
+"me-hs-york": 20713,
 "me-ms-york": 340
 },
 "context_dependent": true,
@@ -1056,10 +1056,10 @@
 "how": "exact/alias"
 },
 "Lake Region": {
-"rows": 10359,
+"rows": 10363,
 "seasons": {
 "Indoor": 3780,
-"Outdoor": 4938,
+"Outdoor": 4942,
 "XC": 1641
 },
 "years": [
@@ -1070,7 +1070,7 @@
 "method": "exact",
 "by_id": {
 "me-hs-lake-region": 9816,
-"me-ms-lake-region": 542,
+"me-ms-lake-region": 546,
 "None": 1
 },
 "context_dependent": true,
@@ -1822,20 +1822,20 @@
 "how": "exact/alias"
 },
 "CAPE": {
-"rows": 7519,
+"rows": 7492,
 "seasons": {
-"Outdoor": 1969,
+"Outdoor": 1942,
 "XC": 384,
 "Indoor": 5166
 },
 "years": [
-2007,
+2008,
 2023
 ],
 "id": "me-hs-cape-elizabeth",
 "method": "exact",
 "by_id": {
-"me-hs-cape-elizabeth": 6574,
+"me-hs-cape-elizabeth": 6547,
 "me-ms-cape-elizabeth": 945
 },
 "context_dependent": true,
@@ -1966,10 +1966,10 @@
 "how": "exact/alias"
 },
 "Cony High School": {
-"rows": 7120,
+"rows": 7118,
 "seasons": {
 "Indoor": 1029,
-"Outdoor": 3431,
+"Outdoor": 3429,
 "XC": 2660
 },
 "years": [
@@ -1979,7 +1979,7 @@
 "id": "me-hs-cony",
 "method": "exact",
 "by_id": {
-"me-hs-cony": 7114,
+"me-hs-cony": 7112,
 "coop-it-cony-halldale-winthrop": 6
 },
 "context_dependent": true,
@@ -2302,9 +2302,9 @@
 "how": "exact/alias"
 },
 "Cape Elizabeth Middle School": {
-"rows": 6225,
+"rows": 6252,
 "seasons": {
-"Outdoor": 457,
+"Outdoor": 484,
 "XC": 417,
 "Indoor": 5351
 },
@@ -2846,21 +2846,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Lake Region High School": {
-"rows": 5172,
-"seasons": {
-"Indoor": 1874,
-"Outdoor": 2075,
-"XC": 1223
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-lake-region",
-"method": "exact",
-"how": "exact/alias"
-},
 "Winslow High School": {
 "rows": 5172,
 "seasons": {
@@ -2879,6 +2864,21 @@
 "me-ms-winslow": 108
 },
 "context_dependent": true,
+"how": "exact/alias"
+},
+"Lake Region High School": {
+"rows": 5168,
+"seasons": {
+"Indoor": 1874,
+"Outdoor": 2071,
+"XC": 1223
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-lake-region",
+"method": "exact",
 "how": "exact/alias"
 },
 "Traip Academy": {
@@ -11267,6 +11267,21 @@
 ],
 "how": "code"
 },
+"Mt. Blue High School": {
+"rows": 631,
+"seasons": {
+"Outdoor": 409,
+"XC": 217,
+"Indoor": 5
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-mt-blue",
+"method": "exact",
+"how": "exact/alias"
+},
 "Narraguagus High School": {
 "rows": 629,
 "seasons": {
@@ -11278,21 +11293,6 @@
 2026
 ],
 "id": "me-hs-narraguagus",
-"method": "exact",
-"how": "exact/alias"
-},
-"Mt. Blue High School": {
-"rows": 629,
-"seasons": {
-"Outdoor": 407,
-"XC": 217,
-"Indoor": 5
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-mt-blue",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -156606,7 +156606,6 @@
 "Windham": "me-hs-windham"
 },
 "2007/Outdoor/Resultsccc": {
-"CAPE": "me-hs-cape-elizabeth",
 "Falmouth": "me-ms-falmouth",
 "Gray-Ng": "me-ms-gray-ng",
 "Greely": "me-ms-greely",
@@ -224069,19 +224068,12 @@
 "Mountain Valley High School": "me-hs-mountain-valley",
 "Mountain Valley Middle School": "me-ms-mountain-valley",
 "Mountain View School": "me-ms-mountain-view-pvmscc",
-"Mt Abraham": "me-hs-mt-abram",
 "Mt Abram High School": "me-hs-mt-abram",
 "Mt Ararat Middle School": "me-ms-mt-ararat",
 "Mt Blue High School": "me-hs-mt-blue",
 "Mt Blue Middle School": "me-ms-mt-blue",
 "Mt. Ararat High School": "me-hs-mt-ararat",
-"N Middle": {
-"id": "me-hs-noble",
-"held": {
-"None": 8,
-"me-hs-noble": 5
-}
-},
+"N Middle": null,
 "Narraguagus High School": "me-hs-narraguagus",
 "Nashua High School North": "oos-nh-nashua-high-school-north",
 "Newport": "oos-auto-nh-newport",
@@ -224253,13 +224245,7 @@
 "Westerly High School": "oos-ri-westerly-high-school",
 "Whitefield Elementary School": "me-ms-whitefield",
 "William S Cohen School": "me-ms-cohen",
-"Win": {
-"id": "me-hs-boothbay",
-"held": {
-"None": 14,
-"me-hs-boothbay": 1
-}
-},
+"Win": null,
 "Windham High School": "me-hs-windham",
 "Windham Middle School": "me-ms-windham",
 "Windham NH": "oos-auto-nh-windham",
