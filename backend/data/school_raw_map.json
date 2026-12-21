@@ -1,8 +1,8 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2137287,
-"code": 258497,
+"exact/alias": 2137286,
+"code": 258498,
 "truncation": 123947,
 "athlete-continuity": 52524,
 "mascot": 28792,
@@ -28263,6 +28263,35 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"NHS": {
+"rows": 81,
+"seasons": {
+"Outdoor": 47,
+"XC": 34
+},
+"years": [
+2004,
+2025
+],
+"id": "me-hs-noble",
+"method": "code",
+"by_id": {
+"me-hs-noble": 47,
+"me-hs-narraguagus": 34
+},
+"context_dependent": true,
+"by_season": {
+"Outdoor": "me-hs-noble",
+"XC": "me-hs-narraguagus"
+},
+"flags": [
+"athletes contradict name match (me-hs-noble -> me-hs-narraguagus, 3/3)",
+"athletes contradict name match (me-hs-noble -> me-hs-narraguagus, 5/5)",
+"athletes contradict name match (me-hs-noble -> me-hs-narraguagus, 6/6)",
+"athletes contradict name match (me-hs-noble -> me-hs-narraguagus, 8/10)"
+],
+"how": "code"
+},
 "Phs": {
 "rows": 81,
 "seasons": {
@@ -28355,35 +28384,6 @@
 "id": null,
 "method": "unresolved",
 "how": "unresolved"
-},
-"NHS": {
-"rows": 80,
-"seasons": {
-"Outdoor": 46,
-"XC": 34
-},
-"years": [
-2004,
-2025
-],
-"id": "me-hs-noble",
-"method": "code",
-"by_id": {
-"me-hs-noble": 46,
-"me-hs-narraguagus": 34
-},
-"context_dependent": true,
-"by_season": {
-"Outdoor": "me-hs-noble",
-"XC": "me-hs-narraguagus"
-},
-"flags": [
-"athletes contradict name match (me-hs-noble -> me-hs-narraguagus, 3/3)",
-"athletes contradict name match (me-hs-noble -> me-hs-narraguagus, 5/5)",
-"athletes contradict name match (me-hs-noble -> me-hs-narraguagus, 6/6)",
-"athletes contradict name match (me-hs-noble -> me-hs-narraguagus, 8/10)"
-],
-"how": "code"
 },
 "Eriskine": {
 "rows": 80,
@@ -29125,29 +29125,6 @@
 "method": "code",
 "how": "code"
 },
-"Unknown": {
-"rows": 76,
-"seasons": {
-"XC": 18,
-"Outdoor": 56,
-"Indoor": 2
-},
-"years": [
-2003,
-2026
-],
-"id": "x-unknown",
-"method": "exact",
-"by_id": {
-"x-unknown": 74,
-"me-hs-thornton": 2
-},
-"context_dependent": true,
-"flags": [
-"athletes contradict name match (x-unknown -> me-hs-thornton, 2/2)"
-],
-"how": "exact/alias"
-},
 "Manchester": {
 "rows": 76,
 "seasons": {
@@ -29312,6 +29289,29 @@
 ],
 "id": "me-hs-washington-academy",
 "method": "exact",
+"how": "exact/alias"
+},
+"Unknown": {
+"rows": 75,
+"seasons": {
+"XC": 18,
+"Outdoor": 55,
+"Indoor": 2
+},
+"years": [
+2003,
+2026
+],
+"id": "x-unknown",
+"method": "exact",
+"by_id": {
+"x-unknown": 73,
+"me-hs-thornton": 2
+},
+"context_dependent": true,
+"flags": [
+"athletes contradict name match (x-unknown -> me-hs-thornton, 2/2)"
+],
 "how": "exact/alias"
 },
 "Harrison Middle": {
@@ -157339,8 +157339,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Hawks": "me-hs-marshwood",
 "NHS": "me-hs-noble",
-"Scarboro": "me-hs-scarborough",
-"Unknown": "x-unknown"
+"Scarboro": "me-hs-scarborough"
 },
 "2007/Outdoor/southportlandboysmay_8": {
 "Biddeford": "me-hs-biddeford",
