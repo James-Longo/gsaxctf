@@ -43,15 +43,27 @@ results' own season windows), whether Five K Sport applies (cross country),
 how many Five K Sport files are pending, and whether the XC postseason
 predictions are due.
 
-Start from a clean, current checkout: the main checkout
-(/home/james-longo/Projects/gsaxctf) on `main`, `git fetch origin` and
-`git merge --ff-only origin/main`. Never work in a folder under
+Start in the main checkout (/home/james-longo/Projects/gsaxctf) on `main`
+with `python3 -m backend.routine sync`. Never work in a folder under
 `.claude/worktrees/`: those are other sessions' checkouts with work in
 progress (on 2026-11-16 the routine ran inside one because the main checkout
 was stale, and its files mixed with that session's edits). `routine plan` and
-`routine publish` refuse to run anywhere else, or behind origin/main. If the
-merge refuses (local changes, diverged history), stop and report
-`git status --short` and the error; change nothing.
+`routine publish` refuse to run anywhere else.
+
+`routine sync` (also run by `plan` and `publish`) makes the checkout current
+and sends up whatever is waiting in it, so the site never waits on this
+computer: it takes in the older-data loop's pushes, rebases commits other
+sessions left unpushed on main onto origin/main and pushes them, and keeps
+uncommitted edits (--autostash). Commits that clash with origin/main are
+parked on a `stranded/<date>-<sha>` branch (pushed to GitHub too) and main
+continues from origin/main; name that branch in the report. A clash or a
+stranded branch is never a reason to skip the week's update (on 2026-12-21
+two unpushed simulator commits stopped the run and the weekend's meets did
+not go up). Stop only if `sync` itself fails, and report its error.
+
+`routine plan` sets a lock that holds the older-data loop's pushes until
+`routine publish` clears it. A run that ends without publishing (between
+seasons, or a failed step) runs `python3 -m backend.routine unlock` last.
 
 ## 2. Scrape and parse
 

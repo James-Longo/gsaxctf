@@ -97,33 +97,112 @@ def xc_sim_due(today=None):
 
 def checkout_problem(base=None):
     """Why this checkout must not run the routine, or None. The routine runs in
-    the main checkout on main, fast-forwarded to origin/main. Never in a folder
-    under .claude/worktrees/: those are other sessions' checkouts with work in
-    progress (on 2026-11-16 the routine ran inside one, because the main
-    checkout was stale, and its files mixed with that session's edits)."""
+    the main checkout on main. Never in a folder under .claude/worktrees/:
+    those are other sessions' checkouts with work in progress (on 2026-11-16
+    the routine ran inside one, because the main checkout was stale, and its
+    files mixed with that session's edits). Being behind or diverged is not a
+    problem: sync_main settles it."""
     base = base or BASE
     if '/.claude/worktrees/' in os.path.realpath(base) + '/':
         return f'{base} is a session worktree, not the main checkout'
-    def git(*a):
-        return subprocess.run(['git', *a], cwd=base, capture_output=True, text=True).stdout.strip()
-    branch = git('rev-parse', '--abbrev-ref', 'HEAD')
+    branch = _git(base, 'rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
     if branch != 'main':
         return f'on branch {branch!r}, not main'
-    git('fetch', '-q', 'origin')
-    behind = git('rev-list', '--count', 'HEAD..origin/main')
-    if behind not in ('', '0'):
-        return f'{behind} commits behind origin/main (git merge --ff-only origin/main)'
     return None
 
 
-def _require_checkout():
+LOCK_HOURS = 4  # a lock older than this is a run that died; ignore it
+
+
+def _git(base, *a, check=False):
+    r = subprocess.run(['git', *a], cwd=base, capture_output=True, text=True)
+    if check and r.returncode:
+        raise SystemExit(f'routine: git {" ".join(a)} failed: {r.stderr.strip() or r.stdout.strip()}')
+    return r
+
+
+def lock_path(base=None):
+    """routine-running in the repository's shared git folder, so every worktree
+    (the older-data loop's included) sees it."""
+    common = _git(base or BASE, 'rev-parse', '--path-format=absolute', '--git-common-dir').stdout.strip()
+    return os.path.join(common, 'routine-running')
+
+
+def routine_running(base=None):
+    """True while a routine run holds the lock (set by plan, cleared by publish)."""
+    p = lock_path(base)
+    if not os.path.exists(p):
+        return False
+    import time
+    return time.time() - os.path.getmtime(p) < LOCK_HOURS * 3600
+
+
+def lock():
+    with open(lock_path(), 'w') as f:
+        f.write(date.today().isoformat() + '\n')
+
+
+def unlock():
+    """End of a run that does not publish (nothing new, or a failed step)."""
+    if os.path.exists(lock_path()):
+        os.remove(lock_path())
+
+
+def sync_main(base=None):
+    """Bring the main checkout level with origin/main and send up every commit it
+    holds. Pushes from other checkouts (the older-data loop) are taken in, and
+    commits made on main but never pushed are rebased onto origin/main and pushed,
+    so nothing waits on this computer for the site. Edits not yet committed are
+    kept (--autostash). On 2026-12-21 two unpushed simulator commits left main
+    diverged and the routine stopped without publishing the weekend's meets."""
+    base = base or BASE
+    if '/.claude/worktrees/' in os.path.realpath(base) + '/':
+        raise SystemExit(f'routine: {base} is a session worktree, not the main checkout')
+    branch = _git(base, 'rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+    if branch != 'main':
+        raise SystemExit(f'routine: the main checkout is on branch {branch!r}, not main')
+    for attempt in range(3):
+        _git(base, 'fetch', '-q', 'origin', check=True)
+        ahead = int(_git(base, 'rev-list', '--count', 'origin/main..HEAD').stdout.strip() or 0)
+        behind = int(_git(base, 'rev-list', '--count', 'HEAD..origin/main').stdout.strip() or 0)
+        if behind:
+            if ahead:
+                r = _git(base, 'rebase', '--autostash', 'origin/main')
+                if r.returncode:
+                    # they clash with what is on origin: park them on a branch (kept, and pushed so
+                    # they are not only on this computer) and carry on from origin/main
+                    _git(base, 'rebase', '--abort')
+                    park = f'stranded/{date.today().isoformat()}-{_git(base, "rev-parse", "--short", "HEAD").stdout.strip()}'
+                    _git(base, 'branch', park, check=True)
+                    _git(base, 'push', '-q', 'origin', park)
+                    _git(base, 'reset', '-q', '--keep', 'origin/main', check=True)
+                    print(f'sync: STRANDED {ahead} local commit(s) clash with origin/main; parked on branch '
+                          f'{park} (also on GitHub) for a person to merge; main now = origin/main')
+                    return
+                print(f'sync: rebased {ahead} local commit(s) onto {behind} new on origin/main')
+            else:
+                _git(base, 'merge', '--ff-only', '--autostash', 'origin/main', check=True)
+                print(f'sync: fast-forwarded {behind} commit(s) from origin/main')
+        if not ahead:
+            return
+        if _git(base, 'push', '-q', 'origin', 'main').returncode == 0:
+            print(f'sync: pushed {ahead} commit(s) to origin/main')
+            return
+        # someone pushed between the fetch and the push: fetch and rebase again
+    raise SystemExit('routine: push to origin/main kept losing the race; try again')
+
+
+def _require_checkout(sync=True):
     why = checkout_problem()
     if why:
         raise SystemExit(f'routine: refusing to run: {why}')
+    if sync:
+        sync_main()
 
 
 def plan():
     _require_checkout()
+    lock()  # the older-data loop holds its pushes until publish or unlock
     today = date.today()
     seasons = in_season(today)
     due, why = xc_sim_due(today)
@@ -347,28 +426,29 @@ def publish(message, yes=False):
     Code changes the agent committed earlier in the run go out with it."""
     if not yes:
         raise SystemExit('publish needs --yes')
-    _require_checkout()
+    _require_checkout(sync=False)  # commit first, then sync rebases the commit (never stash the run's data)
     subprocess.run(['git', 'add', '--'] + [p for p in PUBLISH_PATHS if os.path.exists(os.path.join(BASE, p))],
                    cwd=BASE, check=True)
     staged = subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=BASE)
     if staged.returncode:
         subprocess.run(['git', 'commit', '-m', message], cwd=BASE, check=True)
-    subprocess.run(['git', 'push', 'origin', 'main'], cwd=BASE, check=True)
+    sync_main()  # takes in pushes made during the run, then pushes
     mark_reported()
+    unlock()
     print('pushed; GitHub Pages is deploying (gh run list --workflow deploy-pages.yml)')
 
 
 def main():
     ap = argparse.ArgumentParser(description='Site update routine (code steps)')
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for c in ('plan', 'scrape', 'sources', 'qaqc', 'downstream', 'check', 'mark-reported'):
+    for c in ('plan', 'scrape', 'sources', 'qaqc', 'downstream', 'check', 'mark-reported', 'sync', 'unlock'):
         sub.add_parser(c)
     p = sub.add_parser('publish')
     p.add_argument('--yes', action='store_true')
     p.add_argument('-m', '--message', default=f'data: routine update {date.today().isoformat()}')
     a = ap.parse_args()
     {'plan': plan, 'scrape': scrape, 'sources': sources, 'qaqc': qaqc, 'downstream': downstream, 'check': check,
-     'mark-reported': mark_reported}.get(a.cmd, lambda: publish(a.message, a.yes))()
+     'mark-reported': mark_reported, 'sync': sync_main, 'unlock': unlock}.get(a.cmd, lambda: publish(a.message, a.yes))()
 
 
 if __name__ == '__main__':
