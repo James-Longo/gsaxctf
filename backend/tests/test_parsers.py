@@ -4713,6 +4713,15 @@ def test_walk_and_hurdle_relays_are_not_the_flat_relay():
         assert canonical_event(n, 'Boys') == ('Boys', n)
 
 
+def test_relay_with_glued_meter_unit():
+    """Leavitt 2008 '4x100m Relay', UNH 2021 "#22 Women's 4 x 100m Relay": every such relay had been dropped."""
+    from backend.event_canon import canonical_event
+    assert canonical_event('4x100m Relay', 'Girls') == ('Girls', '4x100 Meter Relay')
+    assert canonical_event('4X800M Relay', 'Boys') == ('Boys', '4x800 Meter Relay')
+    assert canonical_event("#22 Women's 4 x 100m Relay", 'Girls') == ('Girls', '4x100 Meter Relay')
+    assert canonical_event('Girls JR 4x140y Relay', 'Girls') == ('Girls', '4x140 Yard Relay')
+
+
 def test_hog_relay_is_not_the_4x100():
     """2015 Downeaster: the throwers' 'Hog relay' (52-66 s) had merged into the boys 4x100."""
     from backend.event_canon import canonical_event
