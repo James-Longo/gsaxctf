@@ -65,6 +65,41 @@ def test_hand_time_h_kept_digits_unchanged():
     assert jump == ['17-04.50', '17-01.50']
 
 
+# Standard codes printed after the mark (falmouth5_21 2007): "11:47.0h B-AU"
+# parsed to "11:47.0-" (the code's dash kept, the h lost) and 107 rows were
+# dropped as a bad mark format.
+CODES = """\
+Girls 3200 Meter Run
+=======================================================================================
+       12:30.24  B-AU
+       13:00.24  B-PR
+    Name              Year School                  Finals                        Points
+=======================================================================================
+  1 Sample, Anna           Yarmouth              11:47.0h B-AU                8
+  2 Example, Fran          Falmouth              12:08.1h B-AU                6
+  3 Fake, Tess             Waynflete             12:30.9h B-PR                1
+  4 Pretend, Kay           Falmouth              13:05.20                     0
+
+Boys Long Jump
+=======================================================================================
+    Name              Year School                  Finals                        Points
+=======================================================================================
+  1 Sample, Tom            Yarmouth              17-04.50 B-PR                8
+  2 Example, Lou           Falmouth              J17-04.50 B-PR               6
+"""
+
+
+def test_mark_with_trailing_standard_code():
+    res = Sub5ColumnParser('codes.htm', text=CODES).parse()
+    by = {ev['event']: [r['result'] for r in ev['results']] for ev in res['events']}
+    run = next(v for k, v in by.items() if '3200' in k)
+    jump = next(v for k, v in by.items() if 'Long Jump' in k)
+    assert run == ['11:47.0h', '12:08.1h', '12:30.9h', '13:05.20']
+    assert jump == ['17-04.50', '17-04.50']
+
+
 if __name__ == "__main__":
     test_hand_time_h_kept_digits_unchanged()
     print("PASS test_hand_time_h_kept_digits_unchanged")
+    test_mark_with_trailing_standard_code()
+    print("PASS test_mark_with_trailing_standard_code")

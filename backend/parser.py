@@ -2167,6 +2167,12 @@ class Sub5ColumnParser:
 
                                 warnings = []
                                 if not (is_standard or is_numeric):
+                                    # a qualifier code after the mark ("12.6h B-AU",
+                                    # "5:36.5 B-PR", falmouth5_21 2007): the mark alone,
+                                    # not "12.6-" with the code's dash
+                                    mq = re.fullmatch(r'[jJ]?(\d[\d:.]*(?:-\d[\d.]*)?[hH]?)\s+[A-Za-z][A-Za-z-]*', res_val)
+                                    if mq:
+                                        res_val = mq.group(1)
                                     cleaned = re.sub(r'[^0-9:.-]', '', res_val)
                                     if cleaned:
                                         # (a hand time keeps its printed "h": "18.6h")
@@ -2314,6 +2320,12 @@ class Sub5ColumnParser:
                                 
                                 warnings = []
                                 if not (is_standard or is_numeric):
+                                    # a qualifier code after the mark ("12.6h B-AU",
+                                    # "5:36.5 B-PR", falmouth5_21 2007): the mark alone,
+                                    # not "12.6-" with the code's dash
+                                    mq = re.fullmatch(r'[jJ]?(\d[\d:.]*(?:-\d[\d.]*)?[hH]?)\s+[A-Za-z][A-Za-z-]*', res_val)
+                                    if mq:
+                                        res_val = mq.group(1)
                                     cleaned = re.sub(r'[^0-9:.-]', '', res_val)
                                     if cleaned:
                                         # (a hand time keeps its printed "h": "11:15.9h")
