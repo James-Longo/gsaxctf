@@ -1,7 +1,7 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2130592,
+"exact/alias": 2130620,
 "code": 259109,
 "truncation": 123950,
 "athlete-continuity": 52675,
@@ -9,7 +9,7 @@
 "bare name + level context": 28362,
 "manual (file rule)": 27722,
 "co-op label": 15157,
-"unresolved": 13341,
+"unresolved": 13313,
 "state-tagged (auto entry)": 9879,
 "spelling (fuzzy)": 3232,
 "file-expansion": 2322,
@@ -24,7 +24,7 @@
 "methods_by_strings": {
 "exact/alias": 4372,
 "state-tagged (auto entry)": 1572,
-"unresolved": 1304,
+"unresolved": 1303,
 "code": 676,
 "truncation": 538,
 "debris": 498,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 10714,
+"distinct_strings": 10713,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -11957,6 +11957,21 @@
 "method": "athlete-continuity",
 "how": "athlete-continuity"
 },
+"Hyde School": {
+"rows": 543,
+"seasons": {
+"XC": 105,
+"Outdoor": 264,
+"Indoor": 174
+},
+"years": [
+2004,
+2026
+],
+"id": "me-hs-hyde",
+"method": "exact",
+"how": "exact/alias"
+},
 "LHS": {
 "rows": 540,
 "seasons": {
@@ -12229,21 +12244,6 @@
 "id": "me-hs-cape-elizabeth",
 "method": "code",
 "how": "code"
-},
-"Hyde School": {
-"rows": 515,
-"seasons": {
-"XC": 105,
-"Outdoor": 236,
-"Indoor": 174
-},
-"years": [
-2004,
-2026
-],
-"id": "me-hs-hyde",
-"method": "exact",
-"how": "exact/alias"
 },
 "Houlton/Hodg": {
 "rows": 514,
@@ -43385,19 +43385,6 @@
 },
 "context_dependent": true,
 "how": "manual (file rule)"
-},
-"Hyde-Bath": {
-"rows": 28,
-"seasons": {
-"Outdoor": 28
-},
-"years": [
-2008,
-2008
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "N. Yarmouth Acad": {
 "rows": 28,
@@ -227774,20 +227761,6 @@
 "years": [
 2003,
 2003
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Hyde-Bath",
-"rows": 28,
-"seasons": {
-"Outdoor": 28
-},
-"years": [
-2008,
-2008
 ],
 "id": null,
 "method": "unresolved",
