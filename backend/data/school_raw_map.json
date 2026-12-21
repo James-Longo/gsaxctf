@@ -1,20 +1,20 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2130621,
-"code": 259110,
+"exact/alias": 2131574,
+"code": 259043,
 "truncation": 123950,
 "athlete-continuity": 52675,
 "mascot": 28802,
 "bare name + level context": 28362,
-"manual (file rule)": 27722,
+"manual (file rule)": 27662,
 "co-op label": 15157,
-"unresolved": 13313,
-"state-tagged (auto entry)": 9879,
-"spelling (fuzzy)": 3232,
-"file-expansion": 2322,
+"unresolved": 13145,
+"state-tagged (auto entry)": 9878,
+"spelling (fuzzy)": 3230,
+"file-expansion": 2302,
 "debris-salvage": 1323,
-"debris": 774,
+"debris": 757,
 "ambiguous": 600,
 "later-hs": 597,
 "company": 430,
@@ -22,16 +22,16 @@
 "co-op label -> host (co-op not active)": 183
 },
 "methods_by_strings": {
-"exact/alias": 4372,
-"state-tagged (auto entry)": 1572,
-"unresolved": 1303,
-"code": 676,
+"exact/alias": 4368,
+"state-tagged (auto entry)": 1571,
+"unresolved": 1196,
+"code": 672,
 "truncation": 538,
-"debris": 498,
+"debris": 481,
 "debris-salvage": 479,
 "athlete-continuity": 441,
 "manual (file rule)": 312,
-"spelling (fuzzy)": 283,
+"spelling (fuzzy)": 281,
 "bare name + level context": 84,
 "co-op label": 80,
 "mascot": 38,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 10713,
+"distinct_strings": 10578,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -170,11 +170,11 @@
 "how": "exact/alias"
 },
 "Scarborough": {
-"rows": 19978,
+"rows": 20009,
 "seasons": {
 "Indoor": 9392,
 "XC": 3412,
-"Outdoor": 7174
+"Outdoor": 7205
 },
 "years": [
 2003,
@@ -183,7 +183,7 @@
 "id": "me-hs-scarborough",
 "method": "exact",
 "by_id": {
-"me-hs-scarborough": 17950,
+"me-hs-scarborough": 17981,
 "me-ms-scarborough": 2028
 },
 "context_dependent": true,
@@ -367,9 +367,9 @@
 "how": "exact/alias"
 },
 "Noble": {
-"rows": 16870,
+"rows": 16917,
 "seasons": {
-"Outdoor": 7783,
+"Outdoor": 7830,
 "XC": 699,
 "Indoor": 8388
 },
@@ -380,7 +380,7 @@
 "id": "me-hs-noble",
 "method": "exact",
 "by_id": {
-"me-hs-noble": 16494,
+"me-hs-noble": 16541,
 "me-ms-noble": 376
 },
 "context_dependent": true,
@@ -388,6 +388,33 @@
 "hs": "me-hs-noble",
 "ms": "me-ms-noble"
 },
+"how": "exact/alias"
+},
+"Gorham": {
+"rows": 16859,
+"seasons": {
+"Outdoor": 5712,
+"XC": 2260,
+"Indoor": 8887
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-gorham",
+"method": "exact",
+"by_id": {
+"me-hs-gorham": 15715,
+"me-ms-gorham": 1144
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-gorham",
+"ms": "me-ms-gorham"
+},
+"flags": [
+"athletes contradict name match (me-ms-gorham -> me-hs-nya, 2/4)"
+],
 "how": "exact/alias"
 },
 "York High School": {
@@ -403,33 +430,6 @@
 ],
 "id": "me-hs-york",
 "method": "exact",
-"how": "exact/alias"
-},
-"Gorham": {
-"rows": 16784,
-"seasons": {
-"Outdoor": 5637,
-"XC": 2260,
-"Indoor": 8887
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-gorham",
-"method": "exact",
-"by_id": {
-"me-hs-gorham": 15640,
-"me-ms-gorham": 1144
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-gorham",
-"ms": "me-ms-gorham"
-},
-"flags": [
-"athletes contradict name match (me-ms-gorham -> me-hs-nya, 2/4)"
-],
 "how": "exact/alias"
 },
 "Mattanawcook": {
@@ -463,6 +463,30 @@
 ],
 "how": "exact/alias"
 },
+"Thornton Academy": {
+"rows": 16318,
+"seasons": {
+"Indoor": 4425,
+"Outdoor": 7648,
+"XC": 4245
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-thornton",
+"method": "exact",
+"by_id": {
+"me-hs-thornton": 15932,
+"me-ms-thornton": 386
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-thornton",
+"ms": "me-ms-thornton"
+},
+"how": "exact/alias"
+},
 "MTA": {
 "rows": 16308,
 "seasons": {
@@ -491,30 +515,6 @@
 ],
 "how": "code"
 },
-"Thornton Academy": {
-"rows": 16254,
-"seasons": {
-"Indoor": 4425,
-"Outdoor": 7584,
-"XC": 4245
-},
-"years": [
-2003,
-2027
-],
-"id": "me-hs-thornton",
-"method": "exact",
-"by_id": {
-"me-hs-thornton": 15868,
-"me-ms-thornton": 386
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-thornton",
-"ms": "me-ms-thornton"
-},
-"how": "exact/alias"
-},
 "Caribou": {
 "rows": 16150,
 "seasons": {
@@ -539,10 +539,10 @@
 "how": "exact/alias"
 },
 "Bonny Eagle": {
-"rows": 16091,
+"rows": 16110,
 "seasons": {
 "Indoor": 7128,
-"Outdoor": 6112,
+"Outdoor": 6131,
 "XC": 2851
 },
 "years": [
@@ -552,7 +552,7 @@
 "id": "me-hs-bonny-eagle",
 "method": "exact",
 "by_id": {
-"me-hs-bonny-eagle": 14473,
+"me-hs-bonny-eagle": 14492,
 "me-ms-bonny-eagle": 1618
 },
 "context_dependent": true,
@@ -667,6 +667,30 @@
 ],
 "how": "exact/alias"
 },
+"Greely": {
+"rows": 15271,
+"seasons": {
+"Indoor": 8863,
+"Outdoor": 4631,
+"XC": 1777
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-greely",
+"method": "exact",
+"by_id": {
+"me-hs-greely": 14276,
+"me-ms-greely": 995
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-greely",
+"ms": "me-ms-greely"
+},
+"how": "exact/alias"
+},
 "Central": {
 "rows": 15244,
 "seasons": {
@@ -697,30 +721,6 @@
 ],
 "how": "exact/alias"
 },
-"Greely": {
-"rows": 15215,
-"seasons": {
-"Indoor": 8863,
-"Outdoor": 4575,
-"XC": 1777
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-greely",
-"method": "exact",
-"by_id": {
-"me-hs-greely": 14220,
-"me-ms-greely": 995
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-greely",
-"ms": "me-ms-greely"
-},
-"how": "exact/alias"
-},
 "South Portland High School": {
 "rows": 15184,
 "seasons": {
@@ -737,10 +737,10 @@
 "how": "exact/alias"
 },
 "South Portland": {
-"rows": 14490,
+"rows": 14507,
 "seasons": {
 "Indoor": 6961,
-"Outdoor": 5198,
+"Outdoor": 5215,
 "XC": 2331
 },
 "years": [
@@ -750,7 +750,7 @@
 "id": "me-hs-south-portland",
 "method": "exact",
 "by_id": {
-"me-hs-south-portland": 14378,
+"me-hs-south-portland": 14395,
 "me-ms-south-portland": 112
 },
 "context_dependent": true,
@@ -761,10 +761,10 @@
 "how": "exact/alias"
 },
 "Windham": {
-"rows": 14044,
+"rows": 14109,
 "seasons": {
 "Indoor": 5768,
-"Outdoor": 6321,
+"Outdoor": 6386,
 "XC": 1955
 },
 "years": [
@@ -774,7 +774,7 @@
 "id": "me-hs-windham",
 "method": "exact",
 "by_id": {
-"me-hs-windham": 12776,
+"me-hs-windham": 12841,
 "me-ms-windham": 1238,
 "None": 30
 },
@@ -909,10 +909,10 @@
 "how": "exact/alias"
 },
 "Cheverus": {
-"rows": 11344,
+"rows": 11422,
 "seasons": {
 "Indoor": 4173,
-"Outdoor": 4617,
+"Outdoor": 4695,
 "XC": 2554
 },
 "years": [
@@ -924,10 +924,10 @@
 "how": "exact/alias"
 },
 "Westbrook": {
-"rows": 11112,
+"rows": 11119,
 "seasons": {
 "Indoor": 5210,
-"Outdoor": 4240,
+"Outdoor": 4247,
 "XC": 1662
 },
 "years": [
@@ -937,7 +937,7 @@
 "id": "me-hs-westbrook",
 "method": "exact",
 "by_id": {
-"me-hs-westbrook": 10050,
+"me-hs-westbrook": 10057,
 "me-ms-westbrook": 1062
 },
 "context_dependent": true,
@@ -1056,10 +1056,10 @@
 "how": "exact/alias"
 },
 "Lake Region": {
-"rows": 10324,
+"rows": 10359,
 "seasons": {
 "Indoor": 3780,
-"Outdoor": 4903,
+"Outdoor": 4938,
 "XC": 1641
 },
 "years": [
@@ -1069,7 +1069,7 @@
 "id": "me-hs-lake-region",
 "method": "exact",
 "by_id": {
-"me-hs-lake-region": 9781,
+"me-hs-lake-region": 9816,
 "me-ms-lake-region": 542,
 "None": 1
 },
@@ -1140,6 +1140,59 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Biddeford": {
+"rows": 9810,
+"seasons": {
+"Indoor": 5286,
+"Outdoor": 3095,
+"XC": 1429
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-biddeford",
+"method": "exact",
+"by_id": {
+"me-hs-biddeford": 9449,
+"me-ms-biddeford": 361
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-biddeford",
+"ms": "me-ms-biddeford"
+},
+"how": "exact/alias"
+},
+"Marshwood": {
+"rows": 9795,
+"seasons": {
+"Outdoor": 4301,
+"XC": 2711,
+"Indoor": 2783
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-marshwood",
+"method": "exact",
+"by_id": {
+"me-hs-marshwood": 9353,
+"me-ms-marshwood": 442
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-marshwood",
+"ms": "me-ms-marshwood"
+},
+"flags": [
+"athletes contradict name match (me-hs-marshwood -> me-hs-maranacook, 4/5)",
+"athletes contradict name match (me-ms-marshwood -> me-hs-marshwood, 6/6)",
+"athletes contradict name match (me-ms-marshwood -> me-hs-marshwood, 9/10)"
+],
+"how": "exact/alias"
+},
 "Camden Hills": {
 "rows": 9757,
 "seasons": {
@@ -1161,59 +1214,6 @@
 "by_level": {
 "hs": "me-hs-camden-hills",
 "ms": "me-ms-camden-rockport"
-},
-"how": "exact/alias"
-},
-"Marshwood": {
-"rows": 9725,
-"seasons": {
-"Outdoor": 4231,
-"XC": 2711,
-"Indoor": 2783
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-marshwood",
-"method": "exact",
-"by_id": {
-"me-hs-marshwood": 9283,
-"me-ms-marshwood": 442
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-marshwood",
-"ms": "me-ms-marshwood"
-},
-"flags": [
-"athletes contradict name match (me-hs-marshwood -> me-hs-maranacook, 4/5)",
-"athletes contradict name match (me-ms-marshwood -> me-hs-marshwood, 6/6)",
-"athletes contradict name match (me-ms-marshwood -> me-hs-marshwood, 9/10)"
-],
-"how": "exact/alias"
-},
-"Biddeford": {
-"rows": 9720,
-"seasons": {
-"Indoor": 5286,
-"Outdoor": 3005,
-"XC": 1429
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-biddeford",
-"method": "exact",
-"by_id": {
-"me-hs-biddeford": 9359,
-"me-ms-biddeford": 361
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-biddeford",
-"ms": "me-ms-biddeford"
 },
 "how": "exact/alias"
 },
@@ -1329,9 +1329,9 @@
 "how": "exact/alias"
 },
 "Massabesic": {
-"rows": 8833,
+"rows": 8839,
 "seasons": {
-"Outdoor": 3184,
+"Outdoor": 3190,
 "XC": 2472,
 "Indoor": 3177
 },
@@ -1342,7 +1342,7 @@
 "id": "me-hs-massabesic",
 "method": "exact",
 "by_id": {
-"me-hs-massabesic": 8418,
+"me-hs-massabesic": 8424,
 "me-ms-massabesic": 415
 },
 "context_dependent": true,
@@ -1436,9 +1436,9 @@
 "how": "exact/alias"
 },
 "Wells": {
-"rows": 8597,
+"rows": 8614,
 "seasons": {
-"Outdoor": 2624,
+"Outdoor": 2641,
 "XC": 1159,
 "Indoor": 4814
 },
@@ -1449,7 +1449,7 @@
 "id": "me-hs-wells",
 "method": "exact",
 "by_id": {
-"me-hs-wells": 8214,
+"me-hs-wells": 8231,
 "me-ms-wells": 383
 },
 "context_dependent": true,
@@ -1748,9 +1748,9 @@
 "how": "exact/alias"
 },
 "Fryeburg Academy": {
-"rows": 7688,
+"rows": 7708,
 "seasons": {
-"Outdoor": 2866,
+"Outdoor": 2886,
 "XC": 2630,
 "Indoor": 2192
 },
@@ -1761,7 +1761,7 @@
 "id": "me-hs-fryeburg",
 "method": "exact",
 "by_id": {
-"me-hs-fryeburg": 7646,
+"me-hs-fryeburg": 7666,
 "me-ms-molly-ockett": 42
 },
 "context_dependent": true,
@@ -1795,6 +1795,30 @@
 ],
 "id": "me-hs-leavitt",
 "method": "exact",
+"how": "exact/alias"
+},
+"Kennebunk": {
+"rows": 7530,
+"seasons": {
+"Outdoor": 3691,
+"XC": 2742,
+"Indoor": 1097
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-kennebunk",
+"method": "exact",
+"by_id": {
+"me-hs-kennebunk": 6958,
+"me-ms-kennebunk": 572
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-kennebunk",
+"ms": "me-ms-kennebunk"
+},
 "how": "exact/alias"
 },
 "CAPE": {
@@ -1831,30 +1855,6 @@
 "athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 20/21)",
 "athletes contradict name match (me-hs-cape-elizabeth -> me-ms-cape-elizabeth, 22/22)"
 ],
-"how": "exact/alias"
-},
-"Kennebunk": {
-"rows": 7502,
-"seasons": {
-"Outdoor": 3663,
-"XC": 2742,
-"Indoor": 1097
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-kennebunk",
-"method": "exact",
-"by_id": {
-"me-hs-kennebunk": 6930,
-"me-ms-kennebunk": 572
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-kennebunk",
-"ms": "me-ms-kennebunk"
-},
 "how": "exact/alias"
 },
 "Skowhegan": {
@@ -1912,10 +1912,10 @@
 "how": "exact/alias"
 },
 "Portland": {
-"rows": 7286,
+"rows": 7287,
 "seasons": {
 "Indoor": 3400,
-"Outdoor": 1955,
+"Outdoor": 1956,
 "XC": 1931
 },
 "years": [
@@ -2380,9 +2380,9 @@
 "how": "code"
 },
 "Sanford": {
-"rows": 6126,
+"rows": 6142,
 "seasons": {
-"Outdoor": 4486,
+"Outdoor": 4502,
 "XC": 1360,
 "Indoor": 280
 },
@@ -2393,7 +2393,7 @@
 "id": "me-hs-sanford",
 "method": "exact",
 "by_id": {
-"me-hs-sanford": 5918,
+"me-hs-sanford": 5934,
 "me-ms-sanford": 208
 },
 "context_dependent": true,
@@ -2404,10 +2404,10 @@
 "how": "exact/alias"
 },
 "North Yarmouth Academy": {
-"rows": 5989,
+"rows": 6029,
 "seasons": {
 "Indoor": 1774,
-"Outdoor": 3060,
+"Outdoor": 3100,
 "XC": 1155
 },
 "years": [
@@ -2417,7 +2417,7 @@
 "id": "me-hs-nya",
 "method": "exact",
 "by_id": {
-"me-hs-nya": 5941,
+"me-hs-nya": 5981,
 "me-ms-nya": 28,
 "coop-nya-maine-coast-waldorf": 20
 },
@@ -2897,10 +2897,10 @@
 "how": "exact/alias"
 },
 "Cape Elizabeth": {
-"rows": 5077,
+"rows": 5099,
 "seasons": {
 "Indoor": 261,
-"Outdoor": 1720,
+"Outdoor": 1742,
 "XC": 3096
 },
 "years": [
@@ -2910,7 +2910,7 @@
 "id": "me-hs-cape-elizabeth",
 "method": "exact",
 "by_id": {
-"me-hs-cape-elizabeth": 4333,
+"me-hs-cape-elizabeth": 4355,
 "me-ms-cape-elizabeth": 744
 },
 "context_dependent": true,
@@ -3144,26 +3144,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"TA": {
-"rows": 4444,
-"seasons": {
-"Indoor": 2005,
-"Outdoor": 1671,
-"XC": 768
-},
-"years": [
-2004,
-2022
-],
-"id": "me-hs-thornton",
-"method": "code",
-"by_id": {
-"me-hs-thornton": 4399,
-"me-ms-thornton": 45
-},
-"context_dependent": true,
-"how": "code"
-},
 "Scots": {
 "rows": 4426,
 "seasons": {
@@ -3183,6 +3163,26 @@
 },
 "context_dependent": true,
 "how": "mascot"
+},
+"TA": {
+"rows": 4425,
+"seasons": {
+"Indoor": 2005,
+"Outdoor": 1652,
+"XC": 768
+},
+"years": [
+2004,
+2022
+],
+"id": "me-hs-thornton",
+"method": "code",
+"by_id": {
+"me-hs-thornton": 4380,
+"me-ms-thornton": 45
+},
+"context_dependent": true,
+"how": "code"
 },
 "Edward Littl": {
 "rows": 4381,
@@ -3918,6 +3918,30 @@
 "method": "truncation+athletes",
 "how": "truncation"
 },
+"Poland": {
+"rows": 3245,
+"seasons": {
+"Indoor": 605,
+"Outdoor": 1465,
+"XC": 1175
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-poland",
+"method": "exact",
+"by_id": {
+"me-hs-poland": 3140,
+"me-ms-whittier": 105
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-poland",
+"ms": "me-ms-whittier"
+},
+"how": "exact/alias"
+},
 "Mt. Ararat High School": {
 "rows": 3229,
 "seasons": {
@@ -4022,30 +4046,6 @@
 },
 "context_dependent": true,
 "how": "truncation"
-},
-"Poland": {
-"rows": 3190,
-"seasons": {
-"Indoor": 605,
-"Outdoor": 1410,
-"XC": 1175
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-poland",
-"method": "exact",
-"by_id": {
-"me-hs-poland": 3085,
-"me-ms-whittier": 105
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-poland",
-"ms": "me-ms-whittier"
-},
-"how": "exact/alias"
 },
 "Hall-Dale High School": {
 "rows": 3189,
@@ -8292,36 +8292,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"W": {
-"rows": 1199,
-"seasons": {
-"Outdoor": 553,
-"XC": 646
-},
-"years": [
-2004,
-2022
-],
-"id": "me-hs-winthrop",
-"method": "athlete-continuity",
-"by_id": {
-"me-hs-winthrop": 354,
-"me-hs-westbrook": 238,
-"me-hs-windham": 206,
-"me-hs-waynflete": 141,
-"me-hs-wells": 98,
-"me-ms-wells": 74,
-"me-hs-waterville": 67,
-"None": 21
-},
-"context_dependent": true,
-"unresolved_rows": 21,
-"by_season": {
-"Outdoor": "me-hs-winthrop",
-"XC": "me-hs-westbrook"
-},
-"how": "athlete-continuity"
-},
 "Mount Blue JH": {
 "rows": 1197,
 "seasons": {
@@ -8384,6 +8354,36 @@
 "context_dependent": true,
 "unresolved_rows": 26,
 "how": "exact/alias"
+},
+"W": {
+"rows": 1182,
+"seasons": {
+"Outdoor": 536,
+"XC": 646
+},
+"years": [
+2004,
+2022
+],
+"id": "me-hs-winthrop",
+"method": "athlete-continuity",
+"by_id": {
+"me-hs-winthrop": 354,
+"me-hs-westbrook": 238,
+"me-hs-windham": 206,
+"me-hs-waynflete": 141,
+"me-hs-wells": 98,
+"me-ms-wells": 74,
+"me-hs-waterville": 67,
+"None": 4
+},
+"context_dependent": true,
+"unresolved_rows": 4,
+"by_season": {
+"Outdoor": "me-hs-winthrop",
+"XC": "me-hs-westbrook"
+},
+"how": "athlete-continuity"
 },
 "Great Salt B": {
 "rows": 1178,
@@ -9458,37 +9458,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"S": {
-"rows": 914,
-"seasons": {
-"XC": 559,
-"Outdoor": 355
-},
-"years": [
-2003,
-2021
-],
-"id": "me-hs-sanford",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-sanford": 416,
-"me-hs-scarborough": 282,
-"me-hs-spruce-mountain": 78,
-"None": 48,
-"me-hs-skowhegan": 31,
-"me-hs-south-portland": 25,
-"me-ms-shapleigh": 17,
-"me-ms-saco": 9,
-"me-hs-schenck": 8
-},
-"context_dependent": true,
-"unresolved_rows": 48,
-"by_season": {
-"XC": "me-hs-scarborough",
-"Outdoor": "me-hs-sanford"
-},
-"how": "manual (file rule)"
-},
 "Lisb/OH": {
 "rows": 914,
 "seasons": {
@@ -9530,6 +9499,37 @@
 "id": "me-hs-oxford-hills",
 "method": "code",
 "how": "code"
+},
+"S": {
+"rows": 894,
+"seasons": {
+"XC": 559,
+"Outdoor": 335
+},
+"years": [
+2003,
+2021
+],
+"id": "me-hs-sanford",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-sanford": 416,
+"me-hs-scarborough": 262,
+"me-hs-spruce-mountain": 78,
+"None": 48,
+"me-hs-skowhegan": 31,
+"me-hs-south-portland": 25,
+"me-ms-shapleigh": 17,
+"me-ms-saco": 9,
+"me-hs-schenck": 8
+},
+"context_dependent": true,
+"unresolved_rows": 48,
+"by_season": {
+"XC": "me-hs-scarborough",
+"Outdoor": "me-hs-sanford"
+},
+"how": "manual (file rule)"
 },
 "Valley Rivers MS": {
 "rows": 890,
@@ -9809,28 +9809,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"K": {
-"rows": 841,
-"seasons": {
-"XC": 642,
-"Outdoor": 199
-},
-"years": [
-2003,
-2019
-],
-"id": "me-hs-kennebunk",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-kennebunk": 621,
-"me-ms-kennebunk": 176,
-"None": 28,
-"me-ms-king": 16
-},
-"context_dependent": true,
-"unresolved_rows": 28,
-"how": "manual (file rule)"
-},
 "Oceanside Mi": {
 "rows": 834,
 "seasons": {
@@ -9844,6 +9822,28 @@
 "id": "me-ms-oceanside",
 "method": "truncation+athletes",
 "how": "truncation"
+},
+"K": {
+"rows": 826,
+"seasons": {
+"XC": 642,
+"Outdoor": 184
+},
+"years": [
+2003,
+2019
+],
+"id": "me-hs-kennebunk",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-kennebunk": 606,
+"me-ms-kennebunk": 176,
+"None": 28,
+"me-ms-king": 16
+},
+"context_dependent": true,
+"unresolved_rows": 28,
+"how": "manual (file rule)"
 },
 "Lis": {
 "rows": 826,
@@ -9991,34 +9991,6 @@
 "method": "code",
 "how": "code"
 },
-"B": {
-"rows": 810,
-"seasons": {
-"Indoor": 16,
-"Outdoor": 384,
-"XC": 410
-},
-"years": [
-2003,
-2019
-],
-"id": "me-hs-biddeford",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-biddeford": 393,
-"me-ms-biddeford": 119,
-"me-hs-boothbay": 91,
-"None": 64,
-"me-hs-bonny-eagle": 52,
-"me-hs-brunswick": 33,
-"me-ms-buckfield": 27,
-"me-hs-bangor": 26,
-"me-hs-buckfield": 5
-},
-"context_dependent": true,
-"unresolved_rows": 64,
-"how": "manual (file rule)"
-},
 "OOB": {
 "rows": 805,
 "seasons": {
@@ -10134,6 +10106,34 @@
 "method": "truncation",
 "how": "truncation"
 },
+"B": {
+"rows": 785,
+"seasons": {
+"Indoor": 16,
+"Outdoor": 359,
+"XC": 410
+},
+"years": [
+2003,
+2019
+],
+"id": "me-hs-biddeford",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-biddeford": 368,
+"me-ms-biddeford": 119,
+"me-hs-boothbay": 91,
+"None": 64,
+"me-hs-bonny-eagle": 52,
+"me-hs-brunswick": 33,
+"me-ms-buckfield": 27,
+"me-hs-bangor": 26,
+"me-hs-buckfield": 5
+},
+"context_dependent": true,
+"unresolved_rows": 64,
+"how": "manual (file rule)"
+},
 "Deering High Sch": {
 "rows": 784,
 "seasons": {
@@ -10247,6 +10247,38 @@
 "unresolved_rows": 12,
 "how": "exact/alias"
 },
+"Gray-New Gloucester": {
+"rows": 764,
+"seasons": {
+"Outdoor": 289,
+"XC": 471,
+"Indoor": 4
+},
+"years": [
+2004,
+2022
+],
+"id": "me-hs-gray-ng",
+"method": "exact",
+"by_id": {
+"me-hs-gray-ng": 515,
+"me-ms-gray-ng": 249
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-gray-ng",
+"ms": "me-ms-gray-ng"
+},
+"by_season": {
+"Outdoor": "me-hs-gray-ng",
+"XC": "me-ms-gray-ng",
+"Indoor": "me-hs-gray-ng"
+},
+"flags": [
+"athletes contradict name match (me-ms-gray-ng -> me-hs-sacopee, 7/8)"
+],
+"how": "exact/alias"
+},
 "Bath Middle": {
 "rows": 757,
 "seasons": {
@@ -10273,29 +10305,6 @@
 "id": "me-ms-spruce-mountain",
 "method": "exact",
 "how": "exact/alias"
-},
-"CE": {
-"rows": 750,
-"seasons": {
-"XC": 633,
-"Outdoor": 117
-},
-"years": [
-2004,
-2025
-],
-"id": "me-hs-cape-elizabeth",
-"method": "code",
-"by_id": {
-"me-hs-cape-elizabeth": 625,
-"me-ms-cape-elizabeth": 125
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-cape-elizabeth",
-"ms": "me-ms-cape-elizabeth"
-},
-"how": "code"
 },
 "LEW": {
 "rows": 747,
@@ -10414,6 +10423,29 @@
 "id": "me-ms-mt-view",
 "method": "exact",
 "how": "exact/alias"
+},
+"CE": {
+"rows": 728,
+"seasons": {
+"XC": 633,
+"Outdoor": 95
+},
+"years": [
+2004,
+2025
+],
+"id": "me-hs-cape-elizabeth",
+"method": "code",
+"by_id": {
+"me-hs-cape-elizabeth": 603,
+"me-ms-cape-elizabeth": 125
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-cape-elizabeth",
+"ms": "me-ms-cape-elizabeth"
+},
+"how": "code"
 },
 "KENN": {
 "rows": 727,
@@ -10793,38 +10825,6 @@
 "method": "truncation+athletes",
 "how": "truncation"
 },
-"Gray-New Gloucester": {
-"rows": 681,
-"seasons": {
-"Outdoor": 206,
-"XC": 471,
-"Indoor": 4
-},
-"years": [
-2004,
-2022
-],
-"id": "me-hs-gray-ng",
-"method": "exact",
-"by_id": {
-"me-hs-gray-ng": 432,
-"me-ms-gray-ng": 249
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-gray-ng",
-"ms": "me-ms-gray-ng"
-},
-"by_season": {
-"Outdoor": "me-hs-gray-ng",
-"XC": "me-ms-gray-ng",
-"Indoor": "me-hs-gray-ng"
-},
-"flags": [
-"athletes contradict name match (me-ms-gray-ng -> me-hs-sacopee, 7/8)"
-],
-"how": "exact/alias"
-},
 "Oxford": {
 "rows": 681,
 "seasons": {
@@ -10845,29 +10845,6 @@
 "context_dependent": true,
 "unresolved_rows": 5,
 "how": "truncation"
-},
-"FA": {
-"rows": 675,
-"seasons": {
-"XC": 87,
-"Outdoor": 448,
-"Indoor": 140
-},
-"years": [
-2005,
-2013
-],
-"id": "me-hs-fryeburg",
-"method": "code+athletes",
-"by_id": {
-"me-hs-fryeburg": 452,
-"me-hs-foxcroft": 223
-},
-"context_dependent": true,
-"flags": [
-"file expansion: None -> me-hs-fryeburg"
-],
-"how": "code"
 },
 "Valley": {
 "rows": 670,
@@ -11008,6 +10985,26 @@
 "id": "me-hs-nokomis",
 "method": "exact",
 "how": "exact/alias"
+},
+"FA": {
+"rows": 655,
+"seasons": {
+"XC": 87,
+"Indoor": 140,
+"Outdoor": 428
+},
+"years": [
+2005,
+2013
+],
+"id": "me-hs-fryeburg",
+"method": "code+athletes",
+"by_id": {
+"me-hs-fryeburg": 432,
+"me-hs-foxcroft": 223
+},
+"context_dependent": true,
+"how": "code"
 },
 "GORH": {
 "rows": 654,
@@ -12820,6 +12817,29 @@
 },
 "how": "exact/alias"
 },
+"Old Orchard Beach": {
+"rows": 457,
+"seasons": {
+"Outdoor": 338,
+"XC": 119
+},
+"years": [
+2004,
+2025
+],
+"id": "me-hs-old-orchard",
+"method": "exact",
+"by_id": {
+"me-hs-old-orchard": 449,
+"me-ms-loranger": 8
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-old-orchard",
+"ms": "me-ms-loranger"
+},
+"how": "exact/alias"
+},
 "Lake Region MS": {
 "rows": 457,
 "seasons": {
@@ -12882,29 +12902,6 @@
 "Indoor": "me-ms-harrison"
 },
 "how": "code"
-},
-"Old Orchard Beach": {
-"rows": 448,
-"seasons": {
-"Outdoor": 329,
-"XC": 119
-},
-"years": [
-2004,
-2025
-],
-"id": "me-hs-old-orchard",
-"method": "exact",
-"by_id": {
-"me-hs-old-orchard": 440,
-"me-ms-loranger": 8
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-old-orchard",
-"ms": "me-ms-loranger"
-},
-"how": "exact/alias"
 },
 "Peninsula School": {
 "rows": 448,
@@ -28752,29 +28749,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Unknown": {
-"rows": 78,
-"seasons": {
-"XC": 18,
-"Outdoor": 58,
-"Indoor": 2
-},
-"years": [
-2003,
-2026
-],
-"id": "x-unknown",
-"method": "exact",
-"by_id": {
-"x-unknown": 76,
-"me-hs-thornton": 2
-},
-"context_dependent": true,
-"flags": [
-"athletes contradict name match (x-unknown -> me-hs-thornton, 2/2)"
-],
-"how": "exact/alias"
-},
 "FFHSq": {
 "rows": 78,
 "seasons": {
@@ -28971,6 +28945,29 @@
 ],
 "id": "me-hs-york",
 "method": "exact",
+"how": "exact/alias"
+},
+"Unknown": {
+"rows": 77,
+"seasons": {
+"XC": 18,
+"Outdoor": 57,
+"Indoor": 2
+},
+"years": [
+2003,
+2026
+],
+"id": "x-unknown",
+"method": "exact",
+"by_id": {
+"x-unknown": 75,
+"me-hs-thornton": 2
+},
+"context_dependent": true,
+"flags": [
+"athletes contradict name match (x-unknown -> me-hs-thornton, 2/2)"
+],
 "how": "exact/alias"
 },
 "Ken": {
@@ -39620,25 +39617,6 @@
 "context_dependent": true,
 "how": "athlete-continuity"
 },
-"GPC": {
-"rows": 35,
-"seasons": {
-"Outdoor": 35
-},
-"years": [
-2006,
-2009
-],
-"id": "me-hs-greater-portland-christian",
-"method": "manual (file rule)",
-"by_id": {
-"None": 27,
-"me-hs-greater-portland-christian": 8
-},
-"context_dependent": true,
-"unresolved_rows": 27,
-"how": "manual (file rule)"
-},
 "Edward Little ME": {
 "rows": 35,
 "seasons": {
@@ -40579,6 +40557,25 @@
 "id": "me-hs-south-portland",
 "method": "exact",
 "how": "exact/alias"
+},
+"GPC": {
+"rows": 33,
+"seasons": {
+"Outdoor": 33
+},
+"years": [
+2006,
+2009
+],
+"id": "me-hs-greater-portland-christian",
+"method": "manual (file rule)",
+"by_id": {
+"None": 25,
+"me-hs-greater-portland-christian": 8
+},
+"context_dependent": true,
+"unresolved_rows": 25,
+"how": "manual (file rule)"
 },
 "No.Yarmouth": {
 "rows": 33,
@@ -47905,6 +47902,20 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
+"Greater Portland Christian": {
+"rows": 22,
+"seasons": {
+"Indoor": 1,
+"Outdoor": 21
+},
+"years": [
+2006,
+2010
+],
+"id": "me-hs-greater-portland-christian",
+"method": "exact",
+"how": "exact/alias"
+},
 "Gray-New Glouc.": {
 "rows": 22,
 "seasons": {
@@ -48861,19 +48872,6 @@
 "id": "me-hs-messalonskee",
 "method": "fuzzy",
 "how": "spelling (fuzzy)"
-},
-"Gr –": {
-"rows": 21,
-"seasons": {
-"Outdoor": 21
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "Lime": {
 "rows": 21,
@@ -56506,19 +56504,6 @@
 ],
 "id": "me-hs-mt-blue",
 "method": "code+comma-tail",
-"how": "code"
-},
-"GNG –": {
-"rows": 14,
-"seasons": {
-"Outdoor": 14
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-gray-ng",
-"method": "code",
 "how": "code"
 },
 "Booth Bay": {
@@ -64157,19 +64142,6 @@
 "method": "code+comma-tail",
 "how": "code"
 },
-"LR –": {
-"rows": 10,
-"seasons": {
-"Outdoor": 10
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-lake-region",
-"method": "code",
-"how": "code"
-},
 "Fryeburg Academy-ME": {
 "rows": 10,
 "seasons": {
@@ -66380,20 +66352,6 @@
 "id": "me-hs-mcauley",
 "method": "fuzzy+athletes",
 "how": "spelling (fuzzy)"
-},
-"Greater Portland Christian": {
-"rows": 9,
-"seasons": {
-"Indoor": 1,
-"Outdoor": 8
-},
-"years": [
-2006,
-2010
-],
-"id": "me-hs-greater-portland-christian",
-"method": "exact",
-"how": "exact/alias"
 },
 "PENQUIS VALLEY HIGH SCHOOL": {
 "rows": 9,
@@ -74900,19 +74858,6 @@
 2004
 ],
 "id": "me-hs-gsa",
-"method": "exact",
-"how": "exact/alias"
-},
-"Scarborough,": {
-"rows": 6,
-"seasons": {
-"Outdoor": 6
-},
-"years": [
-2004,
-2007
-],
-"id": "me-hs-scarborough",
 "method": "exact",
 "how": "exact/alias"
 },
@@ -90711,6 +90656,19 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
+"Scarborough,": {
+"rows": 3,
+"seasons": {
+"Outdoor": 3
+},
+"years": [
+2004,
+2004
+],
+"id": "me-hs-scarborough",
+"method": "exact",
+"how": "exact/alias"
+},
 "Windham,": {
 "rows": 3,
 "seasons": {
@@ -92005,32 +91963,6 @@
 "id": "me-hs-hermon",
 "method": "exact",
 "how": "exact/alias"
-},
-"Biddeford,": {
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-biddeford",
-"method": "exact",
-"how": "exact/alias"
-},
-"Feeney - WHS": {
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "sanford boys track": {
 "rows": 3,
@@ -100997,279 +100929,6 @@
 "id": "me-hs-mt-blue",
 "method": "code+comma-tail",
 "how": "code"
-},
-"–": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Kennebunk,": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-kennebunk",
-"method": "exact",
-"how": "exact/alias"
-},
-"Doehler - BE": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"VanLoenen - CHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"K. Brown - GHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Mellone - GHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Cox - BE": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Groeger - BE": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Worcester - BHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Keneagy - CHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Goda - MHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Longstaff - MHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Giddings - CHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Clark - BHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"McNerney - WHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Rogers - WHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Hodge - MHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Sellick - WHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Plummer - BHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Deen - WHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Locke - MHS": {
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
 },
 "Rockland,Rockland,": {
 "rows": 2,
@@ -116279,71 +115938,6 @@
 "method": "exact+season-words",
 "how": "exact/alias"
 },
-"1 Plaisted K": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"1 Lambert TA": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"1 Stevens C": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": "oos-auto-nh-stevens",
-"method": "exact+season-words",
-"how": "state-tagged (auto entry)"
-},
-"1 Desrochers C": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"1 Cheverus C": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-cheverus",
-"method": "exact+season-words",
-"how": "exact/alias"
-},
 "FR Brunswick": {
 "rows": 1,
 "seasons": {
@@ -116500,19 +116094,6 @@
 "method": "code+comma-tail",
 "how": "code"
 },
-"117.50": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
 "North Yarmouth Academy \"A\"": {
 "rows": 1,
 "seasons": {
@@ -116539,1346 +116120,7 @@
 "method": "fuzzy",
 "how": "spelling (fuzzy)"
 },
-"GNG – 10.41.6 4. Cutting – LR –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"Gr – 18.1 1. Hutchinson – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"GNG - 20.6 2. Price – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"relay – 4. Roy – LR –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"10.00.1 1. Rowe – GNG –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"LR – 40-11.004. Sanborn – GNG –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"GNG – 28-08.001. Bennett – GNG –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"GNG – 11.3 4. Kayoch – GNG –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"GNG – 12.0 1. Higgins – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"GNG – 15-02.00.5 4. Tomkinson – LR –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"LR – 85-03.001. Wolfe – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"Gr – 12.22.0 1. GNG –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"– GNG –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-gray-ng",
-"method": "code",
-"how": "code"
-},
-"– GNG": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-gray-ng",
-"method": "code",
-"how": "code"
-},
-"LR – 17-01.004. Tarling – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"LR – 14-05.001. Nickerson – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"– 3. Campbell – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"11.03.4 4. Grieves – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"GNG – 10.50.1 2. Greely –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"2. Maine – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"LR – 18.5 1. Diehl – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"LR – 19.4 2. Cunningham – LR –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Gr – 13.5 2. Kemp – LR –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Gr – 14.5 3. Werneth – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Gr – 31-10.002. Webb – LR –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"LR – 31-01.003. Seavey – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"GNG – 6.21.7 1. Lockhart – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"Gr – 6.34.6 2. Kiyanitoa – GNG –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"LR – 6.43.2 3. Leighton – Gr –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-"Gr -": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Greely –": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-greely",
-"method": "exact",
-"how": "exact/alias"
-},
-"Kenneubnk,": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-kennebunk",
-"method": "fuzzy",
-"how": "spelling (fuzzy)"
-},
 "BE/Md": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Michaud - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Nash - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Keahon - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"J. Brown - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Alan - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Finch - BE": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Arcaro - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Dohler - BE": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"B. Connolly - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Thomas - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Villacci - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"J. Pooler - NHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Arena - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Desrochers - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Derry - BE": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Stevens - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Digerum - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Stevens - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Semle - BE": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Pierce - NHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Demers - NHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Millett - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Britten - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Schoneberg - BE": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Swan - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Woods - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Tinker - BE": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Seiferth - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Perkins - GHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Bailey - BE": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Stokes - NHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Crosier - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Rochette - NHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Metcalf - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Snook - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Irish - WHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Martin - BHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Fitzpatrick - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Haddadi - WHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Wood - WHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Martin - WHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Sullivan - WHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Gamble - NHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Stewart - BHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Roche - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Gallager - WHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Snyder - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Dube - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Smith - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Plante - WHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Myers - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Carrier - BHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Flores - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Roach - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Allaire - NHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Anders - BHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Allen - WHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Lowell - WHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"O'Malley - MHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Oliver - NHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Breard - BHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Ford - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Lagasse - BHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Straw - NHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"Levitt - CHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": "me-hs-leavitt",
-"method": "fuzzy",
-"how": "spelling (fuzzy)"
-},
-"Roberge - BHS": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"151'4\"": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"149'10\"": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"10'": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"9'6\"": {
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-"4.42M": {
 "rows": 1,
 "seasons": {
 "Outdoor": 1
@@ -159014,7 +157256,7 @@
 "2007/Outdoor/gorhamboysmay_9": {
 "Gorham": "me-hs-gorham",
 "Marshwood": "me-hs-marshwood",
-"TA": "me-hs-thornton"
+"Thornton Academy": "me-hs-thornton"
 },
 "2007/Outdoor/gorhamgirls4_25": {
 "Bonny Eagle": "me-hs-bonny-eagle",
@@ -159039,6 +157281,16 @@
 "Gray-New Gloucester": "me-hs-gray-ng",
 "Lisbon": "me-hs-lisbon",
 "North Yarmouth Academy": "me-hs-nya"
+},
+"2007/Outdoor/greelyboys5_4": {
+"Gray-New Gloucester": "me-hs-gray-ng",
+"Greely": "me-hs-greely",
+"Lake Region": "me-hs-lake-region"
+},
+"2007/Outdoor/greelygirls5_4": {
+"Gray-New Gloucester": "me-hs-gray-ng",
+"Greely": "me-hs-greely",
+"Lake Region": "me-hs-lake-region"
 },
 "2007/Outdoor/halldaleboys5_3": {
 "Hall-Dale": "me-hs-hall-dale",
@@ -159086,9 +157338,9 @@
 "Sumner": "me-hs-sumner"
 },
 "2007/Outdoor/kennebunkboys4_24": {
-"B": "me-hs-biddeford",
-"K": "me-hs-kennebunk",
-"S": "me-hs-scarborough"
+"Biddeford": "me-hs-biddeford",
+"Kennebunk": "me-hs-kennebunk",
+"Scarborough": "me-hs-scarborough"
 },
 "2007/Outdoor/kennebunkrelays": {
 "BE": "me-hs-bonny-eagle",
@@ -159208,15 +157460,27 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2007/Outdoor/nobleboys4_24": {
-"Gorham": "me-hs-gorham"
+"Bonny Eagle": "me-hs-bonny-eagle",
+"Gorham": "me-hs-gorham",
+"Noble": "me-hs-noble"
 },
 "2007/Outdoor/noblegirls5_2": {
 "Biddeford": "me-hs-biddeford",
 "Marshwood": "me-hs-marshwood",
-"Noble": "me-hs-noble"
+"Noble": "me-hs-noble",
+"Windham": "me-hs-windham"
+},
+"2007/Outdoor/polandboys5_17": {
+"Gray-New Gloucester": "me-hs-gray-ng",
+"North Yarmouth Academy": "me-hs-nya",
+"Old Orchard Beach": "me-hs-old-orchard",
+"Poland": "me-hs-poland"
 },
 "2007/Outdoor/polandgirls5_17": {
-"Unknown": "x-unknown"
+"Gray-New Gloucester": "me-hs-gray-ng",
+"North Yarmouth Academy": "me-hs-nya",
+"Old Orchard Beach": "me-hs-old-orchard",
+"Poland": "me-hs-poland"
 },
 "2007/Outdoor/portlandgirls5_10": {
 "Gorham": "me-hs-gorham",
@@ -159394,18 +157658,26 @@
 "Waterville High School": "me-hs-waterville"
 },
 "2007/Outdoor/wellsboys4_30": {
-"CE": "me-hs-cape-elizabeth",
 "Cape Elizabeth": "me-hs-cape-elizabeth",
-"FA": "me-hs-fryeburg",
 "Fryeburg Academy": "me-hs-fryeburg",
-"GPC": null,
-"W": null,
 "Wells": "me-hs-wells"
 },
 "2007/Outdoor/wellsgirls4_30": {
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Wells": "me-hs-wells"
+},
+"2007/Outdoor/westbrookrelays": {
+"Biddeford": "me-hs-biddeford",
+"Gorham": "me-hs-gorham",
+"Kennebunk": "me-hs-kennebunk",
+"Marshwood": "me-hs-marshwood",
+"Massabesic": "me-hs-massabesic",
+"Sanford": "me-hs-sanford",
+"Scarborough": "me-hs-scarborough",
+"South Portland": "me-hs-south-portland",
+"Thornton Academy": "me-hs-thornton",
+"Windham": "me-hs-windham"
 },
 "2007/Outdoor/windhamboys5_17": {
 "Scarborough": "me-hs-scarborough",
@@ -225790,7 +224062,13 @@
 "Freeport Middle School": "me-ms-freeport",
 "Friends School of Portland": "me-ms-friends-portland",
 "Fryeburg Academy": "me-hs-fryeburg",
-"GPC": null,
+"GPC": {
+"id": "me-hs-greater-portland-christian",
+"held": {
+"None": 23,
+"me-hs-greater-portland-christian": 1
+}
+},
 "Gardiner Area High School": "me-hs-gardiner",
 "Gardiner Regional Middle School": "me-ms-gardiner",
 "GardinerHallDale indoor track 2016": "coop-it-gardiner-halldale-2016",
@@ -225886,7 +224164,10 @@
 "La Salle Academy": "oos-ri-la-salle-academy",
 "Lake Region High School": "me-hs-lake-region",
 "Lake Region Middle School": "me-ms-lake-region",
-"Lambert TA": null,
+"Lambert TA": {
+"id": null,
+"basis": "name only (no joined rows)"
+},
 "Lamoine Consolidated School": "me-ms-lamoine",
 "Landmark School": "oos-ma-landmark-school",
 "Lawrence High School": "me-hs-lawrence",
@@ -226054,7 +224335,10 @@
 "Phillips Exeter Academy": "oos-nh-phillips-exeter-academy",
 "Piscataquis Community High School": "me-hs-piscataquis",
 "Piscataquis Community Middle School": "me-ms-piscataquis",
-"Plaisted K": null,
+"Plaisted K": {
+"id": null,
+"basis": "name only (no joined rows)"
+},
 "Plymouth Reg": "oos-auto-nh-plymouth",
 "Poland Regional High School": "me-hs-poland",
 "Portland High School": "me-hs-portland",
@@ -226119,7 +224403,10 @@
 "St Michael School": "me-ms-st-michael-augusta",
 "Stearns High School": "me-hs-stearns",
 "StephenvilleNL": null,
-"Stevens": "oos-auto-nh-stevens",
+"Stevens": {
+"id": "oos-auto-nh-stevens",
+"basis": "name only (no joined rows)"
+},
 "Sumner Memorial High School": "me-hs-sumner",
 "Sumner Memorial middle grades": "me-ms-sumner",
 "SumnerNarraguagus indoor track": "coop-it-sumner-narraguagus",
@@ -228277,20 +226564,6 @@
 },
 {
 "raw": "Life Christian",
-"rows": 21,
-"seasons": {
-"Outdoor": 21
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Gr –",
 "rows": 21,
 "seasons": {
 "Outdoor": 21
@@ -234873,20 +233146,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Feeney - WHS",
-"rows": 3,
-"seasons": {
-"Outdoor": 3
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "Chatham Gol",
 "rows": 3,
 "seasons": {
@@ -236548,286 +234807,6 @@
 "rows": 2,
 "seasons": {
 "Indoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "–",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Doehler - BE",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "VanLoenen - CHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "K. Brown - GHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Mellone - GHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Cox - BE",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Groeger - BE",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Worcester - BHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Keneagy - CHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Goda - MHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Longstaff - MHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Giddings - CHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Clark - BHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "McNerney - WHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Rogers - WHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Hodge - MHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Sellick - WHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Plummer - BHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Deen - WHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Locke - MHS",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
 },
 "years": [
 2007,
@@ -240978,1435 +238957,7 @@
 "how": "unresolved"
 },
 {
-"raw": "1 Plaisted K",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "1 Lambert TA",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "1 Desrochers C",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "117.50",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "GNG – 10.41.6 4. Cutting – LR –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "Gr – 18.1 1. Hutchinson – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "GNG - 20.6 2. Price – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "relay – 4. Roy – LR –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "10.00.1 1. Rowe – GNG –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "LR – 40-11.004. Sanborn – GNG –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "GNG – 28-08.001. Bennett – GNG –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "GNG – 11.3 4. Kayoch – GNG –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "GNG – 12.0 1. Higgins – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "GNG – 15-02.00.5 4. Tomkinson – LR –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "LR – 85-03.001. Wolfe – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "Gr – 12.22.0 1. GNG –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "LR – 17-01.004. Tarling – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "LR – 14-05.001. Nickerson – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "– 3. Campbell – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "11.03.4 4. Grieves – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "GNG – 10.50.1 2. Greely –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "2. Maine – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "LR – 18.5 1. Diehl – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "LR – 19.4 2. Cunningham – LR –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Gr – 13.5 2. Kemp – LR –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Gr – 14.5 3. Werneth – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Gr – 31-10.002. Webb – LR –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "LR – 31-01.003. Seavey – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "GNG – 6.21.7 1. Lockhart – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "Gr – 6.34.6 2. Kiyanitoa – GNG –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "LR – 6.43.2 3. Leighton – Gr –",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "debris",
-"how": "debris"
-},
-{
-"raw": "Gr -",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "BE/Md",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Michaud - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Nash - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Keahon - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "J. Brown - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Alan - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Finch - BE",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Arcaro - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Dohler - BE",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "B. Connolly - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Thomas - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Villacci - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "J. Pooler - NHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Arena - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Desrochers - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Derry - BE",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Stevens - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Digerum - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Stevens - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Semle - BE",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Pierce - NHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Demers - NHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Millett - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Britten - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Schoneberg - BE",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Swan - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Woods - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Tinker - BE",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Seiferth - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Perkins - GHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Bailey - BE",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Stokes - NHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Crosier - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Rochette - NHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Metcalf - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Snook - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Irish - WHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Martin - BHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Fitzpatrick - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Haddadi - WHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Wood - WHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Martin - WHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Sullivan - WHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Gamble - NHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Stewart - BHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Roche - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Gallager - WHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Snyder - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Dube - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Smith - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Plante - WHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Myers - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Carrier - BHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Flores - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Roach - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Allaire - NHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Anders - BHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Allen - WHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Lowell - WHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "O'Malley - MHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Oliver - NHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Breard - BHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Ford - CHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Lagasse - BHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Straw - NHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Roberge - BHS",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "151'4\"",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "149'10\"",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "10'",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "9'6\"",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
-},
-"years": [
-2007,
-2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "4.42M",
 "rows": 1,
 "seasons": {
 "Outdoor": 1

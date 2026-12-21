@@ -1,0 +1,855 @@
+{
+ "source": "backend/data/sub5_archive/2007/Outdoor/westbrookrelays.htm",
+ "meet_name": "Westbrook Relays",
+ "date": null,
+ "school_codes": {
+  "Biddeford": "Biddeford",
+  "Cheverus": "Cheverus",
+  "Gorham": "Gorham",
+  "Kennebunk": "Kennebunk",
+  "Marshwood": "Marshwood",
+  "Massabesic": "Massabesic",
+  "Sanford": "Sanford",
+  "Scarborough": "Scarborough",
+  "South Portland": "South Portland",
+  "Thornton Academy": "Thornton Academy",
+  "Westbrook": "Westbrook",
+  "Windham": "Windham"
+ },
+ "notes": "Westbrook Relays 2007 score sheet (sub5 \"westbrookrelays.htm\", an Excel page): 17 rows, one per event, with only the six placers' team codes and marks, then each team's points; the sheet prints NO event names, no gender and no date. It is the same carnival and the same 17-event program as the 2008 sheet (transcribed/2008/Outdoor/westbrookrelays.json), so event names are INFERRED from the type and size of the marks (sums of three or four jumps/throws, relay times) and the 2008 event list: long jump 54'11, shot 122', 4x1600 19:28, 3x110 shuttle hurdles 48.6, distance medley 11:23, sprint medley 1:40, high jump 16'10, discus 373', freshman/sophomore 4x100 47.1, 4x100 45.7, triple jump 116', 4x300 hurdle relay 2:59.5, pole vault 30'6, 4x800 8:52, 4x200 1:38.3, 4x400 3:34.8, javelin 417'. Boys is inferred from the marks (4x100 45.7, 4x400 3:34.8, discus 373'), as in the 2008 copy. Date unknown (null). Field events are team sums (is_relay true, as in the 2008 file). Team codes are read from the header row in alphabetical order: Bi Biddeford, Ch Cheverus, Go Gorham (also printed Gor), Ke Kennebunk (also Ken), Md Marshwood, Ma Massabesic, Sa Sanford, Sc Scarborough, SP South Portland, TA Thornton Academy, We Westbrook (host, 0 points), Wi Windham. \"Md\" = Marshwood and \"Ma\" = Massabesic is the alphabetical reading of the columns; it is not stated on the sheet (a swap would change only these two schools). Ties as printed: high jump Sanford/Windham 16-08 share 2nd (7 points each); 4x100 Biddeford/Kennebunk 47.6 share 4th (3 points each); South Portland and Thornton 46.5 are placed 2nd and 3rd as the points show (8 and 6). One garbled character \"SP?\" in the shuttle hurdle row is South Portland. Printed totals (Bi 68, Ch 47, Go 82, Ke 7, Md 32, Ma 8, Sa 53, Sc 42, SP 61, TA 90, We 0, Wi 37) are reproduced by these rows with 10-8-6-4-2-1.",
+ "events": [
+  {
+   "event": "Long Jump",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Sanford",
+     "result": "54-11.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Gorham",
+     "result": "53-08.75",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "South Portland",
+     "result": "51-04.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Marshwood",
+     "result": "50-10.75",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Biddeford",
+     "result": "49-09.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Thornton Academy",
+     "result": "49-05.25",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Shot Put",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Thornton Academy",
+     "result": "122-01.25",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Biddeford",
+     "result": "120-11.75",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Gorham",
+     "result": "119-03.25",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Windham",
+     "result": "114-03.75",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Cheverus",
+     "result": "111-10.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "South Portland",
+     "result": "111-01",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "4x1600 Meter Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Cheverus",
+     "result": "19:28.4",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Scarborough",
+     "result": "19:37.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Marshwood",
+     "result": "19:47.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Biddeford",
+     "result": "19:55.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Massabesic",
+     "result": "20:31.4",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "South Portland",
+     "result": "20:34.2",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "3x110 Meter Shuttle Hurdle Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Gorham",
+     "result": "48.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "South Portland",
+     "result": "50.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Thornton Academy",
+     "result": "51.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Windham",
+     "result": "57.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Cheverus",
+     "result": "59.3",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Massabesic",
+     "result": "62.7",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Distance Medley Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Thornton Academy",
+     "result": "11:23.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Scarborough",
+     "result": "11:27.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Cheverus",
+     "result": "11:27.2",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Marshwood",
+     "result": "11:30.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Biddeford",
+     "result": "11:30.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Sanford",
+     "result": "11:44.1",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Sprint Medley Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Gorham",
+     "result": "1:40.4",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "South Portland",
+     "result": "1:41.8",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Biddeford",
+     "result": "1:42.8",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Windham",
+     "result": "1:43.3",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Kennebunk",
+     "result": "1:44.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Thornton Academy",
+     "result": "1:45.8",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "High Jump",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Thornton Academy",
+     "result": "16-10",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Sanford",
+     "result": "16-08",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Windham",
+     "result": "16-08",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Cheverus",
+     "result": "16-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Gorham",
+     "result": "16-04",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Marshwood",
+     "result": "15-08",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Discus",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Cheverus",
+     "result": "373-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Biddeford",
+     "result": "365-07",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Thornton Academy",
+     "result": "363-09",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Gorham",
+     "result": "363-08",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Windham",
+     "result": "336-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "South Portland",
+     "result": "313-05",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Freshman/Sophomore 4x100 Meter Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "South Portland",
+     "result": "47.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Thornton Academy",
+     "result": "49.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Gorham",
+     "result": "49.4",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Sanford",
+     "result": "49.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Marshwood",
+     "result": "50.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Massabesic",
+     "result": "50.4",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "4x100 Meter Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Gorham",
+     "result": "45.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Thornton Academy",
+     "result": "46.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "South Portland",
+     "result": "46.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Biddeford",
+     "result": "47.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Kennebunk",
+     "result": "47.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Marshwood",
+     "result": "48.6",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Triple Jump",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Sanford",
+     "result": "116-08.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Scarborough",
+     "result": "113-01.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Windham",
+     "result": "111-08.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Thornton Academy",
+     "result": "111-00",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Cheverus",
+     "result": "105-06.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Massabesic",
+     "result": "96-11.25",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "4x300 Meter Hurdle Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Gorham",
+     "result": "2:59.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "South Portland",
+     "result": "3:01.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Thornton Academy",
+     "result": "3:02.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Biddeford",
+     "result": "3:12.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Scarborough",
+     "result": "3:14.4",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Sanford",
+     "result": "3:23.9",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Pole Vault",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Thornton Academy",
+     "result": "30-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Biddeford",
+     "result": "28-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Scarborough",
+     "result": "28-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Sanford",
+     "result": "24-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Massabesic",
+     "result": "23-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Cheverus",
+     "result": "18-06",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "4x800 Meter Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Marshwood",
+     "result": "8:52.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Cheverus",
+     "result": "8:56.3",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Biddeford",
+     "result": "8:57.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Sanford",
+     "result": "8:58.4",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Kennebunk",
+     "result": "9:04.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Massabesic",
+     "result": "9:17.2",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "4x200 Meter Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "South Portland",
+     "result": "1:38.3",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Sanford",
+     "result": "1:38.9",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Thornton Academy",
+     "result": "1:39.4",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Marshwood",
+     "result": "1:43.2",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Cheverus",
+     "result": "1:44.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Biddeford",
+     "result": "1:45.5",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "4x400 Meter Relay",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Scarborough",
+     "result": "3:34.8",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Gorham",
+     "result": "3:35.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Biddeford",
+     "result": "3:42.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Windham",
+     "result": "3:42.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Thornton Academy",
+     "result": "3:44.9",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "South Portland",
+     "result": "3:47.4",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Javelin",
+   "gender": "Boys",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Biddeford",
+     "result": "417-10",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Gorham",
+     "result": "410-09",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Windham",
+     "result": "404-01",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Sanford",
+     "result": "384-11",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Thornton Academy",
+     "result": "373-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "South Portland",
+     "result": "361-01",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  }
+ ]
+}
