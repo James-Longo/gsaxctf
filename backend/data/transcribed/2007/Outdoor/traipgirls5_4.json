@@ -1,0 +1,672 @@
+{
+ "source": "backend/data/sub5_archive/2007/Outdoor/traipgirls5_4.htm",
+ "meet_name": "Freeport, Old Orchard & Seacoast Christian @ Traip",
+ "date": "2007-05-04",
+ "notes": "Meet 5-4-07G (Excel publish). The sheet's own title cell reads \"NYA, Traip Academy Seacoast Christian & GPC @ Yarmouth\" (printed with a trailing space), which does not match the schools on the sheet (Traip, Seacoast Christian, Freeport, Old Orchard Beach; the printed team scores list those four and no NYA or GPC); the boys sheet of the same day (traipboys5_4) is \"Freeport, Old Orchard & Seacost Christian @ Traip\" with the same four schools, so this sheet is read as the girls half of that Traip meet and the title treated as a stale header. If the Yarmouth meet existed the same day, these rows do not belong to it. No date printed; 2007-05-04 from the file name and sheet id. Printed team scores: Traip 102, Seacoast 59, Freeport 32, OOB 25. Recomputed from the printed points column (6-4-3-2-1; relays 6-4): Traip 102, Seacoast 59, Freeport 32, Old Orchard 22 with every code as printed. Two rows carry a school code that disagrees with the athlete's other row on this sheet: A. MacDonald prints OOB in the 100 and S.C. in the javelin (3rd, 3 points); H. Goodenow prints Free in the 100 and S.C. in the javelin (unscored). Both are stored under the school of the athlete's other row (A. MacDonald -> Old Orchard Beach, Ashley MacDonald, Old Orchard, 8 parsed rows 2006-2008 and no MacDonald at Seacoast; H. Goodenow -> Freeport, Hannah Goodenow, Freeport 4 rows, none at Seacoast). With MacDonald under Old Orchard the Old Orchard total is 25 as printed but Seacoast is 56 against the printed 59, so the sheet does not reconcile either way (3 points disagree, sheet arithmetic or a missing row not recoverable); the printed team totals sum to 218 against 215 from the rows. Names print as initial + surname and are kept so, except full first names the 2006-2008 parsed files give for that school with that initial + surname: Ashley MacDonald (Old Orchard 8), Olivia Roy (Traip 7+), Lauren Parker (Freeport 8), Cassie Ockerbloom (Traip 8), Amy Edwards (Freeport 1+), Erin Mardas (Old Orchard 1), Emily McPherson (Old Orchard 5+), Cady Koenigs (Old Orchard 2+), Larissa Simonds (Traip 5), Emma Kilgore (Traip 17), Darilynn Birse (Traip 2+), Phoebe Borden (Traip 9+), Leeann Reid (Traip 8+), Grace Drummond (Traip 3+), Kathleen Conroy (Traip 2+), Heather Orr (Traip 2), Hana Eaton (Traip 1; spelling as in that row), Courtney Connor (Traip 5), Lindsey Merrill (Freeport 9+), Shaina Richer (Seacoast Christian 4+), Jaylyn Acres (Seacoast 6), Liz Trafton (Seacoast 3+), Hannah Goodenow (Freeport 4), Amberle Bennett (Seacoast Christian 3+). Left as printed (no clear full name): A. Baker (parsed files show Adrian/Adrienne Baker at Freeport, ambiguous), A. Bonsaint, K. Beaudoin, S. St. Pierre, H. Rhea, K. Blank, M. Freeman, S. Moore, K. Greenier, K. PieKiewicz. H. Eaton's discus mark 47-01.5 is listed last with no points, after the 1st-place 44-07 (a worse mark scoring); stored as an unplaced extra mark (place null). Event names: Mile = 1600 Meter Run, 2 Mile = 3200 Meter Run, Racewalk = 1600 Meter Race Walk. Places are listing order (printed 6/4/3/2/1 are points). Relays are team rows only; no legs printed. 4x100 Freeport prints 1:00.1 and Racewalk 11:44.9 at one decimal (as printed). Nothing left out: every printed row with a mark is transcribed. All grades blank.",
+ "school_codes": {
+  "Traip": "Traip Academy",
+  "OOB": "Old Orchard Beach",
+  "S.C.": "Seacoast Christian",
+  "Seacoast C.": "Seacoast Christian",
+  "Free": "Freeport"
+ },
+ "team_rankings": [
+  {
+   "gender": "Girls",
+   "teams": [
+    {
+     "rank": 1,
+     "team": "Traip Academy",
+     "score": 102
+    },
+    {
+     "rank": 2,
+     "team": "Seacoast Christian",
+     "score": 59
+    },
+    {
+     "rank": 3,
+     "team": "Freeport",
+     "score": 32
+    },
+    {
+     "rank": 4,
+     "team": "Old Orchard Beach",
+     "score": 25
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "event": "100 Meter Dash",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Adrian Baker",
+     "school": "Freeport",
+     "result": "13.70",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Ashley MacDonald",
+     "school": "Old Orchard Beach",
+     "result": "14.00",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Olivia Roy",
+     "school": "Traip Academy",
+     "result": "14.20",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "Lauren Parker",
+     "school": "Freeport",
+     "result": "14.20",
+     "grade": ""
+    },
+    {
+     "place": 5,
+     "athlete": "Cassie Ockerbloom",
+     "school": "Traip Academy",
+     "result": "14.40",
+     "grade": ""
+    },
+    {
+     "place": 6,
+     "athlete": "Amy Edwards",
+     "school": "Freeport",
+     "result": "14.90",
+     "grade": ""
+    },
+    {
+     "place": 7,
+     "athlete": "Hannah Rhea",
+     "school": "Freeport",
+     "result": "15.00",
+     "grade": ""
+    },
+    {
+     "place": 8,
+     "athlete": "Miranda Freeman",
+     "school": "Seacoast Christian",
+     "result": "15.60",
+     "grade": ""
+    },
+    {
+     "place": 9,
+     "athlete": "K. Blank",
+     "school": "Freeport",
+     "result": "15.70",
+     "grade": ""
+    },
+    {
+     "place": 10,
+     "athlete": "Hannah Goodenow",
+     "school": "Freeport",
+     "result": "16.30",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "200 Meter Dash",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Cassie Ockerbloom",
+     "school": "Traip Academy",
+     "result": "28.70",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Adrian Baker",
+     "school": "Freeport",
+     "result": "30.00",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Lauren Parker",
+     "school": "Freeport",
+     "result": "30.40",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "Miranda Freeman",
+     "school": "Seacoast Christian",
+     "result": "33.90",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "400 Meter Dash",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Alyssa Bonsaint",
+     "school": "Traip Academy",
+     "result": "1:08.30",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Emily McPherson",
+     "school": "Old Orchard Beach",
+     "result": "1:27.50",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "800 Meter Run",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Kathleen Conroy",
+     "school": "Traip Academy",
+     "result": "2:46.50",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Phoebe Borden",
+     "school": "Traip Academy",
+     "result": "2:57.90",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Heather Orr",
+     "school": "Traip Academy",
+     "result": "3:01.40",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "Leeann Reid",
+     "school": "Traip Academy",
+     "result": "3:04.30",
+     "grade": ""
+    },
+    {
+     "place": 5,
+     "athlete": "K. Beaudoin",
+     "school": "Old Orchard Beach",
+     "result": "3:17.60",
+     "grade": ""
+    },
+    {
+     "place": 6,
+     "athlete": "Erin Mardas",
+     "school": "Old Orchard Beach",
+     "result": "3:18.50",
+     "grade": ""
+    },
+    {
+     "place": 7,
+     "athlete": "Sarah St Pierre",
+     "school": "Seacoast Christian",
+     "result": "3:18.70",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "1600 Meter Run",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Leeann Reid",
+     "school": "Traip Academy",
+     "result": "6:13.20",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Darilynn Birse",
+     "school": "Traip Academy",
+     "result": "6:15.40",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Lindsey Merrill",
+     "school": "Freeport",
+     "result": "6:19.30",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "Phoebe Borden",
+     "school": "Traip Academy",
+     "result": "6:31.30",
+     "grade": ""
+    },
+    {
+     "place": 5,
+     "athlete": "Grace Drummond",
+     "school": "Traip Academy",
+     "result": "6:32.50",
+     "grade": ""
+    },
+    {
+     "place": 6,
+     "athlete": "Emily McPherson",
+     "school": "Old Orchard Beach",
+     "result": "7:03.20",
+     "grade": ""
+    },
+    {
+     "place": 7,
+     "athlete": "Sarah St Pierre",
+     "school": "Seacoast Christian",
+     "result": "7:10.80",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "3200 Meter Run",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Emily McPherson",
+     "school": "Old Orchard Beach",
+     "result": "16:33.90",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Cady Koenigs",
+     "school": "Old Orchard Beach",
+     "result": "16:41.20",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "100 Meter Hurdles",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Emma Kilgore",
+     "school": "Traip Academy",
+     "result": "17.40",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Larissa Simonds",
+     "school": "Traip Academy",
+     "result": "18.80",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Shaina Richer",
+     "school": "Seacoast Christian",
+     "result": "19.70",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "Amberle Bennett",
+     "school": "Seacoast Christian",
+     "result": "22.00",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "300 Meter Hurdles",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Emma Kilgore",
+     "school": "Traip Academy",
+     "result": "53.30",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Shaina Richer",
+     "school": "Seacoast Christian",
+     "result": "55.30",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Darilynn Birse",
+     "school": "Traip Academy",
+     "result": "57.20",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "Amberle Bennett",
+     "school": "Seacoast Christian",
+     "result": "59.00",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "4x100 Meter Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Traip Academy",
+     "result": "55.60",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Freeport",
+     "result": "1:00.1",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "4x400 Meter Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Traip Academy",
+     "result": "4:44.80",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Seacoast Christian",
+     "result": "5:08.50",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "1600 Meter Race Walk",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Kelsey Pietkiewicz",
+     "school": "Freeport",
+     "result": "11:44.9",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "Long Jump",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Larissa Simonds",
+     "school": "Traip Academy",
+     "result": "14-04.00",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Adrian Baker",
+     "school": "Freeport",
+     "result": "13-10.00",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Emma Kilgore",
+     "school": "Traip Academy",
+     "result": "13-09.00",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "Triple Jump",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Larissa Simonds",
+     "school": "Traip Academy",
+     "result": "29-03.75",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Emma Kilgore",
+     "school": "Traip Academy",
+     "result": "28-07.25",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Darilynn Birse",
+     "school": "Traip Academy",
+     "result": "27-10.00",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "Courtney Connor",
+     "school": "Traip Academy",
+     "result": "27-05.00",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "Javelin",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Liz Trafton",
+     "school": "Seacoast Christian",
+     "result": "110-00.00",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Jaylyn Acres",
+     "school": "Seacoast Christian",
+     "result": "80-06.50",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Ashley MacDonald",
+     "school": "Old Orchard Beach",
+     "result": "67-07.50",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "Larissa Simonds",
+     "school": "Traip Academy",
+     "result": "66-08.00",
+     "grade": ""
+    },
+    {
+     "place": 5,
+     "athlete": "Heather Orr",
+     "school": "Traip Academy",
+     "result": "59-07.50",
+     "grade": ""
+    },
+    {
+     "place": 6,
+     "athlete": "S. Moore",
+     "school": "Seacoast Christian",
+     "result": "53-02.00",
+     "grade": ""
+    },
+    {
+     "place": 7,
+     "athlete": "Cady Koenigs",
+     "school": "Old Orchard Beach",
+     "result": "46-05.00",
+     "grade": ""
+    },
+    {
+     "place": 8,
+     "athlete": "Emily McPherson",
+     "school": "Old Orchard Beach",
+     "result": "38-07.00",
+     "grade": ""
+    },
+    {
+     "place": 9,
+     "athlete": "Kelsey Pietkiewicz",
+     "school": "Freeport",
+     "result": "37-03.00",
+     "grade": ""
+    },
+    {
+     "place": 10,
+     "athlete": "K. Greenier",
+     "school": "Seacoast Christian",
+     "result": "35-02.50",
+     "grade": ""
+    },
+    {
+     "place": 11,
+     "athlete": "Hannah Goodenow",
+     "school": "Freeport",
+     "result": "28-05.00",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "Discus",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Liz Trafton",
+     "school": "Seacoast Christian",
+     "result": "110-06.00",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Shaina Richer",
+     "school": "Seacoast Christian",
+     "result": "84-04.50",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "Jaylyn Acres",
+     "school": "Seacoast Christian",
+     "result": "65-04.50",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "Cady Koenigs",
+     "school": "Old Orchard Beach",
+     "result": "64-04.50",
+     "grade": ""
+    },
+    {
+     "place": 5,
+     "athlete": "Miranda Freeman",
+     "school": "Seacoast Christian",
+     "result": "44-07.00",
+     "grade": ""
+    },
+    {
+     "place": null,
+     "athlete": "Hana Eaton",
+     "school": "Traip Academy",
+     "result": "47-01.50",
+     "grade": ""
+    }
+   ]
+  },
+  {
+   "event": "Shot Put",
+   "gender": "Girls",
+   "is_relay": false,
+   "results": [
+    {
+     "place": 1,
+     "athlete": "Liz Trafton",
+     "school": "Seacoast Christian",
+     "result": "34-06.00",
+     "grade": ""
+    },
+    {
+     "place": 2,
+     "athlete": "Jaylyn Acres",
+     "school": "Seacoast Christian",
+     "result": "25-08.00",
+     "grade": ""
+    },
+    {
+     "place": 3,
+     "athlete": "S. Moore",
+     "school": "Seacoast Christian",
+     "result": "24-04.00",
+     "grade": ""
+    },
+    {
+     "place": 4,
+     "athlete": "K. Greenier",
+     "school": "Seacoast Christian",
+     "result": "18-02.00",
+     "grade": ""
+    },
+    {
+     "place": 5,
+     "athlete": "Cady Koenigs",
+     "school": "Old Orchard Beach",
+     "result": "17-11.00",
+     "grade": ""
+    }
+   ]
+  }
+ ]
+}
