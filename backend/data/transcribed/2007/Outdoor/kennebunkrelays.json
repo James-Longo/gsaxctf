@@ -1,0 +1,850 @@
+{
+ "source": "backend/data/sub5_archive/2007/Outdoor/kennebunkrelays.htm",
+ "meet_name": "Kennebunk Relays",
+ "date": "2007-05-04",
+ "school_codes": {
+  "Bi": "Biddeford",
+  "BE": "Bonny Eagle",
+  "Go": "Gorham",
+  "Ke": "Kennebunk",
+  "Md": "Marshwood",
+  "Ma": "Massabesic",
+  "McA": "Catherine McAuley",
+  "Sa": "Sanford",
+  "Sc": "Scarborough",
+  "SP": "South Portland",
+  "TA": "Thornton Academy",
+  "We": "Wells",
+  "Wi": "Windham",
+  "San": "Sanford"
+ },
+ "notes": "Kennebunk Relays 2007 score sheet (sub5 kennebunkrelays.htm, an Excel page): 17 rows, one per event, six placers' team codes and marks (field events are sums of a team's jumpers/throwers; relays are team times), then each team's points; the sheet prints no title, no gender and no date. Event abbreviations as printed: HJ, LJ, SP, Discus, TJ, Javelin, PV, 4x1600, 3 x HH, DMR, 800 MR, 4x1F/S, 4 x 100, 4x 800, 1600 MR, 4 x 200, 4 x 400. Names follow the 2007 Westbrook Relays transcription (same carnival, same program): 3 x HH = 3x100 shuttle hurdle relay (girls' hurdles are 100 m), 800 MR / 1600 MR = 800 / 1600 medley relays (as printed, not renamed sprint medley), 4x1F/S = freshman/sophomore 4x100 (inferred from its time, slower than the varsity 4x100). GIRLS is inferred from the marks (4x400 4:20, 4x800 10:20, HJ team sum 14-08, discus sum 295), as the parsed file also has it. DATE 2007-05-04 is the listing's date (web_date_mapping.json, 'May 4, 2007'), not printed on the sheet. Team codes read from the header row in alphabetical order: Bi Biddeford, BE Bonny Eagle, Go Gorham, Ke Kennebunk, Md Marshwood, Ma Massabesic, McA Catherine McAuley, Sa Sanford (also printed San.), Sc Scarborough, SP South Portland, TA Thornton Academy, We Wells, Wi Windham; Md=Marshwood and Ma=Massabesic is the alphabetical reading (Marshwood < Massabesic < McAuley), We=Wells (Westbrook ran its own relays that day) is inferred; the site's old parse stored Ma as 'Mattanawcook Academy', which is wrong (a Lincoln school far north of this carnival; Massabesic is the alphabetical fit and every Ma row scores under the Ma column). Two rows contradict their own point columns and are transcribed as printed: 800 MR prints 'Md 2:07.7' 4th but the 4 points sit in the Ma column (Ma would be 4th); 4x1F/S prints Go 55.7 2nd and BE 56.6 3rd but gives BE 8 and Go 6 (the order of the two is swapped relative to the points). Ties: HJ Kennebunk and McAuley both 13-04 (4th, 3 points each); 4x100 BE and Md both 55.9 (printed 'BE/Md', 6th, 0.5 points each, two rows). Pole vault has five placers (SP 6-06 is 5th, the 6th place is blank). '182 1.5' in the discus prints without the foot mark: 182-01.5. Printed team totals (Bi 35, BE 34.5, Go 61, Ke 56, Md 23.5, Ma 25, McA 40, Sa 52, Sc 72, SP 28, TA 78, We 2, Wi 19) are reproduced by the point columns (see check in findings). [o07b verify] The team printed only as 'We' (4x200 5th, 2:04.9) is left out: the sheet does not say whether it is Wells or Westbrook (Westbrook is likelier, every other team being Class A SMAA, but that is not proof). '800 MR' / '1600 MR' named Girls 800 / 1600 Meter Sprint Medley Relay, as stored elsewhere.",
+ "events": [
+  {
+   "event": "Girls High Jump",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Bonny Eagle",
+     "result": "14-08",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Thornton Academy",
+     "result": "14-04",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Scarborough",
+     "result": "13-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Kennebunk",
+     "result": "13-04",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Catherine McAuley",
+     "result": "13-04",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Windham",
+     "result": "12-10",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls Long Jump",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Sanford",
+     "result": "44-07.75",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Thornton Academy",
+     "result": "43-01.75",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Gorham",
+     "result": "42-11.75",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Marshwood",
+     "result": "40-05.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Massabesic",
+     "result": "38-09.25",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Biddeford",
+     "result": "38-01.5",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls Shot Put",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Thornton Academy",
+     "result": "102-11.75",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Marshwood",
+     "result": "83-01",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Kennebunk",
+     "result": "74-09.25",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Gorham",
+     "result": "74-02.25",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Scarborough",
+     "result": "72-04.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Sanford",
+     "result": "71-05.25",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls Discus",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Thornton Academy",
+     "result": "295-03.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Biddeford",
+     "result": "243-07",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Marshwood",
+     "result": "230-05",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Scarborough",
+     "result": "210-08",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Sanford",
+     "result": "210-02",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "South Portland",
+     "result": "182-01.5",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls Triple Jump",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Gorham",
+     "result": "94-05.75",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Thornton Academy",
+     "result": "89-07.25",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Kennebunk",
+     "result": "88-11.25",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Scarborough",
+     "result": "84-05.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Bonny Eagle",
+     "result": "83-10.25",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Sanford",
+     "result": "82-10.5",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls Javelin",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Sanford",
+     "result": "233-10",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Kennebunk",
+     "result": "232-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Biddeford",
+     "result": "223-05",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Marshwood",
+     "result": "217-11",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "South Portland",
+     "result": "187-05",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Gorham",
+     "result": "184-00",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls Pole Vault",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Scarborough",
+     "result": "22-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Gorham",
+     "result": "21-09",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Kennebunk",
+     "result": "20-03",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Thornton Academy",
+     "result": "11-06",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "South Portland",
+     "result": "06-06",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls 4x1600 Meter Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Catherine McAuley",
+     "result": "24:17.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Scarborough",
+     "result": "25:52.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Kennebunk",
+     "result": "26:32.9",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "South Portland",
+     "result": "27:08.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Thornton Academy",
+     "result": "27:14.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Massabesic",
+     "result": "27:21.5",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls 3x100 Meter Shuttle Hurdle Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "South Portland",
+     "result": "55.4",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Windham",
+     "result": "55.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Sanford",
+     "result": "56.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Scarborough",
+     "result": "57.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Gorham",
+     "result": "59.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Thornton Academy",
+     "result": "59.7",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls Distance Medley Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Catherine McAuley",
+     "result": "13:09.3",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Massabesic",
+     "result": "13:34.3",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Bonny Eagle",
+     "result": "13:43.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "South Portland",
+     "result": "13:50.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Scarborough",
+     "result": "13:55.8",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Thornton Academy",
+     "result": "14:22.5",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls 800 Meter Sprint Medley Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Kennebunk",
+     "result": "1:55.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Gorham",
+     "result": "1:59.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Catherine McAuley",
+     "result": "2:06.2",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Marshwood",
+     "result": "2:07.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "South Portland",
+     "result": "2:11.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Sanford",
+     "result": "2:12.1",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls Freshman/Sophomore 4x100 Meter Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Biddeford",
+     "result": "54.8",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Gorham",
+     "result": "55.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Bonny Eagle",
+     "result": "56.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Thornton Academy",
+     "result": "57.2",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "South Portland",
+     "result": "58.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Sanford",
+     "result": "59.0",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls 4x100 Meter Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Thornton Academy",
+     "result": "53.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Scarborough",
+     "result": "53.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Gorham",
+     "result": "54.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Sanford",
+     "result": "54.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Kennebunk",
+     "result": "55.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Bonny Eagle",
+     "result": "55.9",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Marshwood",
+     "result": "55.9",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls 4x800 Meter Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Catherine McAuley",
+     "result": "10:20.8",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Scarborough",
+     "result": "10:40.9",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Massabesic",
+     "result": "10:57.3",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Sanford",
+     "result": "11:09.3",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Thornton Academy",
+     "result": "11:19.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Marshwood",
+     "result": "11:28.9",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls 1600 Meter Sprint Medley Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Biddeford",
+     "result": "4:41.5",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Sanford",
+     "result": "5:08.4",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Thornton Academy",
+     "result": "5:12.9",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Massabesic",
+     "result": "5:24.9",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Windham",
+     "result": "5:30.2",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "South Portland",
+     "result": "5:32.4",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls 4x200 Meter Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Scarborough",
+     "result": "1:54.8",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Bonny Eagle",
+     "result": "1:55.3",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Windham",
+     "result": "2:01.7",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Sanford",
+     "result": "2:02.9",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Kennebunk",
+     "result": "2:05.5",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  },
+  {
+   "event": "Girls 4x400 Meter Relay",
+   "gender": "Girls",
+   "is_relay": true,
+   "results": [
+    {
+     "place": 1,
+     "school": "Gorham",
+     "result": "4:20.0",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 2,
+     "school": "Kennebunk",
+     "result": "4:20.1",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 3,
+     "school": "Scarborough",
+     "result": "4:20.9",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 4,
+     "school": "Thornton Academy",
+     "result": "4:21.2",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 5,
+     "school": "Windham",
+     "result": "4:31.6",
+     "athletes": [],
+     "athlete": null
+    },
+    {
+     "place": 6,
+     "school": "Catherine McAuley",
+     "result": "4:36.7",
+     "athletes": [],
+     "athlete": null
+    }
+   ]
+  }
+ ]
+}
