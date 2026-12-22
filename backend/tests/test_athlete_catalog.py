@@ -80,6 +80,14 @@ def test_middle_initials_side_by_side_are_two_runners():
     assert not _together(_runners(rows), 'Kevin A Smith', 'Kevin J Smith')
 
 
+def test_nickname_and_full_name_on_one_team_are_one_runner_unless_they_race():
+    rows = [_row('Kaitlin Libby', 2009, 'A', '11:40', event='Girls 2 Mile Run CC'),
+            _row('Katie Libby', 2009, 'B', '11:45', event='Girls 2 Mile Run CC')]
+    assert _together(_runners(rows), 'Kaitlin Libby', 'Katie Libby')
+    rows.append(_row('Kaitlin Libby', 2009, 'B', '11:50', event='Girls 2 Mile Run CC'))
+    assert not _together(_runners(rows), 'Kaitlin Libby', 'Katie Libby')
+
+
 def test_one_shared_meet_does_not_split_a_misprinted_name():
     rows = (_meets('Kelly Tynan', ['A', 'B', 'C'], '11:40')
             + [_row('Kelly Tanan', 2009, 'D', '11:45', event='Boys 1 Mile Run CC'),

@@ -110,6 +110,24 @@ NICK = [
     ('spencer', 'spence'), ('sebastian', 'seb'), ('vincent', 'vinny'),
     ('lawrence', 'larry'), ('raymond', 'ray'), ('henry', 'hank'),
 ]
+# More short forms, added 2026-12-22: each splits runners in the store who share a school, a surname and events and
+# are almost never seen in one race (David/Dave 11 pairs, none in one race).
+NICK += [(full, short) for full, shorts in {
+    'david': 'dave davey', 'robert': 'robbie', 'abraham': 'abe', 'mathew': 'matt', 'sullivan': 'sully',
+    'harold': 'harry', 'timothy': 'timmy', 'oliver': 'ollie', 'theodore': 'teddy', 'jonathan': 'jonny',
+    'kenneth': 'kenny', 'nicolas': 'nick', 'tobias': 'toby', 'edmund': 'eddie', 'alfred': 'alfie',
+    'gerald': 'gerry jerry', 'frederick': 'freddie fritz', 'donald': 'donnie', 'joshua': 'joshie', 'jakob': 'jake',
+    'cassandra': 'cassie', 'kassandra': 'kassie', 'kassandre': 'kassie', 'allison': 'allie ali', 'alison': 'allie ally ali',
+    'allyson': 'allie ally ali', 'alexandra': 'allie ali ally lexi', 'nicole': 'nikki', 'lillian': 'lily lilly', 'lilian': 'lily',
+    'addison': 'addie addy', 'adeline': 'addie addy', 'madelyn': 'maddy maddie madi', 'madeline': 'maddy madi',
+    'madeleine': 'maddy madi', 'madison': 'maddy madi', 'madalyn': 'maddie maddy', 'melissa': 'missy',
+    'kathleen': 'katie kate', 'katherine': 'katy', 'kathryn': 'katy', 'katharine': 'katie kate', 'catherine': 'catie cathy',
+    'katelyn': 'katie kate katy', 'katelynn': 'katie kate', 'kaitlyn': 'katie kate', 'kaitlin': 'katie kate',
+    'kaitlynn': 'katie', 'cathalina': 'cathy', 'abigail': 'abbey', 'tabitha': 'tabby', 'gabrielle': 'gabi gabbie',
+    'gabriella': 'gabi gabbie', 'guinevere': 'gwen', 'samantha': 'sammi sammy', 'lucia': 'lucy', 'lucinda': 'lucy',
+    'elisabeth': 'ellie liz', 'elizabeth': 'ellie lizzy', 'rosemary': 'rosie', 'theresa': 'tess', 'emily': 'emmy',
+    'evelyn': 'evvie', 'jacalyn': 'jacki jackie', 'jacqueline': 'jackie', 'michaela': 'mickey',
+}.items() for short in shorts.split()]
 NICKSET = {frozenset(p) for p in NICK}
 
 
