@@ -3,7 +3,7 @@
 //   npm --prefix ui run check:entries
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { backToBack, slowAfter, chooseEntries } from '../src/postseasonEntries.js'
+import { backToBack, slowAfter, chooseEntries, placePoints, tiePoints } from '../src/postseasonEntries.js'
 
 const INDOOR = ['4x800m Relay', '55m Hurdles', '55m Dash', '1 Mile Run', '400m Dash', '800m Run', '200m Dash', '2 Mile Run', '4x200m Relay',
     'Shot Put', 'Long Jump']
@@ -66,6 +66,24 @@ test('and left out when another event is worth as much or the slower race scores
     const out = chooseEntries([ind('A', '400m Dash', 10, 1, '52.00'), ind('A', '800m Run', 1, 6, '2:06.50'), ...deep,
         ind('R7', '800m Run', 0, 7, '2:06.60')], [], 3, slow([]))
     assert.deepEqual(events(out, 'A'), ['400m Dash'])
+})
+
+test('tied marks share the points of the places they fill', () => {
+    assert.equal(tiePoints(TABLE, 2), 8)
+    assert.equal(tiePoints(TABLE, 2, 2), 7)
+    assert.equal(tiePoints(TABLE, 6, 2), 0.5)
+    assert.equal(tiePoints(TABLE, 7, 3), 0)
+    // the same height from two meets' files ties, whatever its spelling; places after a tie are skipped
+    const vault = ['8-0', '7-6', '7-06.00', '7-0', 'NH'].map(mark => ({ mark }))
+    assert.deepEqual(placePoints(vault, r => r.mark, TABLE).map(p => [p.rank, p.pts]), [[1, 10], [2, 7], [2, 7], [4, 4], [null, 0]])
+    // tied second in the dash (7 points) is worth less than second in the slowed 800 (8)
+    const mine = [ind('A', '400m Dash', 10, 1, '52.00'), ind('A', '800m Run', 10, 1, '2:00.00'), ind('A', 'Long Jump', 8, 2, '20-00')]
+    const got = chooseEntries([...mine, ind('A', '55m Dash', tiePoints(TABLE, 2, 2), 2, '6.80'), ...field800], [], 3, slow([]))
+    assert.deepEqual(events(got, 'A'), ['400m Dash', '800m Run', 'Long Jump'])
+    // an 800 best run right after the 400 is kept as it is, and shared with the runner tied with it
+    const rows = [row('A', '2027-01-09', '400m Dash', '52.00'), row('A', '2027-01-09', '800m Run', '2:02.00')]
+    const kept = chooseEntries([ind('A', '400m Dash', 10, 1, '52.00'), ind('A', '800m Run', 9, 1, '2:02.00'), ...field800], [], 3, slow(rows))
+    assert.equal(kept.find(e => e.athlete_name === 'A' && e.event === 'Boys 800m Run').potentialPts, 9)
 })
 
 test('the event limit counts relay legs, and a leg next to an individual event stands', () => {

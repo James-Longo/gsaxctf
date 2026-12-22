@@ -2,7 +2,7 @@ import { Fragment, useState, useMemo, useEffect } from 'react'
 import { parseMark, normalizeEvent, isDistanceEvent, asset, fetchGz } from './utils'
 import './App.css'
 import Tip from './Tip'
-import { eventSlot, slowAfter, chooseEntries } from './postseasonEntries'
+import { eventSlot, slowAfter, chooseEntries, placePoints } from './postseasonEntries'
 
 // Typical championship mark vs the mean of an athlete's two best marks that season, as a
 // log-scale spread by event family: robust SD of the misses over 164 PVC/EMITL and state
@@ -501,7 +501,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
             let currentRank = 1;
             for (let i = 0; i < results.length; i++) {
-                if (i > 0 && results[i].mark !== results[i - 1].mark) {
+                if (i > 0 && parseMark(results[i].mark).value !== parseMark(results[i - 1].mark).value) {
                     currentRank = i + 1;
                 }
                 results[i].calculatedRank = currentRank;
@@ -543,28 +543,8 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                 results.sort((a, b) => isBetter(a.mark, b.mark) ? -1 : isBetter(b.mark, a.mark) ? 1 : 0);
                 const scoringRules = rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay)
 
-                let effectiveRank = 1;
-                let validCount = 0;
-                let lastValidMark = null;
-
-                for (let i = 0; i < results.length; i++) {
-                    const p = parseMark(results[i].mark);
-                    if (!p.valid) {
-                        results[i].tempRank = null;
-                        results[i].potentialPts = 0;
-                        continue;
-                    }
-
-                    if (validCount > 0 && results[i].mark !== lastValidMark) {
-                        effectiveRank = validCount + 1;
-                    }
-
-                    results[i].tempRank = effectiveRank;
-                    results[i].potentialPts = effectiveRank <= scoringRules.length ? scoringRules[effectiveRank - 1] : 0;
-
-                    lastValidMark = results[i].mark;
-                    validCount++;
-                }
+                placePoints(results, r => r.mark, scoringRules)
+                    .forEach(({ rank, pts }, i) => { results[i].tempRank = rank; results[i].potentialPts = pts });
             });
         };
 
@@ -590,56 +570,8 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             results.sort((a, b) => isBetter(run(a), run(b)) ? -1 : isBetter(run(b), run(a)) ? 1 : 0);
             const scoringRules = results.length ? rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay) : []
 
-            let effectiveRank = 1;
-            let validCount = 0;
-            let lastValidMark = null;
-
-            for (let i = 0; i < results.length; i++) {
-                const p = parseMark(results[i].mark);
-                if (!p.valid) {
-                    results[i].calculatedRank = null;
-                    results[i].optimizedPts = 0;
-                    continue;
-                }
-
-                if (validCount > 0 && run(results[i]) !== lastValidMark) {
-                    effectiveRank = validCount + 1;
-                }
-
-                results[i].calculatedRank = effectiveRank;
-
-                if (effectiveRank <= scoringRules.length) {
-                    // Tie splitting logic
-                    let tieCount = 1;
-                    let j = i + 1;
-                    // Only count ties for VALID marks
-                    while (j < results.length && run(results[j]) === run(results[i]) && parseMark(results[j].mark).valid) {
-                        tieCount++;
-                        j++;
-                    }
-
-                    let pointSum = 0;
-                    for (let k = effectiveRank - 1; k < Math.min(scoringRules.length, effectiveRank - 1 + tieCount); k++) {
-                        pointSum += scoringRules[k];
-                    }
-
-                    const perAthlete = pointSum / tieCount;
-                    for (let k = i; k < i + tieCount; k++) {
-                        results[k].optimizedPts = perAthlete;
-                    }
-
-                    // Increment loop index and validCount by the number of people tied
-                    // but we need to handle the loop index increment correctly
-                    const jump = tieCount - 1;
-                    lastValidMark = run(results[i]);
-                    validCount += tieCount;
-                    i += jump;
-                } else {
-                    results[i].optimizedPts = 0;
-                    lastValidMark = run(results[i]);
-                    validCount++;
-                }
-            }
+            placePoints(results, run, scoringRules)
+                .forEach(({ rank, pts }, i) => { results[i].calculatedRank = rank; results[i].optimizedPts = pts });
         });
 
         Object.keys(finalGroups).forEach(k => { if (!finalGroups[k].length) delete finalGroups[k] });

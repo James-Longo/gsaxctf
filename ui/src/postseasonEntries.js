@@ -11,6 +11,26 @@ export function eventSlot(events, event) {
     return i < 0 ? 99 : i
 }
 
+/** The points each of `n` athletes tied at `rank` gets: the places they fill, shared evenly. */
+export function tiePoints(table, rank, n = 1) {
+    let sum = 0
+    for (let i = rank - 1; i < rank - 1 + n; i++) sum += table[i] || 0
+    return sum / n
+}
+
+/** Rank and points of each of one event's `results`, best first: ties share the points of the
+ * places they fill, and marks tie by value ('7-6' and '7-06.00'). No rank for a mark that is
+ * not one. `markOf(result)` is the mark to rank by. */
+export function placePoints(results, markOf, table) {
+    const values = results.map(r => parseMark(markOf(r))).map(p => p.valid ? p.value : null)
+    const valid = values.filter(v => v != null)
+    return values.map(v => {
+        if (v == null) return { rank: null, pts: 0 }
+        const rank = valid.indexOf(v) + 1
+        return { rank, pts: tiePoints(table, rank, valid.lastIndexOf(v) + 2 - rank) }
+    })
+}
+
 const SHORT_HURDLES = /^(55|100|110)m Hurdles$/, SHORT_DASH = /^(55|100)m Dash$/
 
 /** Whether two individual events are run back to back: both running events with no other
@@ -79,10 +99,11 @@ export function slowAfter(events, rows, eventOf) {
 function bestSet(cands, limit, value) {
     cands.sort((a, b) => b.pts - a.pts || a.rank - b.rank)
     let top = { pts: -1 }
+    const EPS = 1e-9          // shared points are fractions
     const cur = []
     const go = (from) => {
         const v = value(cur)
-        if (v.pts > top.pts || (v.pts === top.pts && (v.pairs < top.pairs || (v.pairs === top.pairs
+        if (v.pts > top.pts + EPS || (v.pts > top.pts - EPS && (v.pairs < top.pairs || (v.pairs === top.pairs
             && (cur.length > top.set.length || (cur.length === top.set.length && v.rank < top.rank))))))
             top = { ...v, set: cur.slice() }
         if (cur.length === limit) return
@@ -103,7 +124,7 @@ const runners = (relay) => [...new Set((relay.athlete_name || '').split(',').map
 /** The entries that run: each athlete's best set of at most `limit` events, relay legs
  * included; a relay runs when every runner of its season-best lineup keeps the leg. Entries
  * carry pvcTeam, athlete_name, event, mark, and potentialPts / tempRank (points and rank
- * with everyone entered everywhere).
+ * with everyone entered everywhere; tied marks share the points of the places they fill).
  *
  * The second of two back-to-back individual races is run slower: `after(entryA, entryB)`
  * gives null, or [the later entry, the fraction slower] (slowAfter), and the entry scores
@@ -138,8 +159,11 @@ export function chooseEntries(individual, relays, limit, { after, table } = {}) 
     }
     const slowed = (c, pct) => {
         const t = parseMark(c.entry.mark).value * (1 + pct)
-        const rank = 1 + field(c.entry.event).filter(x => x < t - 1e-9).length - (pct > 0 ? 1 : 0)
-        return { pct, t, rank, pts: table(c.entry)[rank - 1] || 0 }
+        const all = field(c.entry.event)
+        const rank = 1 + all.filter(x => x < t - 1e-9).length - (pct > 0 ? 1 : 0)
+        // the others at the same time (a season best kept as it is counts itself in `all`)
+        const tied = all.filter(x => Math.abs(x - t) <= 1e-9).length + (pct > 0 ? 1 : 0)
+        return { pct, t, rank, pts: tiePoints(table(c.entry), rank, tied) }
     }
     // each entry of a set as it would be run: [candidate, null or its slower run and the race before]
     const runs = (set) => set.map(c => {
