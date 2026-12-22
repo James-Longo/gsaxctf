@@ -26,6 +26,7 @@ TEAMS_DIR = os.path.join(DATA_DIR, 'teams')
 ATHLETES_PATH = os.path.join(DATA_DIR, 'athletes.json.gz')
 MANIFEST_PATH = os.path.join(DATA_DIR, 'manifest.json')
 SCRAPE_STATE_PATH = os.path.join(BASE_DIR, 'backend', 'data', 'scrape_state.json')
+NAMESAKES_PATH = os.path.join(BASE_DIR, 'backend', 'data', 'namesakes.json')
 
 # ---------------------------------------------------------------------------
 # Slugify helpers
@@ -74,8 +75,60 @@ def is_short_name(name: str) -> bool:
     return len(toks) == 2 and (len(toks[0]) == 1) != (len(toks[1]) == 1)
 
 
-@_memo
+_namesakes = None
+
+
+def namesakes() -> dict:
+    """{store id: [school year another person of that name starts, ...]}: one
+    name at one school years apart is two people (Bobby Vigue of Madison, 2003
+    and 2024). The athlete catalog works the table out on every build; the
+    site reads it from the manifest."""
+    global _namesakes
+    if _namesakes is None:
+        try:
+            with open(NAMESAKES_PATH, encoding='utf-8') as f:
+                _namesakes = json.load(f)
+        except (OSError, ValueError):
+            _namesakes = {}
+    return _namesakes
+
+
+def set_namesakes(table: dict, save: bool = True):
+    global _namesakes
+    _namesakes = table
+    if save:
+        tmp = NAMESAKES_PATH + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump(table, f, indent=0, sort_keys=True)
+        os.replace(tmp, NAMESAKES_PATH)
+
+
+def split_id(aid: str, school_year) -> str:
+    """The first person of a name keeps the plain id, a later one gets
+    '--from-<first school year>'."""
+    cuts = [c for c in namesakes().get(aid, ()) if school_year and c <= school_year]
+    return f'{aid}--from-{max(cuts)}' if cuts else aid
+
+
+def school_year(year, season):
+    """The school year by its spring (fall 2025 XC is 2026), None if unknown."""
+    return int(year) + (season == 'XC') if str(year).isdigit() else None
+
+
 def store_athlete_id(name: str, team: str, year, season: str, event: str = '', is_relay: bool = False) -> str:
+    """The store id of a row: its name and team, and which person of that name."""
+    return split_id(_name_id(name, team, year, season, event, is_relay), school_year(year, season))
+
+
+def row_athlete_id(p: dict, team: str, year, season: str) -> str:
+    """The store id of a row as read from its chunk file (which leaves the id out)."""
+    ev = p.get('event') or ''
+    return p.get('athlete_id') or store_athlete_id(p.get('athlete_name') or '', team, year, season, ev,
+                                                   'relay' in ev.lower())
+
+
+@_memo
+def _name_id(name: str, team: str, year, season: str, event: str = '', is_relay: bool = False) -> str:
     """The store id of a row. A surname-only or initial name can be several
     runners (siblings, a boy and a girl of one family): one id per season and
     sex, so the athlete catalog attaches each to the runner it belongs to
@@ -444,6 +497,14 @@ def save_manifest(manifest: dict):
     _atomic_write(MANIFEST_PATH, manifest)
 
 
+def publish_namesakes():
+    """Put the current table in the manifest (the catalog is built after it)."""
+    manifest = _load_json(MANIFEST_PATH, None)
+    if manifest and manifest.get('namesakes') != namesakes():
+        manifest['namesakes'] = namesakes()
+        save_manifest(manifest)
+
+
 def list_teams() -> list:
     """Return list of canonical team names from the teams directory
     (chunk dirs, plus any legacy flat files)."""
@@ -570,7 +631,7 @@ def rebuild_manifest() -> dict:
             stype = key.split('_', 1)[1] if '_' in key else key
             by_sport[stype] += len(perfs)
             for p in perfs:
-                sports[p.get('athlete_id') or slugify_athlete(p.get('athlete_name', ''), team_name)].add(stype)
+                sports[row_athlete_id(p, team_name, key.split('_', 1)[0], stype)].add(stype)
                 d = p.get('date') or ''
                 if len(d) < 10 or not d[:4].isdigit():
                     continue
@@ -600,6 +661,7 @@ def rebuild_manifest() -> dict:
         'seasons': sorted(all_seasons),
         'season_windows': {k: {'start': w[0][1], 'end': w[1][1]}
                            for k, w in sorted(window.items()) if k != 'Unknown'},
+        'namesakes': namesakes(),
     }
     save_manifest(manifest)
 

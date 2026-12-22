@@ -268,13 +268,18 @@ export const fetchGz = async (url) => {
 
 // A store row's athlete id (backend/json_store.py store_athlete_id): the
 // slug of name and team; a surname-only or initial name ("Bonsey",
-// "J Smith") gets one id per season and sex.
+// "J Smith") gets one id per season and sex. A name two people had years
+// apart (manifest.namesakes: id -> school years the next person starts) gets
+// '--from-<year>' for the later one.
 const slugifyAthlete = (name, team) => {
   const raw = `${name.toLowerCase()}--${team.toLowerCase()}`
   return raw.replace(/[^a-zA-Z0-9_]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '')
 }
-export function storeAthleteId(name, team, year, season, event) {
+export function storeAthleteId(name, team, year, season, event, namesakes) {
   const id = slugifyAthlete(name, team)
+  const schoolYear = Number(year) + (season === 'XC' ? 1 : 0)
+  const cuts = (namesakes?.[id] || []).filter(c => c <= schoolYear)
+  if (cuts.length) return `${id}--from-${Math.max(...cuts)}`
   const toks = (name || '').replace(/'/g, '').match(/[A-Za-z]+(?:-[A-Za-z]+)*/g) || []
   const short = toks.length === 1 ? toks[0].length >= 2
     : toks.length === 2 && ((toks[0].length === 1) !== (toks[1].length === 1))

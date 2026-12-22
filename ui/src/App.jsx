@@ -224,7 +224,7 @@ function App() {
           if (!p.season) p.season = season;
           if (!p.splits) p.splits = [];
           if (p.date && p.date !== 'Unknown' && !p.date.includes('T')) p.date = p.date + 'T12:00:00';
-          if (!p.athlete_id) p.athlete_id = storeAthleteId(p.athlete_name || '', teamName, year, season, p.event);
+          if (!p.athlete_id) p.athlete_id = storeAthleteId(p.athlete_name || '', teamName, year, season, p.event, manifest.namesakes);
           if (!p.id) p.id = `${slug}|${key}|${i}`;
         });
         setLoadedSeasons(prev => ({ ...prev, [cacheKey]: data }));
@@ -332,7 +332,7 @@ function App() {
       value: a.id, label: a.name,
       // relay teams after the runners, under their own heading
       group: a.kind === 'relay' ? 'Relay teams' : a.kind === 'summer' ? 'Summer series only' : undefined,
-      secondary: selectedTeam === 'All' ? a.primary_team : (a.aka?.length ? `also ${a.aka.join(', ')}` : undefined),
+      secondary: selectedTeam === 'All' ? a.primary_team : ([a.years && [...new Set(a.years)].join('–'), a.aka?.length && `also ${a.aka.join(', ')}`].filter(Boolean).join(' · ') || undefined),
       search: a.aka?.join(' '),
     })))
   }, [allAthletes, selectedTeam, pickSeasons.join(), profileTab, summerOnly])

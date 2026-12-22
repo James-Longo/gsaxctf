@@ -3698,7 +3698,8 @@ class Sub5ScraperV2:
                 continue
             team_name = pc['team_name']
             athlete_name = pc['athlete_name']
-            athlete_id = slugify_athlete(athlete_name, team_name)
+            athlete_id = store_athlete_id(athlete_name, team_name, str(pc.get('year', '2026')),
+                                          pc.get('season', 'Outdoor'), pc['event'], 'relay' in pc['event'].lower())
 
             p = {
                 'athlete_name': athlete_name,

@@ -370,6 +370,89 @@ def test_printed_grades_in_two_classes_are_two_runners():
     assert _with_feeder_min(1, lambda: len(_runners(ms + hs))) == 2
 
 
+def _career(name, years, grade=None, unit='me-hs-madison', team='Madison High School'):
+    """One XC row a fall; `grade` is the grade printed the first fall."""
+    out = []
+    for i, y in enumerate(years):
+        r = _row(name, y, f'Meet {y}', '18:00', event='Boys 5K Cross Country', unit=unit, team=team)
+        out.append(r[:10] + (grade + y - years[0] if grade else None,) + r[11:])
+    return out
+
+
+def _cuts(rows):
+    ents, _ = ac.build_entities(rows)
+    groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), {})
+    return ac.find_namesakes(groups, ents)
+
+
+def test_one_name_years_apart_is_two_people():
+    # Bobby Vigue ran for Madison in 2002 and a freshman of that name in 2023
+    rows = _career('Bobby Vigue', [2002]) + _career('Bobby Vigue', [2023, 2024], 9)
+    table, stuck = _cuts(rows)
+    assert table == {'bobby-vigue-me-hs-madison': [2024]} and not stuck
+
+
+def test_three_people_of_one_name():
+    rows = _career('Hung Nguyen', [2006, 2007, 2008]) + _career('Hung Nguyen', [2018]) + _career('Hung Nguyen', [2025, 2026], 10)
+    assert _cuts(rows)[0] == {'hung-nguyen-me-hs-madison': [2019, 2026]}
+
+
+def test_long_but_possible_careers_stay_whole():
+    # a small school's 7th grader on the high-school team; a missing junior year; one misprinted grade
+    assert _cuts(_career('Chris Tardie', range(2016, 2022))) == ({}, [])
+    assert _cuts(_career('Ann Poe', [2010, 2011, 2013], 9)) == ({}, [])
+    rows = _career('Ann Poe', [2010, 2011, 2012], 9) + _career('Ann Poe', [2013], 9)
+    assert _cuts(rows) == ({}, [])
+    # a K-8 school's 4th grader, two years missed; a 6th grader on the high-school list
+    ms = dict(unit='me-ms-brooksville', team='Brooksville')
+    assert _cuts(_career('Kalen Gray', [2018, 2019, 2022], **ms)) == ({}, [])
+    assert _cuts(_career('Ethan Reinbach', [2013]) + _career('Ethan Reinbach', [2016, 2017, 2018], 9)) == ({}, [])
+    # a 5th grader filed under the high school in 2018, its senior of 2025
+    fa = dict(unit='me-hs-fryeburg', team='Fryeburg Academy')
+    assert _cuts(_career('Luke Staires', [2017], 5, **fa) + _career('Luke Staires', [2023, 2024], 11, **fa))[0] == {}
+    # an 8th grader's row two years on, at the middle school: a wrong school, not a second person
+    ms = dict(unit='me-ms-greely', team='Greely Middle School')
+    rows = _career('Connor Wyman', [2009, 2010], 7, **ms) + _career('Connor Wyman', [2012], **ms)
+    assert _cuts(rows) == ({}, ['me-ms-greely|Boys|Connor Wyman'])
+
+
+def test_printed_grades_of_two_classes_with_years_empty_between():
+    # a senior in 2006, a freshman in 2009: five school years, but two people
+    rows = _career('Mohamed Ibrahim', [2005, 2006], 11) + _career('Mohamed Ibrahim', [2009, 2010], 9)
+    assert _cuts(rows)[0] == {'mohamed-ibrahim-me-hs-madison': [2010]}
+
+
+def test_a_long_career_nothing_explains_is_reported_not_cut():
+    table, stuck = _cuts(_career('Kevin Smith', range(2000, 2010)))
+    assert table == {} and stuck == ['me-hs-madison|Boys|Kevin Smith']
+
+
+def test_the_two_people_of_a_name_stay_apart_and_keep_their_spellings():
+    from backend import json_store as js
+    old = js.namesakes()
+    try:
+        js.set_namesakes({'jon-mcnally-me-hs-madison': [2021]}, save=False)
+        assert js.split_id('jon-mcnally-me-hs-madison', 2009) == 'jon-mcnally-me-hs-madison'
+        assert js.split_id('jon-mcnally-me-hs-madison', 2022) == 'jon-mcnally-me-hs-madison--from-2021'
+        rows = _career('Jon McNally', [2008, 2020]) + _career('Jonathan McNally', [2021, 2022])
+        rows = [r[:7] + (js.split_id(r[7], r[5]),) + r[8:] for r in rows]
+        ents, _ = ac.build_entities(rows)
+        groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), {})
+        got = sorted(sorted(g) for g in groups)
+        u = 'me-hs-madison|Boys|'
+        assert got == [[u + 'Jon McNally'], [u + 'Jon McNally @2021', u + 'Jonathan McNally']], got
+    finally:
+        js.set_namesakes(old, save=False)
+
+
+def test_a_store_row_without_its_id_gets_the_same_one_everywhere():
+    # chunk files leave the id out; a surname-only row must resolve like the catalog's
+    from backend import json_store as js
+    p = {'athlete_name': 'Smith', 'event': 'Boys 100 Meter Dash'}
+    want = js.store_athlete_id('Smith', 'York', '2010', 'Outdoor', 'Boys 100 Meter Dash')
+    assert js.row_athlete_id(p, 'York', '2010', 'Outdoor') == want == 'smith-york--2010-outdoor-b'
+
+
 if __name__ == '__main__':
     for name, fn in sorted(globals().items()):
         if name.startswith('test_'):

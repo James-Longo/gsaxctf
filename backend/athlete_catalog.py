@@ -575,25 +575,32 @@ def build_entities(rows):
             # (one entry per season: the store files a short name per season,
             # each to be attached to the runner it belongs to)
             k = f'{k} #{year} {season}'
+        elif '--from-' in aid:
+            # (another person of the name, years later: json_store.split_id)
+            k = f"{k} @{aid.rsplit('--from-', 1)[1]}"
         e = ents.get(k)
         if e is None:
             e = ents[k] = dict(key=k, unit=unit, g=gender, name=name, toks=clean_name(name),
                                num=tuple(re.findall(r'\d+', name)), n=0, ays=set(), years=set(),
                                seasons=collections.Counter(), grads=collections.Counter(),
                                grad_meets=collections.defaultdict(set),
+                               grad_ays=collections.defaultdict(collections.Counter),
+                               sid_ays=collections.defaultdict(set),
                                races=set(), meets=set(), fams=set(), best={},
                                race_marks=collections.defaultdict(set),
                                ay_sports=set(),
                                members=collections.Counter(), teams=collections.Counter())
         e['n'] += 1
         e['ays'].add(ay)
+        e['sid_ays'][aid].add(ay)
         e['ay_sports'].add((ay, 'xc' if season == 'XC' else 'track'))
         e['years'].add(year)
         e['seasons'][season] += 1
         # (a middle school has no grade over 8: MileSplit's 'Yr 12' in a middle-school meet is an age or a typo)
         if g is not None and not (unit.startswith('me-ms-') and g > 8):
             e['grads'][ay + 12 - g] += 1
-            e['grad_meets'][ay + 12 - g].add(f'{meet}|{date}')
+            e['grad_ays'][ay + 12 - g][ay] += 1
+            e['grad_meets'][ay + 12 - g].add(f'{meet}|{d}')
         e['races'].add(f'{meet}|{year}|{season}|{event}')
         e['race_marks'][f'{meet}|{year}|{season}|{event}'].add(mark)
         e['meets'].add(f'{meet}|{year}|{season}')
@@ -1024,12 +1031,15 @@ def cluster(ents, pairs, decisions):
     # a decision on a short name made before it was split by season applies
     # to each of its seasons
     seasons_of = collections.defaultdict(list)
+    parts_of = collections.defaultdict(list)     # a name several people had, years apart
     for k in ents:
         if ' #' in k:
             seasons_of[k.split(' #', 1)[0]].append(k)
+        elif ' @' in k:
+            parts_of[k.split(' @', 1)[0]].append(k)
 
     def expand(k):
-        return [k] if k in ents else seasons_of.get(k, [])
+        return ([k] if k in ents else seasons_of.get(k, [])) + parts_of.get(k, [])
 
     decided = []
     for pk, d in decisions.items():
@@ -1041,11 +1051,18 @@ def cluster(ents, pairs, decisions):
                     # (a season of the short name joins the runner only when
                     # that runner was on the team that season)
                     sa, sb = set(ents[a]['ays']), set(ents[b]['ays'])
-                    if not (sa <= sb or sb <= sa):
+                    if ' @' in a + b:
+                        if min(abs(x - y) for x in sa for y in sb) > 1:
+                            continue
+                    elif not (sa <= sb or sb <= sa):
                         continue
                 decided.append((a, b, dec))
     for a, b, dec in decided:
         if dec == 'different':
+            different[a].add(b)
+            different[b].add(a)
+    for k0, ks in parts_of.items():
+        for a, b in itertools.combinations(ks + [k0] * (k0 in ents), 2):
             different[a].add(b)
             different[b].add(a)
 
@@ -1066,6 +1083,9 @@ def cluster(ents, pairs, decisions):
         same_name = why == 'store id' and ents[a]['toks'] == ents[b]['toks']
         if not same_name and any(ra_races & ents[y]['races'] for y in mb):
             refused.append((a, b, why, 'same race'))
+            return
+        if why != 'store id' and _too_long([ents[x] for x in ma | mb]):
+            refused.append((a, b, why, 'more years than one person has'))
             return
         if why != 'store id' and any(_side_by_side(ents[x], ents[y]) for x in ma for y in mb
                                      if why != 'reviewed' or {x, y} != {a, b}):
@@ -1135,6 +1155,119 @@ def cluster(ents, pairs, decisions):
     for k in ents:
         groups[find(k)].append(k)
     return list(groups.values()), refused
+
+
+# ---------------------------------------------------------------------------
+# One name, two people years apart
+# ---------------------------------------------------------------------------
+
+def _years(es):
+    return sorted({a for e in es for a in e['ays']})
+
+
+def _too_long(es):
+    """More school years on one team than one person can have. Rows of a middle-schooler filed under
+    the high school, or a high-schooler's under the middle school, stretch a career (Luke Staires of
+    Fryeburg: grade 5 in 2018, grade 12 in 2025), so the limit is grade 5 to 12, or 4 to 12."""
+    ays = _years(es)
+    return bool(ays) and ays[-1] - ays[0] + 1 > (9 if es[0]['unit'].startswith('me-ms-') else 8)
+
+
+def _class_votes(es, lo, hi):
+    """Printed class years over the school years lo..hi: {class year: meets}."""
+    c = collections.Counter()
+    for e in es:
+        for y, by_ay in e['grad_ays'].items():
+            c[y] += sum(n for ay, n in by_ay.items() if lo <= ay <= hi)
+    return +c
+
+
+def _clear_class(es, lo, hi):
+    """The class year the grades printed over lo..hi clearly name (two or more, three in four agreeing)."""
+    votes = _class_votes(es, lo, hi)
+    if sum(votes.values()) < 2:
+        return None
+    year, n = votes.most_common(1)[0]
+    return year if n >= .75 * sum(votes.values()) else None
+
+
+def _side(es, ys, cut):
+    """What the printed grades say of the years before and from `cut`: True, two people (classes three or
+    more years apart, or one side's class puts every year of the other below grade 5 at a high school,
+    3 at a middle school, or past grade 14); False, one person (the same class, a year's slip allowed); None, nothing."""
+    left, right = [y for y in ys if y < cut], [y for y in ys if y >= cut]
+    a, b = _clear_class(es, left[0], left[-1]), _clear_class(es, right[0], right[-1])
+    if a and b:
+        return True if abs(a - b) >= 3 else False if abs(a - b) <= 1 else None
+    young = 3 if es[0]['unit'].startswith('me-ms-') else 5
+    for year, other in ((a, right), (b, left)):
+        if year and not any(young <= 12 - (year - y) <= 14 for y in other):
+            return True
+    la, lb = _class_votes(es, left[0], left[-1]), _class_votes(es, right[0], right[-1])
+    if la and lb and abs(la.most_common(1)[0][0] - lb.most_common(1)[0][0]) <= 1:
+        return False
+    return None
+
+
+def _odd(es):
+    """Years no usual career has at this school: over 7 (6 at a middle school), or past the class
+    the grades name. Often rows filed under the wrong level or year: listed for a look."""
+    ays = _years(es)
+    if not ays:
+        return False
+    ms = es[0]['unit'].startswith('me-ms-')
+    year = _clear_class(es, ays[0], ays[-1])
+    return ays[-1] - ays[0] + 1 > (6 if ms else 7) or bool(year and 12 - (year - ays[-1]) > (9 if ms else 13))
+
+
+def namesake_cuts(es):
+    """(school years where another person of the name starts, an odd career left?) for one runner's
+    entries. Cut only on proof: more years than one person can have, at the longest empty stretch, or
+    printed grades of two people on the two sides of empty years."""
+    cuts, odd = [], False
+
+    def walk(ys):
+        nonlocal odd
+        part = [dict(e, ays={a for a in e['ays'] if ys[0] <= a <= ys[-1]},
+                     grad_ays={y: {a: n for a, n in c.items() if ys[0] <= a <= ys[-1]}
+                               for y, c in e['grad_ays'].items()}) for e in es]
+        long = _too_long(part)
+        spots = [(b, b - a - 1, _side(es, ys, b)) for a, b in zip(ys, ys[1:])]
+        spots = [x for x in spots if x[2] is not False and (x[2] and (x[1] or long) or long and x[1])]
+        if not spots:
+            odd = odd or _odd(part)
+            return
+        # (the longest gap; between equals the one that leaves the shorter careers)
+        cut = max(spots, key=lambda x: (x[1], bool(x[2]), -max(x[0] - ys[0], ys[-1] - x[0])))[0]
+        cuts.append(cut)
+        walk([y for y in ys if y < cut])
+        walk([y for y in ys if y >= cut])
+    ays = _years(es)
+    if ays:
+        walk(ays)
+    return sorted(cuts), odd
+
+
+def find_namesakes(groups, ents):
+    """({store id: [cut years]}, runners whose years no cut explains)."""
+    table, unexplained = {}, []
+    for keys in groups:
+        es = [ents[k] for k in keys]
+        cuts, stuck = namesake_cuts(es)
+        if stuck:
+            unexplained.append(max(es, key=lambda e: e['n'])['key'])
+        if not cuts:
+            continue
+        ays_of = collections.defaultdict(set)
+        for e in es:
+            if not _short_form(e):          # (a short name has an id per season already)
+                for sid, ays in e['sid_ays'].items():
+                    ays_of[sid] |= ays
+        for sid, ays in ays_of.items():
+            mine = [c for c in cuts if min(ays) < c <= max(ays)]
+            if mine:
+                table[sid] = mine
+    return table, sorted(unexplained)
 
 
 # ---------------------------------------------------------------------------
@@ -1351,17 +1484,27 @@ def link_across_schools(groups, ents, debug=None):
 
 
 def build(rows=None, quiet=False):
+    save = rows is None
     say = (lambda *a: None) if quiet else (lambda *a: print(*a, file=sys.stderr))
     rows = rows if rows is not None else load_rows()
     say(f'{len(rows):,} rows')
-    ents, relays = build_entities(rows)
-    say(f'{len(ents):,} name entities, {len(relays):,} relay teams')
-    pairs = candidate_pairs(ents)
-    labels = collections.Counter(p['label'] for p in pairs)
-    say(f'{len(pairs):,} candidate pairs: {dict(labels)}')
     decisions = load_decisions()
     class_decisions = load_decisions('class_of')
+    # one name years apart is two people: worked out afresh from the plain names on each build
+    rows = [r if '--from-' not in r[7] else r[:7] + (r[7].split('--from-')[0],) + r[8:] for r in rows]
+    ents, relays = build_entities(rows)
+    pairs = candidate_pairs(ents)
     groups, refused = cluster(ents, pairs, decisions)
+    table, unexplained = find_namesakes(groups, ents)
+    js.set_namesakes(table, save)
+    if table:
+        rows = [r if r[7] not in table else r[:7] + (js.split_id(r[7], r[5]),) + r[8:] for r in rows]
+        ents, relays = build_entities(rows)
+        pairs = candidate_pairs(ents)
+        groups, refused = cluster(ents, pairs, decisions)
+    say(f'{len(table):,} names of two or more people years apart; {len(unexplained):,} careers of odd years')
+    labels = collections.Counter(p['label'] for p in pairs)
+    say(f'{len(ents):,} name entities, {len(relays):,} relay teams, {len(pairs):,} candidate pairs: {dict(labels)}')
     groups, n_linked = link_across_schools(groups, ents)
     say(f'{n_linked:,} runners joined across schools (middle school to high school, transfers)')
     # (how often each word leads a name rather than ends one: 'Ryan', 'Mitchell' are often first names but
@@ -1427,12 +1570,12 @@ def build(rows=None, quiet=False):
         merged_athletes=sum(1 for a in athletes if 'entities' in a),
         entities_merged=sum(len(a.get('entities', [])) for a in athletes),
         relay_teams=len(relay_out), relay_legs=n_legs, relay_legs_placed=n_placed, pairs=dict(labels), decisions=len(decisions), refused=len(refused),
-        gender_conflicts=len(gender_conflicts),
+        gender_conflicts=len(gender_conflicts), namesakes=len(table), long_careers=len(unexplained),
         class_settled=sum(1 for a in athletes if a.get('class_years')),
         class_issues=dict(collections.Counter(a['class_issue'] for a in athletes if a.get('class_issue'))))
     say(json.dumps(stats))
     catalog = dict(stats=stats, athletes=athletes, relays=relay_out, member_of=member_of,
-                   refused=[dict(a=a, b=b, why=w, reason=r) for a, b, w, r in refused],
+                   refused=[dict(a=a, b=b, why=w, reason=r) for a, b, w, r in refused], long_careers=unexplained,
                    gender_conflicts=sorted(gender_conflicts, key=lambda c: -sum(c['rows'].values())))
     _write_gz(CATALOG_PATH, catalog)
     return catalog, ents, pairs
@@ -1477,7 +1620,8 @@ def resolve_relays(relays, groups, ents, athletes, member_of):
         for x in names:
             for gs in (leg_genders(r['gender']), other_genders(r['gender'])):
                 got = set()
-                prefer = next((runner_of_sid[s] for s in (js.slugify_athlete(x, t) for t in r['teams'])
+                prefer = next((runner_of_sid[s] for s in (js.split_id(js.slugify_athlete(x, t), ay)
+                                                          for t in r['teams'] for ay in sorted(r['ays'], reverse=True))
                                if s in runner_of_sid), None)
                 for sp in (spell_at[r['unit']], spell):
                     got = {match_leg(x, r['unit'], g, ay, roster, sp, prefer)
@@ -1704,7 +1848,7 @@ def apply(catalog=None, quiet=False):
             year, _, season = key.partition('_')
             ay = academic_year(year, season) if year.isdigit() else None
             for i, p in enumerate(rows):
-                aid = p.get('athlete_id') or js.slugify_athlete(p.get('athlete_name', ''), team)
+                aid = js.row_athlete_id(p, team, year, season)
                 cid = member_of.get(aid, aid)
                 if cid in class_years and ay and not str(p.get('grade') or '').strip():
                     fit = {12 - (y - ay) for y in class_years[cid]}
@@ -1756,17 +1900,19 @@ def apply(catalog=None, quiet=False):
     changed = 0
     for path, (team, key, rows) in chunks.items():
         dirty = False
+        year, _, season = key.partition('_')
+        ay = js.school_year(year, season)
         for i, p in enumerate(rows):
             nm = p.get('athlete_name', '')
             if bad_case(nm) and not is_relay(nm, p.get('event', '')):
-                aid = p.get('athlete_id') or js.slugify_athlete(nm, team)
+                aid = js.row_athlete_id(p, team, year, season)
                 good = proper.get(member_of.get(aid, aid))
                 # (a runner the catalog shows under another spelling -- 'micheel Nazaroff', Mike Nazaroff --
                 # keeps the printed letters in proper case)
                 fixed = good if good and same_letters(good, nm) and not bad_case(good) else recase(nm) if good else nm
             elif bad_case(nm):  # a relay's legs, each recased on its own
-                def leg_name(leg, team=team):
-                    a = js.slugify_athlete(leg, team)
+                def leg_name(leg, team=team, ay=ay):
+                    a = js.split_id(js.slugify_athlete(leg, team), ay)
                     return proper.get(member_of.get(a, a))
                 fixed = recase_legs(nm, leg_name)
             else:
@@ -1799,6 +1945,7 @@ def apply(catalog=None, quiet=False):
         f'{n_case:,} names recased')
     _write_grade_queue(issues, evidence)
     _write_registry(catalog)
+    js.publish_namesakes()
     # Owen's Predictor reads the store with these merges
     from backend import predictor_data
     predictor_data.build(quiet=quiet)
@@ -1954,6 +2101,8 @@ def _write_registry(catalog):
     seen = {}
     # the runner's summer series profile (summer_track.py), linked by name and age
     summer = summer_links(catalog.get('athletes', []), summer_runners())
+    # two runners of one name on one team (years apart): the picker tells them by their years
+    same = collections.Counter((a['name'], a['primary_team']) for a in catalog.get('athletes', []))
     for a in sorted(catalog.get('athletes', []), key=lambda a: (-a['rows'], a['id'], a['name'], a['primary_team'])):
         if a['id'] in seen:
             # two runners on one store id that the catalog could not join
@@ -1966,6 +2115,8 @@ def _write_registry(catalog):
                                  sports=a['sports'])
         if a.get('members'):
             e['members'] = a['members']
+        if same[(a['name'], a['primary_team'])] > 1:
+            e['years'] = a['years']
         if a.get('aka'):
             e['aka'] = a['aka']
         if len(a.get('teams', [])) > 1:
