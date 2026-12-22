@@ -2040,7 +2040,12 @@ class Sub5ColumnParser:
                                     def _jtie(l):
                                         m = re.search(r'(?<!\S)[Jj]' + re.escape(tied) + r'\s+(\d{1,3}-\d{1,2}(?:\.\d+)?|foul|f|x)(?!\S)', l, re.I)
                                         return bool(m) and (not _fi(m.group(1)) or _in(_fi(m.group(1))) < _in(_a))
-                                    if parts[res_idx - 1][:1] in 'Jj' or any(
+                                    # (or no J at all: "39-10.50   39-7" above "39-10.50   39-3" on a sheet
+                                    # with no Seed column. Hy-Tek pads the mark and not the second-best
+                                    # throw. Hancock County 2016)
+                                    _bare = (re.fullmatch(r'\d{1,3}-\d\d\.\d\d', tied) and not re.search(r'-\d\d\.\d\d$', parts[res_idx])
+                                             and 'Finals' in hdr and 'Seed' not in hdr and 'Prelims' not in hdr)
+                                    if _bare or parts[res_idx - 1][:1] in 'Jj' or any(
                                             _jtie(lines[j]) for j in (_li - 1, _li + 1) if 0 <= j < len(lines)):
                                         res_idx -= 1
                                         parts[res_idx] = tied

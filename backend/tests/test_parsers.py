@@ -4586,6 +4586,30 @@ def test_judged_tie_takes_the_tied_mark_not_the_tie_break_throw():
     assert [got[n] for n in ['Paradis, Chris', 'Labonte, Christian', 'Binette, Brandon']] == ['11-00.00', '11-00.00', '10-00.00'], got
 
 
+BARE_TIE_TXT = """Boys Shot Put
+================================================================
+    Name                    Year School                  Finals
+================================================================
+  1 Reed, Adam                SR Ellsworth             44-06.00
+  2 Micah Hallett             SO Mount Desert          39-10.50   39-7
+  3 Alexey Prokopov           SR George Stevens        39-10.50   39-3
+  4 Poe, Carl                 SO Sumner                38-01.00
+
+Boys Long Jump
+================================================================
+    Name                    Year School                    Seed     Finals
+================================================================
+  1 Hale, Evan                SR Ellsworth             19-10.50   19-7
+"""
+
+
+def test_tie_break_throw_without_a_j_is_not_the_mark():
+    """Hancock County 2016 prints the second-best throw of a tie with no J; under Seed/Finals the second mark is the result."""
+    res = Sub5ColumnParser('Boys-Hancock-County-Meet-5-20-16.htm', text=BARE_TIE_TXT).parse()
+    got = {r['athlete']: r['result'] for e in res['events'] for r in e['results']}
+    assert list(got.values()) == ['44-06.00', '39-10.50', '39-10.50', '38-01.00', '19-7'], got
+
+
 def test_relay_alternates_are_not_legs():
     """Legs 5-8 of a relay entry are alternates; more than 8 is two entries glued (left alone)."""
     from backend.scraper_v2 import running_legs
