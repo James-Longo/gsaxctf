@@ -280,11 +280,11 @@
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
  },
  "backend/data/parsed_results/2003/Outdoor/ells09may03.json": {
-  "parse_sha": "ef4b9c17ce486332",
+  "parse_sha": "769af4339c63e0c4",
   "source_sha": "359bb2047f21e27e",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2003/Outdoor/fox16may03.json": {
   "parse_sha": "312c868a2d356f0f",
@@ -336,11 +336,11 @@
   "evidence": "bareseed_sign review 2026-12-06 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2003/Outdoor/ne-interscholastic-outdoor-2003.json": {
-  "parse_sha": "c7eb0b64d6ca22f8",
-  "source_sha": "1c09b16ff86d018f",
-  "date": "2026-11-13",
-  "by": "NE championships ingest 2026-11-13",
-  "evidence": "Maine rows of the MileSplit copy of the New England sheet: every row the sheet tags ME, untagged rows only when the school is Maine and the runner (or 3+ teammates) is in our data that year; each school resolved to the catalog; checked against the sheet that no ME-tagged row is missing"
+  "parse_sha": "052a12a12e92c7c8",
+  "source_sha": "713881d7a58b8d20",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2003/Outdoor/orono20may03.json": {
   "parse_sha": "128d62c393ff9b0c",
@@ -383,6 +383,13 @@
   "date": "2026-10-28",
   "by": "re-check 2026-10-28: re-parsed only for the team-rank fix (ranks 10+ were stored as 0-9)",
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
+ },
+ "backend/data/parsed_results/2003/Outdoor/pvcfroshgirls3june03.json": {
+  "parse_sha": "49e613e460853a7c",
+  "source_sha": "121b289f22c142b9",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2003/Outdoor/pvcsmall31may03.json": {
   "parse_sha": "2e6aa81592773148",
@@ -518,11 +525,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2003/XC/ellsworth2003gv.json": {
-  "parse_sha": "cfa838177ecad352",
+  "parse_sha": "0e51e0db85d31d41",
   "source_sha": "2a8795f620354df3",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2003/XC/falmouth1203b.json": {
   "parse_sha": "553be41663337251",
@@ -546,11 +553,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2003/XC/festivalboys.txt.json": {
-  "parse_sha": "69345f1ce2c0b7c9",
+  "parse_sha": "382e0aa85b591ded",
   "source_sha": "656330157e11cc56",
-  "date": "2026-10-21",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2003/XC/festivalgirls.txt.json": {
   "parse_sha": "6e9c6f83039db276",
@@ -637,11 +644,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2003/XC/pendale03bv.json": {
-  "parse_sha": "7351d97616e816d0",
+  "parse_sha": "63170d83cc0a1102",
   "source_sha": "a2d54c2a7f46afb9",
-  "date": "2026-10-28",
-  "by": "second read (fixed) 2026-10-23..28: override written from the source; printed team scores kept as printed",
-  "evidence": "reader compared every row with the source; the printed team totals do not reproduce from the sheet's own places (source arithmetic), as the audit and override notes record"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2003/XC/pendale03gv.json": {
   "parse_sha": "6dc86d0f6fdd1e28",
@@ -1204,11 +1211,25 @@
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
  },
  "backend/data/parsed_results/2004/Outdoor/classa04g.json": {
-  "parse_sha": "660591f0720271f9",
+  "parse_sha": "8c4df9c9b5a5ea12",
   "source_sha": "a233902e0d66fe04",
-  "date": "2026-10-28",
-  "by": "re-check 2026-10-28: re-parsed only for the team-rank fix (ranks 10+ were stored as 0-9)",
-  "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
+ },
+ "backend/data/parsed_results/2004/Outdoor/classb04b.json": {
+  "parse_sha": "4ddcd09b342520bb",
+  "source_sha": "7616ccfe56f056c0",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
+ },
+ "backend/data/parsed_results/2004/Outdoor/classb04g.json": {
+  "parse_sha": "fc7a40513a5fb1d0",
+  "source_sha": "74e157009dfc5c11",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/Outdoor/classc04b.json": {
   "parse_sha": "7dc0da511fd940dc",
@@ -1225,11 +1246,11 @@
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
  },
  "backend/data/parsed_results/2004/Outdoor/el22april04.json": {
-  "parse_sha": "175fac4622eb7f81",
+  "parse_sha": "553b5276621fee5b",
   "source_sha": "e76164a7f28a77a2",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/Outdoor/ells18may04b.json": {
   "parse_sha": "48534d76e36f773e",
@@ -1309,11 +1330,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2004/Outdoor/kvaca04.json": {
-  "parse_sha": "f9aa369ae07f800c",
+  "parse_sha": "70897b4125f3f815",
   "source_sha": "48795efbd9b2382a",
-  "date": "2026-12-06",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "bareseed_sign review 2026-12-06 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/Outdoor/mdi30april04.json": {
   "parse_sha": "89ed657a839de0bb",
@@ -1448,6 +1469,13 @@
   "by": "re-check 2026-10-28: re-parsed only for the team-rank fix (ranks 10+ were stored as 0-9)",
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
  },
+ "backend/data/parsed_results/2004/Outdoor/scar21may04b.json": {
+  "parse_sha": "1e712175088e26fa",
+  "source_sha": "8cb2c6c216c29300",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
+ },
  "backend/data/parsed_results/2004/XC/Boys%20Orono%20XC.json": {
   "parse_sha": "bb8536b5463bf66b",
   "source_sha": "86f6737fa1401bcd",
@@ -1463,11 +1491,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2004/XC/Results-F1.json": {
-  "parse_sha": "c4c6f2aa79107f40",
+  "parse_sha": "42e6c3f3fce269c1",
   "source_sha": "c0cf2e748f029e1c",
-  "date": "2026-10-28",
-  "by": "second read (fixed): override written from the source",
-  "evidence": "reader compared every row with the source; no printed team scores, or scores verified"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/Results-F2.json": {
   "parse_sha": "1f36c71dfda4641d",
@@ -1477,11 +1505,11 @@
   "evidence": "reader compared every row with the source; no printed team scores, or scores verified"
  },
  "backend/data/parsed_results/2004/XC/bangor8sept04b.json": {
-  "parse_sha": "71eb66ae88220d83",
+  "parse_sha": "7a6a591e7c56e690",
   "source_sha": "9d542fba8f5d9bfd",
-  "date": "2026-10-23",
-  "by": "sonnet audit (score mismatch, 2026-10-23) (audit: source-error)",
-  "evidence": "All 48 rows match the source (vertical table; place/name/team/time); schools correct (PCHS=Piscataquis, Brewer, MDI, John Bapst, Bangor). Score sheet: John Bapst 41, MDI 48, Brewer 49, Bangor 83, PCHS 152. Only a team's first 7 take team places (Brewer 15 finishers, MDI 13 etc.; with every runner displacing, Bangor/PCHS would be 83/203). With the 7-per-team rule John Bapst 1+4+11+12+13=41, MDI 48, Brewer 49 and Bangor 5+16+18+19+25=83 reproduce exactly. PCHS runners 30,34,44,47,48 have team places 26,28,31,32,33 (removing 8th+ runners 26,27,28,29,31,33 before 30; plus 36-42 and 45,46 before 47/48) = 150; the sheet prints 152. Other caps give 134 (6), 163 (8), 115 (5), so 152 is not reproducible: 2-point arithmetic slip in the sheet."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/bangor8sept04g.json": {
   "parse_sha": "409e88d59034c987",
@@ -1561,11 +1589,11 @@
   "evidence": "batch 12: high-school meets held at Troy Howard MS no longer grade blank-year runners 'MS'; rows, times and places unchanged"
  },
  "backend/data/parsed_results/2004/XC/brunswick24sept04b.json": {
-  "parse_sha": "9f206fd42c8a0aaa",
+  "parse_sha": "2d4828d9634fd8f1",
   "source_sha": "fda3491be00ec257",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/brunswick24sept04g.json": {
   "parse_sha": "eb0e11d5dff04de3",
@@ -1687,11 +1715,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2004/XC/classagstate04.txt.json": {
-  "parse_sha": "a8f09c9f47884adc",
+  "parse_sha": "af59b7ac671485d4",
   "source_sha": "8ce61d8530a0f951",
-  "date": "2026-10-21",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/classbbstate04.txt.json": {
   "parse_sha": "fbb5cd1c64f747f5",
@@ -1792,18 +1820,18 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2004/XC/emclassab04.txt.json": {
-  "parse_sha": "12f171fc4e11f3d3",
+  "parse_sha": "d50d481e9738e3bf",
   "source_sha": "4964df06fbd06b98",
-  "date": "2026-10-25",
-  "by": "auto re-check 2026-10-25: changed by a deliberate re-parse; team scores still verified exactly, every school identified, no flags",
-  "evidence": "meet_ledger confidence fields after the 2026-10-25 rebuild"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/emclassag04.txt.json": {
-  "parse_sha": "b83d75b843c85a8c",
+  "parse_sha": "65c86fbfaf4bdcc0",
   "source_sha": "4721b95d7cdac9a5",
-  "date": "2026-10-25",
-  "by": "auto re-check 2026-10-25: changed by a deliberate re-parse; team scores still verified exactly, every school identified, no flags",
-  "evidence": "meet_ledger confidence fields after the 2026-10-25 rebuild"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/emclassbb04.txt.json": {
   "parse_sha": "e9dcdb57e7b3235e",
@@ -1876,18 +1904,18 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2004/XC/festival02gcomb.txt.json": {
-  "parse_sha": "3adb5b6e783840c2",
+  "parse_sha": "9b8148ac6c3d2f87",
   "source_sha": "38e35b141dfbe004",
-  "date": "2026-10-21",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/festival04bcomb.txt.json": {
-  "parse_sha": "d31f70a826c31b86",
+  "parse_sha": "6b9717d481f95273",
   "source_sha": "7d71dd81fdea3417",
-  "date": "2026-10-21",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/fk8sept04b.json": {
   "parse_sha": "274dd969926b4143",
@@ -2044,18 +2072,18 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2004/XC/kvac04girls.json": {
-  "parse_sha": "1ab5b3323d57ec2c",
+  "parse_sha": "54808ada28afbed8",
   "source_sha": "231a73d4cc818e29",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/kvac04jv.json": {
-  "parse_sha": "e6f49bb090dbb965",
+  "parse_sha": "49c5532b22c868e2",
   "source_sha": "b1fc42b50b27cfd6",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/leavitt17sept04boys.json": {
   "parse_sha": "84050a84992dde8d",
@@ -2191,11 +2219,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2004/XC/morse17sept04b.json": {
-  "parse_sha": "51cb9f27290848aa",
+  "parse_sha": "118226e9c2e56fe6",
   "source_sha": "4406748243fcad99",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/morse17sept04g.json": {
   "parse_sha": "5ce6204b497cf4b3",
@@ -2499,11 +2527,11 @@
   "evidence": "All 56 rows match the source (columns Place/Score/Team/Name/Time; tp = the printed Score column; times printed with dots read as colons; school letters S/C/T/K/W/SP resolve to Scarborough, Cheverus, Thornton, Kennebunk, Westbrook, South Portland). The sheet's own Score column reproduces five of six printed totals: Scarborough 1+2+4+5+6=18, Cheverus 3+7+11+12+15=48, Thornton 10+13+23+24+30=100, Kennebunk 14+16+21+25+32=108, Westbrook 9+19+26+27+28=109. South Portland's runners carry scores 18,20,29,35,37 (Nick Gray 18, Chris Hoy 20, Brian Huynh 29, Matt Bremermann 35, Justin Gorham 37; 6th Barry Morrow 38) = 139, but the sheet prints 137. 2-point arithmetic error in the printed total. Also in the source: James Bowser (Westbrook, place 54) 27.35 is slower than Jake Kieffer's (place 55) 27.33 (times out of place order; both look like typos next to 22.54 at place 53)."
  },
  "backend/data/parsed_results/2004/XC/smaajvg04.json": {
-  "parse_sha": "5f18487a2a00c8d9",
+  "parse_sha": "c58e470679afbe96",
   "source_sha": "a77e6baa6ef419a7",
-  "date": "2026-10-24",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2004/XC/ta22sept04b.json": {
   "parse_sha": "8b9b9d017f73e4a8",
@@ -2835,11 +2863,11 @@
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
  },
  "backend/data/parsed_results/2005/Indoor/kvac1.json": {
-  "parse_sha": "05b76a43d3b4179a",
+  "parse_sha": "4d2de9cc7c5f2073",
   "source_sha": "a7ff897c8aedd01e",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Indoor/kvac1b.json": {
   "parse_sha": "14d7837055e71e86",
@@ -2870,11 +2898,11 @@
   "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
  },
  "backend/data/parsed_results/2005/Indoor/kvac4a.json": {
-  "parse_sha": "0e38b939fc563fd9",
+  "parse_sha": "9f435130904b20ed",
   "source_sha": "8607165fc79d1bdf",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Indoor/kvac4bb.json": {
   "parse_sha": "e6c24fd69868882f",
@@ -3003,11 +3031,11 @@
   "evidence": "2 Sonnet reviewers compared every row to the sheet; fixes: Bates mini 1/5 field events + girls hurdles added (+25), USM jump 1/5 hand-transcribed (+15); team-score mismatches explained (SMAA 5-3-2-1 per division, Black Bear girls coed half points)"
  },
  "backend/data/parsed_results/2005/Indoor/smaa2boys.json": {
-  "parse_sha": "0f18896ce4dab6ab",
+  "parse_sha": "4b9dc227c4ded4e5",
   "source_sha": "b7f749c5a310ad50",
-  "date": "2026-11-10",
-  "by": "rev05b",
-  "evidence": "2 Sonnet reviewers compared every row to the sheet (rows in file = rows stored); fixes: Hy-Tek '- 2' marker stripped, lost O'/D' restored, Bizier/Hustus-Raven/stray-v names, kvac2b dated 1/7, Gng High School relays -> GNG HS"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Indoor/smaa2girls.json": {
   "parse_sha": "fd5368c0ac22ff2c",
@@ -3073,11 +3101,11 @@
   "evidence": "2 Sonnet reviewers compared every row to the sheet; fixes: Bates mini 1/5 field events + girls hurdles added (+25), USM jump 1/5 hand-transcribed (+15); team-score mismatches explained (SMAA 5-3-2-1 per division, Black Bear girls coed half points)"
  },
  "backend/data/parsed_results/2005/Indoor/smaachampsboys.json": {
-  "parse_sha": "068968cac0cde74e",
+  "parse_sha": "45ccc5369838474d",
   "source_sha": "6984e80fbb70cc87",
-  "date": "2026-11-10",
-  "by": "rev05b",
-  "evidence": "2 Sonnet reviewers compared every row to the sheet (rows in file = rows stored); fixes: Hy-Tek '- 2' marker stripped, lost O'/D' restored, Bizier/Hustus-Raven/stray-v names, kvac2b dated 1/7, Gng High School relays -> GNG HS"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Indoor/smaachampsgirls.json": {
   "parse_sha": "fa5a0337a88d0626",
@@ -3122,11 +3150,11 @@
   "evidence": "2 Sonnet reviewers compared every row to the sheet (rows in file = rows stored); fixes: Hy-Tek '- 2' marker stripped, lost O'/D' restored, Bizier/Hustus-Raven/stray-v names, kvac2b dated 1/7, Gng High School relays -> GNG HS"
  },
  "backend/data/parsed_results/2005/Indoor/wmc2b.json": {
-  "parse_sha": "48a135aa47757016",
+  "parse_sha": "7a61a2aa4bf6e2ea",
   "source_sha": "a329d8bae5501543",
-  "date": "2026-11-17",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "re-sign: only change is names cut at the sheet's name-column width restored to the full form printed at the same school (loop_tools/cutnames.py sweep 2026-11-17); full resync 0 rows lost, no sanity rises"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Indoor/wmc3.json": {
   "parse_sha": "40fcf8908d5ad032",
@@ -3162,6 +3190,13 @@
   "date": "2026-11-10",
   "by": "rev05b",
   "evidence": "2 Sonnet reviewers compared every row to the sheet (rows in file = rows stored); fixes: Hy-Tek '- 2' marker stripped, lost O'/D' restored, Bizier/Hustus-Raven/stray-v names, kvac2b dated 1/7, Gng High School relays -> GNG HS"
+ },
+ "backend/data/parsed_results/2005/Outdoor/Cariboumay7girls.json": {
+  "parse_sha": "4ae903cc4435144c",
+  "source_sha": "ecaeae8ffae40cc8",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Outdoor/Hampden4_26.json": {
   "parse_sha": "d113edcb17018b46",
@@ -3269,11 +3304,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2005/Outdoor/centralmainefrosh.json": {
-  "parse_sha": "59074d21c66f484a",
+  "parse_sha": "d1dcad4ca352943e",
   "source_sha": "721e4d8136494820",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Outdoor/class_a_boys_05.json": {
   "parse_sha": "22b44d75c515b8df",
@@ -3283,18 +3318,32 @@
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
  },
  "backend/data/parsed_results/2005/Outdoor/classbb.json": {
-  "parse_sha": "37ab1b37539d3a25",
+  "parse_sha": "a4c09ba2c7e94cc1",
   "source_sha": "421c3f48c29472f0",
-  "date": "2026-11-05",
-  "by": "re-sign 2026-11-05",
-  "evidence": "re-parse changed only J/R-flagged feet marks from their metric value (dry-run diff: same rows per canonical event, every other row identical)"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
+ },
+ "backend/data/parsed_results/2005/Outdoor/classbg.json": {
+  "parse_sha": "95688facd0a1b9f7",
+  "source_sha": "847e5f13b4b5261f",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Outdoor/classc05g.json": {
-  "parse_sha": "e5a4146ba7338e66",
+  "parse_sha": "ab8f82b4b0da9b84",
   "source_sha": "4195503104a184ba",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07k: name-only edits to the athlete's majority spelling on the athlete's own school rows (Sean Cook, Maren Askins, Dustin Goodreau, Nicole Thurbur); marks unchanged"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
+ },
+ "backend/data/parsed_results/2005/Outdoor/ehsgirls562005.json": {
+  "parse_sha": "99300ef2f198e709",
+  "source_sha": "64ec0601854c1bca",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Outdoor/el4_21_05.json": {
   "parse_sha": "f8bd49ef20439718",
@@ -3372,6 +3421,13 @@
   "date": "2026-10-20",
   "by": "auto re-check 2026-10-20: re-parsed after sign-off; team scores still verified exactly, all schools identified, no flags",
   "evidence": "same checks as the auto sign-off"
+ },
+ "backend/data/parsed_results/2005/Outdoor/mvc5_21.json": {
+  "parse_sha": "b975b070d38d39bd",
+  "source_sha": "aae9e17ee4731adb",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/Outdoor/noble5_12_05.json": {
   "parse_sha": "e9289bd5596115b8",
@@ -3528,11 +3584,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2005/XC/MVCGirls05.txt.json": {
-  "parse_sha": "fdd3f3bc55cc94b0",
+  "parse_sha": "9491f82ac3160a9d",
   "source_sha": "82051504c70c5a3e",
-  "date": "2026-10-21",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/XC/Oxford%20Hills%20-Girls.txt.json": {
   "parse_sha": "5ae14efb1b608aa4",
@@ -3731,11 +3787,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2005/XC/eagleclassicgirls.json": {
-  "parse_sha": "2e1be66e6a33ecbd",
+  "parse_sha": "b6a02168e1ddddfe",
   "source_sha": "6813c7b4a5bbe66f",
-  "date": "2026-10-19",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/XC/easternmainecombinedboys.txt.json": {
   "parse_sha": "827ea63fb7021dd2",
@@ -3864,11 +3920,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2005/XC/foxcroft9_6B.json": {
-  "parse_sha": "4ad58788eff7bc42",
+  "parse_sha": "d9e1f1ae599e4a5f",
   "source_sha": "14b0140c143af5ca",
-  "date": "2026-10-23",
-  "by": "sonnet audit (score mismatch, 2026-10-23) (audit: source-error)",
-  "evidence": "Parse matches the 27 rows. Printed Orono 16, Mattanawcook 45, Hermon 72 (Foxcroft 3 and Dexter 2 finishers: NS). Rule: only a team's first 7 take places. Orono places 1,2,4,5,7 -> ranks 1,2,3,4,6 = 16 OK (Foxcroft's place 3 is an incomplete team); Mattanawcook 6,8,11,13,20 -> 45 OK; Hermon 14,15,22,23,24 -> ranks 11,12,15,16,17 = 71 (printed 72). All-runner or first-5 variants give 80/63. One-point slip in Hermon's printed total."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/XC/foxcroft9_6G.json": {
   "parse_sha": "0903f26b86b303f5",
@@ -4347,11 +4403,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2005/XC/smaasecondsevengirls.json": {
-  "parse_sha": "4bebab5433d1ddeb",
+  "parse_sha": "7c5339ca60f481e2",
   "source_sha": "10be26c56782c59f",
-  "date": "2026-10-27",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/XC/southportland9_30B.json": {
   "parse_sha": "152a49d4ea9ccfb4",
@@ -4389,11 +4445,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2005/XC/thornton9_23G.json": {
-  "parse_sha": "9ebdba88ebad6d53",
+  "parse_sha": "008849de5ec682b7",
   "source_sha": "3ac509c10ce08c59",
-  "date": "2026-10-27",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2005/XC/traip10_7.json": {
   "parse_sha": "2c4e09c1f262268c",
@@ -4571,11 +4627,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/Indoor/2Bboys.json": {
-  "parse_sha": "d45f71675c6bbda2",
+  "parse_sha": "12f95fc6b508348e",
   "source_sha": "2a6df204aa5de5fb",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/2Bgirls.json": {
   "parse_sha": "3476afa7a68daa14",
@@ -4732,11 +4788,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2006/Indoor/January5jumpmeet.txt.json": {
-  "parse_sha": "78e1abb692ae47cc",
+  "parse_sha": "2ab9b203e23c1a28",
   "source_sha": "b3127a18bdd522a9",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/SMAA%20Boys%20Meet%201%20Week%201%20Results.json": {
   "parse_sha": "a44a4afad8364209",
@@ -4872,11 +4928,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/Indoor/SMAA%20Girls%20Meet%201%20Week%201%20Results.json": {
-  "parse_sha": "dc3ce9c497c4557d",
+  "parse_sha": "b51586f232a39296",
   "source_sha": "38005a044e9a05d6",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/SMAA%20Girls%20Meet%202%20Week%201.json": {
   "parse_sha": "3c81616f8c9dd53e",
@@ -4935,11 +4991,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/Indoor/SMAA%20Girls%20Week%203%20Meet%202.json": {
-  "parse_sha": "19a02aed50f036f4",
+  "parse_sha": "18aff5e2ec51f472",
   "source_sha": "983198eed90c5525",
-  "date": "2026-11-10",
-  "by": "rev05b",
-  "evidence": "2 Sonnet reviewers compared every row to the sheet (rows in file = rows stored); fixes: Hy-Tek '- 2' marker stripped, lost O'/D' restored, Bizier/Hustus-Raven/stray-v names, kvac2b dated 1/7, Gng High School relays -> GNG HS"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/SMAA%20Girls%20Week%203%20Meet%203.json": {
   "parse_sha": "cabe3f57802ff3e2",
@@ -4956,11 +5012,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/Indoor/SMAA%20Girls%20Week%204%20Meet%202.json": {
-  "parse_sha": "7066b77618651e59",
+  "parse_sha": "b3b2db5d2dbb045e",
   "source_sha": "f40cfb7f3db0d135",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/SMAA%20Girls%20Week%204%20Meet%203.json": {
   "parse_sha": "e21435a3b54b5ced",
@@ -4977,11 +5033,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/Indoor/SMAA%20Girls%20Week%205%20Meet%201.json": {
-  "parse_sha": "ab8176b54b243716",
+  "parse_sha": "136cb83e8da5440a",
   "source_sha": "5f3b9ec52695d8c8",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/SMAA%20Girls%20Week%205%20Meet%202.json": {
   "parse_sha": "6dbd900b97efe810",
@@ -5005,11 +5061,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/Indoor/blackbearboys.json": {
-  "parse_sha": "d7845ce88a669bd4",
+  "parse_sha": "833226b3ff17d488",
   "source_sha": "eb3ab018a664b95a",
-  "date": "2026-11-09",
-  "by": "rev06a-sonnet-x2",
-  "evidence": "rev06a: 2 Sonnet reviewers row-by-row vs source; fixes applied (Black Bear field-relay team totals + coed copy dropped, Bowdoin Relays rebuilt from PDF, USM jump rows added/dates/names, pentathlon legs) and resync drift = these fixes only"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/blackbeardinividualfieldboys.json": {
   "parse_sha": "2510b10ba3569add",
@@ -5033,11 +5089,11 @@
   "evidence": "rev06a: 2 Sonnet reviewers row-by-row vs source; fixes applied (Black Bear field-relay team totals + coed copy dropped, Bowdoin Relays rebuilt from PDF, USM jump rows added/dates/names, pentathlon legs) and resync drift = these fixes only"
  },
  "backend/data/parsed_results/2006/Indoor/bowdoinrelays.json": {
-  "parse_sha": "bc3e93caa7652d18",
+  "parse_sha": "d5dc17128c045321",
   "source_sha": "a9c89128fd324f55",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/emitlchampboys.json": {
   "parse_sha": "2ac281f88d80dcf2",
@@ -5054,11 +5110,11 @@
   "evidence": "rev06a: 2 Sonnet reviewers row-by-row vs source; fixes applied (Black Bear field-relay team totals + coed copy dropped, Bowdoin Relays rebuilt from PDF, USM jump rows added/dates/names, pentathlon legs) and resync drift = these fixes only"
  },
  "backend/data/parsed_results/2006/Indoor/january11jumpmeet.txt.json": {
-  "parse_sha": "73d8d3bcb223bea8",
+  "parse_sha": "280e4130cc22ea25",
   "source_sha": "7b13b8f2740a11ee",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/january19jumpmeet.txt.json": {
   "parse_sha": "51bb33625118903d",
@@ -5110,18 +5166,18 @@
   "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
  },
  "backend/data/parsed_results/2006/Indoor/kvac3.json": {
-  "parse_sha": "5a3861b8e87ee971",
+  "parse_sha": "c174a4679aea2b0b",
   "source_sha": "4a970708e3a4d7ac",
-  "date": "2026-11-09",
-  "by": "coach06",
-  "evidence": "coach read 2026-11-10: kvac3 LJ tie marks 12-06.00 and Sirois TJ DQ from the sheet; kvac4 Moore HJ 9-06 not stored (impossible); wmc2B Howe HJ 4-00 (sheet prints 4.00 in a feet sheet); rest of each file signed by rev reviewers"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/kvac4.json": {
-  "parse_sha": "5efa789215ef1b8a",
+  "parse_sha": "a8247d7be9297fe1",
   "source_sha": "3bc7b2a8893bb513",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/kvac5.json": {
   "parse_sha": "6551f85b28665c11",
@@ -5131,18 +5187,18 @@
   "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
  },
  "backend/data/parsed_results/2006/Indoor/kvac6.json": {
-  "parse_sha": "8d0c42535f2440fa",
+  "parse_sha": "1358320b6fc16619",
   "source_sha": "2ebe9a9bfdaceeab",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/kvac7.json": {
-  "parse_sha": "d2b21e3f8e8f0137",
+  "parse_sha": "a9a212d2e1e58d93",
   "source_sha": "e129804d5f0fdd70",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/kvac8boys.json": {
   "parse_sha": "95106528f8974e23",
@@ -5152,11 +5208,11 @@
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
  },
  "backend/data/parsed_results/2006/Indoor/kvac8girls.json": {
-  "parse_sha": "0ceeba8ef7820230",
+  "parse_sha": "211a754ded15c265",
   "source_sha": "d12015a3f6b4269a",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/kvacchamps.json": {
   "parse_sha": "b8a20a8b77811daf",
@@ -5278,11 +5334,11 @@
   "evidence": "rev06a: 2 Sonnet reviewers row-by-row vs source; fixes applied (Black Bear field-relay team totals + coed copy dropped, Bowdoin Relays rebuilt from PDF, USM jump rows added/dates/names, pentathlon legs) and resync drift = these fixes only"
  },
  "backend/data/parsed_results/2006/Indoor/usmjumpmeet2_8.json": {
-  "parse_sha": "329d09fd2733aa6f",
+  "parse_sha": "d8e5f3a463b607e7",
   "source_sha": "ee6bcd2703bfb388",
-  "date": "2026-11-09",
-  "by": "rev06a-sonnet-x2",
-  "evidence": "rev06a: 2 Sonnet reviewers row-by-row vs source; fixes applied (Black Bear field-relay team totals + coed copy dropped, Bowdoin Relays rebuilt from PDF, USM jump rows added/dates/names, pentathlon legs) and resync drift = these fixes only"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Indoor/usmrelays.json": {
   "parse_sha": "8d7b16bcf876aae3",
@@ -5375,12 +5431,19 @@
   "by": "loop-claude",
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
+ "backend/data/parsed_results/2006/Outdoor/060428Falmouth.json": {
+  "parse_sha": "586fc856a356ea85",
+  "source_sha": "149307b2917ff372",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
+ },
  "backend/data/parsed_results/2006/Outdoor/060511@Falmouth.json": {
-  "parse_sha": "bfde5596934bfaa0",
+  "parse_sha": "82a766a26abe92fb",
   "source_sha": "4f39acc50d1f357d",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/GorhamBoysTrack05_11_06.json": {
   "parse_sha": "4256a1a5e25a4bbc",
@@ -5565,11 +5628,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/Outdoor/brunswick4_20.json": {
-  "parse_sha": "1455bdf600d77e0c",
+  "parse_sha": "c4ff0a97b04684f4",
   "source_sha": "5ddf8edba252a4f6",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/brunswick5_4.json": {
   "parse_sha": "86c2ef3d1f4420e9",
@@ -5642,11 +5705,11 @@
   "evidence": "o06c review 2026-12-21 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2006/Outdoor/centralmainefrosh.json": {
-  "parse_sha": "6cce1d9a4d4db4c0",
+  "parse_sha": "b73d4471d50c9de5",
   "source_sha": "4350d201ec72cdd6",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "o06c review 2026-12-21 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/classaboys.json": {
   "parse_sha": "6aee925dad77feba",
@@ -5656,11 +5719,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2006/Outdoor/classagirls.json": {
-  "parse_sha": "848fe94cde199683",
+  "parse_sha": "664b09bcd69e2cdd",
   "source_sha": "dc9960533dbd6959",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/classcboys.json": {
   "parse_sha": "8ead5fc727d4a864",
@@ -5670,18 +5733,18 @@
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
  },
  "backend/data/parsed_results/2006/Outdoor/classcgirls.json": {
-  "parse_sha": "5c3a02353053547f",
+  "parse_sha": "229f29f6cded60fc",
   "source_sha": "80064c66db81a2c0",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "re-signed 2026-12-22: earlier sign-off stands; the only change since is the reviewer-verified name correction Dekoshak -> Dekoschak / Kasey -> Kacey Toussaint (athlete's majority spelling 2005-2009)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/cony4_28.json": {
-  "parse_sha": "71c297058d1210f3",
+  "parse_sha": "edd64cf4cb0d4a2a",
   "source_sha": "f453a8bbf949edf5",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/edwardlittle4_20.json": {
   "parse_sha": "50c7d7ac289bc900",
@@ -5712,11 +5775,11 @@
   "evidence": "o06c review 2026-12-21 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2006/Outdoor/final_boys_results_class_b_06.json": {
-  "parse_sha": "ecd12dddf2a7f9dc",
+  "parse_sha": "e132b780413583f9",
   "source_sha": "0aae0347fda40451",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/final_girls_results_class_b_06.json": {
   "parse_sha": "3eb7ddc26df9b4e5",
@@ -5845,11 +5908,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2006/Outdoor/lawrence5_17.json": {
-  "parse_sha": "d0246a2ac5115f32",
+  "parse_sha": "bfd0f384cff2f991",
   "source_sha": "65b1fb42e94a7060",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/lawrence5_5.json": {
   "parse_sha": "efa0995e975ac92b",
@@ -5887,18 +5950,18 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2006/Outdoor/mtararat5_22.json": {
-  "parse_sha": "6ee5b5bbe7d9351c",
+  "parse_sha": "8b186e36df70215f",
   "source_sha": "5db6752b1e7fe03b",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "o06c review 2026-12-21 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/mtararat5_5.json": {
-  "parse_sha": "160518e0949679a6",
+  "parse_sha": "055301ececfc5c9d",
   "source_sha": "3111e70551c9232e",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/ne-interscholastic-outdoor-2006.json": {
   "parse_sha": "836eaa615ed9d27f",
@@ -5978,11 +6041,11 @@
   "evidence": "o06b review 2026-12-21 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2006/Outdoor/skowhegan5_20.json": {
-  "parse_sha": "5cf4424c9900f488",
+  "parse_sha": "40a96d80fa203f68",
   "source_sha": "a4c584857a09c16b",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/Outdoor/smaarelaysgirls.json": {
   "parse_sha": "9256040bab2e4364",
@@ -6076,11 +6139,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2006/XC/Aroostook9_21girls.json": {
-  "parse_sha": "db943d2269c26058",
+  "parse_sha": "ddd4f27556e12d50",
   "source_sha": "b237bc38968dfd57",
-  "date": "2026-10-27",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/Camden%20Hills%20BOYS%20RACE.json": {
   "parse_sha": "d7f90cd3ff7aa019",
@@ -6104,18 +6167,18 @@
   "evidence": "2026-12-22 rr07k: name-only edits to the athlete's majority spelling on the athlete's own school rows (Sean Cook, Maren Askins, Dustin Goodreau, Nicole Thurbur); marks unchanged"
  },
  "backend/data/parsed_results/2006/XC/JVRESULTS.txt.json": {
-  "parse_sha": "27c3048fbc7e40f9",
+  "parse_sha": "a7b68abb5a0d510c",
   "source_sha": "e12c75d660b1dd4e",
-  "date": "2026-10-28",
-  "by": "second read (fixed): override written from the source",
-  "evidence": "reader compared every row with the source; no printed team scores, or scores verified"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/MDI%20Individual%20relay%20results.json": {
-  "parse_sha": "1a9254d9b70532de",
+  "parse_sha": "c7cf2340a06b5277",
   "source_sha": "1c4298cf2476c538",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/MVC06boys.txt.json": {
   "parse_sha": "2211e99a530f4444",
@@ -6174,11 +6237,11 @@
   "evidence": "re-sign: only change is names cut at the sheet's name-column width restored to the full form printed at the same school (loop_tools/cutnames.py sweep 2026-11-17); full resync 0 rows lost, no sanity rises"
  },
  "backend/data/parsed_results/2006/XC/bangorboys9_6.json": {
-  "parse_sha": "fbf38dfdd1e59a6b",
+  "parse_sha": "b7726d54e8f9831c",
   "source_sha": "5c1b72cd0f034f04",
-  "date": "2026-10-23",
-  "by": "sonnet audit (score mismatch, 2026-10-23) (audit: source-error)",
-  "evidence": "Parse matches all 52 rows (two table columns read correctly). Printed Bangor 22, Brewer 38, MDI 81, John Bapst 100. With GSA (1 finisher) removed and everyone else displacing: Bangor places 1,2,6,7,9 -> ranks 1,2,5,6,8 = 22 OK; Brewer 4,5,8,12,14 -> 3,4,7,11,13 = 38 OK; MDI 10,11,20,25,29 -> 9,10,19,24,28 = 90 (printed 81); John Bapst 15,17,21,22,26 -> 14,16,20,21,25 = 96 (printed 100). First-7-only: MDI 84, JB 94. No rule gives 81/100 (printed four-team sum 241 vs 246). Also place 36 Josh Belanger 18:58 is out of time order (place 37 Timko 18:46 follows, 38 Justin Belanger 18:58): 18:58 looks like a copy of the next line."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/bangorgirls9_6.json": {
   "parse_sha": "62d5b8f488c3e5b4",
@@ -6489,18 +6552,18 @@
   "evidence": "convention: teams with 5+ finishers (York 59, Falmouth 62, John Bapst 93, Hampden 112, Old Town 113, MDI 131, Bangor 183) reproduce once the unlisted teams' runners (Caribou 3, Lee 2, Bucksport 1, Ellsworth 1) are left out of the places. Presque Isle (4 finishers, 207), Foxcroft (3, 224) and Sanford (2, 243) are short teams scored with filler places for missing runners, not a rule the checker models. Rows match the page (60 rows)."
  },
  "backend/data/parsed_results/2006/XC/festivalcompiledboys.txt.json": {
-  "parse_sha": "b954c4f659f009b9",
+  "parse_sha": "2b1e3dcbf3b3c30b",
   "source_sha": "65e4724276831de4",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/festivalcompiledgirls.txt.json": {
-  "parse_sha": "080adbe86c66176b",
+  "parse_sha": "02d85d08fcfe9f16",
   "source_sha": "99434030b7acc193",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/festivalsectionsboys.json": {
   "parse_sha": "7b54cda973cf31b6",
@@ -6559,11 +6622,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/XC/fryeburg9_29.json": {
-  "parse_sha": "de4ac195ee6a338b",
+  "parse_sha": "cbf3745416aee944",
   "source_sha": "910990b21af3b3c9",
-  "date": "2026-11-02",
-  "by": "XC loop 2026-11-02: hand transcription + second read (source arithmetic)",
-  "evidence": "Image scan with no text layer, transcribed by eye and every row re-read by a second reader against the scan. X marks stored as exhibition only where the sheet marks them; schools from the sheet or from the same runner in other meets that season. The printed team totals that still differ do not reproduce under any single reading; each file's notes give the arithmetic (one-point hand-addition slips, a skipped number in the scorer's count, or a runner the totals leave out)."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/girlscombined.txt.json": {
   "parse_sha": "3461fb79a97229d3",
@@ -6657,11 +6720,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/XC/johnbapst9_19boys.json": {
-  "parse_sha": "ccea711dff611941",
+  "parse_sha": "663a700ec309d9d9",
   "source_sha": "1145c1dee21df3d8",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/johnbapstgirls9_19.json": {
   "parse_sha": "63b6b51d04e841fb",
@@ -6769,11 +6832,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2006/XC/lewiston9_15boys.json": {
-  "parse_sha": "1e886d861fb78bb6",
+  "parse_sha": "66bc0402644e1a13",
   "source_sha": "b33f73a36a223ca5",
-  "date": "2026-10-27",
-  "by": "sonnet audit (second read, 2026-10-27) (audit: confirmed)",
-  "evidence": "All 41 rows (places 1-41, Edward Little/Lewiston/Waterville/Medomic Valley/Camden Hills) match the source table; marks \"24:13:00\" read 24:13. \"Medomic/Medonic Valley\" = Medomak Valley. No team scores or date printed."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/lewiston9_15girls.json": {
   "parse_sha": "e331823cbff4a042",
@@ -6895,11 +6958,11 @@
   "evidence": "reader compared every row with the source; the printed team totals do not reproduce from the sheet's own places (source arithmetic), as the audit and override notes record"
  },
  "backend/data/parsed_results/2006/XC/medomak9_22boys.json": {
-  "parse_sha": "e3014754a619942d",
+  "parse_sha": "a4811fc6306cd7f5",
   "source_sha": "1fed6d85581fa3b3",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/medomak9_22girls.json": {
   "parse_sha": "72ddc657473bf711",
@@ -7014,11 +7077,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2006/XC/mtbluerelaysgirls.json": {
-  "parse_sha": "c21aaf155b8282ed",
+  "parse_sha": "c4cd3820aa742c56",
   "source_sha": "581631745bf6db69",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/ne-xc-championship-2006.json": {
   "parse_sha": "fb2173ca22e34705",
@@ -7084,11 +7147,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/XC/poland9_8.json": {
-  "parse_sha": "582b7c86812ac4a7",
+  "parse_sha": "0116a5653c24f544",
   "source_sha": "eb13e4131064d11d",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/presqueisle9_13boys.json": {
   "parse_sha": "2c503c0d19b140d4",
@@ -7266,11 +7329,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/XC/smaarelaysindividual.json": {
-  "parse_sha": "4585a8ce9b7507c2",
+  "parse_sha": "7468d7c12739ace7",
   "source_sha": "ae128a0ac88ff032",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/smaasecond7boys.json": {
   "parse_sha": "7a14cc98cd11ff42",
@@ -7371,11 +7434,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/XC/waterville9_8boys.json": {
-  "parse_sha": "ab5e27404a540557",
+  "parse_sha": "8a46d942f0e8ef25",
   "source_sha": "d2df7b1c4202b071",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/waterville9_8girls.json": {
   "parse_sha": "6bb09964b465c6cb",
@@ -7483,11 +7546,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2006/XC/wolverineinvite.json": {
-  "parse_sha": "c49a8085f9f9ad53",
+  "parse_sha": "8bf9990229bfe29c",
   "source_sha": "50240a786e179008",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2006/XC/yarmouth9_15boys.json": {
   "parse_sha": "318f0ed09f0f97af",
@@ -7665,11 +7728,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/Indoor/emitl1bgirls.json": {
-  "parse_sha": "2a9bccb90003e683",
+  "parse_sha": "618b499904c82227",
   "source_sha": "5505e3b02a4fe88d",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/emitl2aboys.json": {
   "parse_sha": "2ec4228173fe9cc3",
@@ -7679,11 +7742,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2007/Indoor/emitl2agirls.json": {
-  "parse_sha": "1699fde3197272d2",
+  "parse_sha": "d9c58171aa0bffb9",
   "source_sha": "166710dfc5f6fecd",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/emitl2bboys.json": {
   "parse_sha": "2216eb8a5e156bee",
@@ -7847,11 +7910,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/Indoor/kvac1.json": {
-  "parse_sha": "bd1a96050beef2b1",
+  "parse_sha": "6291a9499335b2e1",
   "source_sha": "e2217d5a115b5ddb",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/kvac2.json": {
   "parse_sha": "1f9252e6528e9482",
@@ -7861,11 +7924,11 @@
   "evidence": "2026-12-22 rr07u: five athletes' misprinted names joined to their later sheets' spelling; three rows moved to the athlete's own school (Clark Winslow, Macomber Limestone, Pelletier Edward Little); marks and row counts otherwise unchanged"
  },
  "backend/data/parsed_results/2007/Indoor/kvac2a.json": {
-  "parse_sha": "8a029e68343080c0",
+  "parse_sha": "7770b004e306020e",
   "source_sha": "9129ab56bea244e1",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07t: three athletes' split spellings joined to their majority spelling (Makala Gerry, Jackie Murphy, Bruno Borzoni); marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/kvac2b.json": {
   "parse_sha": "a9acb060bd64e54a",
@@ -7875,11 +7938,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/Indoor/kvac3B.json": {
-  "parse_sha": "8f857fa6d971166d",
+  "parse_sha": "22d79bdfc1efa591",
   "source_sha": "b328b4ee71a8781b",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/kvac3a.json": {
   "parse_sha": "d3051e082bf50b92",
@@ -7896,11 +7959,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/Indoor/kvac4a.json": {
-  "parse_sha": "2fb2ca5e9cf4fb0b",
+  "parse_sha": "b7ae261eb9d34a00",
   "source_sha": "be83bcdf275f2ea0",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07u: five athletes' misprinted names joined to their later sheets' spelling; three rows moved to the athlete's own school (Clark Winslow, Macomber Limestone, Pelletier Edward Little); marks and row counts otherwise unchanged"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/kvac5A.json": {
   "parse_sha": "8db6775388cecea2",
@@ -7917,18 +7980,18 @@
   "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
  },
  "backend/data/parsed_results/2007/Indoor/kvac5C.json": {
-  "parse_sha": "27b25b6cf76c077c",
+  "parse_sha": "eb0d416836218959",
   "source_sha": "d5f6f3ff0ca8173d",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/kvac6B.json": {
-  "parse_sha": "a3384d3c05430496",
+  "parse_sha": "cbdf0d8edb4894af",
   "source_sha": "82c50111705be4a2",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07t: three athletes' split spellings joined to their majority spelling (Makala Gerry, Jackie Murphy, Bruno Borzoni); marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/kvac6a.json": {
   "parse_sha": "04a080313e152fa2",
@@ -7938,11 +8001,11 @@
   "evidence": "2026-12-22 rr07u: five athletes' misprinted names joined to their later sheets' spelling; three rows moved to the athlete's own school (Clark Winslow, Macomber Limestone, Pelletier Edward Little); marks and row counts otherwise unchanged"
  },
  "backend/data/parsed_results/2007/Indoor/kvacchamps.json": {
-  "parse_sha": "52cb8814456e734b",
+  "parse_sha": "b95f224cd62c574a",
   "source_sha": "8cf08264f01d9a6b",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07t: three athletes' split spellings joined to their majority spelling (Makala Gerry, Jackie Murphy, Bruno Borzoni); marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/kvacclassa.json": {
   "parse_sha": "618a3b1c2c5cb057",
@@ -7959,11 +8022,11 @@
   "evidence": "Indoor never-reviewed batch: Dartmouth Relays rebuilt with semis and relay legs, held MileSplit events restored, missing marks added (Toner, Michaud/O'Brion/Keneagy, Farley, Doyle/Grivers)"
  },
  "backend/data/parsed_results/2007/Indoor/ne-interscholastic-indoor-2007.json": {
-  "parse_sha": "790130d0cea6b0ef",
-  "source_sha": "74906919003b5e0a",
+  "parse_sha": "f6d72697f552526e",
+  "source_sha": "5bb0f408965b02f2",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/ned3women.json": {
   "parse_sha": "ad37fd5fd235c4b5",
@@ -7973,18 +8036,18 @@
   "evidence": "earlier sign-off kept: re-signed 2026-12-20 after the hand-time parser fix added only the printed h to marks (digits, rows, names unchanged)"
  },
  "backend/data/parsed_results/2007/Indoor/pent07boysresult.txt.json": {
-  "parse_sha": "181337b1727ced6f",
+  "parse_sha": "1e8e2da4a5db3dfa",
   "source_sha": "92479d5e8bd82063",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/pent07girlsresult.txt.json": {
-  "parse_sha": "3fb5e5fb362d1505",
+  "parse_sha": "2e7dffaecabce587",
   "source_sha": "fc129bf43364bd5b",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/smaa2aboys.json": {
   "parse_sha": "8bd6a8b5b80b2214",
@@ -8211,11 +8274,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/Indoor/usmjump1_10.json": {
-  "parse_sha": "531b1ed9d04a693f",
+  "parse_sha": "4df060c6560f3b4d",
   "source_sha": "fff8b816855c1e0f",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/usmjump1_3.json": {
   "parse_sha": "2eafdc2677dd4be0",
@@ -8316,11 +8379,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2007/Indoor/wmc5a.json": {
-  "parse_sha": "7db0c871627ddc42",
+  "parse_sha": "677a19477b1621f3",
   "source_sha": "7051291143ab021b",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/wmc5ascores.txt.json": {
   "parse_sha": "575d7b6f9eb8ceee",
@@ -8344,11 +8407,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2007/Indoor/wmcchamps.json": {
-  "parse_sha": "6169c03a83b34c07",
+  "parse_sha": "87aa87c84a65dd5f",
   "source_sha": "dedd82884cf9c9aa",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Indoor/wmcchampsscores.txt.json": {
   "parse_sha": "99bc5062bc3757c0",
@@ -8358,11 +8421,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2007/Outdoor/070420@Falmouth.json": {
-  "parse_sha": "ea4f25a671234306",
+  "parse_sha": "aeefdaf5aa793601",
   "source_sha": "c69a610a59269c0e",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "rr07f review 2026-12-21 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Outdoor/Boys%20results%20bangor%205-1-07.json": {
   "parse_sha": "c8dce152b97e6d20",
@@ -8393,18 +8456,18 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/Outdoor/Resultsccc.json": {
-  "parse_sha": "2fbb9af6ab6fdb89",
+  "parse_sha": "d57a33133c12685f",
   "source_sha": "98a7ce306345fa5a",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "nv07 review 2026-12-21 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Outdoor/almquistboys.json": {
-  "parse_sha": "55c90b8aae5f74d3",
+  "parse_sha": "9756c737d605ffce",
   "source_sha": "c8ec4fc933f4c441",
-  "date": "2026-12-21",
-  "by": "rr07g-sonnet-x2",
-  "evidence": "random round rr07g 2026-12-22: whole meet re-read against its sheet by a reviewer (marks, schools, relay legs, per-event counts, names vs 2005-2009 sheets); errors found fixed and rebuilt"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Outdoor/almquistgirls.json": {
   "parse_sha": "1564b52690342326",
@@ -8988,11 +9051,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2007/Outdoor/mdi4_24.json": {
-  "parse_sha": "07daeeb51e163785",
+  "parse_sha": "2cfa253992f69f7b",
   "source_sha": "1caa7b9161d4633a",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Outdoor/mdi5_11.json": {
   "parse_sha": "93e2e4274ff72037",
@@ -9023,11 +9086,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2007/Outdoor/mvcchampionship.json": {
-  "parse_sha": "19d8059d123e8dc5",
+  "parse_sha": "72087df09a56cac0",
   "source_sha": "cda800cd9e0cb073",
-  "date": "2026-12-21",
-  "by": "rr07g-sonnet-x2",
-  "evidence": "random round rr07g 2026-12-22: whole meet re-read against its sheet by a reviewer (marks, schools, relay legs, per-event counts, names vs 2005-2009 sheets); errors found fixed and rebuilt"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Outdoor/ne-interscholastic-outdoor-2007.json": {
   "parse_sha": "776b3263804e8867",
@@ -9079,11 +9142,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/Outdoor/presqueisle5_5.json": {
-  "parse_sha": "1049f4700c94019f",
+  "parse_sha": "fbef1579f87f25ea",
   "source_sha": "7623af1485ee0057",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07j: name-only edits to the athlete's majority spelling (Erin Glann, Tim Rosner, Mohamed Ibrahim, Marissa Littlefield); marks unchanged"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/Outdoor/pvcfroshboys.json": {
   "parse_sha": "6baaa5ff924c01bf",
@@ -9345,11 +9408,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/MVC-Girls-10-13.json": {
-  "parse_sha": "09d68ed92a0a8ba2",
+  "parse_sha": "c6fe6f41eee7f97b",
   "source_sha": "f0b4bd7fdc40d718",
-  "date": "2026-10-26",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/MaranB-08-31-2007.json": {
   "parse_sha": "a150f9d41b69f488",
@@ -9464,18 +9527,18 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/bangorgirls8_31.json": {
-  "parse_sha": "08c3b6e1b993689e",
+  "parse_sha": "0210ca923c14a678",
   "source_sha": "ed46eb1fae06d831",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/belfast9_7.txt.json": {
-  "parse_sha": "ed2bacc04d6aaecc",
+  "parse_sha": "1ac3e1c7eaa51a27",
   "source_sha": "20f7735d7d3d9635",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/boys%20results%20b%20new.json": {
   "parse_sha": "a7b993b2aa46ad8f",
@@ -9541,11 +9604,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/central9_4.json": {
-  "parse_sha": "328ea421735eb90d",
+  "parse_sha": "4497bac78a0154cf",
   "source_sha": "6e1afec30c4f71ba",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/cheverusboy10_5.txt.json": {
   "parse_sha": "98ea3b9dddd769a0",
@@ -9758,11 +9821,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2007/XC/ellsworthvarsitygirls.json": {
-  "parse_sha": "4b54cd6bb4be6aa1",
+  "parse_sha": "c1d7091919beb6b4",
   "source_sha": "2e6841ced8ffd2b8",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/falmouthmiddle9_25.json": {
   "parse_sha": "7bb7c39c9a743a30",
@@ -9786,11 +9849,11 @@
   "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
  },
  "backend/data/parsed_results/2007/XC/focgirlscompiled.txt.json": {
-  "parse_sha": "a1a9bd2b82b71323",
+  "parse_sha": "c52f3783e15ff2dd",
   "source_sha": "5263521180e929ac",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/focgirlssections.json": {
   "parse_sha": "ed3d46f14ed76f37",
@@ -9814,11 +9877,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2007/XC/freeportboys9_14.json": {
-  "parse_sha": "cbf1fe44e9dfd5ed",
+  "parse_sha": "03f80197624d9598",
   "source_sha": "d40bc0d5ad104f6f",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/freeportgirls9_14.json": {
   "parse_sha": "155a1f4ec0daa3f6",
@@ -9835,11 +9898,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/ftkentboys9_12.json": {
-  "parse_sha": "d53188428eca7a06",
+  "parse_sha": "cf87568d4249fc7d",
   "source_sha": "f487579fc2292f8d",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/ftkentgirls9_12.json": {
   "parse_sha": "281d1257995dfab6",
@@ -9856,11 +9919,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/grayboys9_7.json": {
-  "parse_sha": "f8dfda9758f80b8d",
+  "parse_sha": "4696f5b0623c2caf",
   "source_sha": "3c36efed3457b2dd",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/graygirls9_7.json": {
   "parse_sha": "5ba9055d462259c6",
@@ -10059,11 +10122,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/mcauleyboys9_27.json": {
-  "parse_sha": "ca71015d042b50a7",
+  "parse_sha": "605c629e055c6711",
   "source_sha": "77bef9097fd313b9",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/mcauleygirls9_27.json": {
   "parse_sha": "6ee38e05eabaf5e4",
@@ -10080,11 +10143,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/mdirelaysindividual.json": {
-  "parse_sha": "677f34219c3b4762",
+  "parse_sha": "4ea355809d0f8bbe",
   "source_sha": "209477ad4c7cb80f",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/medomakboys9_21.json": {
   "parse_sha": "498c9fa1c603851f",
@@ -10094,11 +10157,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/medomakgirls9_21.json": {
-  "parse_sha": "daa63a7a1dc8bb85",
+  "parse_sha": "405bd6f776b703b4",
   "source_sha": "1c3785abfe72a282",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/ms-2007-class-a-eastern-maine-regional-xc-championship-2007.json": {
   "parse_sha": "415d7ffaf2207fe9",
@@ -10129,11 +10192,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2007/XC/ms-mt-blue-relays-2007-girls-individuals.json": {
-  "parse_sha": "5212aeebd8181493",
-  "source_sha": "26caf7147aa4ceef",
+  "parse_sha": "fe56ba91c9ec2251",
+  "source_sha": "516a1b31f11ea43f",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/mtararatboys9_14.json": {
   "parse_sha": "bf211125bd3b2bf4",
@@ -10213,11 +10276,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/noblemiddlegirls10_17.json": {
-  "parse_sha": "55eced0aef39a149",
+  "parse_sha": "c5a511d86c46fd1d",
   "source_sha": "3150e938e93ae156",
-  "date": "2026-10-28",
-  "by": "second read (fixed) 2026-10-23..28: override written from the source; printed team scores kept as printed",
-  "evidence": "reader compared every row with the source; the printed team totals do not reproduce from the sheet's own places (source arithmetic), as the audit and override notes record"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/nyaboys9-28-07.json": {
   "parse_sha": "48be947e39bf1c32",
@@ -10402,11 +10465,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/scarboroughinvitegirls.json": {
-  "parse_sha": "f711ebadb993994c",
+  "parse_sha": "387664f5451b142b",
   "source_sha": "a6f489020eed4c27",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/secondsevenboys.json": {
   "parse_sha": "7d5ce7c453cb146f",
@@ -10437,11 +10500,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/smaamiddlejuniorboys10_24.json": {
-  "parse_sha": "bff60282d7494bbd",
+  "parse_sha": "929dbd5865fc11e4",
   "source_sha": "47d55e0d6e7362ae",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/smaamiddlejuniorgirls10_24.json": {
   "parse_sha": "0be0ff8bf96ab5c5",
@@ -10465,11 +10528,11 @@
   "evidence": "reader compared every row with the source; no printed team scores, or scores verified"
  },
  "backend/data/parsed_results/2007/XC/smaamiddleseniorboys10_24.json": {
-  "parse_sha": "2d580eb4b6a39c29",
+  "parse_sha": "b64bdd019f841536",
   "source_sha": "a1cee7361eb2b974",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/smaamiddleseniorgirls10_24.json": {
   "parse_sha": "6adc556b55627a07",
@@ -10654,11 +10717,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2007/XC/winslowgirls8_31.json": {
-  "parse_sha": "c531947a3b4693de",
+  "parse_sha": "71bbcd24eba82466",
   "source_sha": "02a4029b6413d111",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2007/XC/winthrop9_19.txt.json": {
   "parse_sha": "022d285bcf5bb234",
@@ -10878,11 +10941,11 @@
   "evidence": "rev08a sign-off kept; only edit since: Greely/NYA printed class years 08-11 stored as SR-FR (warning per row)"
  },
  "backend/data/parsed_results/2008/Indoor/bowdoingirlsteamscorrected.json": {
-  "parse_sha": "4b56b17606f7502b",
+  "parse_sha": "11063096ef6ca046",
   "source_sha": "9b6d05d5acbe77eb",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 rr07o: names corrected per two reviewers (class-year digits removed, misprints to the athlete's majority spelling at the same school, printed initials restored); marks, schools and row counts unchanged (0 lost rows)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/boys2008pentathlon.txt.json": {
   "parse_sha": "ac251766afe5061f",
@@ -11004,11 +11067,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/Indoor/emitl1agirls.json": {
-  "parse_sha": "29643ea1031a2cad",
+  "parse_sha": "5a9a4fce3dba9f04",
   "source_sha": "bca2c797e05d1008",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/emitl1bboyscorrected.json": {
   "parse_sha": "9b1dedcf7352a722",
@@ -11060,25 +11123,25 @@
   "evidence": "2026-12-22 rr07h: name-only edit, Jeremiah Roeper -> Roper (Ellsworth), his majority spelling (~50 rows vs 16); marks unchanged"
  },
  "backend/data/parsed_results/2008/Indoor/emitlchampsgirls.json": {
-  "parse_sha": "d6ee271ffaf0588e",
+  "parse_sha": "043f4d35ff5eb6e4",
   "source_sha": "834368d2e06ba2aa",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/girls2008pentathlon.txt.json": {
-  "parse_sha": "3e133eedcf08333d",
+  "parse_sha": "3d95ada092f221ac",
   "source_sha": "63fd1405138c6a47",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/girls_bb_relays_1.5.08.json": {
-  "parse_sha": "6d4206c27a0dd28e",
+  "parse_sha": "4dbf7e03f32e5d06",
   "source_sha": "4b85436fd8840ba0",
-  "date": "2026-11-09",
-  "by": "rev08a",
-  "evidence": "2 Sonnet reviewers rev08a + fixes verified on resync"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/girls_emitl_2a_12.27.07.json": {
   "parse_sha": "49859b79f4539a49",
@@ -11088,11 +11151,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/Indoor/girls_emitl_2b_12.28.07.json": {
-  "parse_sha": "317402817d447a55",
+  "parse_sha": "f019c4e4ab6c7563",
   "source_sha": "14291decccc1cddd",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/girls_emitl_3a_1.12.08.json": {
   "parse_sha": "f6f8c213c67463c8",
@@ -11109,11 +11172,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/Indoor/girls_emitl_3c_1.11.08.json": {
-  "parse_sha": "a88763f1de35572e",
+  "parse_sha": "92332cb37c7408b3",
   "source_sha": "00ff6978c181c475",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/girls_emitl_4a_1.19.08.json": {
   "parse_sha": "edc1d2689547bd52",
@@ -11123,18 +11186,18 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2008/Indoor/girls_emitl_4b_1.19.08.json": {
-  "parse_sha": "66df1dc23d527959",
+  "parse_sha": "20c9c7389e62c5d5",
   "source_sha": "a35f0d12612f791f",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/girls_emitl_5a_1.26.08.json": {
-  "parse_sha": "d77c95c8a10d9d5d",
+  "parse_sha": "2c3e39899cdf055a",
   "source_sha": "f84c8a88cca26f9c",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/girls_emitl_5b_1.26.08.json": {
   "parse_sha": "09cee01efeefbe02",
@@ -11200,11 +11263,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2008/Indoor/kvacmeet12.json": {
-  "parse_sha": "d07a4730cbed8fd7",
+  "parse_sha": "27cb1c47f675fc28",
   "source_sha": "4fede45431403571",
-  "date": "2026-11-09",
-  "by": "rev08c-sonnet-x2",
-  "evidence": "rev08c 2 Sonnet reviewers 2026-11-09: every row checked against the sheet; fixed Bonny Eagle printed grade 09 stored blank (J Collins, C Littlefield) -> 9"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/kvacmeet2a.json": {
   "parse_sha": "1e405d00e25e56c8",
@@ -11228,18 +11291,18 @@
   "evidence": "rr09d: re-signed after asserted name/place fixes (exact counts) on files already reviewed"
  },
  "backend/data/parsed_results/2008/Indoor/kvacmeet6.json": {
-  "parse_sha": "391225bb3f86c5a9",
+  "parse_sha": "c06ef2d1b1ed8bce",
   "source_sha": "c99506d65193b0b6",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/kvacmeet7_jan11.json": {
-  "parse_sha": "e0fcde61d8298924",
+  "parse_sha": "463bcf68f2c4a5a3",
   "source_sha": "7de0b34ea165128b",
-  "date": "2026-11-09",
-  "by": "rev08a",
-  "evidence": "2 Sonnet reviewers rev08a + fixes verified on resync"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Indoor/kvacmeet8_jan18.json": {
   "parse_sha": "81e578c670cf1df2",
@@ -11641,11 +11704,11 @@
   "evidence": "nv08 review 2026-12-20 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2008/Outdoor/Meet%201%20Lawrence.json": {
-  "parse_sha": "98df16dbe91880de",
+  "parse_sha": "be6ca2bacd1caf21",
   "source_sha": "e36b99d799cfb523",
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "o08e review 2026-12-20 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Outdoor/Noble4_24.json": {
   "parse_sha": "c239d0b13204294e",
@@ -11662,11 +11725,11 @@
   "evidence": "o08f review 2026-12-20 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2008/Outdoor/Results%20MDI%20PVC%20meet%201.json": {
-  "parse_sha": "1b5fae7ab3e58517",
+  "parse_sha": "cad03542757754be",
   "source_sha": "63161a039615231a",
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "nv08 review 2026-12-20 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Outdoor/ResultsPVCLB.json": {
   "parse_sha": "4b87b6829e998a84",
@@ -12411,11 +12474,11 @@
   "evidence": "nv08 review 2026-12-20 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2008/Outdoor/ms_orono_girls_5.8.08.json": {
-  "parse_sha": "196bf46a9fca50f3",
+  "parse_sha": "4bbe61dd17539fac",
   "source_sha": "d0ed639ae4169bfb",
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "earlier sign-off kept: re-signed 2026-12-20 after the hand-time parser fix added only the printed h to marks (digits, rows, names unchanged)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Outdoor/mtararat4_24.json": {
   "parse_sha": "cd580594993688c7",
@@ -12586,11 +12649,11 @@
   "evidence": "nv08 review 2026-12-20 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2008/Outdoor/skowhegangirls5_1.json": {
-  "parse_sha": "9a9fb5cc40facf6e",
+  "parse_sha": "e018ec3958678620",
   "source_sha": "578cd7e47950f8b0",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Outdoor/skowhegangirls_may6.json": {
   "parse_sha": "c5e63f65d762a1a2",
@@ -12705,11 +12768,11 @@
   "evidence": "nv08 review 2026-12-20 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2008/Outdoor/winslowgirls_may6.json": {
-  "parse_sha": "2024b8f08ec2f28c",
+  "parse_sha": "1b3d066ce2589ee7",
   "source_sha": "703b7e4dba336608",
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "nv08 review 2026-12-20 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/Outdoor/winthropboys_may12.json": {
   "parse_sha": "5e1a21a4d18611f2",
@@ -12950,11 +13013,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/XC/XC_8_28_girls.json": {
-  "parse_sha": "4955ba93f1898d4b",
+  "parse_sha": "0ca703d55638fda6",
   "source_sha": "8e7fdc076e08e08d",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/Yarmouth_XC_Boys.json": {
   "parse_sha": "4e393d1156c1269c",
@@ -12971,11 +13034,11 @@
   "evidence": "Override (47 rows, 3.1 mi, Sept 4 2008) matches the PDF ('Polland' = Poland). Printed team box: Fryeburg 25, Yarmouth 54, Poland 68, NYA 105, Traip 114. Fryeburg and Yarmouth reproduce; the places give Poland 67, NYA 107, Traip 117. All five printed values reproduce exactly if the two runners printed 'Polland' (Rabasco 21, Chase 41) are scored as a separate team: the sheet's typo changed its own scoring. Rows keep them as Poland. Boothbay Harbor and Richmond 0 / '-'."
  },
  "backend/data/parsed_results/2008/XC/airlineinvite_oct23.json": {
-  "parse_sha": "679e683ba9de1331",
+  "parse_sha": "73738271e508ff80",
   "source_sha": "c12b2fd44b80c9fd",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/aroostookmiddlechamps.json": {
   "parse_sha": "9a5813fefb932714",
@@ -13069,11 +13132,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/XC/boysa.txt.json": {
-  "parse_sha": "ce42017b84805b66",
+  "parse_sha": "bfa83a2b30791097",
   "source_sha": "07d879e4d6e7c828",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/boysb.txt.json": {
   "parse_sha": "1248b2274371d2a9",
@@ -13258,11 +13321,11 @@
   "evidence": "reader compared every row with the source; the printed team totals do not reproduce from the sheet's own places (source arithmetic), as the audit and override notes record"
  },
  "backend/data/parsed_results/2008/XC/ellsworthgirlsjv.json": {
-  "parse_sha": "c0e5cac684f2c76b",
+  "parse_sha": "309c861ef4269697",
   "source_sha": "245055e3dd865bdf",
-  "date": "2026-10-26",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/emboyscombined.txt.json": {
   "parse_sha": "acf94d77612ef2e7",
@@ -13321,11 +13384,11 @@
   "evidence": "2026-12-22 rr07n + nv2_07 pass 2: names corrected to the athlete's majority spelling at the same school, applied only to rows whose marks match the athlete's own marks that season (combined/section XC files and case variants the first pass missed), plus the round's reviewer-found fixes; marks, schools and row counts unchanged (0 lost rows)"
  },
  "backend/data/parsed_results/2008/XC/erskineboys_oct3.json": {
-  "parse_sha": "e35052f5705b8e7a",
+  "parse_sha": "373e2298d1a33694",
   "source_sha": "3f44c967ee0a0a26",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/erskinegirls_oct3.json": {
   "parse_sha": "262073eef63d7ecb",
@@ -13713,11 +13776,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2008/XC/mbrelaysgirls.txt.json": {
-  "parse_sha": "a4ab537f354d8881",
+  "parse_sha": "6e14c16f4ebd7d5b",
   "source_sha": "9c8e56c11e809b20",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/mcauley_october%2010.json": {
   "parse_sha": "aae3ab3a657d5019",
@@ -13741,11 +13804,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/XC/mdirelays.json": {
-  "parse_sha": "2ee9e520bff59387",
+  "parse_sha": "b2e196f98ca23347",
   "source_sha": "ea36498d7338d808",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/medomakboys9_19.json": {
   "parse_sha": "3d884b42be620921",
@@ -13867,11 +13930,11 @@
   "evidence": "reader compared every row with every cached MileSplit page; printed team totals stored as printed"
  },
  "backend/data/parsed_results/2008/XC/ms-lake-region-invitational-2008.json": {
-  "parse_sha": "a62b3247ed068012",
-  "source_sha": "a27ebe72833ae544",
-  "date": "2026-10-28",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "parse_sha": "dec5f4772dfba342",
+  "source_sha": "996db595d01582b8",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/ms-laliberte-invitational-2008.json": {
   "parse_sha": "6378407f3afd6fbf",
@@ -13895,11 +13958,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/XC/ms-smaa-relays-2008.json": {
-  "parse_sha": "812d51789a43bb00",
-  "source_sha": "8ce6b887464ce7cc",
-  "date": "2026-10-19",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "parse_sha": "603998c1903f1441",
+  "source_sha": "f1a83146b1ab3904",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/ms-westbrook-smaa-xc-meet-2-2008.json": {
   "parse_sha": "0d3ca0424e1d4da6",
@@ -14105,11 +14168,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/XC/scarboroughboys_oct17.json": {
-  "parse_sha": "245b99296c8adbd1",
+  "parse_sha": "044b6684c634f212",
   "source_sha": "685973b38cef7dfa",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/scarboroughgirls10_2.json": {
   "parse_sha": "07474085dc1467b6",
@@ -14140,11 +14203,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/XC/scarboroughmsinvitegirls.json": {
-  "parse_sha": "c64985b51dcb8359",
+  "parse_sha": "ecc2f4d4629545c9",
   "source_sha": "594e25c66a7440c8",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/skowhegan9_26.json": {
   "parse_sha": "6d5bb9da6794e1f2",
@@ -14161,11 +14224,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2008/XC/smaasecond7girls_oct20.json": {
-  "parse_sha": "2b843f16595a20d8",
+  "parse_sha": "d1b7155fd6bc301f",
   "source_sha": "0ad5eb560564c277",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/smaateams.json": {
   "parse_sha": "19e32ec876a46e6e",
@@ -14196,11 +14259,11 @@
   "evidence": "xc11 review 2026-12-11 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2008/XC/smmsaaseniorgirls.json": {
-  "parse_sha": "bb7b5b568a91b468",
+  "parse_sha": "25c6aa74c7e54a44",
   "source_sha": "03c778006f067522",
-  "date": "2026-10-28",
-  "by": "second read (fixed): override written from the source",
-  "evidence": "reader compared every row with the source; no printed team scores, or scores verified"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/southportland_oct10.json": {
   "parse_sha": "76732635df566a7c",
@@ -14287,11 +14350,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/XC/tripp9-17GIRLS.json": {
-  "parse_sha": "9e3c6afb6c64c82d",
+  "parse_sha": "c4196a7d37d602a9",
   "source_sha": "48861e17d51c97fd",
-  "date": "2026-10-23",
-  "by": "sonnet audit (score mismatch, 2026-10-23) (audit: source-error)",
-  "evidence": "Parse matches the 50 rows (middle-school meet; MA Mt. Ararat, Bruns Brunswick, OH Oxford Hills, Tripp). Printed: Brunswick 26, Mt Ararat 33, Oxford Hills 59, Tripp 103. Brunswick (2+3+4+6+11) and Mt Ararat (1+5+8+9+10) reproduce. Oxford Hills finishers 7,16,25,26,46,47: even if every other team's 6th/7th runners are removed (no displacement at all) its best five are 7+12+14+15+20=68, and with 7-runner displacement 7+16+18+19+26=86, 120 raw; printed 59 is below the minimum possible 68 under any scoring. Tripp: 83 at best (13+16+17+18+19), 103 printed, 161 raw. Printed OH/Tripp totals cannot come from the sheet's rows."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/valleyboyssept20.json": {
   "parse_sha": "dcb7aea9b6d79d24",
@@ -14343,11 +14406,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2008/XC/wmaboys.json": {
-  "parse_sha": "1346116bcc3edbdd",
+  "parse_sha": "76b2cbc5aa8ccf84",
   "source_sha": "1fac952259d617f3",
   "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/wmagirls.json": {
   "parse_sha": "1945a49c006f6115",
@@ -14357,11 +14420,11 @@
   "evidence": "2026-12-22 nv2_07 name sweep: names changed to the athlete's majority spelling at the same school (2005-2009, relay legs and XC counted), judged by 4 reviewers, applied only to rows matching the athlete's own marks; marks, schools and row counts unchanged (0 lost rows in the 15-season rebuild)"
  },
  "backend/data/parsed_results/2008/XC/wmbboys.json": {
-  "parse_sha": "306edb43e0aaa3ad",
+  "parse_sha": "6c7add7610543781",
   "source_sha": "d4d469e7bb80d469",
-  "date": "2026-10-16",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2008/XC/wmbgirls.json": {
   "parse_sha": "f4f8da86d0749384",
@@ -14581,11 +14644,11 @@
   "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
  },
  "backend/data/parsed_results/2009/Indoor/USMJumpMeet2.json": {
-  "parse_sha": "41fa9b21a281d04e",
+  "parse_sha": "ff894e263d319e66",
   "source_sha": "10acf3108b229ff0",
-  "date": "2026-11-09",
-  "by": "rev09b",
-  "evidence": "2 Sonnet reviewers rev09b + fixes verified on resync"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/Indoor/bbrelays_boys_1.3.09.json": {
   "parse_sha": "325ca86854e71f50",
@@ -14868,11 +14931,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2009/Indoor/kvac1.json": {
-  "parse_sha": "3f35c69273456609",
+  "parse_sha": "f6c671a2e088b27f",
   "source_sha": "ecd37b4f900b9c02",
-  "date": "2026-11-09",
-  "by": "rev09c",
-  "evidence": "2 Sonnet reviewers rev09c + fixes verified on resync (kvacjan2: 2 'Maine' rows of an unidentified runner left out)"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/Indoor/kvac12_31.json": {
   "parse_sha": "f6bc43d4c7137057",
@@ -14882,11 +14945,11 @@
   "evidence": "2 Sonnet reviewers rev09a + fixes verified on resync"
  },
  "backend/data/parsed_results/2009/Indoor/kvac2a.json": {
-  "parse_sha": "c03ba90c9b708c58",
+  "parse_sha": "bf8fe425816d5e3d",
   "source_sha": "dcaf3a1aa1937515",
-  "date": "2026-12-17",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "rr09d: re-signed after asserted name/place fixes (exact counts) on files already reviewed"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/Indoor/kvac_jan17.json": {
   "parse_sha": "33555c863347d601",
@@ -14896,11 +14959,11 @@
   "evidence": "rr09d: re-signed after asserted name/place fixes (exact counts) on files already reviewed"
  },
  "backend/data/parsed_results/2009/Indoor/kvac_jan23.json": {
-  "parse_sha": "796fa4aae9fb62c7",
+  "parse_sha": "b29b8dfb1788cc56",
   "source_sha": "0f5b04b99a2d6be7",
-  "date": "2026-11-09",
-  "by": "rev09d",
-  "evidence": "rev09d fixes (McArthur S0->SO; Hilton repeated block stored once; Leskowski -> Thornton) verified on resync"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/Indoor/kvac_jan24.json": {
   "parse_sha": "b5af551fde154c4c",
@@ -14924,25 +14987,25 @@
   "evidence": "2 Sonnet reviewers rev09b + fixes verified on resync"
  },
  "backend/data/parsed_results/2009/Indoor/kvacchampsclassb.json": {
-  "parse_sha": "e671437eab484873",
+  "parse_sha": "d58ffcf38592ccf9",
   "source_sha": "9bbbf9c0c266b772",
-  "date": "2026-11-09",
-  "by": "rev09a",
-  "evidence": "2 Sonnet reviewers rev09a + fixes verified on resync"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/Indoor/kvaccolby_jan23.json": {
-  "parse_sha": "c9d8e539e30d8542",
+  "parse_sha": "50cb79ee38397b6c",
   "source_sha": "e17afba5b6da10f4",
-  "date": "2026-11-09",
-  "by": "rev09b",
-  "evidence": "2 Sonnet reviewers rev09b + fixes verified on resync"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/Indoor/kvacjan2.json": {
-  "parse_sha": "0f70f014dc840fec",
+  "parse_sha": "ea23bc25b643f0ea",
   "source_sha": "74edfbb3223eb725",
-  "date": "2026-12-17",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "rr09d: re-signed after asserted name/place fixes (exact counts) on files already reviewed"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/Indoor/kvacjan3.json": {
   "parse_sha": "373a85ceab44cbc6",
@@ -15407,11 +15470,11 @@
   "evidence": "rr09d: re-signed after asserted name/place fixes (exact counts) on files already reviewed"
  },
  "backend/data/parsed_results/2009/Outdoor/FoleyInvitational.json": {
-  "parse_sha": "47155b46e3901c67",
+  "parse_sha": "a3cd7ece20f11f83",
   "source_sha": "a7c4b3d0fffaf21e",
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "earlier sign-off kept: re-signed 2026-12-20 after the hand-time parser fix added only the printed h to marks (digits, rows, names unchanged)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/Outdoor/Girls_Bangor_May_8_2009.json": {
   "parse_sha": "8d76eb514660fd98",
@@ -17563,11 +17626,11 @@
   "evidence": "reader compared every row with the source; no printed team scores, or scores verified"
  },
  "backend/data/parsed_results/2009/XC/medomakboys_sept18.json": {
-  "parse_sha": "9780127fd4c34e2d",
+  "parse_sha": "bf1674513a1470b5",
   "source_sha": "32881de888ac720d",
-  "date": "2026-10-26",
-  "by": "auto: team scores verified exactly, all schools identified, no flags",
-  "evidence": ""
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/XC/medomakgirls_sept18.json": {
   "parse_sha": "a2ddcc75286fa266",
@@ -17577,11 +17640,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2009/XC/messalonskeeboys_sept17.json": {
-  "parse_sha": "e56e23e66ed45d95",
+  "parse_sha": "19ca1756a30f056a",
   "source_sha": "91838f6215b4fd12",
-  "date": "2026-10-23",
-  "by": "sonnet audit (score mismatch, 2026-10-23) (audit: source-error)",
-  "evidence": "Parse matches the 66 rows. Printed: Lew 23, Win 62, Water 75, Skow 83, Gardn 140, Mess 145, MCI NS. With each team's first 7 taking places (cap of 7) and MCI removed: Lew 2,3,4,5,9=23; Win 10,11,12,14,15=62; Water 1,7,16,24,27=75; Skow 6,8,18,23,28=83; Gardn 13,21,30,37,39=140 all match. Mess comes out 25,26,29,31,32=143, printed 145. The 145 is the sum of the sheet's own Individual Score column for Mess (Parsons 25, Frasca 26, Dick 29, Veilleux 32, Madore 33 = 145), but that column skips 31, 38 and 39 (rows between Heath 30 and Veilleux 32 are Win/Lew 8th+ runners and MCI Noble '0'; rows between Paradis 37 and Cone 40 are MCI Cook and Huff '0'), numbers that were handed to MCI runners and later zeroed. Gardn 140 uses the true positions (13+21+30+37+39), not its column (13+21+30+40+42=146), so the sheet is inconsistent with itself; Mess printed 145 is 2 too high."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/XC/messalonskeegirls_sept17.json": {
   "parse_sha": "0ceb0462ff3fc86e",
@@ -18452,11 +18515,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2009/XC/thorntongirls_sept25.json": {
-  "parse_sha": "4847d69430fffa7c",
+  "parse_sha": "9310ab7fe2af7bc4",
   "source_sha": "06082d4d0de4547b",
-  "date": "2026-10-26",
-  "by": "sonnet audit (second read, 2026-10-26) (audit: confirmed)",
-  "evidence": "All 63 rows match the source (two-column table: place, name, school code, time; Thornton, Kennebunk, Marshwood, York per the index: TA Thornton Academy, K Kennebunk, M Marshwood, Y York all resolve correctly). The page prints no team scores. 'Martin, Danielle,' keeps its printed trailing comma; 'MacKenzie, Kristin' appears twice (place 32 K 25:55 and place 38 M 26:28), as printed. No title or date on the page."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2009/XC/thorntonjvboys_sept25.json": {
   "parse_sha": "c04b59a531732874",
@@ -18760,11 +18823,11 @@
   "evidence": "only changes since the prior sign-off are f9ea14867 (Indoor QA: impossible marks dropped, printed values kept in warnings) and 48afac102 (2004 smaaboys re-transcribed from the sub5 grid); diffs read"
  },
  "backend/data/parsed_results/2010/Indoor/bowdoinboysfield.json": {
-  "parse_sha": "d87566e4239f6df9",
+  "parse_sha": "2f7c1cedaf4cd6a7",
   "source_sha": "a52673652952ad9d",
-  "date": "2026-11-08",
-  "by": "rev10d",
-  "evidence": "2 Sonnet reviewers vs source 2026-11-09; 19 clean; Triple C Biddeford/Cape/Poland/Yarmouth re-dated 2/27 (MileSplit page; 2/26 print stamp) and its 'SMC' relay filed under the SMC combined team"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2010/Indoor/bowdoingirlsfield.json": {
   "parse_sha": "a2676f1a5538c7c2",
@@ -18851,11 +18914,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2010/Indoor/emitl_meet_1c_girls_results.json": {
-  "parse_sha": "cf553418b46b196d",
+  "parse_sha": "6698afd908550e42",
   "source_sha": "6a2e5e6cea98d442",
-  "date": "2026-10-28",
-  "by": "re-check 2026-10-28: re-parsed only for the team-rank fix (ranks 10+ were stored as 0-9)",
-  "evidence": "scratch re-parse compared with the signed parse: result rows identical, only team_rankings ranks changed"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2010/Indoor/girls_meet_2c_results_12.29.09.json": {
   "parse_sha": "4fc27081448415d1",
@@ -22253,11 +22316,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2010/XC/ms-kvac-lewiston-brunswick-cony-el-2010.json": {
-  "parse_sha": "de893edb0c04b081",
-  "source_sha": "219ba88abc1e0cb1",
-  "date": "2026-11-01",
-  "by": "older-data loop 2026-11-01",
-  "evidence": "deliberate re-parse: team-score blocks re-read from MileSplit (rows ending in '-' were dropped before), recovered Pro/no-text races, relay-leg grades / multi-event parse; unchanged checks otherwise"
+  "parse_sha": "40e9b7ff4beed88b",
+  "source_sha": "39cbd8cbbe44ba37",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2010/XC/ms-kvac-lin-acad-el-law-camden-ersk-bel-medomak-2010.json": {
   "parse_sha": "3483fb9d35ae3b50",
@@ -22295,11 +22358,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2010/XC/ms-mvc-hall-dale-telstar-winthrop-carrabec-madison-2010.json": {
-  "parse_sha": "4d6143783a6652cb",
-  "source_sha": "36a7f7e16387c391",
-  "date": "2026-11-01",
-  "by": "older-data loop 2026-11-01",
-  "evidence": "deliberate re-parse: team-score blocks re-read from MileSplit (rows ending in '-' were dropped before), recovered Pro/no-text races, relay-leg grades / multi-event parse; unchanged checks otherwise"
+  "parse_sha": "cf5fec1db77b4b9c",
+  "source_sha": "2f1029077331b45a",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2010/XC/ms-mvc-lisbon-wiscasset-boothbay-st-doms-hall-dale-2010.json": {
   "parse_sha": "905c0f40ee8aa94e",
@@ -22617,11 +22680,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2010/XC/mtbluerelaysboys.json": {
-  "parse_sha": "0f2d55c0f6bd2b7a",
+  "parse_sha": "a7ac72f0842f41c9",
   "source_sha": "dc80b6368e1fb568",
-  "date": "2026-10-26",
-  "by": "sonnet audit (second read, 2026-10-26) (audit: confirmed)",
-  "evidence": "All 165 rows match the source (place, name, school, time) and the override carries the 2.03 Mile event. Printed schools \"Mt. Blue Coach\" (125 Brian Kelly 15:04), \"Mt. Blue Teachers\" (127 Bogar, 132 Hodum, 154 Ryder) and \"Coach Stanton, Lawrence\" (82) are non-student finishers in the relay, left as printed."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2010/XC/mtbluerelaysgirls.json": {
   "parse_sha": "9cb4c77fc11190bc",
@@ -23044,11 +23107,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2010/XC/windhamboys_sept30.json": {
-  "parse_sha": "ecc003733f50c564",
+  "parse_sha": "036dea73662a83b3",
   "source_sha": "6da5ebcc7e7812fa",
-  "date": "2026-10-26",
-  "by": "sonnet audit (second read, 2026-10-26) (audit: confirmed)",
-  "evidence": "All 54 rows agree place/name/school/time (header date \"9/30/110\" is a typo; the index supplies the date). Team box prints only the order (1 Deering, 2 Windham, 3 Thornton Academy) with no points, so there is no score to add."
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2010/XC/windhamgirls_sept17.json": {
   "parse_sha": "f8d51f4b8e64b4d6",
@@ -24661,11 +24724,11 @@
   "evidence": "o11e review 2026-12-10 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2011/Outdoor/conyboys_april29.json": {
-  "parse_sha": "44dfb51f674df2d3",
+  "parse_sha": "df23df395384f899",
   "source_sha": "03f85326437458f7",
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "earlier sign-off kept: re-signed 2026-12-20 after the hand-time parser fix added only the printed h to marks (digits, rows, names unchanged)"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2011/Outdoor/conygirls_april29.json": {
   "parse_sha": "6784e0b2a0ad5ec9",
@@ -24864,11 +24927,11 @@
   "evidence": "o11a review 2026-12-10 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2011/Outdoor/halldale_may9.json": {
-  "parse_sha": "a7113559581fbe5f",
+  "parse_sha": "5c7e1eea4c4b5713",
   "source_sha": "9a01d8b230f92f04",
-  "date": "2026-12-10",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "o11d review 2026-12-10 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2011/Outdoor/halldalescores_may9.json": {
   "parse_sha": "536bf627f8f071d1",
@@ -25347,11 +25410,11 @@
   "evidence": "o11c review 2026-12-10 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
  },
  "backend/data/parsed_results/2011/Outdoor/ms-wmc-nya-gng-freeport-poland-2011.json": {
-  "parse_sha": "811fc7ca89823a58",
-  "source_sha": "f840f21d3c7b797a",
-  "date": "2026-12-14",
+  "parse_sha": "cc385ef1a79ee7c6",
+  "source_sha": "a5340d5d5e7beceb",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "rr10ad: re-signed after asserted name/place fixes (exact counts) on files already reviewed"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2011/Outdoor/ms-wmc-traip-poland-sacopee-valley-cape-2011.json": {
   "parse_sha": "75f81d218bee2baa",
@@ -25431,11 +25494,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2011/Outdoor/ne-interscholastic-outdoor-2011.json": {
-  "parse_sha": "6b40bc7b882864bc",
-  "source_sha": "57144df1da9d21ed",
-  "date": "2026-12-14",
+  "parse_sha": "ccd4764e07612add",
+  "source_sha": "f43b05ab0b7934c1",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "rr10w: re-signed after asserted name/place fixes (exact counts) on files already reviewed"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2011/Outdoor/nobleboys)april27.json": {
   "parse_sha": "4886945f2b4c0a0b",
@@ -25837,11 +25900,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2011/Outdoor/winthrop_april28.json": {
-  "parse_sha": "87f90b4994a51c9b",
+  "parse_sha": "9107c4147dc3e00d",
   "source_sha": "c5c8caec71d498f2",
-  "date": "2026-12-10",
+  "date": "2026-12-22",
   "by": "loop-claude",
-  "evidence": "o11b review 2026-12-10 (two Sonnet reviewers, every row against its source); errors found were fixed before sign-off"
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2011/Outdoor/wiscasset_may17.json": {
   "parse_sha": "4426a96cbb9f1a1c",
@@ -26047,11 +26110,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2011/XC/Lee%20Academy%20Invitational%20Meet%20Results.json": {
-  "parse_sha": "78c6e550201af396",
+  "parse_sha": "f7933c646235e1b3",
   "source_sha": "31ae63067b5acdb2",
-  "date": "2026-10-28",
-  "by": "second read (fixed) 2026-10-23..28: override written from the source; printed team scores kept as printed",
-  "evidence": "reader compared every row with the source; the printed team totals do not reproduce from the sheet's own places (source arithmetic), as the audit and override notes record"
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2011/XC/LisbonBoysResults_oct5.json": {
   "parse_sha": "e54bd0569d4df752",
@@ -27188,11 +27251,11 @@
   "evidence": "reader compared every row with every cached MileSplit page (Triple C 2012 sub5: places 52-72 checked against the sheet)"
  },
  "backend/data/parsed_results/2011/XC/ms-mvc-championship-preview-2011.json": {
-  "parse_sha": "c37a9c543aa68868",
-  "source_sha": "899cc2a19ef99332",
-  "date": "2026-10-28",
-  "by": "MileSplit second read 2026-10-28 (batch 35): checked against all cached pages of the meet",
-  "evidence": "reader compared every row with every cached MileSplit page (Triple C 2012 sub5: places 52-72 checked against the sheet)"
+  "parse_sha": "5c425e84df2a27f6",
+  "source_sha": "691edf8aea03c26e",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2011/XC/ms-mvc-dirigo-madison-st-doms-telstar-2011.json": {
   "parse_sha": "6b9487bff0e812cb",
@@ -27202,11 +27265,11 @@
   "evidence": ""
  },
  "backend/data/parsed_results/2011/XC/ms-mvc-h-d-st-doms-mad-telstar-carrabec-2011.json": {
-  "parse_sha": "7019d731cd25a56e",
-  "source_sha": "38ba3a3bad71d7a8",
-  "date": "2026-10-28",
-  "by": "sonnet audit (second read, 2026-10-28) (audit: source-error)",
-  "evidence": "Both pages (166035 boys 56 rows, 166037 girls 24 rows) match row by row incl. Pts as team place; 'Valley' = Valley HS. Source errors kept: boys page prints a blank line at place 22 (a Dirigo scorer, Dirigo's printed 98 = 10+19+22+23+24 cannot be rebuilt from rows); girls place 24 Natalie Bolduc (Dirigo) printed 20:35.00 with Pts 22, out of time order. All printed team scores reproduce from team places (boys Telstar 30, Hall-Dale 50, Madison 56, Dirigo 98, Carrabec 146, St. Doms 175, Valley 177; girls St. Doms 28, Madison 29)."
+  "parse_sha": "40ceac0ff0f78824",
+  "source_sha": "d713d43ab6c43e82",
+  "date": "2026-12-22",
+  "by": "loop-claude",
+  "evidence": "cy07 cross-year sweep 2003-2011: wrong-school rows moved to the athlete's own school and split names joined, each judged against sheets, grades and marks; no mark changed"
  },
  "backend/data/parsed_results/2011/XC/ms-mvc-h-d-st-doms-tel-win-monmouth-2011.json": {
   "parse_sha": "0f3fc252d2d54ab7",
