@@ -126,7 +126,7 @@ NICK += [(full, short) for full, shorts in {
     'kaitlynn': 'katie', 'cathalina': 'cathy', 'abigail': 'abbey', 'tabitha': 'tabby', 'gabrielle': 'gabi gabbie',
     'gabriella': 'gabi gabbie', 'guinevere': 'gwen', 'samantha': 'sammi sammy', 'lucia': 'lucy', 'lucinda': 'lucy',
     'elisabeth': 'ellie liz', 'elizabeth': 'ellie lizzy', 'rosemary': 'rosie', 'theresa': 'tess', 'emily': 'emmy',
-    'evelyn': 'evvie', 'jacalyn': 'jacki jackie', 'jacqueline': 'jackie', 'michaela': 'mickey',
+    'dustin': 'dusty', 'evelyn': 'evvie', 'jacalyn': 'jacki jackie', 'jacqueline': 'jackie', 'michaela': 'mickey',
 }.items() for short in shorts.split()]
 NICKSET = {frozenset(p) for p in NICK}
 
@@ -839,7 +839,7 @@ def candidate_pairs(ents):
             for k in blocking_keys(e):
                 idx[k].append(i)
         seen = set()
-        for bucket in idx.values():
+        for _, bucket in sorted(idx.items()):     # (sorted: a set of strings has another order every run)
             for i, j in itertools.combinations(bucket, 2):
                 if (i, j) in seen:
                     continue
@@ -922,7 +922,21 @@ def resolve_by_roster(roster, pairs):
                 return cands
             cands = [f for f in full if fits(f, f['toks'][-1] == v[1] and f['toks'][0][0] == v[0], near)]
             return cands
-        cands = find(False) or find(True)
+
+        def one_initial():
+            """No sheet prints a first name: 'Roberts' is the 'E Roberts' of that school year when E is the
+            only Roberts on the team that year and the years beside it, they share an event at like
+            marks, and no meet lists both."""
+            kin = [f for f in roster if f is not e and v in f['toks'] and len(f['toks']) >= 2
+                   and min(abs(a - b) for a in e['ays'] for b in f['ays']) <= 1]
+            forms = [_short_form(f) for f in kin]
+            if not kin or any(not x or x[0] != 'initial' or x[1][1] != v for x in forms) or len({x[1][0] for x in forms}) != 1 \
+                    or any(e['meets'] & f['meets'] for f in kin):
+                return []
+            near = [(f, _mark_gap(e, f)) for f in kin if f['ays'] == e['ays'] and f['fams'] & e['fams']]
+            near = [(f, g) for f, g in near if g is not None and g <= .15]
+            return [min(near, key=lambda x: (x[1], x[0]['key']))[0]] if near else []
+        cands = find(False) or find(True) or (one_initial() if kind == 'single' else [])
         if len(cands) > 1 and one_runner(cands):
             cands = [max(cands, key=lambda f: f['n'])]
         mine = [p for p in pairs if e['key'] in (p['a'], p['b']) and p['label'] == 'review']
@@ -1142,7 +1156,12 @@ def cluster(ents, pairs, decisions):
             return (2, min(abs(x - y) for x in a['ays'] for y in b['ays']))
         return (0, 0)
 
-    for p in sorted(auto, key=stage):
+    # (between equals the nearer marks: 'Mitchell' 2011 at 12.6 is the sprinter, not her sister the
+    # distance runner; then by name, so every build gives the same runners)
+    def order(p):
+        return stage(p) + (1 if p['mark_gap'] is None else p['mark_gap'], p['a'], p['b'])
+
+    for p in sorted(auto, key=order):
         union(p['a'], p['b'], ('auto', 'roster', 'short')[stage(p)[0]])
     # One store id is one runner: the site resolves a profile by it, so a
     # name filed under both genders (a race the parser read as the wrong

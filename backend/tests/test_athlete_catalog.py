@@ -445,6 +445,23 @@ def test_the_two_people_of_a_name_stay_apart_and_keep_their_spellings():
         js.set_namesakes(old, save=False)
 
 
+def _t(name, meet, mark, event, year=2007):
+    r = _row(name, year, meet, mark, sid=f'{name.lower().replace(" ", "-")}--{year}-outdoor-b', event=event,
+             unit='me-hs-massabesic', team='Massabesic High School')
+    return r[:4] + ('Outdoor', year) + r[6:]
+
+
+def test_surname_joins_the_teams_one_initial_when_no_sheet_prints_a_first_name():
+    ev = 'Boys Shot Put'
+    e = [_t('E Roberts', 'Scarborough', '35-07.50', ev), _t('E Roberts', 'SMAA', '36-00', ev)]
+    assert _together(_runners(e + [_t('Roberts', 'Windham', '34-02', ev)]), 'Roberts', 'E Roberts')
+    # not when a second Roberts is on the team, a meet lists both, or the event is another one
+    assert not _together(_runners(e + [_t('Roberts', 'Windham', '34-02', ev), _t('J Roberts', 'York', '30-00', ev)]),
+                         'Roberts', 'E Roberts')
+    assert not _together(_runners(e + [_t('Roberts', 'SMAA', '15.0', 'Boys 100 Meter Dash')]), 'Roberts', 'E Roberts')
+    assert not _together(_runners(e + [_t('Roberts', 'Windham', '5:30.0', 'Boys 1600 Meter Run')]), 'Roberts', 'E Roberts')
+
+
 def test_a_store_row_without_its_id_gets_the_same_one_everywhere():
     # chunk files leave the id out; a surname-only row must resolve like the catalog's
     from backend import json_store as js
