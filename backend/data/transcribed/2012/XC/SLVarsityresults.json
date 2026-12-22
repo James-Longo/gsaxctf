@@ -115,7 +115,7 @@
     },
     {
      "athlete": "Wilson, John",
-     "school": "Maine Central Institute",
+     "school": "Nokomis Regional High School",
      "result": "14:59.62",
      "grade": "SR",
      "type": "Finals",
@@ -789,7 +789,7 @@
     },
     {
      "athlete": "Reitze, Micah",
-     "school": "Maine Central Institute",
+     "school": "Nokomis Regional High School",
      "result": "17:34.75",
      "grade": "SR",
      "type": "Finals",
@@ -2241,5 +2241,5 @@
   }
  ],
  "team_rankings": [],
- "notes": "Copy of the parse (233 rows; every place, name, school, grade, time and Points column checked against the Hy-Tek sheet) with one correction: the sheet is one list under 'Boys 2.4 Mile Run CC' ranking both sexes, each runner's school carrying a B/G suffix (Mt AraratB, Lawrence High SchoolG, Oceanside Hsb, Mount Blue Xcg, Morse B XC, Gardiner G High School); the parse had left 20 runners in a Mixed race because their first names are ambiguous (Wood Sam, Balsamo Jordan, McAllister Jilli, Nelson Shea, Radulski Brennin, Cray Taylor, True Taylor, Bevier Alex, White Dakota, Bemis Taylor, Norton Maryam, Nordstrom Anja, ...). Those with a suffix now sit in the race the suffix names. Four runners carry no suffix and are placed from their other races (athlete files): Nyajock Pan, Casey Kelley and Kyndra McKenzie (South Portland) race only in girls' events; Kilton Webb (Maranacook) only in boys' events (55 races). Rows keep the school strings and team_place (the sheet's Points column) as printed. Meet name from the sheet title 'Laliberte Invitational Meet - 8/24/2012'. The sheet prints no team scores. Place 219 is printed 'Last Name, Katie' (Oxford Hills, SO, 25:22.65): a placeholder surname in the source, kept as printed. The glued suffix on a school (Mt AraratB, MaranacookG) is not read by split_gender_suffix, which wants a space: that is why these runners went to the name guess and ambiguous names to Mixed."
+ "notes": "Copy of the parse (233 rows; every place, name, school, grade, time and Points column checked against the Hy-Tek sheet) with one correction: the sheet is one list under 'Boys 2.4 Mile Run CC' ranking both sexes, each runner's school carrying a B/G suffix (Mt AraratB, Lawrence High SchoolG, Oceanside Hsb, Mount Blue Xcg, Morse B XC, Gardiner G High School); the parse had left 20 runners in a Mixed race because their first names are ambiguous (Wood Sam, Balsamo Jordan, McAllister Jilli, Nelson Shea, Radulski Brennin, Cray Taylor, True Taylor, Bevier Alex, White Dakota, Bemis Taylor, Norton Maryam, Nordstrom Anja, ...). Those with a suffix now sit in the race the suffix names. Four runners carry no suffix and are placed from their other races (athlete files): Nyajock Pan, Casey Kelley and Kyndra McKenzie (South Portland) race only in girls' events; Kilton Webb (Maranacook) only in boys' events (55 races). Rows keep the school strings and team_place (the sheet's Points column) as printed. Meet name from the sheet title 'Laliberte Invitational Meet - 8/24/2012'. The sheet prints no team scores. Place 219 is printed 'Last Name, Katie' (Oxford Hills, SO, 25:22.65): a placeholder surname in the source, kept as printed. The glued suffix on a school (Mt AraratB, MaranacookG) is not read by split_gender_suffix, which wants a space: that is why these runners went to the name guess and ambiguous names to Mixed. [2026-12-22 cy12] school corrected to the athlete's own: Reitze, Micah (Maine Central Institute -> Nokomis Regional High School): Senior listed under MCI B; all other XC and track rows that year are Nokomis.; Wilson, John (Maine Central Institute -> Nokomis Regional High School): Extra (whole-team check): bib next to Reitze's under MCI B; every other fall 2012 XC row and spring 2013 row is Nokomis."
 }

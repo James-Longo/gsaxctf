@@ -513,6 +513,20 @@ def _two_in_one_race(e):
     return False
 
 
+def _side_by_side(a, b):
+    """Two full names that are not spellings of each other, or that carry different middle initials
+    ('Kevin A Smith', 'Kevin J Smith'), both entered in two or more of the same meets: two runners.
+    (One shared meet is not enough: a sheet can misprint a name two ways, 'Kelly Tanan' / 'Kelly Tyran'.)"""
+    if len(a['meets'] & b['meets']) < 2 or _short_form(a) or _short_form(b):
+        return False
+    ta, tb = a['toks'], b['toks']
+    if len(ta) < 2 or len(tb) < 2:
+        return False
+    if len(ta) == len(tb) == 3 and (ta[0], ta[2]) == (tb[0], tb[2]) and len(ta[1]) == len(tb[1]) == 1:
+        return ta[1] != tb[1]
+    return not name_relation(a, b)
+
+
 def _mark_secs(m):
     p = re.fullmatch(r'(?:(\d+):)?(\d+):(\d+(?:\.\d+)?)', str(m or '').strip())
     return int(p.group(1) or 0) * 3600 + int(p.group(2)) * 60 + float(p.group(3)) if p else None
@@ -1035,6 +1049,11 @@ def cluster(ents, pairs, decisions):
         if not same_name and any(ra_races & ents[y]['races'] for y in mb):
             refused.append((a, b, why, 'same race'))
             return
+        if why != 'store id' and any(_side_by_side(ents[x], ents[y]) for x in ma for y in mb
+                                     if why != 'reviewed' or {x, y} != {a, b}):
+            # (Marie and Melanie Delcourt of Windham, joined through misprints in between)
+            refused.append((a, b, why, 'two names side by side in the same meets'))
+            return
         if why in ('auto', 'roster', 'short') and any(_short_form(ents[x]) and _two_in_one_race(ents[x]) for x in ma | mb):
             # ('Swiatek' 19:27 and 'Swiatek' 23:25 for York in one race: two girls, one of them no Michaela)
             refused.append((a, b, why, 'two runners in one race'))
@@ -1059,6 +1078,17 @@ def cluster(ents, pairs, decisions):
         parent[rb] = ra
         members[ra] |= members.pop(rb)
 
+    # One store id is one runner (see below). A name in two cases ('M Delcourt', 'm delcourt') is joined
+    # first, so its two halves go to one runner instead of bridging two (Marie and Melanie).
+    by_sid = collections.defaultdict(list)
+    for k, e in ents.items():
+        for sid in e['members']:
+            by_sid[sid].append(k)
+    for ks in by_sid.values():
+        for k in ks[1:]:
+            if ents[ks[0]]['toks'] == ents[k]['toks'] and ents[ks[0]]['g'] == ents[k]['g']:
+                union(ks[0], k, 'store id')
+
     for a, b, dec in decided:
         if dec == 'same':
             union(a, b, 'reviewed')
@@ -1080,10 +1110,6 @@ def cluster(ents, pairs, decisions):
     # name filed under both genders (a race the parser read as the wrong
     # sex, a Mixed list) must not become two runners with one id. The
     # conflict is reported by build() for QAQC.
-    by_sid = collections.defaultdict(list)
-    for k, e in ents.items():
-        for sid in e['members']:
-            by_sid[sid].append(k)
     for ks in by_sid.values():
         for k in ks[1:]:
             union(ks[0], k, 'store id')

@@ -60,6 +60,33 @@ def test_surname_never_bridges_two_brothers():
     assert not _together(_runners(rows), 'Joe Zuke', 'Wyatt Zuke')
 
 
+def _meets(name, meets, mark):
+    return [_row(name, 2009, m, mark, event=f'Boys {len(name)} Mile Run CC') for m in meets]
+
+
+def test_two_names_side_by_side_in_two_meets_are_two_runners():
+    # Windham's Marie and Melanie Delcourt entered different events at the same meets; a misprint
+    # between the two names must not make them one runner
+    rows = (_meets('Marie Delcourt', ['A', 'B', 'C'], '11:40') + _meets('Melanie Delcourt', ['A', 'B', 'D'], '12:40')
+            + _meets('Marnie Delcourt', ['E'], '11:50') + _meets('Melnie Delcourt', ['F'], '12:30')
+            + _meets('Melaie Delcourt', ['G'], '12:20') + _meets('Merie Delcourt', ['H'], '12:10'))
+    assert not _together(_runners(rows), 'Marie Delcourt', 'Melanie Delcourt')
+
+
+def test_middle_initials_side_by_side_are_two_runners():
+    rows = _meets('Kevin A Smith', ['A', 'B'], '11:40') + _meets('Kevin J Smith', ['A', 'B'], '12:40')
+    for r in range(2, 4):       # (their own events)
+        rows[r] = rows[r][:8] + ('Boys 5K Run CC',) + rows[r][9:]
+    assert not _together(_runners(rows), 'Kevin A Smith', 'Kevin J Smith')
+
+
+def test_one_shared_meet_does_not_split_a_misprinted_name():
+    rows = (_meets('Kelly Tynan', ['A', 'B', 'C'], '11:40')
+            + [_row('Kelly Tanan', 2009, 'D', '11:45', event='Boys 1 Mile Run CC'),
+               _row('Kelly Tyran', 2009, 'D', '11:50', event='Boys 2 Mile Run CC')])
+    assert _together(_runners(rows), 'Kelly Tanan', 'Kelly Tyran')
+
+
 def test_surname_after_the_runner_graduated_is_not_her():
     # Thornton 2010: 'Lessard' raced the fall after Lauren Lessard (class of 2010) graduated
     hs = dict(unit='me-hs-thornton', team='Thornton Academy', event='Girls 5K Cross Country')
