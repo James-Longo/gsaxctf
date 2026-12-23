@@ -2829,6 +2829,8 @@ FILE_CODES = {
     ('Outdoor', 2015, 'almquistgirls15'): {'Hawks Track Club': 'club-hermon-hawks-tc'},   # (o15b: same in the girls file)
     ('Outdoor', 2015, 'ms-bucksport-middle-school-meet-2015'): {'Mount Desert Island': 'me-ms-mdi-elementary'},   # o15b: MS meet; its 'Mount Desert Isl' individuals are the MDI elementary team
     ('Outdoor', 2015, 'ms-junior-high-track-festival-2015'): {'MTB': 'me-ms-mt-blue'},   # o15b: MTB = Mt Blue Junior High (the same kids run its relays), not the Sandy River youth club
+    # 2003/Outdoor/caribou3may03: 'Houlton' prints only Karen Gates, Greater Houlton at pi17may03, pi21may03 and XC 2003
+    ('Outdoor', 2003, 'caribou3may03'): {'Houlton': 'me-hs-greater-houlton-christian'},
     ('Outdoor', 2015, 'ResultsNewEngland151'): {'Limes/MSSM': 'coop-limestone-mssm'},
     ('Outdoor', 2015, 'ms-triple-c-outdoor-invitational-2015'): {'Fryeburg Academy': 'me-ms-molly-ockett'},   # o15e: all-MS meet; the sheet prints 'Fryeburg' (Molly Ockett MS, as at Triple C 2014 and 2016)   # o15b: Cole Butler (Limestone/MSSM, ME) javelin, dropped as unidentified
     ('Outdoor', 2014, 'ms-wmc-nya-poland-freeport-gng-2014'): {'GNG High School': 'me-hs-gray-ng', 'GNG': 'me-hs-gray-ng'},   # o14a: high-school quad meet; all 68 GNG athletes are on the high school's other 2014 rows
