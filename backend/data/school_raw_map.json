@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2160500,
-"code": 258073,
-"truncation": 123782,
-"athlete-continuity": 52686,
+"exact/alias": 2160528,
+"code": 258108,
+"truncation": 123780,
+"athlete-continuity": 52196,
 "mascot": 28633,
 "bare name + level context": 28519,
-"manual (file rule)": 27184,
+"manual (file rule)": 27613,
 "co-op label": 15432,
 "unresolved": 12654,
 "state-tagged (auto entry)": 9911,
@@ -22,15 +22,15 @@
 "company": 145
 },
 "methods_by_strings": {
-"exact/alias": 4360,
+"exact/alias": 4357,
 "state-tagged (auto entry)": 1572,
 "unresolved": 1166,
 "code": 670,
 "truncation": 538,
 "debris": 481,
 "debris-salvage": 479,
-"athlete-continuity": 442,
-"manual (file rule)": 309,
+"athlete-continuity": 441,
+"manual (file rule)": 313,
 "spelling (fuzzy)": 272,
 "bare name + level context": 83,
 "co-op label": 80,
@@ -478,13 +478,6 @@
 "hs": "me-hs-mattanawcook",
 "ms": "me-ms-mattanawcook"
 },
-"flags": [
-"athletes contradict name match (me-ms-lincoln-portland -> me-ms-mattanawcook, 30/30)",
-"athletes contradict name match (me-ms-lincoln-portland -> me-ms-mattanawcook, 31/31)",
-"athletes contradict name match (me-ms-mattanawcook -> me-ms-lincoln-portland, 18/31)",
-"athletes contradict name match (me-ms-mattanawcook -> me-ms-lincoln-portland, 20/30)",
-"file expansion: me-ms-lincoln-portland -> me-ms-mattanawcook"
-],
 "how": "exact/alias"
 },
 "Bonny Eagle": {
@@ -1639,10 +1632,10 @@
 "how": "exact/alias"
 },
 "Yarmouth High School": {
-"rows": 8375,
+"rows": 8382,
 "seasons": {
 "Outdoor": 3289,
-"XC": 2416,
+"XC": 2423,
 "Indoor": 2670
 },
 "years": [
@@ -1652,7 +1645,7 @@
 "id": "me-hs-yarmouth",
 "method": "exact",
 "by_id": {
-"me-hs-yarmouth": 8309,
+"me-hs-yarmouth": 8316,
 "me-ms-harrison": 66
 },
 "context_dependent": true,
@@ -2360,11 +2353,11 @@
 "how": "exact/alias"
 },
 "North Yarmouth Academy": {
-"rows": 6268,
+"rows": 6261,
 "seasons": {
 "Indoor": 1801,
 "Outdoor": 3312,
-"XC": 1155
+"XC": 1148
 },
 "years": [
 2003,
@@ -2373,7 +2366,7 @@
 "id": "me-hs-nya",
 "method": "exact",
 "by_id": {
-"me-hs-nya": 6220,
+"me-hs-nya": 6213,
 "me-ms-nya": 28,
 "coop-nya-maine-coast-waldorf": 20
 },
@@ -2528,8 +2521,9 @@
 "id": "me-hs-winthrop",
 "method": "exact",
 "by_id": {
-"me-hs-winthrop": 4777,
-"me-ms-winthrop": 947
+"me-hs-winthrop": 4775,
+"me-ms-winthrop": 947,
+"me-hs-windham": 2
 },
 "context_dependent": true,
 "by_level": {
@@ -4243,9 +4237,11 @@
 ],
 "id": "me-hs-mountain-valley",
 "method": "exact",
-"flags": [
-"athletes contradict name match (me-hs-mountain-valley -> me-hs-valley, 2/2)"
-],
+"by_id": {
+"me-hs-mountain-valley": 3090,
+"me-hs-valley": 7
+},
+"context_dependent": true,
 "how": "exact/alias"
 },
 "Noble High S": {
@@ -5408,8 +5404,8 @@
 "me-ms-hermon": 518,
 "me-hs-sacopee": 19,
 "me-ms-north-haven": 12,
-"me-hs-north-haven": 6,
-"me-hs-hermon": 3
+"me-hs-north-haven": 8,
+"me-hs-hermon": 1
 },
 "context_dependent": true,
 "flags": [
@@ -5970,9 +5966,11 @@
 ],
 "id": "me-ms-camden-rockport",
 "method": "exact",
-"flags": [
-"athletes contradict name match (me-ms-camden-rockport -> me-ms-cave-hill, 2/2)"
-],
+"by_id": {
+"me-ms-camden-rockport": 2000,
+"me-ms-cave-hill": 4
+},
+"context_dependent": true,
 "how": "exact/alias"
 },
 "China MS": {
@@ -6155,8 +6153,6 @@
 },
 "context_dependent": true,
 "flags": [
-"athletes contradict name match (me-hs-westbrook -> me-hs-windham, 25/26)",
-"athletes contradict name match (me-hs-windham -> me-hs-westbrook, 24/26)",
 "athletes disagree with file rule (me-hs-windham -> me-hs-deering, 2/3)"
 ],
 "how": "code"
@@ -6832,11 +6828,11 @@
 "XC": "me-ms-lincoln-portland"
 },
 "flags": [
-"athletes contradict name match (me-ms-lincoln-portland -> me-ms-mattanawcook, 29/29)",
-"athletes contradict name match (me-ms-lincoln-portland -> me-ms-mattanawcook, 30/30)",
-"athletes contradict name match (me-ms-mattanawcook -> me-ms-lincoln-portland, 18/30)",
-"athletes contradict name match (me-ms-mattanawcook -> me-ms-lincoln-portland, 20/29)",
-"athletes contradict name match (oos-auto-ri-lincoln -> me-hs-lincoln-academy, 10/10)"
+"athletes contradict name match (oos-auto-ri-lincoln -> me-hs-lincoln-academy, 10/10)",
+"athletes contradict name match (oos-auto-ri-lincoln -> me-hs-lincoln-academy, 11/11)",
+"athletes contradict name match (oos-auto-ri-lincoln -> me-hs-lincoln-academy, 13/13)",
+"athletes contradict name match (oos-auto-ri-lincoln -> me-hs-lincoln-academy, 14/16)",
+"athletes contradict name match (oos-auto-ri-lincoln -> me-hs-lincoln-academy, 17/17)"
 ],
 "how": "exact/alias"
 },
@@ -8422,10 +8418,11 @@
 ],
 "id": "me-hs-houlton",
 "method": "exact",
-"flags": [
-"athletes contradict name match (me-hs-houlton -> me-hs-greater-houlton-christian, 2/2)",
-"athletes contradict name match (me-hs-houlton -> me-hs-greater-houlton-christian, 7/7)"
-],
+"by_id": {
+"me-hs-houlton": 1149,
+"me-hs-greater-houlton-christian": 9
+},
+"context_dependent": true,
 "how": "exact/alias"
 },
 "Bjhs": {
@@ -24694,7 +24691,8 @@
 },
 "context_dependent": true,
 "flags": [
-"athletes disagree with file rule (club-warrior-tc -> me-ms-nokomis, 4/17)"
+"athletes disagree with file rule (club-warrior-tc -> me-ms-nokomis, 13/17)",
+"athletes disagree with file rule (club-warrior-tc -> me-ms-nokomis, 28/31)"
 ],
 "how": "manual (file rule)"
 },
@@ -27398,12 +27396,16 @@
 2016,
 2016
 ],
-"id": "me-ms-rsu19",
-"method": "exact",
+"id": "me-ms-nokomis",
+"method": "manual (file rule)",
+"by_id": {
+"me-ms-nokomis": 88
+},
+"context_dependent": true,
 "flags": [
-"athletes contradict name match (me-ms-rsu19 -> club-warrior-tc, 3/40)"
+"athletes disagree with file rule (me-ms-nokomis -> club-warrior-tc, 3/40)"
 ],
-"how": "exact/alias"
+"how": "manual (file rule)"
 },
 "King's Edgehill": {
 "rows": 88,
@@ -30323,14 +30325,13 @@
 2005,
 2005
 ],
-"id": "me-hs-westbrook",
-"method": "athlete-continuity (overrode athlete-continuity (overrode athlete-continuity (overrode athlete-continuity (overrode athlete-continuity (overrode athlete-continuity (overrode file-expansion (was code+athletes)))))))",
-"flags": [
-"athletes contradict name match (me-hs-westbrook -> me-hs-windham, 25/26)",
-"athletes contradict name match (me-hs-windham -> me-hs-westbrook, 24/26)",
-"file expansion: me-hs-windham -> me-hs-westbrook"
-],
-"how": "athlete-continuity"
+"id": "me-hs-windham",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-windham": 70
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "SCARBORO": {
 "rows": 70,
@@ -33015,7 +33016,7 @@
 "flags": [
 "athletes contradict name match (me-hs-mountain-valley -> me-hs-mt-view, 7/8)",
 "athletes contradict name match (me-hs-mt-view -> me-hs-mountain-valley, 8/8)",
-"company: me-hs-mt-view (0.67) -> me-hs-mountain-valley (3.87)"
+"company: me-hs-mt-view (0.67) -> me-hs-mountain-valley (3.85)"
 ],
 "how": "athlete-continuity"
 },
@@ -38484,6 +38485,10 @@
 ],
 "id": "club-warrior-tc",
 "method": "exact",
+"flags": [
+"athletes contradict name match (club-warrior-tc -> me-ms-nokomis, 15/18)",
+"athletes contradict name match (club-warrior-tc -> me-ms-nokomis, 5/7)"
+],
 "how": "exact/alias"
 },
 "Western NE": {
@@ -41527,9 +41532,13 @@
 2013,
 2013
 ],
-"id": "me-ms-windham-raymond",
-"method": "exact",
-"how": "exact/alias"
+"id": "me-ms-jordan-small",
+"method": "manual (file rule)",
+"by_id": {
+"me-ms-jordan-small": 32
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Merriconeag HS": {
 "rows": 32,
@@ -54841,9 +54850,15 @@
 ],
 "id": "me-hs-penobscot-valley",
 "method": "exact",
-"flags": [
-"athletes contradict name match (me-hs-penobscot-valley -> me-hs-piscataquis, 2/2)"
-],
+"by_id": {
+"me-hs-penobscot-valley": 10,
+"me-hs-piscataquis": 5
+},
+"context_dependent": true,
+"by_season": {
+"XC": "me-hs-piscataquis",
+"Outdoor": "me-hs-penobscot-valley"
+},
 "how": "exact/alias"
 },
 "NY Starz": {
@@ -87498,9 +87513,13 @@
 2016,
 2016
 ],
-"id": "me-ms-rsu19",
-"method": "exact",
-"how": "exact/alias"
+"id": "me-ms-nokomis",
+"method": "manual (file rule)",
+"by_id": {
+"me-ms-nokomis": 4
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Harlem Villa": {
 "rows": 4,
@@ -146475,6 +146494,7 @@
 "Mdi": "me-hs-mdi",
 "Medomak": "me-hs-medomak",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Mt. View": "me-hs-mt-view",
 "Presque Isle": "me-hs-presque-isle",
 "Scarboro": "me-hs-scarborough",
@@ -146984,19 +147004,23 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Houlton High School": "me-hs-greater-houlton-christian",
 "Lawrence High School": "me-hs-lawrence",
 "Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
+"Mountain Valley High School": "me-hs-valley",
 "North Haven Community School": "me-hs-north-haven",
 "North Yarmouth Academy": "me-hs-nya",
+"Penobscot Valley High School": "me-hs-piscataquis",
 "Searsport District High School": "me-hs-searsport",
 "Sumner Memorial High School": "me-hs-sumner",
 "Thornton Academy": "me-hs-thornton",
 "Waterville High School": "me-hs-waterville",
 "Waynflete School": "me-hs-waynflete",
-"Westbrook High School": "me-hs-westbrook"
+"Westbrook High School": "me-hs-westbrook",
+"Yarmouth High School": "me-hs-yarmouth"
 },
 "2003/XC/ne-xc-championship-2003": {
 "Fort Fairfield Middle/High School": "me-hs-fort-fairfield",
@@ -147887,6 +147911,7 @@
 "Maranacook": "me-hs-maranacook",
 "Mdi": "me-hs-mdi",
 "Medomak": "me-hs-medomak",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Nokomis": "me-hs-nokomis",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle",
@@ -147910,6 +147935,7 @@
 "Maranacook": "me-hs-maranacook",
 "Mdi": "me-hs-mdi",
 "Medomak": "me-hs-medomak",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Mt. View": "me-hs-mt-view",
 "Nokomis": "me-hs-nokomis",
 "Old Town": "me-hs-old-town",
@@ -149248,10 +149274,12 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Houlton High School": "me-hs-greater-houlton-christian",
 "Marshwood High School": "me-hs-marshwood",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-ararat",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Haven Community School": "me-hs-north-haven",
 "North Yarmouth Academy": "me-hs-nya",
 "Searsport District High School": "me-hs-searsport",
@@ -149288,6 +149316,7 @@
 "Cony High School": "me-hs-cony",
 "Maranacook": "me-hs-maranacook",
 "Mount Desert Isl": "me-hs-mdi",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2004/XC/oxfordhills1oct04b": {
@@ -150107,7 +150136,7 @@
 "South Portland": "me-hs-south-portland",
 "Thornton": "me-hs-thornton",
 "Windham": "me-hs-windham",
-"Winthrop": "me-hs-winthrop"
+"Winthrop": "me-hs-windham"
 },
 "2005/Indoor/wmc1A": {
 "Cape": "me-hs-cape-elizabeth",
@@ -150889,6 +150918,7 @@
 "Scar": "me-hs-scarborough",
 "Scarborough": "me-hs-scarborough",
 "South Portland": "me-hs-south-portland",
+"WHS": "me-hs-windham",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -153721,6 +153751,9 @@
 "Nokomis": "me-hs-nokomis",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle"
+},
+"2006/Outdoor/results-5-26-05-MVC": {
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2006/Outdoor/scarboroughboys5_11": {
 "SHS": "me-hs-scarborough",
@@ -156881,7 +156914,8 @@
 "Mustangs": "me-hs-mt-view"
 },
 "2007/Outdoor/mvcchampionship": {
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2007/Outdoor/ne-interscholastic-outdoor-2007": {
 "Cony High School": "me-hs-cony",
@@ -159822,6 +159856,7 @@
 "MAD": "me-hs-madison",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Telstar": "me-hs-telstar",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
@@ -159832,6 +159867,7 @@
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
+"Penobscot Valley High School": "me-hs-penobscot-valley",
 "Searsport": "me-hs-searsport"
 },
 "2008/Outdoor/ResultsPVCLB": {
@@ -160342,7 +160378,8 @@
 "Cony High School": "me-hs-cony",
 "MCS": "me-hs-maranacook",
 "Maranacook": "me-hs-maranacook",
-"Mountain Valley": "me-hs-mountain-valley"
+"Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2008/Outdoor/corrected_boys_otmeet_atorono_5.14.08": {
 "Bangor Christian": "me-hs-bangor-christian",
@@ -162183,7 +162220,8 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2008/XC/ms-pendale-invitational-2008": {
-"Mattanawcook Academy": "me-hs-mattanawcook"
+"Mattanawcook Academy": "me-hs-mattanawcook",
+"Penobscot Valley High School": "me-hs-penobscot-valley"
 },
 "2008/XC/ms-poland-wmc-xc-meet-2008": {
 "North Yarmouth Academy": "me-hs-nya"
@@ -165764,6 +165802,7 @@
 "2009/XC/lynxinvite": {
 "Bangor Christian Schools": "me-hs-bangor-christian",
 "Mattanawcook Academy": "me-hs-mattanawcook",
+"Penobscot Valley High School": "me-hs-penobscot-valley",
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2009/XC/maranacookboys_sept4": {
@@ -165868,6 +165907,7 @@
 "Cony High School": "me-hs-cony",
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
+"Houlton High School": "me-hs-houlton",
 "Islesboro Central School": "me-hs-islesboro",
 "Lawrence High School": "me-hs-lawrence",
 "Marshwood High School": "me-hs-marshwood",
@@ -166021,6 +166061,7 @@
 "2009/XC/pvcgirlsvarsity.txt": {
 "C-Foxcroft Academy": "me-hs-foxcroft",
 "C-Mattanawcook": "me-hs-mattanawcook",
+"Penobscot Valley High School": "me-hs-penobscot-valley",
 "Searsport District High School": "me-hs-searsport"
 },
 "2009/XC/pvmscclcoastalboys.txt": {
@@ -168328,6 +168369,9 @@
 "Gardiner": "me-hs-gardiner",
 "Oak Hill": "me-hs-oak-hill"
 },
+"2010/Outdoor/ms-camden-rockport-middle-school-2010": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
+},
 "2010/Outdoor/ms-kvac-camden-hills-rockland-lincoln-medomak-2010": {
 "ICS": "me-hs-islesboro",
 "Islesboro Central School": "me-hs-islesboro",
@@ -168430,6 +168474,7 @@
 "MON": "me-hs-monmouth",
 "Monmouth": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Telstar": "me-hs-telstar",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
@@ -170287,7 +170332,8 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2010/XC/wolverineinvite": {
-"Bangor Christian Schools": "me-hs-bangor-christian"
+"Bangor Christian Schools": "me-hs-bangor-christian",
+"Penobscot Valley High School": "me-hs-penobscot-valley"
 },
 "2010/XC/yarmouthboys_sept10": {
 "North Yarmouth Academy": "me-hs-nya",
@@ -171549,11 +171595,13 @@
 "Mvhs": "me-hs-medomak"
 },
 "2011/Outdoor/buslineboys": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Rockland": "me-ms-rockland",
 "Wiscasset": "me-ms-wiscasset"
 },
 "2011/Outdoor/buslinegirls": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Rockland": "me-ms-rockland",
 "Wiscasset": "me-ms-wiscasset"
@@ -172527,10 +172575,12 @@
 "Lewiston": "me-hs-lewiston"
 },
 "2011/Outdoor/sacopeevalleyboys_may9": {
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2011/Outdoor/sacopeevalleygirls_may9": {
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -175401,12 +175451,14 @@
 "Warrior Track Club": "club-warrior-tc"
 },
 "2012/Outdoor/Busline%20results%20boys": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Rockland": "me-ms-rockland",
 "THMS": "me-ms-troy-howard",
 "Wiscasset": "me-ms-wiscasset"
 },
 "2012/Outdoor/Busline%20results%20girls": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Rockland": "me-ms-rockland",
 "THMS": "me-ms-troy-howard",
@@ -175533,11 +175585,13 @@
 "Windham": "me-hs-windham"
 },
 "2012/Outdoor/Troy%20Howard%20MS%204-26-2012%20boys": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Oceanside": "me-ms-rockland",
 "Oceanside West": "me-ms-rockland"
 },
 "2012/Outdoor/Troy%20Howard%20MS%204-26-2012%20girls": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Oceanside": "me-ms-rockland",
 "Oceanside West": "me-ms-rockland"
@@ -175598,10 +175652,12 @@
 "Oceanside": "me-hs-oceanside"
 },
 "2012/Outdoor/belfastmsboys_may15": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "THMS": "me-ms-troy-howard",
 "Wiscasset": "me-ms-wiscasset"
 },
 "2012/Outdoor/belfastmsgirls_may15": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "THMS": "me-ms-troy-howard",
 "Wiscasset": "me-ms-wiscasset"
 },
@@ -175794,6 +175850,12 @@
 "2012/Outdoor/brunswickms_may17": {
 "Oxford Hills": "me-ms-oxford-hills",
 "Unattached": "x-unattached"
+},
+"2012/Outdoor/camdenmsboys_may2": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
+},
+"2012/Outdoor/camdenmsgirls_may2": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
 },
 "2012/Outdoor/capitalareamsinvite": {
 "Cony": "me-ms-cony",
@@ -176469,7 +176531,8 @@
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2012/Outdoor/ms-mvc-madison-on-the-dirt-ii-2012": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2012/Outdoor/ms-smaa-b-bonny-eagle-westbrook-massabesic-portland-2012": {
 "Marshwood High School": "me-hs-marshwood",
@@ -176551,6 +176614,7 @@
 "Mad": "me-hs-madison",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Spruce Mt.": "me-hs-spruce-mountain",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Telstar": "me-hs-telstar",
@@ -177190,7 +177254,7 @@
 },
 "2012/XC/ConyHomecomingBoysResults": {
 "Gardiner": "me-hs-gardiner",
-"Hawks": "me-hs-hermon",
+"Hawks": "me-hs-north-haven",
 "Maranacook": "me-hs-maranacook",
 "Oak Hill": "me-hs-oak-hill",
 "WTVL": "me-hs-waterville"
@@ -178187,8 +178251,12 @@
 "Carrebec": "me-hs-carrabec",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
+"2012/XC/ms-mvc-madison-dirigotelstar-winthrop-mt-abram-carrabec-2012": {
+"Mountain Valley High School": "me-hs-mountain-valley"
+},
 "2012/XC/ms-mvc-preview-2012": {
 "Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2012/XC/ms-mvc-telstar-winthrop-monmouth-2012": {
@@ -179849,18 +179917,21 @@
 "Orono": "me-hs-orono"
 },
 "2013/Outdoor/Busline%20Championship%20-%20boys": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Oceanside": "me-ms-oceanside",
 "THMS": "me-ms-troy-howard",
 "Wiscassett": "me-ms-wiscasset"
 },
 "2013/Outdoor/Busline%20Championship%20-%20girls": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Oceanside": "me-ms-oceanside",
 "THMS": "me-ms-troy-howard",
 "Wiscassett": "me-ms-wiscasset"
 },
 "2013/Outdoor/Busline%20meet%201%20Belfast": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Oceanside": "me-ms-oceanside"
 },
@@ -180002,6 +180073,7 @@
 "MON": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Oak Hill": "me-hs-oak-hill",
 "Spruce Mountain": "me-hs-spruce-mountain",
 "Telstar": "me-hs-telstar",
@@ -180693,6 +180765,7 @@
 "Dirigo": "me-hs-dirigo",
 "HD": "me-hs-hall-dale",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "RICH": "me-hs-richmond",
 "Telstar": "me-hs-telstar"
 },
@@ -180972,6 +181045,7 @@
 "MD": "me-hs-madison",
 "MV": "me-hs-mountain-valley",
 "Mount Ararat High School": "me-hs-mt-abram",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "R": "me-hs-richmond",
 "SD": "me-hs-st-dominic",
 "SM": "me-hs-spruce-mountain",
@@ -181326,10 +181400,12 @@
 },
 "2013/Outdoor/wiscassettmsboys_may8": {
 "CRMS": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Wiscasset": "me-ms-wiscasset"
 },
 "2013/Outdoor/wiscassettmsgirls_may8": {
 "CRMS": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Wiscasset": "me-ms-wiscasset"
 },
 "2013/Outdoor/wmcchamps": {
@@ -181614,6 +181690,7 @@
 "2013/XC/all-aroostook%20selection%20race%20caribou%209-20-2013%20girls": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2013/XC/bangorboys_sept6": {
@@ -181781,6 +181858,7 @@
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Isleboro": "me-hs-islesboro",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -181820,6 +181898,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Isleboro": "me-hs-islesboro",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -181871,6 +181950,7 @@
 "Gardiner": "me-hs-gardiner",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall-Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Lisbon Falls": "me-hs-lfca",
@@ -182280,6 +182360,7 @@
 },
 "2013/XC/ms-mvc-preview-meet-2013": {
 "Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2013/XC/ms-mvc-xc-championship-2013": {
@@ -182373,6 +182454,7 @@
 "NYA": "me-ms-nya",
 "Sacopee Valley": "me-ms-sacopee",
 "Waynflete": "me-ms-waynflete",
+"Windham/Raymond": "me-ms-jordan-small",
 "Yarmouth": "me-ms-harrison"
 },
 "2013/XC/ms-waterville-junior-high-xc-2013": {
@@ -183589,6 +183671,7 @@
 "MAMS": "me-ms-mt-ararat"
 },
 "2014/Outdoor/ms-aroostook-cty-meet-car-fk-pi-ffd-wsbn-lim-2014": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm"
 },
 "2014/Outdoor/ms-brewer-ms-2014": {
@@ -183616,6 +183699,9 @@
 "MDI": "me-ms-mdi-elementary",
 "Mdi": "me-ms-mdi-elementary"
 },
+"2014/Outdoor/ms-busline-middle-school-championship-2014": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
+},
 "2014/Outdoor/ms-cal-meet-2014": {
 "Gardiner Middle Shool": "me-ms-gardiner",
 "HD": "me-ms-hall-dale",
@@ -183625,6 +183711,7 @@
 },
 "2014/Outdoor/ms-camden-hills-ms-2014": {
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Medomak": "me-ms-medomak",
 "Oceanside": "me-ms-oceanside",
 "Wiscasset": "me-ms-wiscasset"
@@ -183723,7 +183810,8 @@
 "Oceanside High School": "me-hs-oceanside"
 },
 "2014/Outdoor/ms-kvac-erskine-academy-lawrence-nokomis-gardiner-2014": {
-"Lawrence High School": "me-hs-lawrence"
+"Lawrence High School": "me-hs-lawrence",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2014/Outdoor/ms-kvac-lawrence-camden-hills-lincoln-academyoceanside-erskine-2014": {
 "Lawrence High School": "me-hs-lawrence",
@@ -183783,9 +183871,11 @@
 },
 "2014/Outdoor/ms-maine-class-c-state-championship-2014": {
 "Bangor Christian School": "me-hs-bangor-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Haven Community School": "me-hs-north-haven",
 "North Yarmouth Academy": "me-hs-nya",
 "Searsport District High School": "me-hs-searsport",
@@ -183798,6 +183888,12 @@
 "Blue Hill": "me-ms-blue-hill",
 "MDI": "me-ms-mdi-elementary",
 "Mdi": "me-ms-mdi-elementary"
+},
+"2014/Outdoor/ms-medomak-middle-school-meet-2014": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
+},
+"2014/Outdoor/ms-medomak-middle-school-meet-2014-2014-05-14": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
 },
 "2014/Outdoor/ms-mt-view-ms-2014": {
 "Messalonskee": "me-ms-messalonskee"
@@ -183814,9 +183910,14 @@
 "2014/Outdoor/ms-mvc-championship-2014": {
 "Monmouth Academy": "me-hs-monmouth",
 "Mount Ararat High School": "me-hs-mt-abram",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
+"2014/Outdoor/ms-mvc-mt-abram-lisbon-telstar-2014": {
+"Mountain Valley High School": "me-hs-mountain-valley"
+},
 "2014/Outdoor/ms-mvc-st-doms-carrabec-madison-mt-valley-telstar-2014": {
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2014/Outdoor/ms-nepsac-division-iii-chapionships-2014": {
@@ -183854,6 +183955,7 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2014/Outdoor/ms-pvc-car-ftk-ffd-lim-wsbn-presque-isle-2014": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm"
 },
 "2014/Outdoor/ms-pvc-car-ftk-ot-srpt-grn-nar-wsbn-bangor-2014": {
@@ -183863,6 +183965,7 @@
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
 "2014/Outdoor/ms-pvc-cent-ftk-jb-oro-pi-ffd-lim-wsbn-caribou-2014": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm"
 },
 "2014/Outdoor/ms-pvc-ell-gsa-sum-wa-nar-mdi-2014": {
@@ -184038,7 +184141,8 @@
 "Waynflete School": "me-hs-waynflete"
 },
 "2014/Outdoor/ms-wmc-sacopee-lake-region-fryebrug-2014": {
-"Fryeburg Academy": "me-hs-fryeburg"
+"Fryeburg Academy": "me-hs-fryeburg",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2014/Outdoor/ms-wmc-traip-gng-lake-region-falmouth-2014": {
 "Gray-New Gloucester High School": "me-hs-gray-ng"
@@ -184125,6 +184229,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "GNG": "me-hs-gray-ng",
 "Hall-Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Lisbon Christian": "me-hs-lfca",
@@ -184366,6 +184471,7 @@
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -184377,6 +184483,7 @@
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -184389,6 +184496,7 @@
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
 "Hall-Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Merriconeag": "me-hs-maine-coast-waldorf",
@@ -184420,6 +184528,7 @@
 "GNG": "me-hs-gray-ng",
 "Gardiner": "me-hs-gardiner",
 "Hall-Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
 "Lisbon Christian": "me-hs-lfca",
@@ -184545,10 +184654,12 @@
 },
 "2014/XC/ms-all-aroostook-selection-race-2014": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm"
 },
 "2014/XC/ms-aroostook-county-league-championship-2014": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm"
 },
 "2014/XC/ms-aroostook-league-meet-3-2014": {
@@ -184569,6 +184680,7 @@
 },
 "2014/XC/ms-caribou-invitational-2014": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm"
 },
 "2014/XC/ms-class-a-state-xc-championship-2014": {
@@ -184579,6 +184691,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2014/XC/ms-class-c-state-xc-championship-2014": {
+"Houlton High School": "me-hs-houlton",
 "Monmouth Academy": "me-hs-monmouth",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -184598,6 +184711,7 @@
 "Marshwood High School": "me-hs-marshwood"
 },
 "2014/XC/ms-fort-kent-xc-invitational-2014": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm"
 },
 "2014/XC/ms-girls-78": {
@@ -184613,6 +184727,9 @@
 "2014/XC/ms-gng-ms-xc-meet-2014": {
 "GNG": "me-ms-gray-ng",
 "MERR": "me-ms-maine-coast-waldorf"
+},
+"2014/XC/ms-greater-houlton-christian-academy-meet-2014": {
+"Houlton High School": "me-hs-houlton"
 },
 "2014/XC/ms-hall-dale-ms-xc-meet-2014": {
 "Winthrop": "me-ms-winthrop"
@@ -184737,6 +184854,7 @@
 "Lincoln": "me-ms-lincoln-portland"
 },
 "2014/XC/ms-lynx-invitational-2014": {
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
 "2014/XC/ms-maisad-championship-cross-country-meet-2014": {
@@ -184772,6 +184890,7 @@
 },
 "2014/XC/ms-mvc-preview-meet-2014": {
 "Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2014/XC/ms-mvc-wiscasset-lisbon-monmouth-hall-dale-st-doms-boothbay-2014": {
@@ -184783,6 +184902,7 @@
 },
 "2014/XC/ms-mvc-xc-championship-2014": {
 "Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2014/XC/ms-panther-pre-season-2-miler-2014": {
@@ -184812,6 +184932,7 @@
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
 "2014/XC/ms-pvc-xc-championship-2014-boys": {
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
 "2014/XC/ms-pvc-xc-championship-2014-jv": {
@@ -184832,6 +184953,7 @@
 },
 "2014/XC/ms-sectional-xc-invitational-2014": {
 "Bangor Christian Schools": "me-hs-bangor-christian",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
 "2014/XC/ms-smaa-2nd-7-meet-2014": {
@@ -184897,7 +185019,8 @@
 "Yarmouth": "me-ms-harrison"
 },
 "2014/XC/ms-washburn-xc-meet-2014": {
-"GHCA": "me-hs-greater-houlton-christian"
+"GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton"
 },
 "2014/XC/ms-waterville-jr-high-xc-meet-1-2014": {
 "Carrabec": "me-ms-carrabec",
@@ -185038,6 +185161,7 @@
 "2014/XC/pvc-girls-combined": {
 "Bucksport": "me-hs-bucksport",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -185789,6 +185913,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Yarmouth": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Oak Hill": "me-hs-oak-hill",
@@ -185816,6 +185941,7 @@
 "Madison": "me-hs-madison",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Mta": "me-hs-mt-abram",
 "Oak Hill": "me-hs-oak-hill",
 "St. Dominic Academy": "me-hs-st-dominic",
@@ -185833,6 +185959,7 @@
 "Madison": "me-hs-madison",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Mta": "me-hs-mt-abram",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Telstar": "me-hs-telstar",
@@ -185858,6 +185985,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Narraguagus": "me-hs-narraguagus",
 "North Yarmouth": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
@@ -186054,6 +186182,7 @@
 },
 "2015/Outdoor/ms-aroostook-cty-meet-car-fk-pi-ffd-wsbn-lim-2015": {
 "Fort Kent": "me-hs-fort-kent",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
@@ -186063,6 +186192,9 @@
 "Hawks": "me-ms-hermon",
 "Mattanawcook": "me-ms-mattanawcook",
 "Milford": "me-ms-lewis-libby"
+},
+"2015/Outdoor/ms-belfast-middle-school-meet-2015": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
 },
 "2015/Outdoor/ms-brewer-middle-school-meet-2015": {
 "Warrior Track Club": "club-warrior-tc"
@@ -186075,6 +186207,7 @@
 "2015/Outdoor/ms-camden-rockport-ms-meet-2015": {
 "BRES": "me-ms-boothbay",
 "CRMS": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "O": "me-ms-oceanside",
 "Oceanside": "me-ms-oceanside"
 },
@@ -186226,11 +186359,16 @@
 },
 "2015/Outdoor/ms-mvc-mt-abram-st-doms-mt-valley-dirigo-telstar-2015": {
 "Hebron Academy": "me-hs-hebron",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
+},
+"2015/Outdoor/ms-mvc-mt-valley-dirigo-boothbay-wiscasset-2015": {
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2015/Outdoor/ms-mvc-oak-hill-st-doms-mt-valley-boothbay-dirigo-lisbon-2015": {
 "Lisbon": "me-hs-lisbon",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2015/Outdoor/ms-mvc-oak-hill-telstar-st-doms-richmond-lisbon-2015": {
@@ -186240,7 +186378,8 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2015/Outdoor/ms-mvc-telstar-oak-hill-hall-dale-mt-abram-lisbon-2015": {
-"Mount Ararat High School": "me-hs-mt-abram"
+"Mount Ararat High School": "me-hs-mt-abram",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2015/Outdoor/ms-pvc-ban-mat-sum-wa-grnv-mad-hampden-2015": {
 "Mattanawcook": "me-hs-mattanawcook",
@@ -186255,6 +186394,9 @@
 "2015/Outdoor/ms-pvc-bcs-fox-ham-matwa-grn-old-town-2015": {
 "Bangor Christian School": "me-hs-bangor-christian",
 "Mattanawcook Academy": "me-hs-mattanawcook"
+},
+"2015/Outdoor/ms-pvc-cal-ell-ham-houl-pen-sum-grnv-bangor-2015": {
+"Houlton High School": "me-hs-houlton"
 },
 "2015/Outdoor/ms-pvc-cal-mat-sear-ells-sumner-bucksport-2015": {
 "Mattanawcook Academy": "me-hs-mattanawcook",
@@ -186288,11 +186430,16 @@
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
 "2015/Outdoor/ms-pvcftk-houl-pi-ffd-wsbn-lim-caribou-2015": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Washburn": "me-hs-washburn"
 },
 "2015/Outdoor/ms-pvcftkthoulffdwsbnlim-presque-isle-2015": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm"
+},
+"2015/Outdoor/ms-pvchermon-gsa-houlton-foxcroft-academy-mdi-2015": {
+"Houlton High School": "me-hs-houlton"
 },
 "2015/Outdoor/ms-scarborough-relays-2015": {
 "Marshwood High School": "me-hs-marshwood",
@@ -186418,7 +186565,8 @@
 "Freeport High School": "me-hs-freeport"
 },
 "2015/Outdoor/ms-wmc-greely-york-poland-fryeburg-2015": {
-"Fryeburg Academy": "me-hs-fryeburg"
+"Fryeburg Academy": "me-hs-fryeburg",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2015/Outdoor/ms-wmc-lake-region-waynflete-fryeburg-sacopee-valley-2015": {
 "Fryeburg Academy": "me-hs-fryeburg",
@@ -186495,30 +186643,36 @@
 },
 "2015/XC/2015-alc-boys-combined": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Washburn": "me-hs-washburn"
 },
 "2015/XC/2015-alc-boys-division": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Washburn": "me-hs-washburn"
 },
 "2015/XC/2015-alc-girls-combined": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Washburn": "me-hs-washburn"
 },
 "2015/XC/2015-alc-girls-division": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Washburn": "me-hs-washburn"
 },
 "2015/XC/2015-caribou-night-race-boys": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Washburn": "me-hs-washburn"
 },
 "2015/XC/2015-caribou-night-race-girls": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Washburn": "me-hs-washburn"
 },
@@ -186529,6 +186683,7 @@
 "Presque Isle": "me-hs-presque-isle"
 },
 "2015/XC/2015-pihs-invite-jv-boys": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Old Town": "me-hs-old-town",
 "Washburn": "me-hs-washburn"
@@ -186540,12 +186695,14 @@
 },
 "2015/XC/2015-pihs-invite-varsity-boys": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Old Town": "me-hs-old-town",
 "Washburn": "me-hs-washburn"
 },
 "2015/XC/2015-pihs-invite-varsity-girls": {
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Old Town": "me-hs-old-town",
 "Washburn": "me-hs-washburn"
@@ -187193,6 +187350,7 @@
 },
 "2015/XC/boys_jv_results_ot_sectional_9.26.15": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle",
@@ -187212,6 +187370,7 @@
 "2015/XC/boys_varsity_results_ot_sectional_9.26.15": {
 "Bangor Christian": "me-hs-bangor-christian",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -187235,6 +187394,7 @@
 "GNG": "me-hs-gray-ng",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Kennebunk": "me-hs-kennebunk",
 "Lewiston": "me-hs-lewiston",
 "Limestone/MSSM": "coop-limestone-mssm",
@@ -187385,6 +187545,7 @@
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Maine Coast": "me-hs-maine-coast-waldorf",
 "Monmouth Academy": "me-hs-monmouth",
@@ -187401,6 +187562,7 @@
 "Carrabec": "me-hs-carrabec",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Maine Coast": "me-hs-maine-coast-waldorf",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -187497,6 +187659,7 @@
 "GNG": "me-hs-gray-ng",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -187538,6 +187701,7 @@
 "GNG": "me-hs-gray-ng",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -187582,6 +187746,7 @@
 },
 "2015/XC/girls_jv_results_ot_sectional_9.26.15": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
@@ -187599,6 +187764,7 @@
 },
 "2015/XC/girls_varsity_results_ot_sectional_9.26.15": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -187620,6 +187786,7 @@
 "Fryeburg Academy": "me-hs-fryeburg",
 "GNG": "me-hs-gray-ng",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Kennebunk": "me-hs-kennebunk",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -187670,12 +187837,14 @@
 },
 "2015/XC/jv_boys_pvc_results_10.17.15": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Old Town": "me-hs-old-town"
 },
 "2015/XC/jv_girls_pvc_results_10.17.15": {
 "Bucksport": "me-hs-bucksport",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -187892,6 +188061,7 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2015/XC/ms-mvc-dir-car-mad-st-d-mt-v-telstar-2015": {
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2015/XC/ms-mvc-mon-win-lis-h-d-wis-st-doms-2015": {
@@ -188051,6 +188221,7 @@
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -188062,6 +188233,7 @@
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -188081,6 +188253,7 @@
 "Bangor Chr": "me-hs-bangor-christian",
 "Bucksport": "me-hs-bucksport",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -188090,6 +188263,7 @@
 "2015/XC/overall_girls_ind_pvc_results_10.17.15": {
 "Bucksport": "me-hs-bucksport",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -188210,11 +188384,13 @@
 "2015/XC/small_boys_pvc_results_10.17.15": {
 "Bangor Chr": "me-hs-bangor-christian",
 "Bucksport": "me-hs-bucksport",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Searsport": "me-hs-searsport"
 },
 "2015/XC/small_girls_pvc_results_10.17.15": {
 "Bucksport": "me-hs-bucksport",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Searsport": "me-hs-searsport"
 },
@@ -189202,6 +189378,7 @@
 "Caribou": "me-hs-caribou",
 "Fort Kent": "me-hs-fort-kent",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
@@ -189210,6 +189387,7 @@
 "Car": "me-hs-caribou",
 "Fort Kent": "me-hs-fort-kent",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
@@ -189344,6 +189522,7 @@
 },
 "2016/Outdoor/Busline-boys": {
 "Boothbay": "me-ms-boothbay",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Medomak": "me-ms-medomak",
 "Oceanside": "me-ms-oceanside",
@@ -189351,6 +189530,7 @@
 },
 "2016/Outdoor/Busline-girls": {
 "Boothbay": "me-ms-boothbay",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak",
@@ -189387,21 +189567,25 @@
 "Windham": "me-hs-windham"
 },
 "2016/Outdoor/Camden-MS-boys": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "Wiscasset": "me-ms-wiscasset"
 },
 "2016/Outdoor/Camden-MS-boys-1": {
 "Boothbay": "me-ms-boothbay",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Oceanside": "me-ms-oceanside"
 },
 "2016/Outdoor/Camden-MS-girls": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "Wiscasset": "me-ms-wiscasset"
 },
 "2016/Outdoor/Camden-MS-girls-1": {
 "Boothbay": "me-ms-boothbay",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Oceanside": "me-ms-oceanside"
 },
 "2016/Outdoor/CentralMaineFreshmenresults": {
@@ -189477,10 +189661,12 @@
 "Nokomis": "me-hs-nokomis"
 },
 "2016/Outdoor/Isleboro-at-Belfast-5-11-16-Female-Results": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Medomak": "me-ms-medomak"
 },
 "2016/Outdoor/Isleboro-at-Belfast-5-11-16-male-Results": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak"
@@ -189749,6 +189935,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "NYA": "me-hs-nya",
 "Narraguagus": "me-hs-narraguagus",
 "North Haven": "me-hs-north-haven",
@@ -189784,6 +189971,7 @@
 "Hall-Dale": "me-hs-hall-dale",
 "Lisbon": "me-hs-lisbon",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Rich": "me-hs-richmond",
 "Richmond": "me-hs-richmond"
 },
@@ -189808,6 +189996,7 @@
 "2016/Outdoor/Results-Boys-with-Scores": {
 "Hall-Dale": "me-hs-hall-dale",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Rich": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "St. Dominic Academy": "me-hs-st-dominic"
@@ -189834,6 +190023,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "NYA": "me-hs-nya",
 "Narraguagus": "me-hs-narraguagus",
 "North Haven": "me-hs-north-haven",
@@ -189873,6 +190063,7 @@
 "2016/Outdoor/Results-Girls-with-Scores": {
 "Hall-Dale": "me-hs-hall-dale",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Rich": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "St. Dominic Academy": "me-hs-st-dominic"
@@ -189914,6 +190105,7 @@
 "Madison": "me-hs-madison",
 "Maranacook": "me-hs-maranacook",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St Doms": "me-hs-st-dominic",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -189932,6 +190124,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Rich": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop",
@@ -189947,6 +190140,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Telstar": "me-hs-telstar",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
@@ -189978,6 +190172,7 @@
 "Madison": "me-hs-madison",
 "Maranacook": "me-hs-maranacook",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St Doms": "me-hs-st-dominic",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -189990,6 +190185,7 @@
 "Hall-Dale": "me-hs-hall-dale",
 "Lisbon": "me-hs-lisbon",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Rich": "me-hs-richmond",
 "Richmond": "me-hs-richmond"
 },
@@ -190004,6 +190200,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Rich": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop",
@@ -190026,6 +190223,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Telstar": "me-hs-telstar",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
@@ -190126,7 +190324,8 @@
 "2016/Outdoor/ResultsFRY": {
 "Freeport": "me-hs-freeport",
 "Fryeburg": "me-hs-fryeburg",
-"Mountain Valley": "me-hs-mountain-valley"
+"Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2016/Outdoor/ResultsFRYE": {
 "CAPE": "me-hs-cape-elizabeth",
@@ -190412,6 +190611,7 @@
 "2016/Outdoor/Troy-Howard-boys": {
 "Boothbay": "me-ms-boothbay",
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "Oceanside": "me-ms-oceanside"
@@ -190419,6 +190619,7 @@
 "2016/Outdoor/Troy-Howard-girls": {
 "Boothbay": "me-ms-boothbay",
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "Oceanside": "me-ms-oceanside",
@@ -190609,6 +190810,7 @@
 "Brewer": "me-hs-brewer",
 "Hermon": "me-hs-hermon",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town"
@@ -190625,7 +190827,9 @@
 "Central": "me-ms-central",
 "Ellsworth": "me-ms-ellsworth",
 "Mattanawcook": "me-ms-mattanawcook",
-"Milford": "me-ms-lewis-libby"
+"Milford": "me-ms-lewis-libby",
+"RSU 19": "me-ms-nokomis",
+"RSU19": "me-ms-nokomis"
 },
 "2016/Outdoor/brewermsboys3april2016": {
 "Blue Hill": "me-ms-blue-hill",
@@ -190817,9 +191021,11 @@
 "2016/Outdoor/ms-mvc-telstar-2016": {
 "Hebron Academy": "me-hs-hebron",
 "Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2016/Outdoor/ms-pvc-car-ftkt-houl-pi-ffd-wsbn-lim-2016": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm"
 },
 "2016/Outdoor/ms-vacation-invitational-2016": {
@@ -191010,11 +191216,13 @@
 "W": "me-hs-waterville"
 },
 "2016/XC/2016-alhs-xc-boys-results": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
 "2016/XC/2016-alhs-xc-girls-results": {
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
@@ -191250,6 +191458,7 @@
 "Carrabec": "me-hs-carrabec",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "NYA": "me-hs-nya",
@@ -191266,6 +191475,7 @@
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -191413,6 +191623,7 @@
 "Bangor Chr": "me-hs-bangor-christian",
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -191423,6 +191634,7 @@
 "Bangor Chr": "me-hs-bangor-christian",
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -191430,6 +191642,7 @@
 },
 "2016/XC/Old-Town-Sectional-girls-JV-results-9.24.16": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Presque Isle": "me-hs-presque-isle"
 },
@@ -191441,12 +191654,14 @@
 },
 "2016/XC/PVC-Boys-JV-XC-results-10.15.16": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Old Town": "me-hs-old-town",
 "Searsport": "me-hs-searsport"
 },
 "2016/XC/PVC-Girls-JV-XC-results-10.15.16": {
 "Bucksport": "me-hs-bucksport",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Presque Isle": "me-hs-presque-isle"
 },
@@ -191455,6 +191670,7 @@
 "Bucksport": "me-hs-bucksport",
 "Central": "me-hs-central",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -191467,6 +191683,7 @@
 "Bucksport": "me-hs-bucksport",
 "Central": "me-hs-central",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -191479,6 +191696,7 @@
 "Bucksport": "me-hs-bucksport",
 "Central": "me-hs-central",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -191491,6 +191709,7 @@
 "Bucksport": "me-hs-bucksport",
 "Central": "me-hs-central",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -191729,6 +191948,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "GNG": "me-hs-gray-ng",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -191810,6 +192030,7 @@
 },
 "2016/XC/caribou-invite-boys-compiled": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
@@ -191821,12 +192042,14 @@
 },
 "2016/XC/caribou-invite-girls-compiled": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
 "2016/XC/caribou-invite-girls-jv": {
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2016/XC/central-boys.txt": {
@@ -191980,6 +192203,7 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -191992,6 +192216,7 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Islesboro": "me-hs-islesboro",
 "Katahdin": "me-hs-katahdin",
 "Limestone/MSSM": "coop-limestone-mssm",
@@ -192101,6 +192326,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "GNG": "me-hs-gray-ng",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -192146,6 +192372,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "GNG": "me-hs-gray-ng",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
@@ -192228,6 +192455,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "GNG": "me-hs-gray-ng",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
@@ -192457,8 +192685,12 @@
 "Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
 },
+"2016/XC/ms-mvc-dir-car-mad-mt-valley-telstar-2016": {
+"Mountain Valley High School": "me-hs-mountain-valley"
+},
 "2016/XC/ms-mvc-mad-tel-dir-mt-valley-car-mon-2016": {
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2016/XC/ms-mvc-win-booth-lis-mon-wis-hall-dale-2016": {
 "Monmouth Academy": "me-hs-monmouth"
@@ -192619,11 +192851,13 @@
 "Old Town": "me-hs-old-town"
 },
 "2016/XC/pihs-xc-boys-results": {
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
 "2016/XC/pihs-xc-girls-results": {
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
@@ -193492,6 +193726,7 @@
 "Lawrence High School": "me-hs-lawrence",
 "Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Yarmouth Academy": "me-hs-nya",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook",
@@ -193561,6 +193796,7 @@
 "Fort Kent": "me-hs-fort-kent",
 "Fort Kent Track + Field": "me-hs-fort-kent",
 "Fort Kent Track + Field 'B'": "me-hs-fort-kent",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Limestone/MSSM 'B'": "coop-limestone-mssm",
 "Presque Isle": "me-hs-presque-isle",
@@ -193571,6 +193807,7 @@
 "Fort Kent": "me-hs-fort-kent",
 "Fort Kent Track + Field": "me-hs-fort-kent",
 "Fort Kent Track + Field 'B'": "me-hs-fort-kent",
+"Houlton High School": "me-hs-houlton",
 "Limestone/MSSM": "coop-limestone-mssm",
 "Limestone/MSSM 'B'": "coop-limestone-mssm",
 "Narraguagus": "me-hs-narraguagus",
@@ -193715,10 +193952,12 @@
 "WAYN": "me-hs-waynflete"
 },
 "2017/Outdoor/Camden-MS-boys": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Central School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak"
 },
 "2017/Outdoor/Camden-MS-girls": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Central School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak"
 },
@@ -193808,6 +194047,7 @@
 "GNG": "me-hs-gray-ng",
 "Gray New Gloucester": "me-hs-gray-ng",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "OOB": "me-hs-old-orchard",
 "Old Orchard Beach": "me-hs-old-orchard"
 },
@@ -194165,6 +194405,7 @@
 },
 "2017/Outdoor/Results-Boys-4.29.017": {
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
@@ -194179,11 +194420,13 @@
 "Carrabec": "me-hs-carrabec",
 "Dirigo": "me-hs-dirigo",
 "Lisbon": "me-hs-lisbon",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Spruce Mt": "me-hs-spruce-mountain"
 },
 "2017/Outdoor/Results-Girls-4.29.017": {
 "Greater Houlton Christian Acad": "me-hs-greater-houlton-christian",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
@@ -194300,6 +194543,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Tigers": "me-hs-gardiner",
@@ -194322,6 +194566,7 @@
 "Madison": "me-hs-madison",
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Richmond": "me-hs-richmond",
 "Telstar": "me-hs-telstar",
 "Winthrop": "me-hs-winthrop",
@@ -194475,6 +194720,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Tigers": "me-hs-gardiner",
@@ -194496,6 +194742,7 @@
 "Madison": "me-hs-madison",
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Richmond": "me-hs-richmond",
 "Telstar": "me-hs-telstar",
 "Winthrop": "me-hs-winthrop",
@@ -194771,6 +195018,7 @@
 "Brewer": "me-hs-brewer",
 "Central": "me-hs-central",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Old Town": "me-hs-old-town",
 "Orono": "me-hs-orono"
 },
@@ -194785,6 +195033,7 @@
 "Brewer": "me-hs-brewer",
 "Central": "me-hs-central",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Old Town": "me-hs-old-town",
 "Orono": "me-hs-orono"
 },
@@ -194838,6 +195087,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Old Orchard": "me-hs-old-orchard",
@@ -195072,6 +195322,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "NYA": "me-hs-nya",
 "Narraguagus": "me-hs-narraguagus",
 "North Yarmouth Academy": "me-hs-nya",
@@ -195159,6 +195410,9 @@
 "2017/Outdoor/ms-mvc-hall-dale-mt-abram-monmouth-wiscasset-2017": {
 "Monmouth Academy": "me-hs-monmouth"
 },
+"2017/Outdoor/ms-mvc-mt-valley-boothbay-dirigo-wiscasset-2017": {
+"Mountain Valley High School": "me-hs-mountain-valley"
+},
 "2017/Outdoor/ms-pvc-car-mdi-mat-nar-ot-ftkt-mdi-2017": {
 "Mattanawcook Academy": "me-hs-mattanawcook"
 },
@@ -195208,6 +195462,7 @@
 "Carrabec": "me-hs-carrabec",
 "Dirigo": "me-hs-dirigo",
 "Lisbon": "me-hs-lisbon",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Spruce Mt": "me-hs-spruce-mountain"
 },
 "2017/Outdoor/results-girls": {
@@ -195284,6 +195539,7 @@
 "Caribou": "me-hs-caribou",
 "Central": "me-hs-central",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -195297,6 +195553,7 @@
 "Caribou": "me-hs-caribou",
 "Central": "me-hs-central",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -195363,12 +195620,14 @@
 "2017/XC/2017-alhs-boys-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
 "2017/XC/2017-alhs-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
@@ -195414,12 +195673,14 @@
 "2017/XC/2017-chs-xc-boys-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Wisdom": "me-hs-wisdom"
 },
 "2017/XC/2017-chs-xc-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Presque Isle": "me-hs-presque-isle"
 },
@@ -195937,6 +196198,7 @@
 },
 "2017/XC/boys-jv-ot-xc-meet-9.23.17": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Presque Isle": "me-hs-presque-isle",
@@ -195953,6 +196215,7 @@
 "2017/XC/boys-varsity-ot-xc-meet-9.23.17": {
 "Bangor Chr": "me-hs-bangor-christian",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -196092,6 +196355,7 @@
 "Boothbay": "me-hs-boothbay",
 "Carrabec": "me-hs-carrabec",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
@@ -196108,6 +196372,7 @@
 "Bangor Chr": "me-hs-bangor-christian",
 "Boothbay": "me-hs-boothbay",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -196142,6 +196407,7 @@
 "2017/XC/ellsworth-boys-jv.txt": {
 "Bucksport": "me-hs-bucksport",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Old Town": "me-hs-old-town"
 },
@@ -196149,6 +196415,7 @@
 "Bangor Christian": "me-hs-bangor-christian",
 "Bucksport": "me-hs-bucksport",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Old Town": "me-hs-old-town"
 },
@@ -196159,6 +196426,7 @@
 "2017/XC/ellsworth-girls-varsity.txt": {
 "Bangor Christian": "me-hs-bangor-christian",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "MDI": "me-hs-mdi",
 "Old Town": "me-hs-old-town"
@@ -196197,6 +196465,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "GNG": "me-hs-gray-ng",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -196299,6 +196568,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "GNG": "me-hs-gray-ng",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
@@ -196389,6 +196659,7 @@
 },
 "2017/XC/girls-jv-ot-xc-meet-9.23.17": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
@@ -196403,6 +196674,7 @@
 "2017/XC/girls-varsity-ot-xc-meet-9.23.17": {
 "Bangor Chr": "me-hs-bangor-christian",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -196565,10 +196837,12 @@
 },
 "2017/XC/lynx-boys.txt": {
 "CEN": "me-hs-central",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook"
 },
 "2017/XC/lynx-girls.txt": {
 "CEN": "me-hs-central",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Mattanawcook": "me-hs-mattanawcook"
 },
@@ -196785,6 +197059,7 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
 "Searsport": "me-hs-searsport",
@@ -196796,6 +197071,7 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -196816,6 +197092,7 @@
 },
 "2017/XC/pi-invite-boys-jv-results": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
@@ -196823,6 +197100,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn",
@@ -196830,6 +197108,7 @@
 },
 "2017/XC/pi-invite-girls-jv-results": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
@@ -196837,6 +197116,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Katahdin": "me-hs-katahdin",
 "Old Town": "me-hs-old-town",
 "Presque Isle": "me-hs-presque-isle",
@@ -198287,12 +198567,14 @@
 "2018/Outdoor/2018-alhs-tf-meet-1": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
 "2018/Outdoor/2018-alhs-tf-meet-1-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
@@ -198345,6 +198627,7 @@
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
 "Greater Houlton Christian Acad": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
@@ -198352,6 +198635,7 @@
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
 "Greater Houlton Christian Acad": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
@@ -198528,6 +198812,7 @@
 },
 "2018/Outdoor/Camden-Rockport-MS-boys": {
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "ICS": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "North Haven": "me-ms-north-haven",
@@ -198535,6 +198820,7 @@
 },
 "2018/Outdoor/Camden-Rockport-MS-girls": {
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "ICS": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "North Haven": "me-ms-north-haven",
@@ -198542,11 +198828,13 @@
 },
 "2018/Outdoor/Camden-Rockport-boys": {
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "ICS": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
 "2018/Outdoor/Camden-Rockport-girls": {
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "ICS": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
@@ -198680,6 +198968,7 @@
 "Greater Houlton Christian Acad": "me-hs-greater-houlton-christian",
 "Hermon": "me-hs-hermon",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mount Desert": "me-hs-mdi",
 "Narraguagus": "me-hs-narraguagus",
 "PCHS": "me-hs-piscataquis",
@@ -198699,6 +198988,7 @@
 "Greater Houlton Christian Acad": "me-hs-greater-houlton-christian",
 "Hermon": "me-hs-hermon",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mount Desert": "me-hs-mdi",
 "Narraguagus": "me-hs-narraguagus",
 "PCHS": "me-hs-piscataquis",
@@ -198835,6 +199125,7 @@
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
 "PVHS": "me-hs-penobscot-valley",
+"Penobscot Valley High School": "me-hs-penobscot-valley",
 "Presque Isle": "me-hs-presque-isle",
 "Raiders": "me-hs-washington-academy"
 },
@@ -199003,7 +199294,8 @@
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "PCHS": "me-hs-piscataquis",
-"PVHS": "me-hs-penobscot-valley"
+"PVHS": "me-hs-penobscot-valley",
+"Penobscot Valley High School": "me-hs-penobscot-valley"
 },
 "2018/Outdoor/Results-Girls-5.7.18-1": {
 "Hawks Track Club": "me-ms-hermon",
@@ -199116,6 +199408,7 @@
 "2018/Outdoor/ResultsHD": {
 "Hall-Dale": "me-hs-hall-dale",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond"
 },
@@ -199359,6 +199652,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop",
@@ -199373,6 +199667,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Oak Hill": "me-hs-oak-hill",
 "Richmond": "me-hs-richmond",
 "Spruce": "me-hs-spruce-mountain",
@@ -199386,6 +199681,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "Greater Houlton Christian Acad": "me-hs-greater-houlton-christian",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Old Town": "me-hs-old-town",
 "Washburn": "me-hs-washburn"
 },
@@ -199427,6 +199723,7 @@
 "2018/Outdoor/Troy-Howard-boys": {
 "Boothbay": "me-ms-boothbay",
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak",
@@ -199437,6 +199734,7 @@
 "2018/Outdoor/Troy-Howard-girls": {
 "Boothbay": "me-ms-boothbay",
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak",
@@ -199605,6 +199903,7 @@
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Old Town": "me-hs-old-town",
 "Orono": "me-hs-orono"
 },
@@ -199729,6 +200028,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "Greater Houlton Christian Acad": "me-hs-greater-houlton-christian",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Old Town": "me-hs-old-town",
 "Washburn": "me-hs-washburn"
 },
@@ -199809,6 +200109,7 @@
 "Bucksport": "me-hs-bucksport",
 "Fort Kent": "me-hs-fort-kent",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Old Town": "me-hs-old-town",
 "Orono": "me-hs-orono"
 },
@@ -199818,6 +200119,7 @@
 "Caribou": "me-hs-caribou",
 "Central": "me-hs-central",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
 "Orono": "me-hs-orono",
@@ -199861,6 +200163,9 @@
 "Islesboro": "me-ms-islesboro",
 "Islesboro School": "me-ms-islesboro"
 },
+"2018/Outdoor/ms-black-bear-vacation-meet-2018": {
+"Mountain Valley High School": "me-hs-mountain-valley"
+},
 "2018/Outdoor/ms-bucksport-ms-2018": {
 "Blue Hill": "me-ms-blue-hill",
 "Bucksport": "me-ms-bucksport",
@@ -199876,6 +200181,9 @@
 },
 "2018/Outdoor/ms-mvc-boothbay-spruce-mtn-monmouth-dirigo-wiscasset-2018": {
 "Monmouth Academy": "me-hs-monmouth"
+},
+"2018/Outdoor/ms-mvc-winoak-hill-mt-v-rich-lisbon-2018": {
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2018/Outdoor/ms-pvccen-dex-ell-spt-sum-2018": {
 "Searsport District High School": "me-hs-searsport",
@@ -199909,6 +200217,7 @@
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Messalonskee High School": "me-hs-messalonskee",
 "Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Thornton Academy": "me-hs-thornton",
 "Westbrook High School": "me-hs-westbrook",
 "Winslow High School": "me-hs-winslow"
@@ -200103,6 +200412,7 @@
 "Caribou": "me-hs-caribou",
 "Central": "me-hs-central",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -200157,23 +200467,27 @@
 "2018/XC/2018-aroostook-championship-boys-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "MAD": "me-hs-madawaska",
 "Washburn": "me-hs-washburn"
 },
 "2018/XC/2018-aroostook-championship-girls-results": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Washburn": "me-hs-washburn"
 },
 "2018/XC/2018-pihs-xc": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "MAD": "me-hs-madawaska",
 "Washburn": "me-hs-washburn"
 },
 "2018/XC/2018-pihs-xc-girls": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Washburn": "me-hs-washburn"
 },
 "2018/XC/2018-washburn-xc-boys-results": {
@@ -200241,10 +200555,12 @@
 },
 "2018/XC/Bay-School-Meet-9-20-Boys": {
 "Blue Hill": "me-ms-blue-hill",
+"Camden Rockport Middle School": "me-ms-cave-hill",
 "Penobscot": "me-ms-penobscot"
 },
 "2018/XC/Bay-School-Meet-9-20-Girls": {
 "Blue Hill": "me-ms-blue-hill",
+"Camden Rockport Middle School": "me-ms-cave-hill",
 "Penobscot": "me-ms-penobscot"
 },
 "2018/XC/Boys-10-Results.txt": {
@@ -201084,6 +201400,7 @@
 "GNG": "me-hs-gray-ng",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Kennebunk": "me-hs-kennebunk",
 "Lake Region": "me-hs-lake-region",
 "Lewiston": "me-hs-lewiston",
@@ -201166,12 +201483,14 @@
 },
 "2018/XC/caribou-invitational-jv-boys-results": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MAD": "me-hs-madawaska",
 "Old Town": "me-hs-old-town",
 "Washburn": "me-hs-washburn"
 },
 "2018/XC/caribou-invitational-jv-girls-results": {
-"Ellsworth": "me-hs-ellsworth"
+"Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton"
 },
 "2018/XC/caribou-invitational-varsity-boys-results": {
 "Ellsworth": "me-hs-ellsworth",
@@ -201184,6 +201503,7 @@
 "Ellsworth": "me-hs-ellsworth",
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Old Town": "me-hs-old-town",
 "Washburn": "me-hs-washburn"
 },
@@ -201267,6 +201587,7 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
 "Searsport": "me-hs-searsport",
@@ -201279,6 +201600,7 @@
 "Central": "me-hs-central",
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
 "Searsport": "me-hs-searsport",
@@ -201355,6 +201677,7 @@
 "Bucksport": "me-hs-bucksport",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "NYA": "me-hs-nya",
@@ -201369,6 +201692,7 @@
 "Fort Kent": "me-hs-fort-kent",
 "Greater Houlton": "me-hs-greater-houlton-christian",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Monmouth Academy": "me-hs-monmouth",
 "Narraguagus": "me-hs-narraguagus",
@@ -201454,6 +201778,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "GNG": "me-hs-gray-ng",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -201494,6 +201819,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "GNG": "me-hs-gray-ng",
 "Hall Dale": "me-hs-hall-dale",
+"Houlton High School": "me-hs-houlton",
 "Lake Region": "me-hs-lake-region",
 "Lawrence": "me-hs-lawrence",
 "Lewiston": "me-hs-lewiston",
@@ -201728,10 +202054,15 @@
 },
 "2018/XC/lynx-inv.-boys-varsity.txt": {
 "CEN": "me-hs-central",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook"
+},
+"2018/XC/lynx-inv.-girls-jv.txt": {
+"Houlton High School": "me-hs-houlton"
 },
 "2018/XC/lynx-inv.-girls-varsity.txt": {
 "CEN": "me-hs-central",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook"
 },
 "2018/XC/medomak-boys.txt": {
@@ -201948,6 +202279,7 @@
 "Bucksport": "me-hs-bucksport",
 "Central": "me-hs-central",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mount Desert": "me-hs-mdi",
 "Narraguagus": "me-hs-narraguagus",
@@ -201959,11 +202291,13 @@
 "2018/XC/pvc-girls-jv.txt": {
 "Bangor Christian": "me-hs-bangor-christian",
 "Bucksport": "me-hs-bucksport",
+"Houlton High School": "me-hs-houlton",
 "Mount Desert": "me-hs-mdi"
 },
 "2018/XC/pvc-girls-varsity.txt": {
 "Bangor Christian": "me-hs-bangor-christian",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mount Desert": "me-hs-mdi",
 "Narraguagus": "me-hs-narraguagus",
@@ -202043,10 +202377,12 @@
 },
 "2018/XC/sectionaljvgirls.txt": {
 "Bangor Christian": "me-hs-bangor-christian",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi"
 },
 "2018/XC/sectionalvarsityboys.txt": {
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -202055,6 +202391,7 @@
 "2018/XC/sectionalvarsitygirls.txt": {
 "Bangor Christian": "me-hs-bangor-christian",
 "Ellsworth": "me-hs-ellsworth",
+"Houlton High School": "me-hs-houlton",
 "MDI": "me-hs-mdi",
 "Mattanawcook": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -203015,18 +203352,21 @@
 "2019/Outdoor/2019-aroostook-tf-championships-boys": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
 "2019/Outdoor/2019-aroostook-tf-championships-girls": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
 "2019/Outdoor/2019-last-chance-meet-revised": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn"
 },
@@ -203126,6 +203466,7 @@
 "Bucksport": "me-hs-bucksport",
 "GHCA": "me-hs-greater-houlton-christian",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Presque Isle": "me-hs-presque-isle",
@@ -203135,6 +203476,7 @@
 "Bucksport": "me-hs-bucksport",
 "GHCA": "me-hs-greater-houlton-christian",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Presque Isle": "me-hs-presque-isle",
@@ -203143,6 +203485,7 @@
 "2019/Outdoor/Busline-boys": {
 "Boothbay": "me-ms-boothbay",
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak",
@@ -203154,6 +203497,7 @@
 "2019/Outdoor/Busline-girls": {
 "Boothbay": "me-ms-boothbay",
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak",
@@ -203164,15 +203508,18 @@
 "2019/Outdoor/CR-boys": {
 "Boothbay": "me-ms-boothbay",
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Wiscasset": "me-ms-wiscasset"
 },
 "2019/Outdoor/CR-girls": {
 "Boothbay": "me-ms-boothbay",
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Wiscasset": "me-ms-wiscasset"
 },
 "2019/Outdoor/CRMS-boys": {
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak",
@@ -203182,6 +203529,7 @@
 },
 "2019/Outdoor/CRMS-girls": {
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak",
@@ -203294,6 +203642,7 @@
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mount Desert": "me-hs-mdi",
 "Narraguagus": "me-hs-narraguagus",
 "Old Town": "me-hs-old-town"
@@ -203655,6 +204004,7 @@
 "Caribou": "me-hs-caribou",
 "Central": "me-hs-central",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -203670,6 +204020,7 @@
 "Caribou": "me-hs-caribou",
 "Central": "me-hs-central",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Narraguagus": "me-hs-narraguagus",
@@ -203718,6 +204069,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "RICH": "me-hs-richmond",
 "Richmond": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop",
@@ -203888,7 +204240,8 @@
 "Hall-Dale": "me-hs-hall-dale",
 "MTA": "me-hs-mt-abram",
 "Madison": "me-hs-madison",
-"Mountain Valley": "me-hs-mountain-valley"
+"Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2019/Outdoor/ResultsKENN": {
 "Kennebunk": "me-hs-kennebunk",
@@ -203908,6 +204261,7 @@
 "C. Point": "me-hs-chop-point",
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
 },
@@ -204087,6 +204441,7 @@
 "Madison": "me-hs-madison",
 "Monmouth": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Richmond": "me-hs-richmond",
 "Spruce Mountain": "me-hs-spruce-mountain",
 "Telstar": "me-hs-telstar",
@@ -204103,6 +204458,7 @@
 "Madison": "me-hs-madison",
 "Monmouth": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Richmond": "me-hs-richmond",
 "Spruce Mountain": "me-hs-spruce-mountain",
 "Telstar": "me-hs-telstar",
@@ -204138,6 +204494,7 @@
 "Maranacook": "me-hs-maranacook",
 "Monmouth": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "RICH": "me-hs-richmond",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset"
@@ -204155,6 +204512,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "Hermon": "me-hs-hermon",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2019/Outdoor/Resultsbangorgirls2019april17": {
@@ -204163,6 +204521,7 @@
 "GHCA": "me-hs-greater-houlton-christian",
 "Hermon": "me-hs-hermon",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle"
 },
 "2019/Outdoor/Resultsbrewergirlsapril18": {
@@ -204223,6 +204582,7 @@
 },
 "2019/Outdoor/Troy-Howard-boys": {
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak"
@@ -204237,6 +204597,7 @@
 },
 "2019/Outdoor/Troy-Howard-girls": {
 "Camden": "me-ms-camden-rockport",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Islesboro School": "me-ms-islesboro",
 "Medomak": "me-ms-medomak"
@@ -204344,6 +204705,7 @@
 "Fort Kent": "me-hs-fort-kent",
 "Hall-Dale": "me-hs-hall-dale",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Madison": "me-hs-madison",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
@@ -204351,6 +204713,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Old Orchard": "me-hs-old-orchard",
@@ -204507,12 +204870,14 @@
 "Gould": "me-hs-gould",
 "Hall-Dale": "me-hs-hall-dale",
 "Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton",
 "Maranacook": "me-hs-maranacook",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "Orono": "me-hs-orono",
@@ -204550,7 +204915,8 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2019/Outdoor/ms-kvacmt-a-erskine-leavitt-oxford-hills-edward-little-2019": {
-"Mount Ararat High School": "me-hs-mt-ararat"
+"Mount Ararat High School": "me-hs-mt-ararat",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2019/Outdoor/ms-mvc-carrabec-hall-dale-boothbay-madison-lisbon-2019": {
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill"
@@ -204582,6 +204948,7 @@
 "2019/Outdoor/pvc-meet-4-corrected": {
 "Fort Kent": "me-hs-fort-kent",
 "GHCA": "me-hs-greater-houlton-christian",
+"Houlton High School": "me-hs-houlton",
 "Presque Isle": "me-hs-presque-isle",
 "Washburn": "me-hs-washburn",
 "ort Kent Community HS": "me-hs-fort-kent"
@@ -206242,6 +206609,9 @@
 "Oak Hill": "me-ms-oak-hill",
 "Richmond": "me-ms-richmond"
 },
+"2019/XC/ms-fort-kent-washburn-fort-fairfield-houltonghca-madawaska-2019": {
+"Houlton High School": "me-hs-houlton"
+},
 "2019/XC/ms-great-salt-bay-ms-xc-2019": {
 "Oceanside High School": "me-ms-oceanside"
 },
@@ -207074,6 +207444,7 @@
 "GREE": "me-hs-greely",
 "Lake Region": "me-hs-lake-region",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
 "York": "me-hs-york"
@@ -207437,6 +207808,7 @@
 },
 "2020/Indoor/ms-wmcpol-frye-yar-traip-wells-st-dlisbon-york-bb-2020": {
 "BRHS": "coop-boothbay-wiscasset",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "POL": "me-hs-poland",
 "St. Dominic Academy": "me-hs-st-dominic",
 "YHS": "me-hs-yarmouth",
@@ -207445,7 +207817,8 @@
 "2020/Indoor/ms-wmcyork-cape-gng-freeport-lake-region-boothbay-2020": {
 "BRHS": "coop-boothbay-wiscasset",
 "Freeport High School": "me-hs-freeport",
-"Gray-New Gloucester High School": "me-hs-gray-ng"
+"Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2020/Indoor/ne-dartmouth-relays-2020": {
 "Falmouth ME": "me-hs-falmouth"
@@ -208114,6 +208487,9 @@
 "2020/XC/medomak-girls.txt": {
 "Medomak": "me-hs-medomak"
 },
+"2020/XC/ms-caribou-home-meet-2020": {
+"Houlton High School": "me-hs-houlton"
+},
 "2020/XC/ms-class-a-york-county-2020-boys": {
 "Marshwood High School": "me-hs-marshwood",
 "Thornton Academy": "me-hs-thornton"
@@ -208757,6 +209133,7 @@
 "Monmouth": "me-hs-monmouth",
 "Monmouth Academy": "me-hs-monmouth",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Narraguagus": "me-hs-narraguagus",
 "Old Orchard": "me-hs-old-orchard",
 "Orono": "me-hs-orono",
@@ -208970,6 +209347,7 @@
 "2021/Outdoor/Results-Wiscasett": {
 "Boothbay": "me-hs-boothbay",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Winthrop": "me-hs-winthrop",
 "Wiscasset": "me-hs-wiscasset",
 "Wiscasset Middle High School": "me-hs-wiscasset"
@@ -209029,7 +209407,8 @@
 "Buckfield": "me-hs-buckfield",
 "Bucks": "me-hs-buckfield",
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill",
-"Mountain Valley": "me-hs-mountain-valley"
+"Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2021/Outdoor/Results-revised-girls-from-cony-meet": {
 "Cony": "me-hs-cony",
@@ -209130,7 +209509,8 @@
 "2021/Outdoor/ResultsMTV": {
 "Buckfield": "me-hs-buckfield",
 "Bucks": "me-hs-buckfield",
-"Mountain Valley": "me-hs-mountain-valley"
+"Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2021/Outdoor/ResultsMessalonskee": {
 "Messalonskee": "me-hs-messalonskee",
@@ -209292,7 +209672,8 @@
 "Sanford": "me-hs-sanford"
 },
 "2021/Outdoor/Resultsoxf": {
-"Mountain Valley": "me-hs-mountain-valley"
+"Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2021/Outdoor/Resultsscarb": {
 "Scarboro": "me-hs-scarborough",
@@ -209515,7 +209896,8 @@
 "Marshwood High School": "me-hs-marshwood"
 },
 "2021/Outdoor/ms-mvcbuckfield-telstar-mt-abram-dirigomt-valley-2021": {
-"Buckfield Junior-Senior High School": "me-hs-buckfield"
+"Buckfield Junior-Senior High School": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2021/Outdoor/ms-smaamarshwood-sanford-2021": {
 "Marshwood High School": "me-hs-marshwood"
@@ -209631,6 +210013,7 @@
 "Bucks": "me-hs-buckfield",
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Mta": "me-hs-mt-abram",
 "RICH": "me-hs-richmond"
 },
@@ -209689,6 +210072,7 @@
 "Bucks": "me-hs-buckfield",
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill",
 "Mountain Valley": "me-hs-mountain-valley",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Spruce Mountain": "me-hs-spruce-mountain",
 "Telstar": "me-hs-telstar",
 "Wiscasset": "me-hs-wiscasset"
@@ -211189,6 +211573,7 @@
 },
 "2021/XC/ne-xc-championship-2021": {
 "Freeport High School": "me-hs-freeport",
+"Houlton High School": "me-hs-houlton",
 "Maine Coast Waldorf School": "me-hs-maine-coast-waldorf",
 "Marshwood High School": "me-hs-marshwood",
 "Monmouth Academy": "me-hs-monmouth"
@@ -212220,6 +212605,7 @@
 },
 "2022/Outdoor/Busline-results": {
 "Boothbay": "me-ms-boothbay",
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro": "me-ms-islesboro",
 "Medomak": "me-ms-medomak",
 "Oceanside": "me-ms-oceanside",
@@ -212242,6 +212628,7 @@
 "Lake Region": "me-hs-lake-region"
 },
 "2022/Outdoor/Camden-Rockport-MS-results-1": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
@@ -212629,6 +213016,7 @@
 "Wiscasset": "me-ms-wiscasset"
 },
 "2022/Outdoor/Troy-Howard-results": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
@@ -212662,7 +213050,8 @@
 },
 "2022/Outdoor/bucksport15april2022": {
 "Bucksport": "me-hs-bucksport",
-"Houlton": "me-hs-houlton"
+"Houlton": "me-hs-houlton",
+"Houlton High School": "me-hs-houlton"
 },
 "2022/Outdoor/cheverus-51022-1": {
 "Thornton Academy": "me-hs-thornton"
@@ -212698,12 +213087,14 @@
 "Southern Mai": "col-usm"
 },
 "2022/Outdoor/ms-agricultural-track-and-field-classic-2022": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2022/Outdoor/ms-biddeford-scrimmage-meet-2022": {
 "Thornton Academy": "me-hs-thornton"
 },
 "2022/Outdoor/ms-camden-rockport-meet-ms-2-2022": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
@@ -212742,6 +213133,7 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2022/Outdoor/ms-kvacgardiner-winslow-mt-valley-mt-blue-2022": {
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Winslow High School": "me-hs-winslow"
 },
 "2022/Outdoor/ms-maisad-championship-hyde-2022": {
@@ -212770,17 +213162,23 @@
 "Westbrook": "me-ms-westbrook"
 },
 "2022/Outdoor/ms-mvc-buckfield-dirigo-mt-v-sp-mt-telstar-2022": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2022/Outdoor/ms-mvc-championship-2022": {
 "Buckfield": "me-hs-buckfield",
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
+},
+"2022/Outdoor/ms-mvc-dirigomt-valley-mt-abram-telstar-2022": {
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2022/Outdoor/ms-mvc-monmouth-winthrop-la-wiscasset-2022": {
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2022/Outdoor/ms-mvc-spruce-mt-abram-buckfield-telstar-2022": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2022/Outdoor/ms-mvcbuckfield-carrabec-hall-dale-madison-lisbon-2022": {
 "Buckfield": "me-hs-buckfield"
@@ -214814,6 +215212,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -214908,7 +215307,11 @@
 "Penobscot Ch": "me-hs-penobscot-christian"
 },
 "2023/Outdoor/Busline-boys": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro"
+},
+"2023/Outdoor/Busline-girls": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
 },
 "2023/Outdoor/CCC-boys-results": {
 "Cape Elizabe": "me-ms-cape-elizabeth",
@@ -214939,10 +215342,12 @@
 "Mt. View": "me-hs-mt-view"
 },
 "2023/Outdoor/Camden-Rockport-MS-results": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
 "2023/Outdoor/Camden-Rockport-MS-results-2": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
@@ -215502,8 +215907,12 @@
 "Skowhegan Ar": "me-hs-skowhegan"
 },
 "2023/Outdoor/Troy-Howard-boys": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
+},
+"2023/Outdoor/Troy-Howard-girls": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
 },
 "2023/Outdoor/WMC-Div-1-Boys": {
 "Cape Elizabe": "me-hs-cape-elizabeth",
@@ -215661,14 +216070,19 @@
 "Mount Ararat High School": "me-hs-mt-ararat"
 },
 "2023/Outdoor/ms-mvc-dirigo-telstar-buckfield-mt-abram-carrabec-spruce-mt-2023": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
+},
+"2023/Outdoor/ms-mvc-meet-hall-dale-2023": {
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2023/Outdoor/ms-mvc-meet-hall-dale-2023-2023-05-09": {
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2023/Outdoor/ms-mvc-meet-lisbon-2023": {
 "Buckfield": "me-hs-buckfield",
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2023/Outdoor/ms-mvc-meet-wiscasset-2023": {
 "Buckfield": "me-hs-buckfield",
@@ -215711,6 +216125,7 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2023/Outdoor/ms-wiscasset-ms-meet-1-2023": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
@@ -216819,7 +217234,8 @@
 "Waterville High School": "me-hs-waterville"
 },
 "2023/XC/ms-mvc-spruce-mountain-2023": {
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2023/XC/ms-narraguagus-high-school-meet-2023": {
 "NHS": "me-hs-narraguagus"
@@ -217500,6 +217916,7 @@
 "2024/Indoor/ms-wmc-york-cape-gng-freeport-traip-mt-val-booth-wisc-yarm-2024": {
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2024/Indoor/ne-usatf-indoor-2024": {
@@ -217575,6 +217992,7 @@
 "Old Orchard Beach": "me-hs-old-orchard"
 },
 "2024/Outdoor/Camden-Rockport-MS": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "North Haven": "me-ms-north-haven",
@@ -218085,6 +218503,9 @@
 "Waterville High School": "me-hs-waterville",
 "Yarmouth High School": "me-hs-yarmouth"
 },
+"2024/Outdoor/crms24april2024": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
+},
 "2024/Outdoor/edward-little-5-2-24": {
 "Belfast Area": "me-hs-belfast",
 "Lawrence High School": "me-hs-lawrence"
@@ -218113,6 +218534,7 @@
 "Bangor Chris": "me-ms-bangor-christian"
 },
 "2024/Outdoor/medomakms15may2024": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
@@ -218122,7 +218544,8 @@
 "Messalonskee High School": "me-hs-messalonskee"
 },
 "2024/Outdoor/ms-agricultural-track-and-field-classic-2024": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2024/Outdoor/ms-biddeford-deering-marshwood-sanford-2024": {
 "Marshwood High School": "me-hs-marshwood"
@@ -218132,10 +218555,12 @@
 "Westbrook High School": "me-hs-westbrook"
 },
 "2024/Outdoor/ms-busline-championship-meet-2024": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Central School": "me-ms-islesboro",
 "North Haven Community School": "me-ms-north-haven"
 },
 "2024/Outdoor/ms-busline-ms-wiscasset-boothbay-isleboro-n-haven-camden-gsb-2024": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "North Haven Community School": "me-ms-north-haven"
 },
 "2024/Outdoor/ms-camden-hills-meet-1-2024": {
@@ -218194,8 +218619,12 @@
 "Islesboro Central School": "me-ms-islesboro",
 "North Haven Community School": "me-ms-north-haven"
 },
+"2024/Outdoor/ms-mt-blue-meet-1-2024": {
+"Mountain Valley High School": "me-hs-mountain-valley"
+},
 "2024/Outdoor/ms-mvc-maranacook-2024": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2024/Outdoor/ms-mvc-maranacook-2024-2024-05-14": {
 "Monmouth Academy": "me-hs-monmouth"
@@ -218204,7 +218633,8 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2024/Outdoor/ms-mvc-meet-hall-dale-2024-2024-05-07": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2024/Outdoor/ms-mvc-wiscasset-lisbon-monmouth-winthrop-carrabec-2024": {
 "Monmouth Academy": "me-hs-monmouth"
@@ -218213,7 +218643,8 @@
 "Thornton Academy": "me-hs-thornton"
 },
 "2024/Outdoor/ms-telstar-mt-abram-dirigo-mt-valley-buckfield-2024": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2024/Outdoor/ms-thornton-academy-york-presque-isle-biddeford-kennebunk-2024": {
 "Thornton Academy": "me-hs-thornton"
@@ -218268,6 +218699,7 @@
 "Fort Fairfield Middle/High School": "me-hs-fort-fairfield",
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Houlton High School": "me-hs-houlton",
 "Lawrence High School": "me-hs-lawrence",
 "Marshwood High School": "me-hs-marshwood",
 "North Yarmouth Academy": "me-hs-nya",
@@ -219444,6 +219876,7 @@
 },
 "2024/XC/ne-xc-championship-2024": {
 "Freeport High School": "me-hs-freeport",
+"Houlton High School": "me-hs-houlton",
 "Maine Coast Waldorf School": "me-hs-maine-coast-waldorf",
 "Marshwood High School": "me-hs-marshwood",
 "Messalonskee High School": "me-hs-messalonskee",
@@ -220003,6 +220436,7 @@
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2025/Indoor/ms-kvac-meet-2a-2025": {
@@ -220032,6 +220466,7 @@
 },
 "2025/Indoor/ms-meet-1-freep-nya-poland-wells-st-dom-win-lisbon-york-lr-traip-2025": {
 "Freeport High School": "me-hs-freeport",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -220059,6 +220494,7 @@
 "St. Dominic Academy": "me-hs-st-dominic"
 },
 "2025/Indoor/ms-wmc-greely-cape-pol-lr-wells-nya-st-doms-lisbon-winthrop-mt-val-2025": {
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Yarmouth Academy": "me-hs-nya",
 "St. Dominic Academy": "me-hs-st-dominic"
 },
@@ -220070,6 +220506,7 @@
 "2025/Indoor/ms-wmc-york-cape-gng-freeport-traip-mt-valley-botthbay-wiscasset-y-2025": {
 "Freeport High School": "me-hs-freeport",
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/Indoor/ms-wmc-york-gng-freeport-fryeburg-yarmouth-traip-2025": {
@@ -220079,6 +220516,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2025/Indoor/ms-york-greely-lr-nya-traip-booth-wis-mt-val-yarmouth-2025": {
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -220178,6 +220616,7 @@
 "Cape Elizabe": "me-ms-cape-elizabeth"
 },
 "2025/Outdoor/Busline-results": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "North Haven": "me-ms-north-haven"
 },
@@ -220317,6 +220756,9 @@
 "2025/Outdoor/MDI-results": {
 "Searsport District High School": "me-hs-searsport",
 "Sumner Memor": "me-hs-sumner"
+},
+"2025/Outdoor/Medomak-MS-results": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
 },
 "2025/Outdoor/Medomak-results": {
 "Camden Hills": "me-hs-camden-hills",
@@ -220513,9 +220955,13 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2025/Outdoor/camdenmiddle14may2025": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "North Haven": "me-ms-north-haven",
 "North Haven Community School": "me-ms-north-haven"
+},
+"2025/Outdoor/camdenrockport30april2025": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
 },
 "2025/Outdoor/classcstateboya10june2025-2": {
 "Bangor Chris": "me-hs-bangor-christian",
@@ -220611,6 +221057,7 @@
 "Narraguagus": "me-hs-narraguagus"
 },
 "2025/Outdoor/medomakms21may2025": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "North Haven": "me-ms-north-haven",
 "North Haven Community School": "me-ms-north-haven"
@@ -220656,7 +221103,8 @@
 },
 "2025/Outdoor/ms-agricultural-track-and-field-classic-2025": {
 "Buckfield": "me-hs-buckfield",
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2025/Outdoor/ms-bob-morse-invitational-2025": {
 "Freeport High School": "me-hs-freeport",
@@ -220722,7 +221170,8 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2025/Outdoor/ms-hall-dale-monmouth-telstar-mt-valley-boothbay-madisonlisbon-2025": {
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2025/Outdoor/ms-hs-biddeford-cheverus-noble-westbrook-2025": {
 "Westbrook High School": "me-hs-westbrook"
@@ -220753,6 +221202,9 @@
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
 "Mount Ararat High School": "me-hs-mt-ararat"
+},
+"2025/Outdoor/ms-kvac-leavitt-2025": {
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2025/Outdoor/ms-kvac-small-school-championship-2025": {
 "Lawrence High School": "me-hs-lawrence",
@@ -220806,7 +221258,8 @@
 },
 "2025/Outdoor/ms-mvc-championships-2025": {
 "Buckfield": "me-hs-buckfield",
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2025/Outdoor/ms-mvc-maranacook-2025": {
 "Buckfield": "me-hs-buckfield"
@@ -221979,6 +222432,9 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng",
 "Yarmouth High School": "me-hs-yarmouth"
 },
+"2025/XC/ms-great-salt-bay-xc-meet-2-2025": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
+},
 "2025/XC/ms-kents-hill-family-weekend-invitational-2025": {
 "Hebron Academy": "me-hs-hebron"
 },
@@ -222101,6 +222557,7 @@
 },
 "2025/XC/ne-xc-championship-2025": {
 "Freeport High School": "me-hs-freeport",
+"Houlton High School": "me-hs-houlton",
 "Marshwood High School": "me-hs-marshwood",
 "Waynflete School": "me-hs-waynflete",
 "Yarmouth High School": "me-hs-yarmouth"
@@ -222868,6 +223325,7 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2026/Indoor/ms-wmc-gre-lr-nya-mt-val-york-traip-booth-wisc-yarm-2026": {
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Yarmouth Academy": "me-hs-nya",
 "Yarmouth High School": "me-hs-yarmouth"
 },
@@ -222879,9 +223337,11 @@
 "2026/Indoor/ms-wmc-greely-cape-lr-mt-val-gng-freep-frye-2026": {
 "Freeport High School": "me-hs-freeport",
 "Fryeburg Academy": "me-hs-fryeburg",
-"Gray-New Gloucester High School": "me-hs-gray-ng"
+"Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2026/Indoor/ms-wmc-greely-cape-pol-lr-wells-nya-mt-val-booth-wisc-2026": {
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2026/Indoor/ms-wmc-indoor-championship-2026": {
@@ -222902,6 +223362,7 @@
 },
 "2026/Indoor/ms-wmc-york-free-traip-mt-val-pol-lr-wells-nya-2026": {
 "Freeport High School": "me-hs-freeport",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Yarmouth Academy": "me-hs-nya"
 },
 "2026/Indoor/ms-wmc-york-gng-freeport-traip-frye-yarm-2026": {
@@ -223004,6 +223465,7 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2026/Outdoor/Busline-results": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "North Haven": "me-ms-north-haven",
 "North Haven Community School": "me-ms-north-haven"
@@ -223408,7 +223870,11 @@
 "Bangor Christian": "me-hs-bangor-christian",
 "Deer Isle St": "me-hs-deer-isle"
 },
+"2026/Outdoor/camdenms19may2026": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
+},
 "2026/Outdoor/camdenms9may2026": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro"
 },
@@ -223500,6 +223966,7 @@
 "Piscataquis": "me-hs-piscataquis"
 },
 "2026/Outdoor/medomakms13may2026": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Ce": "me-ms-islesboro",
 "Islesboro Central School": "me-ms-islesboro",
 "North Haven": "me-ms-north-haven",
@@ -223520,7 +223987,8 @@
 "Waterville High School": "me-hs-waterville"
 },
 "2026/Outdoor/ms-agricultural-track-and-field-classic-2026": {
-"Buckfield": "me-hs-buckfield"
+"Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2026/Outdoor/ms-bob-morse-invitational-2026": {
 "Freeport High School": "me-hs-freeport",
@@ -223577,7 +224045,8 @@
 },
 "2026/Outdoor/ms-hall-dale-monmouth-madison-telstar-mt-valley-wiscboothblisbon-2026": {
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill",
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2026/Outdoor/ms-hermon-meet-1-2026": {
 "Mattanawcook Academy": "me-hs-mattanawcook"
@@ -223637,7 +224106,8 @@
 "Winslow High School": "me-hs-winslow"
 },
 "2026/Outdoor/ms-lisbon-hall-d-spruce-carra-madis-wiscas-lisbon-mt-valley-2026": {
-"Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill"
+"Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2026/Outdoor/ms-loranger-dcs-st-doms-nya-cape-freeport-2026": {
 "Cape Elizabe": "me-ms-cape-elizabeth"
@@ -223687,7 +224157,8 @@
 "2026/Outdoor/ms-mvc-championships-2026": {
 "Buckfield": "me-hs-buckfield",
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill",
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2026/Outdoor/ms-mvc-maranacook-2026": {
 "Buckfield": "me-hs-buckfield"
@@ -223697,7 +224168,8 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2026/Outdoor/ms-mvc-meet-hall-dale-2026": {
-"Monmouth Academy": "me-hs-monmouth"
+"Monmouth Academy": "me-hs-monmouth",
+"Mountain Valley High School": "me-hs-mountain-valley"
 },
 "2026/Outdoor/ms-mvc-pole-vault-invitational-2026": {
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill"
@@ -223708,6 +224180,7 @@
 },
 "2026/Outdoor/ms-mvc-wiscasset-2026-2026-05-12": {
 "Buckfield": "me-hs-buckfield",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "North Haven Community School": "me-hs-north-haven"
 },
 "2026/Outdoor/ms-old-town-meet-3-2026": {
@@ -223736,6 +224209,7 @@
 "2026/Outdoor/ms-waterville-invitational-2026": {
 "Cony High School": "me-hs-cony",
 "Messalonskee High School": "me-hs-messalonskee",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Waterville High School": "me-hs-waterville",
 "Winslow High School": "me-hs-winslow"
 },
@@ -224099,11 +224573,15 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2026/XC/ms-busline-championship-xc-meet-2026": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Central School": "me-ms-islesboro",
 "North Haven Community School": "me-ms-north-haven"
 },
 "2026/XC/ms-calais-invitational-2026": {
 "Sumner Memorial High School": "me-hs-sumner"
+},
+"2026/XC/ms-camden-rockport-ms-xc-2026": {
+"Camden Rockport Middle School": "me-ms-camden-rockport"
 },
 "2026/XC/ms-cape-greely-freeport-wells-2026": {
 "Freeport High School": "me-hs-freeport"
@@ -224163,6 +224641,7 @@
 "Gray-New Gloucester High School": "me-hs-gray-ng"
 },
 "2026/XC/ms-great-salt-bay-xc-meet-2-2026": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "North Haven Community School": "me-ms-north-haven"
 },
 "2026/XC/ms-greater-houlton-xc-border-bash-2026": {
@@ -224305,6 +224784,7 @@
 "Monmouth Academy": "me-hs-monmouth"
 },
 "2026/XC/ms-richmond-ms-xc-meet-2026": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "Islesboro Central School": "me-ms-islesboro"
 },
 "2026/XC/ms-sanford-kennebunk-windhamwestbrook-2026": {
@@ -224373,6 +224853,7 @@
 "North Haven Community School": "me-ms-north-haven"
 },
 "2026/XC/ms-troy-howard-xc-meet-2-2026": {
+"Camden Rockport Middle School": "me-ms-camden-rockport",
 "North Haven Community School": "me-ms-north-haven"
 },
 "2026/XC/ms-waterville-hs-xc-meet-2026": {
@@ -224536,6 +225017,7 @@
 },
 "2027/Indoor/ms-meet-2-york-cape-gng-yarm-traip-mt-val-booth-wisc-2027": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
+"Mountain Valley High School": "me-hs-mountain-valley",
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2027/Indoor/ms-wmc-meet-1-greely-pol-lr-wells-nya-frye-freeport-2027": {
@@ -224959,7 +225441,13 @@
 "Presque Isle High School": "me-hs-presque-isle",
 "Presque Isle Middle School": "me-ms-presque-isle",
 "Providence Country Day School": "oos-ri-providence-country-day-school",
-"RSU 19 middleschool team Nokomis area": "me-ms-rsu19",
+"RSU 19 middleschool team Nokomis area": {
+"id": "me-ms-rsu19",
+"held": {
+"me-ms-rsu19": 709,
+"me-ms-nokomis": 88
+}
+},
 "Raymond": "oos-auto-nh-raymond",
 "Reeds Brook Middle School": "me-ms-reeds-brook",
 "Richmond High School": "me-hs-richmond",
@@ -225062,7 +225550,7 @@
 "Windham High School": "me-hs-windham",
 "Windham Middle School": "me-ms-windham",
 "Windham NH": "oos-auto-nh-windham",
-"WindhamRaymond combined RSU 14 MS team": "me-ms-windham-raymond",
+"WindhamRaymond combined RSU 14 MS team": "me-ms-jordan-small",
 "Windsor Elementary School": "me-ms-windsor",
 "Winnacunnet High School": "oos-nh-winnacunnet-high-school",
 "Winslow High School": "me-hs-winslow",

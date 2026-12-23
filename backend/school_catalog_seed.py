@@ -2871,6 +2871,22 @@ FILE_CODES = {
     ('Outdoor', 2003, 'ham17may03'): {'Buccaneers': 'me-hs-elan'},
     # 2026-12-23: Scots is Bonny Eagle: 21 of 21 athletes on its other sheets, and the meet's Bonny Eagle relays
     ('Outdoor', 2005, 'smaab'): {'Scots': 'me-hs-bonny-eagle'},
+    # 2026-12-23: whole teams filed under the wrong school; counts = athletes found under the right one on their other sheets that year
+    ('Outdoor', 2005, 'scarborough5_20'): {'WHS': 'me-hs-windham'},   # Westbrook is spelled out on this sheet; 29 of 29 are WIND at smaab
+    ('Outdoor', 2008, 'ms_orono_girls_5.1.08'): {'Lincoln': 'me-ms-mattanawcook'},   # the town of Lincoln: 30 of 30
+    ('Outdoor', 2008, 'ms_orono_boys_5.1.08'): {'Lincoln': 'me-ms-mattanawcook'},   # the town of Lincoln: 28 of 28
+    ('Outdoor', 2016, 'Results.htm-LMS'): {'LMS': 'me-ms-lewiston'},   # its relays print 'Lewiston Middle School': 38 of 38
+    ('Outdoor', 2016, 'brewerms_april26'): {'RSU 19': 'me-ms-nokomis', 'RSU19': 'me-ms-nokomis'},   # 37 of 37
+    ('XC', 2015, 'Results-Boys-9.18.015'): {'LA': 'me-hs-lee-academy'},   # 10 of 10
+    ('XC', 2015, 'Results-Girls-9.18.015'): {'LA': 'me-hs-lee-academy'},   # 7 of 7
+    ('XC', 2013, 'ms-triple-c-2013-cross-country-festival-meet-2013'): {'Windham/Raymond': 'me-ms-jordan-small'},   # Jordan-Small is in Raymond: 26 of 27
+    ('XC', 2011, 'pvmlsmallgirls.txt'): {'Penobscot': 'me-ms-penobscot-christian'},   # 6 of 6
+    ('Indoor', 2005, 'usmjump1.txt'): {'Winthrop': 'me-hs-windham'},   # Renee LeClaire and Krissy Varney
+    ('XC', 2018, 'Bay-School-Meet-9-20-Girls'): {'Camden Rockport Middle School': 'me-ms-cave-hill'},   # 2 of 2
+    ('XC', 2018, 'Bay-School-Meet-9-20-Boys'): {'Camden Rockport Middle School': 'me-ms-cave-hill'},   # 2 of 2
+    ('XC', 2003, 'ms-2003-maine-xc-championships-2003'): {'Houlton High School': 'me-hs-greater-houlton-christian', 'Penobscot Valley High School': 'me-hs-piscataquis', 'Mountain Valley High School': 'me-hs-valley'},   # MileSplit's own mix-ups
+    ('XC', 2004, 'ms-2004-maine-xc-championships-2004'): {'Houlton High School': 'me-hs-greater-houlton-christian'},   # 7 of 7
+    ('XC', 2012, 'ConyHomecomingBoysResults'): {'Hawks': 'me-hs-north-haven'},   # Caleb Mao and Riley Venger
     # 2026-12-23: the 'Gng' athletes of these high-school meets are Gray-New Gloucester HS; the relay label went to the middle school
     ('Indoor', 2004, 'wmcboys'): {'Gng High School': 'me-hs-gray-ng'},
     ('Indoor', 2004, 'wmcgirls'): {'Gng High School': 'me-hs-gray-ng'},
