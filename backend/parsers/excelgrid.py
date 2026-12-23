@@ -42,10 +42,11 @@ EVENTS = [
     (r'^(rw|race\s*wa?l?k|1600\s*(m\s*)?(race\s*)?walk|walk)', '1600 Meter Race Walk'),   # 'Racewak' (Windham 5/7/2007)
     (r'^80\s*m?\s*(h\b|hh|hurdles)', '80 Meter Hurdles'),     # middle-school sheets
     (r'^(100\s*m?\s*hh?|hh|high\s*hurdles|100\s*h(urdles)?|110\s*m?\s*(hh|h|hurdles)?)$', 'HH'),
-    (r'^(300\s*m?\s*(lh|ih|h|hurdles)?|lh|ih|int\.?\s*hurdles)$', '300 Meter Hurdles'),
-    (r'^(lj|long\s*jump)', 'Long Jump'),
-    (r'^(t\s*j\b|triple\s*ju)', 'Triple Jump'),          # 'Triple Jum p'
-    (r'^mile$', '1600 Meter Run'),              # 'Mile' on a 1600 m dual meet (Windham 5/7/2007)
+    (r'^(300\s*m?\s*(lh|ih|h|hurd|hurdles)?|lh|ih|int\.?\s*hurdles)$', '300 Meter Hurdles'),
+    (r'^(lj|lon[gh]\s*jump)', 'Long Jump'),
+    (r'^(t\s*j\b|t(ri|ir)ple\s*ju)', 'Triple Jump'),          # 'Triple Jum p'
+    (r'^2\s*mile', '3200 Meter Run'),
+    (r'^mile(\s*run)?$', '1600 Meter Run'),              # 'Mile' on a 1600 m dual meet (Windham 5/7/2007)
     (r'^(h\s*j\b|high\s*j(u)?mp)', 'High Jump'),
     (r'^(pv|pole\s*va)', 'Pole Vault'),          # ('Pole Valult' on Cape 5/2/2008)
     (r'^(sp|shot(\s*put)?)', 'Shot Put'),
@@ -67,7 +68,7 @@ def _clean(s):
 
 
 def event_of(label):
-    lab = label.strip().lower().rstrip(':.')
+    lab = re.sub(r'(?<=\d)oo?(?![a-z])', lambda m: '0' * len(m.group()), label.strip().lower().rstrip(':.'))   # '3OO H' typed with letters O
     for pat, name in EVENTS:
         if re.search(pat, lab):
             return name
@@ -131,6 +132,7 @@ def split_cell(cell, field):
     if field:
         cell = re.sub(r"(\d{1,3});\s*(?=\d)", r"\1' ", cell)      # "19; 3" (shifted ' key)
         cell = re.sub(r'(\d)=(\d)', r'\1-\2', cell)                 # '107=10.5'
+        cell = re.sub(r'(\d{2,3}),\s?(?=(?:\d{1,2})?(?:\.\d{1,2})?\s*$)(?=[\d.])', r"\1' ", cell)   # '38,8.5', '35,.5', '108,7' (Thornton 5/12/2004)
         cell = re.sub(r'(\d)\s+\.(\d)', r'\1.\2', cell)             # "40' 5 .75"
         cell = re.sub(r"(?<![\d'.])(\d{2,3})\s+(\d{1,2}(?:\.\d{1,2})?)\s*$", r"\1' \2", cell)   # 'Bennett K 32 1.25' (no foot mark)
     cell = re.sub(r'\s?\b([13])/4(?=\s*"?\s*$)', lambda m: '.25' if m.group(1) == '1' else '.75', cell)   # "37'1/4\"", "35'7 3/4 \""

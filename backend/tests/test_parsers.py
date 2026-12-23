@@ -4982,6 +4982,14 @@ def test_excel_place_grid_sheets():
     assert ev['1600 Meter Run']['results'][0]['result'] == '5:18.3'
     assert [r['result'] for r in ev['3200 Meter Run']['results']][2::2] == ['12:32.4', '13:43.8']
 
+    # labels with letters O for zeros or misspelled, feet and inches typed with a comma (Noble 5/12/2005, Thornton 5/12/2004)
+    from backend.parsers.excelgrid import event_of, split_cell
+    assert [event_of(x) for x in ('3OO H', '1OO', '4OO', '300 Hurd', 'Mile Run', '2Mile', 'Tirple Jump', 'Lonh Jump')] == [
+        '300 Meter Hurdles', '100 Meter Dash', '400 Meter Dash', '300 Meter Hurdles', '1600 Meter Run', '3200 Meter Run',
+        'Triple Jump', 'Long Jump']
+    assert [split_cell(x, 'throw')[1] for x in ('Libby Sc 38,8.5', 'Gaudette TA 35,.5', 'Maloney TA 108,7')] == [
+        '38-08.50', '35-00.50', '108-07']
+
     # a relay carnival prints team sums in the field events: not this layout
     carnival = page([['Event', '1st', '2nd', '3rd'], ['HJ', "BE 14' 8", "TA 14' 4", "Sc. 13' 6"],
                      ['LJ', "San. 44' 7", "TA 43' 1", "Gor 42' 11"], ['SP', "TA 102' 11", "MD 83' 1", "Ke 74' 9"],
