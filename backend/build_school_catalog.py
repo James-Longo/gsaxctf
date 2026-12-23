@@ -70,6 +70,10 @@ def seed_entries():
                 if k in extra:
                     e[k] = extra[k]
             schools[sid] = e
+    for hs, ms in seed.MIDDLE_OF.items():
+        if hs not in schools or ms not in schools:
+            raise ValueError(f'MIDDLE_OF {hs} -> {ms}: not in catalog')
+        schools[hs].setdefault('middle_grades', ms)
     coops = []
     for c in seed.COOPS:
         c = dict(c)
@@ -174,7 +178,7 @@ HS_GRADES = {'9', '10', '11', '12', '09', 'FR', 'SO', 'JR', 'SR'}
 
 
 class Group:
-    __slots__ = ('rel', 'raw', 'year', 'season', 'ay', 'rows', 'athletes', 'level', 'meet_level', 'gender', 'name',
+    __slots__ = ('rel', 'raw', 'year', 'season', 'ay', 'rows', 'athletes', 'level', 'meet_level', 'hs_grades', 'gender', 'name',
                  'decision', 'method', 'candidates', 'weak', 'evidence', 'flags')
 
     def __init__(self, rel, raw, year, season):
@@ -184,6 +188,7 @@ class Group:
         self.athletes = set()
         self.level = None
         self.meet_level = None
+        self.hs_grades = 0
         self.gender = None
         self.name = None
         self.decision = None
@@ -244,9 +249,12 @@ _INDEX_MEETS = None
 # sub5's index titles these high-school meets 'Middle School Meet at ...': every runner the title would move to a
 # middle school runs for the high school in that season's other meets (2026-10-26 routine), and the files' own titles
 # are 'Mt View Meet #2 ... at Mt View High School', 'Belfast Meet #1/#2 ... at Belfast High School' (Lincoln Academy,
-# Belfast, Islesboro high-school runners) and 'Mt. View High School Home Track Meet 2026'
+# Belfast, Islesboro high-school runners) and 'Mt. View High School Home Track Meet 2026'. The 2024 Aroostook League
+# 'Middle School Championship' files are the high schools' 5K (all 11 Washburn runners, grades 9-11, race it all fall)
 INDEX_TITLE_NOT_MS = {'2022/Outdoor/Mt-View-results', '2023/Outdoor/Belfast-Boys-results',
-                      '2023/Outdoor/Belfast-girls-results', '2026/Outdoor/ResultsMVHomeMeet2026'}
+                      '2023/Outdoor/Belfast-girls-results', '2026/Outdoor/ResultsMVHomeMeet2026',
+                      '2024/XC/2024-aroostook-league-xc-championships-boys-results',
+                      '2024/XC/2024-aroostook-league-xc-championships-girls-results'}
 
 
 def index_meet(rel):
@@ -390,6 +398,7 @@ def build_groups(rows, idx, levels):
         grades = g.name
         tot = grades['ms'] + grades['hs']
         g.meet_level = g.level   # the race's own level, before the group's grades fill it in
+        g.hs_grades = grades['hs']
         if g.level is None and tot >= 3 and grades['ms'] / tot >= 0.8:
             g.level = 'ms'
         gender = g.gender.most_common(1)[0][0] if g.gender else None
@@ -958,14 +967,29 @@ def ms_race_twins(groups, schools):
     """A race whose own level is middle school ('scarboroughmsinvite', 'Cape Elizabeth M. S.' in its
     team block) holds middle schoolers: a string decided as the high school ('CAPE' -> Cape Elizabeth
     HS, by athlete continuity: the same children run for the high school later) is the town's
-    middle school when the catalog has one. A string that says high school stays."""
+    middle school when the catalog has one. A string that says high school stays.
+
+    A meet that says nothing is known by its company: two or more middle schools, and at least twice as
+    many as high schools (the 2007-10 Almquist meets: 21 middle schools and Calvary Chapel). There a
+    string that says high school moves too (MileSplit prints the high school's name for its middle
+    grades), unless the rows print a high-school grade."""
+    company = collections.defaultdict(lambda: collections.defaultdict(set))
+    for g in groups.values():
+        if g.decision:
+            company[g.rel][schools.get(g.decision, {}).get('level')].add(g.decision)
+    middle = {rel for rel, c in company.items() if len(c['ms']) >= 2 and len(c['ms']) >= 2 * len(c['hs'])}
     n = 0
     for g in groups.values():
-        if g.meet_level != 'ms' or not g.decision or explicit_level(g.raw) == 'hs':
+        if not g.decision:
+            continue
+        if g.rel in middle:
+            if g.hs_grades:
+                continue
+        elif g.meet_level != 'ms' or explicit_level(g.raw) == 'hs':
             continue
         if schools.get(g.decision, {}).get('level') != 'hs' or not g.decision.startswith('me-hs-'):
             continue
-        twin = 'me-ms-' + g.decision[len('me-hs-'):]
+        twin = schools[g.decision].get('middle_grades') or 'me-ms-' + g.decision[len('me-hs-'):]
         if twin in schools and sc.in_years(schools[twin], g.ay):
             g.decision, g.method, g.weak = twin, f'{g.method}+ms-race', False
             n += 1

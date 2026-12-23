@@ -791,6 +791,17 @@ ME_MS = [
     ('me-ms-wiscasset', 'Wiscasset Middle School', 'Wiscasset', None,
      ['Wiscasset Middle School', 'Wiscasset MS', 'Wiscasset Middle', 'Wiscasset Middle High School'], [], [], {}),
     ('me-ms-islesboro', 'Islesboro Central School (middle grades)', 'Islesboro', None, ['Islesboro MS'], ['ICS'], [], {}),
+    # schools with no middle school of their own in the catalog: their 5th-8th graders at middle-school meets had been
+    # filed under the high school (work/hs_in_ms.py, 2026-12-22)
+    ('me-ms-calvary-chapel', 'Calvary Chapel Christian School (middle grades)', 'Orrington', None, ['Calvary Chapel Christian School (middle grades)'], [], [], {}),
+    ('me-ms-washburn', 'Washburn District School (middle grades)', 'Washburn', None, ['Washburn District School (middle grades)'], [], [], {}),
+    ('me-ms-greater-portland-christian', 'Greater Portland Christian School (middle grades)', 'South Portland', None, ['Greater Portland Christian School (middle grades)'], [], [], {}),
+    ('me-ms-central-aroostook', 'Central Aroostook School (middle grades)', 'Mars Hill', None, ['Central Aroostook School (middle grades)'], [], [], {}),
+    ('me-ms-wisdom', 'Wisdom School (middle grades)', 'St. Agatha', None, ['Wisdom School (middle grades)'], [], [], {}),
+    ('me-ms-narraguagus', 'Narraguagus School (middle grades)', 'Harrington', None, ['Narraguagus School (middle grades)'], [], [], {}),
+    ('me-ms-katahdin', 'Katahdin School (middle grades)', 'Stacyville', None, ['Katahdin School (middle grades)'], [], [], {}),
+    ('me-ms-acadia-christian', 'Acadia Christian School (middle grades)', 'Trenton', None, ['Acadia Christian School (middle grades)'], [], [], {}),
+    ('me-ms-greenville', 'Greenville School (middle grades)', 'Greenville', None, ['Greenville School (middle grades)'], [], [], {}),
     ('me-ms-north-haven', 'North Haven Community School (middle grades)', 'North Haven', None, ['North Haven MS'], [], [], {}),   # K-12 island school: its 6-8th graders in middle-school meets
     ('me-ms-rose-gaffney', 'Rose M. Gaffney School', 'Machias', None, ['Rose Gaffney School', 'Rose M. Gaffney School', 'Rose Gaffney'],
      [], [], {}),
@@ -3119,3 +3130,12 @@ FILE_RULES += [
 for _c in COOPS:
     if {'Boys', 'Girls'} <= set(_c.get('genders') or ()) and 'Mixed' not in _c['genders']:
         _c['genders'] = list(_c['genders']) + ['Mixed']
+
+# High schools whose middle schoolers run for a school of another name; build_school_catalog.ms_race_twins sends their
+# rows at a middle-school meet there. (The same name needs no line: me-hs-washburn -> me-ms-washburn.)
+MIDDLE_OF = {
+    'me-hs-fryeburg': 'me-ms-molly-ockett',
+    'me-hs-yarmouth': 'me-ms-harrison',
+    'me-hs-old-orchard': 'me-ms-loranger',
+    'me-hs-deer-isle': 'me-ms-dis-elementary',
+}

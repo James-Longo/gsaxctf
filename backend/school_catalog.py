@@ -709,9 +709,26 @@ def store_name(sid):
 
 
 def id_for_store_name(name):
-    """Inverse of store_name(), falling back to the legacy store-team map."""
+    """Inverse of store_name(), falling back to the legacy store-team map, then to the catalog's own
+    names without punctuation (a store folder drops it: 'Washburn_District_School_middle_grades')."""
+    global _PLAIN_NAMES
     _, ids = _store_names()
-    return ids.get(name) or store_team_id(name)
+    sid = ids.get(name) or store_team_id(name)
+    if sid or not name:
+        return sid
+    if _PLAIN_NAMES is None:
+        seen = {}
+        for k, e in _load()[0]['schools'].items():
+            seen.setdefault(_plain(e['name']), set()).add(k)
+        _PLAIN_NAMES = {n: next(iter(v)) for n, v in seen.items() if len(v) == 1}
+    return _PLAIN_NAMES.get(_plain(name))
+
+
+_PLAIN_NAMES = None
+
+
+def _plain(name):
+    return re.sub(r'[^a-z0-9 ]', '', name.replace('_', ' ').lower())
 
 
 def store_unit(raw_school, *, year, season, gender=None, meet_name=None, grade=None):
