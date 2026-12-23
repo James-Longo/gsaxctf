@@ -413,7 +413,7 @@ def test_long_but_possible_careers_stay_whole():
     # an 8th grader's row two years on, at the middle school: a wrong school, not a second person
     ms = dict(unit='me-ms-greely', team='Greely Middle School')
     rows = _career('Connor Wyman', [2009, 2010], 7, **ms) + _career('Connor Wyman', [2012], **ms)
-    assert _cuts(rows) == ({}, ['me-ms-greely|Boys|Connor Wyman'])
+    assert _cuts(rows) == ({}, ['me-ms-greely|Boys|connor wyman'])
 
 
 def test_printed_grades_of_two_classes_with_years_empty_between():
@@ -424,7 +424,7 @@ def test_printed_grades_of_two_classes_with_years_empty_between():
 
 def test_a_long_career_nothing_explains_is_reported_not_cut():
     table, stuck = _cuts(_career('Kevin Smith', range(2000, 2010)))
-    assert table == {} and stuck == ['me-hs-madison|Boys|Kevin Smith']
+    assert table == {} and stuck == ['me-hs-madison|Boys|kevin smith']
 
 
 def test_the_two_people_of_a_name_stay_apart_and_keep_their_spellings():
@@ -440,7 +440,7 @@ def test_the_two_people_of_a_name_stay_apart_and_keep_their_spellings():
         groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), {})
         got = sorted(sorted(g) for g in groups)
         u = 'me-hs-madison|Boys|'
-        assert got == [[u + 'Jon McNally'], [u + 'Jon McNally @2021', u + 'Jonathan McNally']], got
+        assert got == [[u + 'jon mcnally'], [u + 'jon mcnally @2021', u + 'jonathan mcnally']], got
     finally:
         js.set_namesakes(old, save=False)
 
@@ -460,6 +460,35 @@ def test_surname_joins_the_teams_one_initial_when_no_sheet_prints_a_first_name()
                          'Roberts', 'E Roberts')
     assert not _together(_runners(e + [_t('Roberts', 'SMAA', '15.0', 'Boys 100 Meter Dash')]), 'Roberts', 'E Roberts')
     assert not _together(_runners(e + [_t('Roberts', 'Windham', '5:30.0', 'Boys 1600 Meter Run')]), 'Roberts', 'E Roberts')
+
+
+def test_a_name_in_capitals_keeps_its_review_after_the_store_recases_it():
+    # York 2016 prints 'CRONIN'; the reviewer said Brian, not Garrett. apply() then writes 'Cronin' in the
+    # store, and the next build must give the same runners (they flipped on every other push)
+    ev, u = 'Boys 110 Meter Hurdles', 'me-hs-massabesic|Boys|'
+    dec = ac.fold_decisions({ac.pair_key(u + 'Brian Cronin', u + 'CRONIN'): dict(decision='same')})
+    for printed in ('CRONIN', 'Cronin', 'cronin'):
+        rows = [_t('Brian Cronin', 'Wells', '20.22', ev), _t('Garrett Cronin', 'Kennebunk', '21.0', ev),
+                _t(printed, 'York', '19.94', ev)]
+        ents, _ = ac.build_entities(rows)
+        groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), dec)
+        assert sorted(sorted(g) for g in groups) == [[u + 'brian cronin', u + 'cronin #2007 Outdoor'], [u + 'garrett cronin']], printed
+
+
+def test_rulings_on_two_printings_of_one_name():
+    def said(name, *ds):
+        u = 'me-hs-york|Boys|'
+        got = ac.fold_decisions({ac.pair_key(u + n, u + 'Brian Cronin'): dict(decision=d) for n, d in zip((name, name.upper()), ds)})
+        return [d['decision'] for d in got.values()]
+    assert said('Bryan Cronin', 'same', 'unsure') == ['same']
+    assert said('Bryan Cronin', 'same', 'different') == ['different']
+    assert said('Bryan Cronin', 'different', 'same') == ['different']
+
+
+def test_recasing_a_name_keeps_its_store_id():
+    assert ac.same_letters('MIKE MCCOLLETT', 'Mike McCollett')
+    assert not ac.same_letters('MIKE MC COLLETT', 'Mike McCollett')
+    assert not ac.same_letters('ann SMITH JONES', 'Ann Smith-Jones')
 
 
 def test_a_store_row_without_its_id_gets_the_same_one_everywhere():

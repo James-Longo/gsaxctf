@@ -186,7 +186,7 @@ def _clean_name_impl(raw):
     grade tags and generational suffixes dropped."""
     s = re.sub(r'&#39;', "'", raw or '')
     s = re.sub(r'\s{2,}[A-Z]{1,4}(\s+[a-z]{1,4})?\s*$', '', s).strip()
-    s = re.sub(r'^X\s+(?=\S)', '', s)   # "X McGrath": MileSplit's exhibition mark
+    s = re.sub(r'^[Xx]\s+(?=\S)', '', s)   # "X McGrath": MileSplit's exhibition mark
     s = s.lower().replace("'", '').replace('’', '').replace('`', '').replace('.', ' ')
     s = re.sub(r'[-_/]', ' ', s)
     toks = re.findall(r'[a-z]+', s)
@@ -331,7 +331,9 @@ def recase_legs(legs, good_name):
 
 
 def same_letters(a, b):
-    return re.sub(r'[^a-z]', '', (a or '').lower()) == re.sub(r'[^a-z]', '', (b or '').lower())
+    """One name but for its letter case. Spacing and hyphens count: they are part of the store id, and
+    'MIKE MC COLLETT' rewritten as 'Mike McCollett' became another athlete at the next build."""
+    return (a or '').lower().split() == (b or '').lower().split()
 
 
 def display_name(names_counts, first_freq=None, meets=None):
@@ -441,7 +443,9 @@ def load_rows():
 # ---------------------------------------------------------------------------
 
 def entity_key(unit, gender, name):
-    return f'{unit}|{gender}|{name}'
+    """One name is one entry whatever its letter case: apply() rewrites 'CRONIN' to 'Cronin' in the store,
+    so a key that kept the case gave the build after a sync and the next build different runners."""
+    return f"{unit}|{gender}|{' '.join((name or '').lower().split(' '))}"
 
 
 def relay_key(unit, gender, name):
@@ -588,9 +592,12 @@ def build_entities(rows):
                                sid_ays=collections.defaultdict(set),
                                races=set(), meets=set(), fams=set(), best={},
                                race_marks=collections.defaultdict(set),
+                               names=collections.Counter(), name_meets=collections.defaultdict(set),
                                ay_sports=set(),
                                members=collections.Counter(), teams=collections.Counter())
         e['n'] += 1
+        e['names'][name] += 1        # (each printing, for the display name)
+        e['name_meets'][name].add(f'{meet}|{year}|{season}')
         e['ays'].add(ay)
         e['sid_ays'][aid].add(ay)
         e['ay_sports'].add((ay, 'xc' if season == 'XC' else 'track'))
@@ -977,12 +984,35 @@ def pair_key(a, b):
     return '||'.join(sorted((a, b)))
 
 
+def _fold_key(k):
+    """A decision's 'unit|sex|Name', 'unit|sex|NAME #2016 Outdoor' or '... @2021' as entity_key writes it."""
+    unit, gender, name = k.split('|', 2)
+    m = re.match(r'(.*?)( [#@].*)?$', name, re.S)
+    return entity_key(unit, gender, m.group(1)) + (m.group(2) or '')
+
+
+def fold_decisions(pairs):
+    """Reviewed pairs without regard to letter case. Rulings on two printings of one pair that disagree:
+    'different' beats 'same' beats 'unsure', then the later one."""
+    rank = {'different': 2, 'same': 1}
+    out = {}
+    for pk, d in sorted(pairs.items()):
+        ks = [_fold_key(k) for k in pk.split('||')]
+        if len(ks) != 2 or ks[0] == ks[1]:
+            continue
+        k, old = pair_key(*ks), out.get(pair_key(*ks))
+        if old is None or (rank.get(d.get('decision'), 0), d.get('date') or '') >= (rank.get(old.get('decision'), 0), old.get('date') or ''):
+            out[k] = d
+    return out
+
+
 def load_decisions(part='pairs'):
     try:
         with open(DECISIONS_PATH, encoding='utf-8') as f:
-            return json.load(f).get(part, {})
+            got = json.load(f).get(part, {})
     except (OSError, ValueError):
         return {}
+    return fold_decisions(got) if part == 'pairs' else got
 
 
 def settle_class(cid, grads, es, decisions):
@@ -1545,8 +1575,9 @@ def build(rows=None, quiet=False):
         seasons = collections.Counter()
         for e in es:
             store_ids.update(e['members'])
-            names[e['name']] += e['n']
-            name_meets[e['name']] |= e['meets']
+            names.update(e['names'])
+            for nm, ms in e['name_meets'].items():
+                name_meets[nm] |= ms
             teams.update(e['teams'])
             grads.update(e['grads'])
             seasons.update(e['seasons'])
@@ -1822,7 +1853,7 @@ def review_import(paths, reviewer):
                 n['invalid'] += 1
                 continue
             a, b = d['pair'].split('||')
-            store['pairs'][pair_key(a, b)] = dict(decision=dec, reason=d.get('reason', ''),
+            store['pairs'][pair_key(_fold_key(a), _fold_key(b))] = dict(decision=dec, reason=d.get('reason', ''),
                                                   by=reviewer, date=date.today().isoformat())
             n[dec] += 1
     with open(DECISIONS_PATH, 'w', encoding='utf-8') as f:
