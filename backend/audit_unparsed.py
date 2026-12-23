@@ -6,7 +6,7 @@ classification and a disposition:
   not-results        verified to contain no individual results (score sheets,
                      entry lists, schedules)
   unrecoverable      content is gone or unusable (offsite redirects to dead
-                     hosts, image-only scans pending OCR)
+                     hosts); a scan is never this until someone has looked at it
   deferred           inspected, contains real results, but the layout is a
                      hand-made one-off whose bespoke parser would risk
                      regressing the formats that already work
@@ -26,6 +26,7 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import qaqc
+from backend.meet_ledger import MANY_MARKS, printed_marks
 
 AUDIT = os.path.join(os.path.dirname(__file__), 'data', 'unparsed_audit.json')
 
@@ -33,30 +34,48 @@ MANUAL_STATUSES = {'not-results', 'unrecoverable', 'deferred', 'parsed-ok'}
 
 # Hand-inspected dispositions (survive regeneration; keyed by audit key).
 MANUAL_DISPOSITIONS = {
+    '2009/Outdoor/fryeburg_may15.pdf':
+        ('not-results', 'held from MileSplit as ms-wmc-week-3-meet-2-2009'),
+    '2010/Outdoor/elgirls_may4.pdf':
+        ('not-results', 'score sheet of morsegirlsresults_may4'),
+    '2010/Outdoor/noblegirls_may18.htm':
+        ('not-results', 'held from MileSplit as ms-smaa-girls-kennebunk-marshwood-sanford-noble-2010'),
+    '2010/Outdoor/sacopeeboys_april27.htm':
+        ('not-results', 'held from MileSplit as ms-sacopee-valley-2010'),
+    '2010/Outdoor/southportlandgirls_May12.pdf':
+        ('not-results', 'held from MileSplit as ms-smaa-girls-gorham-noble-thornton-south-portland-2010'),
+    '2010/Outdoor/wiscassetboys_april15.pdf':
+        ('not-results', 'held from MileSplit as ms-mvc-boothbay-monmouth-lisbon-st-doms-wiscasset-2010'),
+    '2010/Outdoor/wiscassetgirls_april15.pdf':
+        ('not-results', 'held from MileSplit as ms-mvc-boothbay-monmouth-lisbon-st-doms-wiscasset-2010'),
+    '2008/Outdoor/morsemay16page2.PDF':
+        ('not-results', 'boys field events and scores, stored with morsemay16page1'),
+    '2008/Outdoor/morsemay16page4.PDF':
+        ('not-results', 'girls field events and scores, stored with morsemay16page3'),
+    '2009/Outdoor/bonnyeaglegirls_may12.pdf':
+        ('not-results', 'held from MileSplit as ms-smaa-girls-week-3-meet-4-2009'),
+    '2009/Outdoor/fryeburggirls_may8.pdf':
+        ('not-results', 'held from MileSplit as ms-wmc-week-2-meet-4-2009 (boys: fryeburgboys_may8)'),
+    '2010/Outdoor/fryeburg_may21.pdf':
+        ('not-results', 'held from MileSplit as ms-wmc-lake-region-waynflete-sacopee-valley-fryeburg-2010'),
+    '2022/Indoor/12-16-meet-p1.pdf':
+        ('not-results', 'held from MileSplit as ms-kvac-lewiston-winslow-nokomis-lawrence-oxford-hills-2022'),
+    '2022/Indoor/12-16-meet-pg-2.pdf':
+        ('not-results', 'held from MileSplit as ms-kvac-lewiston-winslow-nokomis-lawrence-oxford-hills-2022'),
+    '2022/Indoor/12-16-Meet-p3.pdf':
+        ('not-results', 'held from MileSplit as ms-kvac-lewiston-winslow-nokomis-lawrence-oxford-hills-2022'),
+    '2022/Indoor/12-16-Meet-p4.pdf':
+        ('not-results', 'held from MileSplit as ms-kvac-lewiston-winslow-nokomis-lawrence-oxford-hills-2022'),
+    '2022/Indoor/HM-pg1.pdf':
+        ('not-results', 'held from MileSplit as ms-kvac-brunswick-mt-ararat-belfast-oceanside-medomak-valley-2022'),
     '2006/Indoor/collegestatemen06.htm':
         ('not-results', 'press-release recap article, no structured results'),
     '2006/Indoor/collegestatewomen06.htm':
         ('not-results', 'press-release recap article, no structured results'),
     '2006/Outdoor/Rotaryrace06.htm':
         ('not-results', 'Rotary 5K road race, not a track meet'),
-    '2006/Outdoor/noble4_26boys.htm':
-        ('unrecoverable', 'Excel export with single-letter school codes; results cannot be attributed to schools'),
-    '2005/Outdoor/greely5_13b.pdf':
-        ('unrecoverable', 'spreadsheet score-matrix; word coordinates scrambled beyond reconstruction'),
-    '2005/Outdoor/greely5_13g.pdf':
-        ('unrecoverable', 'spreadsheet score-matrix; word coordinates scrambled beyond reconstruction'),
-    '2004/Indoor/smaaboys.htm':
-        ('unrecoverable', 'place matrix with no event labels anywhere in the file'),
     '2008/Outdoor/patriotsday2mile.htm':
         ('not-results', 'Patriot Day 2-mile road race, not a track meet'),
-    '2008/Outdoor/morsemay16page1.PDF':
-        ('unrecoverable', 'handwritten score sheet scan; text extraction is garbage'),
-    '2008/Outdoor/morsemay16page2.PDF':
-        ('unrecoverable', 'handwritten score sheet scan; text extraction is garbage'),
-    '2008/Outdoor/morsemay16page3.PDF':
-        ('unrecoverable', 'handwritten score sheet scan; text extraction is garbage'),
-    '2008/Outdoor/morsemay16page4.PDF':
-        ('unrecoverable', 'handwritten score sheet scan; text extraction is garbage'),
     '2011/Indoor/WMC%20JAN%2014%20MEET%201.pdf':
         ('not-results', 'meet schedule announcement, no results'),
     '2016/Indoor/Results-Alumni-Mile.pdf':
@@ -75,12 +94,6 @@ MANUAL_DISPOSITIONS = {
         ('not-results', 'combined-events points sheet, not mark-based results'),
     '2015/Outdoor/ME-Region-1-Qualifier-results.htm':
         ('not-results', 'USATF Junior Olympics summer youth meet, out of HS scope'),
-    '2010/Outdoor/traipboys_may14.pdf':
-        ('unrecoverable', 'hand-made paired-row grid; parser attempt regressed other formats, deliberately excluded (~50 results)'),
-    '2010/Outdoor/traipgirls_april30.pdf':
-        ('unrecoverable', 'hand-made paired-row grid; parser attempt regressed other formats, deliberately excluded (~50 results)'),
-    '2010/Outdoor/traipgirls_may14.pdf':
-        ('unrecoverable', 'hand-made paired-row grid; parser attempt regressed other formats, deliberately excluded (~50 results)'),
 }
 
 
@@ -146,12 +159,14 @@ def build():
                     entries[key] = {'class': cls, 'status': status, 'note': note}
                     continue
                 if prev.get('status') not in MANUAL_STATUSES:
-                    if cls in ('score-sheet', 'pdf-score-sheet', 'pdf-entries', 'nav/index'):
+                    if season != 'XC' and printed_marks(path) >= MANY_MARKS:
+                        status, note = 'todo', 'prints many marks: read it'
+                    elif cls in ('score-sheet', 'pdf-score-sheet', 'pdf-entries', 'nav/index'):
                         status, note = 'not-results', note or 'no individual results'
                     elif cls in ('redirect',):
                         status, note = 'unrecoverable', 'redirect stub to dead offsite host'
                     elif cls in ('pdf-image-scan',):
-                        status, note = 'unrecoverable', 'image-only scan; OCR needed'
+                        status, note = 'todo', 'scan: read it by eye, or find the meet elsewhere'
                     else:
                         status = 'todo'
                 entries[key] = {'class': cls, 'status': status,
