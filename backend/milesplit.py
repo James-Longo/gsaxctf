@@ -159,7 +159,8 @@ def parse(text):
             g='Girls' if mts.group(1) in ('Female','Women','Girls') else 'Boys'
             teams=[]; i+=1
             while i<len(lines) and not re.match(r'\s*(?:[5-8]th Grade\s+|Middle School\s+)?(Female|Male|Women|Men|Girls|Boys)\s',lines[i]):
-                tm=re.match(r'\s*(\d+)\s+(.*?)\s+[A-Z&]{2,5}\s+(\d+(?:\s*\.\s*\d+)?)\s*$',lines[i])
+                tm=re.match(r'\s*(\d+)\s+(\S.*?)\s{2,}(\d+(?:\.\d+)?)(?:\s+\d+(?:\.\d+)?){7}\s*$',lines[i])   # "Pts Spr Dst Hrd Rel Thr Jmp Oth": the points, then their split by event group (CAL 2016)
+                if not tm: tm=re.match(r'\s*(\d+)\s+(.*?)\s+[A-Z&]{2,5}\s+(\d+(?:\s*\.\s*\d+)?)\s*$',lines[i])
                 if tm:
                     sc=float(tm.group(3).replace(' ','')); teams.append({'rank':int(tm.group(1)),'team':tm.group(2).strip(),'score':int(sc) if sc==int(sc) else sc}); i+=1; continue
                 tm=re.match(r'\s*(\d+)\s+(.+?)(?:\s{2,}[A-Z&. -]{2,12})?\s{2,}(\d+(?:\.\d+)?)\s*$',lines[i])
@@ -297,7 +298,7 @@ def parse(text):
             else:
                 note('UNTITLED', e['event']); e['results'] = []
     return [e for e in events if e['results']], rankings
-HDR = re.compile(r'^\s*(?:Event\s+\d+\s+)?(Varsity\s+|JV\s+)?(Boys|Girls|Men|Women)\s+([A-Za-z0-9 ./-]+?)\s*(?:\(.*\))?\s*$')
+HDR = re.compile(r'^\s*(?:Event\s+\d+\s+)?(Varsity\s+|JV\s+|Open\s+)?(Boys|Girls|Men|Women)\s+([A-Za-z0-9 ./-]+?)\s*(?:\(.*\))?\s*$')
 def hdr_gender(ln):
     ln=ln.rstrip()
     if re.search(r'Team (Rank|Scores)|Results\s*$|Scores',ln): return None
@@ -368,6 +369,9 @@ def parse_race(text):
             continue
         if cur is None or skip or teamtot: continue
         k=None
+        for idx in range(1,len(pieces)):   # a school cut at its column's width, one space before the mark: "Scarborough High Sch 41-08.00      8" (Gorham 2016: the points were read as the mark)
+            glued=re.fullmatch(r'(\S.*?[A-Za-z.)])\s((?:\d+:)?\d+\.\d+|\d+-\d+(?:\.\d+)?)',pieces[idx])
+            if glued: pieces[idx:idx+1]=[glued.group(1),glued.group(2)]; break
         for idx in range(1,len(pieces)):
             if re.fullmatch(r'(%s)\s+\d+\.\d+'%MARK,pieces[idx]): pieces[idx]=pieces[idx].split()[0]   # mark and a fractional points value (tie split) one space apart
             if re.fullmatch(MARK,pieces[idx]): k=idx; break

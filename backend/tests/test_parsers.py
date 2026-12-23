@@ -4808,6 +4808,42 @@ def test_vertical_bare_finals_is_feet():
     assert [r['result'] for r in rows[:2]] == ['7-06.00', '5-00.00'], rows
 
 
+def test_milesplit_racetab_cut_school_open_titles_and_split_scores():
+    """RaceTab sheets of 2016: a school cut at its column's width sits one space before the mark (the points
+    were read as the mark), 'Open Men' titles, and team scores followed by their split by event group."""
+    from backend import milesplit as M
+    text = """RaceTab by MileSplit
+                      Open Men Triple Jump
+=======================================================================
+    Name                  Yr Team                      Mark  Wind   Pts
+-----------------------------------------------------------------------
+  1 Simon Roussel            Gorham High School   36-08.50    NWI    10
+  2 Alex Austin              Cheverus High School 31-10.00    NWI     6
+  3 Dennis Kalloor           Cheverus High School 26-01.00    NWI
+                   Open Women 3200 Meter Run
+=================================================================
+    Name                  Yr Team                      Time   Pts
+-----------------------------------------------------------------
+  1 Mackenzie Young          Marshwood High Schoo 12:25.90     10
+  2 Taylor Arsenault         Noble High School    13:46.00      8
+"""
+    ev, _ = M.parse_race(text)
+    assert [e['event'] for e in ev] == ['Boys Triple Jump', 'Girls 3200 Meter Run']
+    assert [(r['athlete'], r['school'], r['result']) for r in ev[0]['results']] == [
+        ('Simon Roussel', 'Gorham High School', '36-08.50'), ('Alex Austin', 'Cheverus High School', '31-10.00'),
+        ('Dennis Kalloor', 'Cheverus High School', '26-01.00')]
+    assert [(r['school'], r['result']) for r in ev[1]['results']] == [
+        ('Marshwood High Schoo', '12:25.90'), ('Noble High School', '13:46.00')]
+    _, rk = M.parse("""     Middle School Girls Team Scores (15 Events Scored)
+==========================================================================
+    Team                        Pts    Spr  Dst  Hrd  Rel  Thr  Jmp  Oth
+---------------------------------------------------------------------------
+  1 Cony Middle School         104.5   27    8   14   16    8  17.5  14
+  2 WMS                        90.5    17    7    1    8   28   9.5  20
+""")
+    assert [(x['team'], x['score']) for x in rk[0]['teams']] == [('Cony Middle School', 104.5), ('WMS', 90.5)]
+
+
 def test_milesplit_bib_column_layout():
     """MileSplit Live 'Completed' text with a bib column (EMITL Meet 1B 2027): read by parse_bib, prelims kept apart."""
     from backend import milesplit as ms
