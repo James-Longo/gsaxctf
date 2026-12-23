@@ -457,12 +457,13 @@ def _update_listing(year, season, mid, **fields):
         if not os.path.exists(p):
             continue
         doc = json.load(open(p))
-        hits = [m for m in doc['meets'] if str(m['id']) == mid]
+        hits = [m for m in doc['meets'] if str(m['id']) == str(mid)]
         if hits:
             for m in hits:
                 m.update(fields)
             json.dump(doc, open(p, 'w'), indent=1)
             return
+    raise ValueError(f'no listing {mid} in {year} {season}')   # 2026-12-22: ids passed as numbers matched nothing, silently
 
 
 def set_listing_kind(year, season, mid, kind, note):

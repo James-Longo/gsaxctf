@@ -4808,6 +4808,53 @@ def test_vertical_bare_finals_is_feet():
     assert [r['result'] for r in rows[:2]] == ['7-06.00', '5-00.00'], rows
 
 
+def test_milesplit_varsity_score_table_and_year_beside_the_school():
+    """Sacopee Valley 2018: 'Varsity Girls Team Scores' was read as three more javelin throws, and the class year
+    stayed on the school's name where the columns touch."""
+    from backend import milesplit as M
+    ev, rk = M.parse("""
+                   Varsity Girls Javelin Throw
+=================================================================
+    Name                  Yr Team                      Mark   Pts
+-----------------------------------------------------------------
+  1 Sam DeSouza           12 Lake Region High Sch   102-09      5
+
+          Varsity Girls Team Scores (16 Events Scored)
+==========================================================================
+    Team                        Pts    Spr  Dst  Hrd  Rel  Thr  Jmp  Oth
+--------------------------------------------------------------------------
+  1 Lake Region High School     99     23   10   13    5   21   22    5
+""")
+    assert [(r['athlete'], r['result']) for e in ev for r in e['results']] == [('Sam DeSouza', '102-09')]
+    assert rk == [{'gender': 'Girls', 'teams': [{'rank': 1, 'team': 'Lake Region High School', 'score': 99}]}]
+    ev, _ = M.parse_race("""RaceTab by MileSplit
+                       Open Boys 100 Meter Dash
+=======================================================================
+    Name                  Yr Team                      Time  Wind   Pts
+-----------------------------------------------------------------------
+  1 Bailey Desjardins     12 Sacopee Valley High     11.60    NWI     5
+  2 Aidan Foley              Sacopee Valley High     11.70    NWI     3
+""")
+    assert [(r['school'], r['grade'], r['result']) for r in ev[0]['results']] == [
+        ('Sacopee Valley High', '12', '11.60'), ('Sacopee Valley High', '', '11.70')]
+
+
+def test_milesplit_first_heading_without_its_first_letter():
+    """Lisbon 2017: the paste starts 'irls 100 Meter Dash' and all 30 finishers went unread."""
+    from backend import milesplit as M
+    text = """irls 100 Meter Dash
+==========================================================================
+    Name                    Year School                  Finals  H# Points
+==========================================================================
+Finals
+  1 Beardsley, Alexis            SPRUCE MOUNTAIN          13.95   5  10
+  2 Davis, Shala                 Mount View               14.13   3   8
+"""
+    ev, _ = M.parse(text)
+    assert [e['event'] for e in ev] == ['Girls 100 Meter Dash']
+    assert [r['result'] for r in ev[0]['results']] == ['13.95', '14.13']
+
+
 def test_milesplit_racetab_cut_school_open_titles_and_split_scores():
     """RaceTab sheets of 2016: a school cut at its column's width sits one space before the mark (the points
     were read as the mark), 'Open Men' titles, and team scores followed by their split by event group."""

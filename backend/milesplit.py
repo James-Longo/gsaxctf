@@ -103,6 +103,7 @@ def norm_event(name):
     name = re.sub(r'\s*(Finals?|Prelims?|Final|Timed Finals)$','',name)
     return name
 def parse(text):
+    text = re.sub(r'\A(\s*)irls (?=\S.*\n\s*=+\s*\n)', r'\1Girls ', text)   # a paste that lost its first letter (Lisbon 2017): the whole first race went unread
     lines = text.split('\n')
     events = []; rankings = []
     cur = None; sec = 'Finals'; mode = None; hdr = None; i = 0
@@ -154,11 +155,11 @@ def parse(text):
                    'is_relay': bool(re.search(r'Relay|Medley|Shuttle|Carousel|\dx\d',ev)), 'results': []}
             events.append(cur); sec='Prelims' if dv and dv.group(4) in ('Prelims', 'Semis') else 'Finals'; hdr=None; i+=1; continue
         if re.match(r'\s*Mixed Team Scores\s*$',ln): cur=None; i+=1; continue   # a mixed relay's team points (Kennebunk 2024): not a race, not stored
-        mts=re.match(r'\s*(?:[5-8]th Grade\s+|Middle School\s+)?(Female|Male|Women|Men|Girls|Boys)\s+(?:[A-Za-z]+\s+(?:DIVISION|BOYS|GIRLS|Division)\s+|[5-8]th\s+[Gg]rade\s+)?Team Scores',ln)   # "Girls JR DIVISION  Team Scores" (WMC 2026), "Boys JR BOYS  Team Scores" (GPC/SMMSAC MS 2026), "Men 6th grade Team Scores" (SMAA MS 2024-26)
+        mts=re.match(r'\s*(?:[5-8]th Grade\s+|Middle School\s+|Varsity\s+|Open\s+)?(Female|Male|Women|Men|Girls|Boys)\s+(?:[A-Za-z]+\s+(?:DIVISION|BOYS|GIRLS|Division)\s+|[5-8]th\s+[Gg]rade\s+)?Team Scores',ln)   # "Girls JR DIVISION  Team Scores" (WMC 2026), "Boys JR BOYS  Team Scores" (GPC/SMMSAC MS 2026), "Men 6th grade Team Scores" (SMAA MS 2024-26)
         if mts:
             g='Girls' if mts.group(1) in ('Female','Women','Girls') else 'Boys'
             teams=[]; i+=1
-            while i<len(lines) and not re.match(r'\s*(?:[5-8]th Grade\s+|Middle School\s+)?(Female|Male|Women|Men|Girls|Boys)\s',lines[i]):
+            while i<len(lines) and not re.match(r'\s*(?:[5-8]th Grade\s+|Middle School\s+|Varsity\s+|Open\s+|JV\s+)?(Female|Male|Women|Men|Girls|Boys)\s',lines[i]):
                 tm=re.match(r'\s*(\d+)\s+(\S.*?)\s{2,}(\d+(?:\.\d+)?)(?:\s+\d+(?:\.\d+)?){7}\s*$',lines[i])   # "Pts Spr Dst Hrd Rel Thr Jmp Oth": the points, then their split by event group (CAL 2016)
                 if not tm: tm=re.match(r'\s*(\d+)\s+(.*?)\s+[A-Z&]{2,5}\s+(\d+(?:\s*\.\s*\d+)?)\s*$',lines[i])
                 if tm:
@@ -385,6 +386,8 @@ def parse_race(text):
             nm=pre[0]; yr=''
             ym=re.match(r'(.*?)\s+(FR|SO|JR|SR|\d{1,2})$',nm)
             if len(pre)>=3 and re.fullmatch(r'FR|SO|JR|SR|\d{1,2}',pre[1]): yr=pre[1]
+            gs=re.fullmatch(r'(FR|SO|JR|SR|[5-9]|1[0-2]) ([A-Z]\S*[a-z].*)',pre[-1])   # year and school one space apart: "12 Sacopee Valley High" (Sacopee 2018)
+            if gs and not yr: yr=gs.group(1); pre[-1]=gs.group(2)
             r={'place':pl,'athlete':nm,'school':pre[-1],'grade':yr,'result':mk,'type':'Finals'}
         if ex: r['exhibition']=True
         cur['results'].append(r)
@@ -1675,6 +1678,7 @@ def main():
         if mcode(x): return mcode(x)
         if MSMODE: return MASC.get(msname(x),msname(x))
         sn=full(x); sn=re.sub(r'\s+',' ',sn).strip()
+        if re.match(r'(?i)mta\b',sn) and re.search(r'(?i)abram',title) and not re.search(r'(?i)ararat',title): sn='Mount Abram High School'   # Mt. Ararat's code, printed for Mt. Abram at MVC meets that name it (Wiscasset 2016 and 2017)
         if sn.isupper() and len(sn)>5: sn=sn.title()
         sn=re.sub(r'High School$','High School',sn,flags=re.I)
         if os.environ.get('CANON'): sn=canon(sn)
