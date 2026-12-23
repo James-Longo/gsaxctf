@@ -806,6 +806,10 @@ class Sub5ColumnParser:
         }
 
         potential_dates = []
+        # "High School Track Meet 05/21/03 - 5/21/2003" over "Skyway Middle School": the dated line is the
+        # title and the school under it only the venue
+        hs_title = any(re.search(date_patterns[0], l) and re.search(r'high school\b.*\b(meet|invitational|championships?|relays)\b', l, re.I)
+                       and not re.search(r'licensed to|middle|junior|elementary|\bms\b', l, re.I) for l in lines[:10])
 
         for line in lines[:30]:
             clean = line.strip()
@@ -821,7 +825,7 @@ class Sub5ColumnParser:
                     # names where a high-school meet was held, not its level)
                     if re.search(r'(?<![a-z])ms\b|-ms-|middle school|junior high|\bjh\b|elementary',
                                  clean.lower()) and not re.search(
-                                     r',\s*(ME|Maine|NH)\b|\s-\s+[A-Z][A-Za-z .]+$', clean):
+                                     r',\s*(ME|Maine|NH)\b|\s-\s+[A-Z][A-Za-z .]+$', clean) and not hs_title:
                         is_ms_meet = True
             
             for pat in date_patterns:

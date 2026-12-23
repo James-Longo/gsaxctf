@@ -5260,6 +5260,27 @@ def test_looselist_seed_finals_ruler_takes_the_finals():
     assert got[4][1] == [('Smith, Joe', 'Lewiston', '12.31')], got[4]
 
 
+def test_high_school_meet_at_a_middle_school_is_not_graded_ms():
+    """2003 pi21may03: the dated title says "High School Track Meet", the line under it is only the venue."""
+    from backend.parser import Sub5ColumnParser
+    rule = '=' * 74
+
+    def grades(title):
+        text = '\n'.join([
+            "Licensed to Presque Isle High School   Hy-Tek's Meet Manager 5/22/2003 07:47 AM",
+            '                  ' + title, '                             Skyway Middle School',
+            '                                    Results', '', 'Girls 100 Meter Dash', rule,
+            '    Name                    Year School                  Finals  H# Points', rule,
+            '  1 Acorn, Abby                  Presque Isle Hig         13.40   1   10  ',
+            '  2 Birch, Bea                   Caribou High Sch         13.80   1    8  ', ''])
+        res = Sub5ColumnParser('pi21may03.htm', text=text).parse()
+        evs = res['events'] if isinstance(res, dict) else res
+        return [r.get('grade') for e in evs for r in e['results']]
+    got = grades('High School Track Meet 05/21/03 - 5/21/2003')
+    assert len(got) == 2 and 'MS' not in got, got
+    assert grades('Aroostook Track Meet - 5/21/2003') == ['MS', 'MS']
+
+
 if __name__ == '__main__':
     qaqc._ensure_team_mapping()
     failed = 0
