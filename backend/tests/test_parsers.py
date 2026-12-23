@@ -4839,6 +4839,21 @@ def test_milesplit_varsity_score_table_and_year_beside_the_school():
         ('Sacopee Valley High', '12', '11.60'), ('Sacopee Valley High', '', '11.70')]
 
 
+def test_milesplit_two_spaces_inside_a_school_name():
+    """Gorham freshman meet 2019 prints 'South  Portland': its runners were filed under Portland."""
+    from backend import milesplit as M
+    ev, _ = M.read_racetab_or_hytek("""RaceTab by MileSplit
+                            Boys 100 Meter Dash
+=======================================================================
+    Name                  Yr Team                      Time  Wind   Pts
+-----------------------------------------------------------------------
+  1 Alexander Kellough       South  Portland         12.70    NWI     5
+  2 Sam South                Portland                12.90    NWI     3
+""")
+    assert [(r['athlete'], r['school'], r['result']) for r in ev[0]['results']] == [
+        ('Alexander Kellough', 'South Portland', '12.70'), ('Sam South', 'Portland', '12.90')]
+
+
 def test_milesplit_first_heading_without_its_first_letter():
     """Lisbon 2017: the paste starts 'irls 100 Meter Dash' and all 30 finishers went unread."""
     from backend import milesplit as M

@@ -310,6 +310,9 @@ def read_racetab_or_hytek(t):
     """A track sheet's (events, rankings). RaceTab sheets go to parse_race, but parse() reads them when
     parse_race finds no race (2014 SMMSAC) or fewer races than parse(): parse_race reads no
     'Junior Boys ...' division header and runs those sections into the race before (WMC 2010)."""
+    # "South  Portland", "Mount  View": two spaces inside a school's name read as a column break, and the runners went
+    # to Portland (Gorham 2019). Only at the start of the school column; the space moves behind the name.
+    t = re.sub(r'(?:(?<=  )|(?<=[\dRO] ))(South(?=  Portland)|Mount(?=  (?:Ararat|View|Desert Island)))  (\S+(?: \S+)*)', r'\1 \2 ', t)
     if 'RaceTab' in t[:200]:
         a = parse_race(t)
         if a[0]:
@@ -1678,7 +1681,7 @@ def main():
         if mcode(x): return mcode(x)
         if MSMODE: return MASC.get(msname(x),msname(x))
         sn=full(x); sn=re.sub(r'\s+',' ',sn).strip()
-        if re.match(r'(?i)mta\b',sn) and re.search(r'(?i)abram',title) and not re.search(r'(?i)ararat',title): sn='Mount Abram High School'   # Mt. Ararat's code, printed for Mt. Abram at MVC meets that name it (Wiscasset 2016 and 2017)
+        if re.match(r'(?i)mta\b',sn) and re.search(r'(?i)abram|^mvc\b',title) and not re.search(r'(?i)ararat',title): sn='Mount Abram High School'   # Mt. Ararat's code, printed for Mt. Abram at MVC meets that name it (Wiscasset 2016 and 2017)
         if sn.isupper() and len(sn)>5: sn=sn.title()
         sn=re.sub(r'High School$','High School',sn,flags=re.I)
         if os.environ.get('CANON'): sn=canon(sn)
