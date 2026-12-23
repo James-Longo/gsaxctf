@@ -1573,7 +1573,7 @@ class Sub5ColumnParser:
     # a field event scored as team totals (each school's 2-3 marks added up)
     # names its rows for the team, in one of these forms
     _TEAM_NAMES = (
-        re.compile(r'^(?P<team>[^\s,][^,]*?\S)\s+(?P<tag>[A-F])$'),              # "Old Town A"
+        re.compile(r'^(?P<team>[^\s,][^,]*?\S)\s+(?P<tag>[A-F]|AA|BB|CC|DD)$'),              # "Old Town A"
         re.compile(r'^(?P<tag>[A-F])\s+(?P<team>[^\s(,][^,]*)$'),               # "A HAMPDEN" (EMITL)
         re.compile(r'^(?P<team>\S.*?),\s*(?P<tag>[A-Z])$'),                     # "Leavitt, B", "Marshwood, M"
         re.compile(r'^(?P<team>\S.*?),\s*(?P<tag>(?:Girls|Boys)\s+One)$', re.I),  # "Belfast, Girls One"
@@ -1582,7 +1582,7 @@ class Sub5ColumnParser:
     # column ("  1 Old Town A  Jessica Pollard/Ali King/Laura Martin  84-01.25  10",
     # "  1 A Old Town   (Derek Barclay/Nathan Regan/Dane Crenshaw)  16-00.00  10")
     _LEGS_ROW = re.compile(
-        r'^\s*(?P<place>\d{1,3})\s+(?P<label>\S.*?\s[A-F]|[A-F]\s+\S.*?)\s+\(?'
+        r'^\s*(?P<place>\d{1,3})\s+(?P<label>\S.*?\s(?:[A-F]|AA|BB|CC|DD)|[A-F]\s+\S.*?)\s+\(?'
         r'(?P<legs>[A-Z][^/()\d]*(?:/[^/()\d]+)+?)\)?\s+'
         r'(?P<mark>\d{1,3}-\d{1,2}(?:\.\d+)?|\d{1,3}\.\d{1,2}m?)(?:\s+(?P<pts>\d+(?:\.\d+)?))?(?!\S)')
 

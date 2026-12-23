@@ -1990,6 +1990,19 @@ def test_field_relay_jumper_points_share_and_relay_continuation_page():
                                             ("Gamma-RI 'A'", '4:01.22')]), got
 
 
+def test_field_team_totals_with_doubled_squad_letters():
+    """phimu04b.htm "Boys High Jump Team": "Old Town AA" 16-07 is three jumpers' sum, not an athlete's mark."""
+    text = '\n'.join([
+        'Boys High Jump Team', '=' * 71,
+        '    Name                    Year School                  Finals  Points', '=' * 71,
+        '  1 Old Town AA                  Old Town              16-07.00    10  ',
+        '  2 Presque Isle AA              Presque Isle          10-06.00     8  ',
+        '  3 Matanawcook BB               Mattanawcook          10-00.00     4  ',
+    ])
+    evs = Sub5ColumnParser('phimu04b.htm', text=text).parse()['events']
+    assert evs[0]['is_relay'] and not any(r.get('athlete') for r in evs[0]['results']), evs
+
+
 def test_collateral_guards_for_the_column_and_agate_fixes():
     """Found by the run_all / compare2 check: a collapsed single-space relay
     row is not read past the column (KVAC-Small-Medium-May-28-2021.pdf, where
