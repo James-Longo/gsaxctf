@@ -1,7 +1,7 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2160489,
+"exact/alias": 2160501,
 "code": 258073,
 "truncation": 123782,
 "athlete-continuity": 52686,
@@ -835,11 +835,11 @@
 "how": "exact/alias"
 },
 "Windham High School": {
-"rows": 12248,
+"rows": 12250,
 "seasons": {
 "Indoor": 3048,
 "XC": 3426,
-"Outdoor": 5774
+"Outdoor": 5776
 },
 "years": [
 2003,
@@ -1056,10 +1056,10 @@
 "how": "code"
 },
 "Falmouth High School": {
-"rows": 10467,
+"rows": 10466,
 "seasons": {
 "Indoor": 3136,
-"Outdoor": 4506,
+"Outdoor": 4505,
 "XC": 2825
 },
 "years": [
@@ -2937,11 +2937,11 @@
 "how": "truncation"
 },
 "Cape Elizabeth": {
-"rows": 5043,
+"rows": 5044,
 "seasons": {
 "Indoor": 261,
 "Outdoor": 1673,
-"XC": 3109
+"XC": 3110
 },
 "years": [
 2003,
@@ -2950,7 +2950,7 @@
 "id": "me-hs-cape-elizabeth",
 "method": "exact",
 "by_id": {
-"me-hs-cape-elizabeth": 4299,
+"me-hs-cape-elizabeth": 4300,
 "me-ms-cape-elizabeth": 744
 },
 "context_dependent": true,
@@ -2961,11 +2961,11 @@
 "how": "exact/alias"
 },
 "Lawrence High School": {
-"rows": 5027,
+"rows": 5028,
 "seasons": {
 "Outdoor": 3341,
 "XC": 337,
-"Indoor": 1349
+"Indoor": 1350
 },
 "years": [
 2003,
@@ -2974,7 +2974,7 @@
 "id": "me-hs-lawrence",
 "method": "exact",
 "by_id": {
-"me-hs-lawrence": 5019,
+"me-hs-lawrence": 5020,
 "me-ms-lawrence": 8
 },
 "context_dependent": true,
@@ -3455,10 +3455,10 @@
 "how": "exact/alias"
 },
 "Foxcroft Academy": {
-"rows": 3882,
+"rows": 3885,
 "seasons": {
-"Indoor": 456,
-"Outdoor": 1792,
+"Indoor": 457,
+"Outdoor": 1794,
 "XC": 1634
 },
 "years": [
@@ -6509,6 +6509,30 @@
 "method": "exact",
 "how": "exact/alias"
 },
+"Waynflete": {
+"rows": 1761,
+"seasons": {
+"Indoor": 22,
+"Outdoor": 316,
+"XC": 1423
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-waynflete",
+"method": "exact",
+"by_id": {
+"me-hs-waynflete": 1541,
+"me-ms-waynflete": 220
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-waynflete",
+"ms": "me-ms-waynflete"
+},
+"how": "exact/alias"
+},
 "DEER": {
 "rows": 1759,
 "seasons": {
@@ -6551,30 +6575,6 @@
 "XC": "me-ms-leonard"
 },
 "how": "manual (file rule)"
-},
-"Waynflete": {
-"rows": 1758,
-"seasons": {
-"Indoor": 19,
-"Outdoor": 316,
-"XC": 1423
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-waynflete",
-"method": "exact",
-"by_id": {
-"me-hs-waynflete": 1538,
-"me-ms-waynflete": 220
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-waynflete",
-"ms": "me-ms-waynflete"
-},
-"how": "exact/alias"
 },
 "Winthrop Middle School": {
 "rows": 1751,
@@ -49944,6 +49944,20 @@
 "method": "code",
 "how": "code"
 },
+"Cape Elizabeth-ME": {
+"rows": 20,
+"seasons": {
+"XC": 9,
+"Indoor": 11
+},
+"years": [
+2007,
+2026
+],
+"id": "me-hs-cape-elizabeth",
+"method": "exact+state-tail",
+"how": "exact/alias"
+},
 "Yarmouth-ME": {
 "rows": 20,
 "seasons": {
@@ -51674,20 +51688,6 @@
 2025
 ],
 "id": "oos-vt-st-johnsbury-academy",
-"method": "exact+state-tail",
-"how": "exact/alias"
-},
-"Cape Elizabeth-ME": {
-"rows": 18,
-"seasons": {
-"XC": 9,
-"Indoor": 9
-},
-"years": [
-2007,
-2026
-],
-"id": "me-hs-cape-elizabeth",
 "method": "exact+state-tail",
 "how": "exact/alias"
 },
@@ -96928,6 +96928,20 @@
 "method": "truncation",
 "how": "truncation"
 },
+"Leavitt-ME": {
+"rows": 3,
+"seasons": {
+"Indoor": 2,
+"Outdoor": 1
+},
+"years": [
+2020,
+2022
+],
+"id": "me-hs-leavitt",
+"method": "exact+state-tail",
+"how": "exact/alias"
+},
 "Messalonskee Jun": {
 "rows": 3,
 "seasons": {
@@ -109310,20 +109324,6 @@
 2020
 ],
 "id": "me-hs-st-dominic",
-"method": "exact+state-tail",
-"how": "exact/alias"
-},
-"Leavitt-ME": {
-"rows": 2,
-"seasons": {
-"Indoor": 1,
-"Outdoor": 1
-},
-"years": [
-2020,
-2022
-],
-"id": "me-hs-leavitt",
 "method": "exact+state-tail",
 "how": "exact/alias"
 },
@@ -147634,6 +147634,9 @@
 "Thornton Academy": "me-hs-thornton",
 "Waynflete School": "me-hs-waynflete",
 "Westbrook High School": "me-hs-westbrook"
+},
+"2004/Indoor/ne-yale-hs-classic-2004": {
+"Waynflete": "me-hs-waynflete"
 },
 "2004/Indoor/smaaboys": {
 "": null,
@@ -212133,6 +212136,9 @@
 "St. Dominic Academy": "me-hs-st-dominic",
 "Yarmouth High School": "me-hs-yarmouth",
 "Yhs": "me-hs-yarmouth"
+},
+"2022/Indoor/ne-interscholastic-indoor-2022": {
+"Lawrence High School": "me-hs-lawrence"
 },
 "2022/Indoor/results_01_06_2022": {
 "Madison": "me-hs-madison",
