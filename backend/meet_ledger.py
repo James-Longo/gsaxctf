@@ -174,6 +174,17 @@ def source_path(year, season, stem):
     return hits[0] if hits else None
 
 
+MANY_MARKS = 30
+
+
+def printed_marks(path):
+    """How many times and distances a text or HTML sheet prints (0 for a PDF or picture)."""
+    if not path or not path.lower().endswith(('.htm', '.html', '.txt')):
+        return 0
+    text = re.sub(rb'<[^>]+>', b' ', open(path, 'rb').read()).decode('utf-8', 'replace')
+    return len(re.findall(r'\b\d{1,2}:\d\d\.\d|\b\d\d\.\d{1,2}\b|\b\d{1,3}-\d\d', text))
+
+
 def source_sha(year, season, stem, path):
     src = source_path(year, season, stem)
     return _sha(open(src, 'rb').read()) if src else _sha(open(os.path.join(os.path.dirname(BASE), path), 'rb').read())
@@ -241,8 +252,12 @@ def confidence(path, year, season, stem, doc, rows, unresolved):
     warn = []
     unparsed = c['unparsed'].get(f'{year}/{season}/{stem}')
     if rows == 0 and unparsed in ('not-results', 'unrecoverable'):
-        return dict(out, confidence=unparsed)   # judged by a reader: nothing to ingest
-    if rows == 0 and not doc.get('team_rankings'):
+        n = printed_marks(source_path(year, season, stem)) if unparsed == 'not-results' and season != 'XC' else 0
+        if n < MANY_MARKS or so:
+            return dict(out, confidence=unparsed)   # judged by a reader: nothing to ingest
+        # the 2006 KVAC Class A championship sat unread under such a verdict until 2026-12-22
+        warn.append(f'judged not to be results, but the sheet prints {n} marks')
+    elif rows == 0 and not doc.get('team_rankings'):
         warn.append('no rows')
     if score == 'mismatch':
         warn.append('team scores do not add up')

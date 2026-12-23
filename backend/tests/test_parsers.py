@@ -4109,6 +4109,25 @@ def test_listing_kind_and_ledger_words():
     assert 'portland' in words('SMAA:Bonny Eagle-Noble-Portland-Scarborough')
 
 
+def test_not_results_verdict_on_a_sheet_full_of_marks_is_suspect():
+    """The 2006 KVAC Class A championship was judged a score sheet and stayed unread for months."""
+    import collections, tempfile
+    import backend.meet_ledger as ml
+    sheet = os.path.join(tempfile.mkdtemp(), 'x.htm')
+    old = ml.source_path, ml._ctx
+    ml.source_path = lambda *a: sheet
+    ml._ctx = {'verify': {}, 'via_scores': {}, 'flags': collections.Counter(), 'audits': {}, 'signoff': {},
+               'unparsed': {'2006/Outdoor/x': 'not-results'}, 'out_of_scope': set()}
+    got = []
+    try:
+        for row in ('<td>1</td><td>Brunswick</td><td>103</td>', '<td>1</td><td>Kristin Slotnick</td><td>12.56</td>'):
+            open(sheet, 'w').write(row * 40)
+            got.append(ml.confidence('x.json', 2006, 'Outdoor', 'x', {'events': []}, 0, 0)['confidence'])
+    finally:
+        ml.source_path, ml._ctx = old
+    assert got == ['not-results', 'suspect'], got
+
+
 def test_pdf_split_relay_left_column_one_name_header():
     """Southwestern 2016 page 13: the left column heads only relays ("Team
     Relay Finals" at x=6), the right one a single 'Name' table; the page
