@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2159454,
+"exact/alias": 2159457,
 "code": 258261,
 "truncation": 123779,
-"athlete-continuity": 52467,
+"athlete-continuity": 52752,
 "mascot": 28638,
 "bare name + level context": 28546,
-"manual (file rule)": 26984,
+"manual (file rule)": 26981,
 "co-op label": 15432,
 "unresolved": 12913,
 "state-tagged (auto entry)": 9874,
@@ -17,12 +17,12 @@
 "debris": 757,
 "later-hs": 642,
 "ambiguous": 593,
-"company": 430,
 "co-op label -> host (co-op not active)": 183,
-"blank": 173
+"blank": 173,
+"company": 145
 },
 "methods_by_strings": {
-"exact/alias": 4366,
+"exact/alias": 4367,
 "state-tagged (auto entry)": 1572,
 "unresolved": 1177,
 "code": 672,
@@ -39,7 +39,7 @@
 "file-expansion": 12,
 "later-hs": 2
 },
-"distinct_strings": 10536,
+"distinct_strings": 10537,
 "note": "'raw' keys are whitespace-collapsed school strings exactly as printed. 'overrides' are per-file answers (year/season/file-stem) that differ from the string's global id."
 },
 "raw": {
@@ -532,10 +532,10 @@
 "context_dependent": true,
 "flags": [
 "athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 10/34)",
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 14/49)",
 "athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 24/56)",
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 9/36)",
-"athletes contradict name match (me-hs-mt-ararat -> me-ms-mt-ararat, 17/18)",
-"athletes contradict name match (me-hs-mt-ararat -> me-ms-mt-ararat, 27/29)"
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 46/48)",
+"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 9/36)"
 ],
 "how": "code"
 },
@@ -563,10 +563,10 @@
 "how": "exact/alias"
 },
 "South Portland High School": {
-"rows": 15946,
+"rows": 15975,
 "seasons": {
 "Indoor": 4501,
-"Outdoor": 9495,
+"Outdoor": 9524,
 "XC": 1950
 },
 "years": [
@@ -909,10 +909,10 @@
 "how": "exact/alias"
 },
 "Cheverus": {
-"rows": 11437,
+"rows": 11424,
 "seasons": {
 "Indoor": 4172,
-"Outdoor": 4711,
+"Outdoor": 4698,
 "XC": 2554
 },
 "years": [
@@ -924,10 +924,10 @@
 "how": "exact/alias"
 },
 "Gorham High School": {
-"rows": 11189,
+"rows": 11190,
 "seasons": {
 "Indoor": 3055,
-"Outdoor": 5144,
+"Outdoor": 5145,
 "XC": 2990
 },
 "years": [
@@ -2061,11 +2061,11 @@
 "how": "exact/alias"
 },
 "Mount Ararat High School": {
-"rows": 7112,
+"rows": 7105,
 "seasons": {
 "Indoor": 1798,
 "XC": 905,
-"Outdoor": 4409
+"Outdoor": 4402
 },
 "years": [
 2003,
@@ -2074,13 +2074,10 @@
 "id": "me-hs-mt-ararat",
 "method": "exact",
 "by_id": {
-"me-hs-mt-ararat": 6935,
+"me-hs-mt-ararat": 6928,
 "me-hs-mt-abram": 177
 },
 "context_dependent": true,
-"flags": [
-"athletes contradict name match (me-hs-mt-ararat -> me-hs-mt-abram, 4/4)"
-],
 "how": "exact/alias"
 },
 "Scarborough Middle School": {
@@ -2194,24 +2191,6 @@
 },
 "how": "exact/alias"
 },
-"Portland High School": {
-"rows": 6552,
-"seasons": {
-"Indoor": 1912,
-"Outdoor": 3165,
-"XC": 1475
-},
-"years": [
-2003,
-2027
-],
-"id": "me-hs-portland",
-"method": "exact",
-"flags": [
-"athletes contradict name match (me-hs-portland -> me-hs-south-portland, 11/12)"
-],
-"how": "exact/alias"
-},
 "Cony": {
 "rows": 6525,
 "seasons": {
@@ -2237,6 +2216,21 @@
 "flags": [
 "athletes contradict name match (me-ms-cony -> club-augusta-track, 2/2)"
 ],
+"how": "exact/alias"
+},
+"Portland High School": {
+"rows": 6522,
+"seasons": {
+"Indoor": 1912,
+"Outdoor": 3135,
+"XC": 1475
+},
+"years": [
+2003,
+2027
+],
+"id": "me-hs-portland",
+"method": "exact",
 "how": "exact/alias"
 },
 "South Portla": {
@@ -5595,9 +5589,9 @@
 "how": "exact/alias"
 },
 "Mount Abram High School": {
-"rows": 2284,
+"rows": 2291,
 "seasons": {
-"Outdoor": 2205,
+"Outdoor": 2212,
 "XC": 79
 },
 "years": [
@@ -6558,6 +6552,30 @@
 },
 "how": "manual (file rule)"
 },
+"Waynflete": {
+"rows": 1758,
+"seasons": {
+"Indoor": 19,
+"Outdoor": 316,
+"XC": 1423
+},
+"years": [
+2003,
+2026
+],
+"id": "me-hs-waynflete",
+"method": "exact",
+"by_id": {
+"me-hs-waynflete": 1538,
+"me-ms-waynflete": 220
+},
+"context_dependent": true,
+"by_level": {
+"hs": "me-hs-waynflete",
+"ms": "me-ms-waynflete"
+},
+"how": "exact/alias"
+},
 "Winthrop Middle School": {
 "rows": 1751,
 "seasons": {
@@ -6570,30 +6588,6 @@
 ],
 "id": "me-ms-winthrop",
 "method": "exact",
-"how": "exact/alias"
-},
-"Waynflete": {
-"rows": 1745,
-"seasons": {
-"Indoor": 19,
-"Outdoor": 303,
-"XC": 1423
-},
-"years": [
-2003,
-2026
-],
-"id": "me-hs-waynflete",
-"method": "exact",
-"by_id": {
-"me-hs-waynflete": 1525,
-"me-ms-waynflete": 220
-},
-"context_dependent": true,
-"by_level": {
-"hs": "me-hs-waynflete",
-"ms": "me-ms-waynflete"
-},
 "how": "exact/alias"
 },
 "Nya": {
@@ -12284,9 +12278,6 @@
 ],
 "id": "me-hs-mt-abram",
 "method": "exact",
-"flags": [
-"athletes contradict name match (me-hs-mt-abram -> me-hs-mt-ararat, 3/21)"
-],
 "how": "exact/alias"
 },
 "SKOW": {
@@ -16941,7 +16932,7 @@
 "method": "exact",
 "flags": [
 "athletes contradict name match (me-hs-mt-abram -> me-hs-mt-ararat, 5/14)",
-"athletes contradict name match (me-hs-mt-abram -> me-hs-mt-ararat, 9/27)"
+"athletes contradict name match (me-hs-mt-abram -> me-hs-mt-ararat, 7/27)"
 ],
 "how": "exact/alias"
 },
@@ -56062,23 +56053,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"C. Point": {
-"rows": 15,
-"seasons": {
-"Outdoor": 15
-},
-"years": [
-2019,
-2019
-],
-"id": "me-hs-chop-point",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-chop-point": 15
-},
-"context_dependent": true,
-"how": "manual (file rule)"
-},
 "Mount Blue Junior High Scho": {
 "rows": 15,
 "seasons": {
@@ -61424,6 +61398,23 @@
 "id": "oos-auto-ct-xavier",
 "method": "exact",
 "how": "state-tagged (auto entry)"
+},
+"C. Point": {
+"rows": 12,
+"seasons": {
+"Outdoor": 12
+},
+"years": [
+2019,
+2019
+],
+"id": "me-hs-chop-point",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-chop-point": 12
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Phillip W Sugg Middle School": {
 "rows": 12,
@@ -96677,6 +96668,19 @@
 ],
 "id": "me-ms-dirigo",
 "method": "exact+season-words",
+"how": "exact/alias"
+},
+"Chop Point": {
+"rows": 3,
+"seasons": {
+"Outdoor": 3
+},
+"years": [
+2019,
+2019
+],
+"id": "me-hs-chop-point",
+"method": "exact",
 "how": "exact/alias"
 },
 "Hampden Academy 'B'": {
@@ -199094,6 +199098,7 @@
 },
 "2018/Outdoor/ResultsCHEV": {
 "South Portland": "me-hs-south-portland",
+"Waynflete": "me-hs-waynflete",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook"
 },
@@ -199102,6 +199107,7 @@
 "Gorham": "me-hs-gorham",
 "Scarborough": "me-hs-scarborough",
 "South Portland": "me-hs-south-portland",
+"Waynflete": "me-hs-waynflete",
 "Westbrook": "me-hs-westbrook",
 "Westbrook High School": "me-hs-westbrook",
 "Windham": "me-hs-windham"
@@ -199289,7 +199295,8 @@
 "Windham": "me-hs-windham"
 },
 "2018/Outdoor/ResultsSOPORT": {
-"South Portland": "me-hs-south-portland"
+"South Portland": "me-hs-south-portland",
+"Waynflete": "me-hs-waynflete"
 },
 "2018/Outdoor/ResultsSP": {
 "Biddeford": "me-hs-biddeford",
@@ -204586,11 +204593,7 @@
 "Lisbon/Oak Hill": "coop-ot-lisbon-oak-hill"
 },
 "2019/Outdoor/ms-mvc-next-to-last-chance-throwers-meet-2019": {
-"Monmouth Academy": "me-hs-monmouth",
-"Mount Ararat High School": "me-hs-mt-ararat"
-},
-"2019/Outdoor/ms-mvc-spruce-mt-rich-winthrop-dirigo-chop-point-wiscasset-2019": {
-"C. Point": "me-hs-chop-point"
+"Monmouth Academy": "me-hs-monmouth"
 },
 "2019/Outdoor/ms-wmc-cape-poland-traip-academy-gng-2019": {
 "Gray-New Gloucester High School": "me-hs-gray-ng",
