@@ -2858,6 +2858,13 @@ FILE_CODES = {
     ('Outdoor', 2010, 'ms-kvac-camden-hills-rockland-lincoln-medomak-2010'): {'ICS': 'me-hs-islesboro'},   # Mahan, Schoppe, Cilley: the high school's
     # 'Ma' Pierce at the 2006 TA invitational is Massabesic (the sheet's relays print 'Massabesic'), not Mattanawcook
     ('Outdoor', 2006, 'TAACIgirls'): {'Ma': 'me-hs-massabesic'},
+    # b04a (2004): BULLDOGS at the SMAA meet is Portland (Roberts, Neang, Otim on their other sheets); 'win' at Class B is Winslow
+    # (Byrne, McAvoy: Winslow at the KVAC B meet the week before)
+    ('Outdoor', 2004, 'smaa04'): {'BULLDOGS': 'me-hs-portland', 'WIND': 'me-hs-windham'},   # (the builder read WIND as Deering; its relays print Windham)
+    ('Outdoor', 2004, 'classb04g'): {'win': 'me-hs-winslow'},
+    ('Outdoor', 2004, 'wmc04'): {'Gorham High School indoor tra': 'me-hs-gorham'},
+    ('Outdoor', 2004, 'ban17april04b'): {'Nokomis Region High': 'me-hs-nokomis'},
+    ('Outdoor', 2004, 'ban17april04g'): {'Nokomis Region High': 'me-hs-nokomis'},
 }
 
 # Out-of-state schools printed 'Town, ST' at the Festival of Champions (2004-05 festival heats, 2022 FOC). The resolver reads

@@ -104,6 +104,11 @@ def norm_event(name):
     return name
 def parse(text):
     text = re.sub(r'\A(\s*)irls (?=\S.*\n\s*=+\s*\n)', r'\1Girls ', text)   # a paste that lost its first letter (Lisbon 2017): the whole first race went unread
+    if not re.search(r'(?m)^\s*(?:=+\s*$|Event\s+\d)', text):
+        # Meet Manager's plain print (MVC 2003): no "Event n" and no rulers, the title right above its column header
+        text, plain = re.subn(r'(?m)^((?:Boys|Girls|Men|Women) \S.*)\n(?:[ \t]*\n)*(?=[ \t]+(?:Name|School|Team)[ \t].*(?:Finals|Prelims))', r'\1\n====\n', text)
+        if plain:   # its rows without a place: " --- Lincoln, Corey    Wiscasset High School    DQ"
+            text = re.sub(r'(?m)^( +)---(?= \S)', r'\1 --', text)
     lines = text.split('\n')
     events = []; rankings = []
     cur = None; sec = 'Finals'; mode = None; hdr = None; i = 0

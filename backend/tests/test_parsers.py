@@ -4854,6 +4854,67 @@ def test_milesplit_two_spaces_inside_a_school_name():
         ('Alexander Kellough', 'South Portland', '12.70'), ('Sam South', 'Portland', '12.90')]
 
 
+def test_paragraph_relays_with_legs_or_exhibition():
+    """Hampden 17 April 2004 lists each relay's runners in place of a squad letter: 19 relays went unread; Oxford Hills
+    19 May 2011's 'B' teams print an x before the time: 8 more."""
+    from backend.parsers.newsprint import ParagraphNewsParser
+    d = ParagraphNewsParser().parse("""<pre>
+Boys 4x100 Meter Relay
+ 1, HAMPDEN ACADEMY (Jeremy Tyler , Chris Standley , Chris Hawkins , Brad Simms
+ ), 50.50. 2, Caribou High School (Shane Jones , Corey Vincent , Ethan Willey ,
+ Matt Wong ), 52.80.
+Girls 4x100 Meter Relay
+ 1, Brunswick 2011 Spring 'A' 52.15. 2, Mt. Ararat High School 'A' 53.55. 3,
+ Mt. Ararat High School 'B' x57.81. --, Brunswick 2011 Spring 'B' X58.65.
+</pre>""", 'x.htm', 'Outdoor')
+    a, b = d['events']
+    assert [(r['school'], r['result'], len(r['athletes'])) for r in a['results']] == [
+        ('HAMPDEN ACADEMY', '50.50', 4), ('Caribou High School', '52.80', 4)]
+    assert a['results'][1]['athletes'][3] == 'Matt Wong'
+    assert [(r['school'], r['result'], r.get('exhibition')) for r in b['results']] == [
+        ('Brunswick 2011 Spring', '52.15', None), ('Mt. Ararat High School', '53.55', None),
+        ('Mt. Ararat High School', '57.81', True), ('Brunswick 2011 Spring', '58.65', True)]
+
+
+def test_milesplit_plain_meet_manager_print():
+    """MVC 2003: no 'Event n' and no rulers; the whole championship went unread."""
+    from backend import milesplit as M
+    ev, _ = M.read_racetab_or_hytek("""University of Southern Maine                     's MEET MANAGER  6:50 PM  5/31/03  Page 1
+                                              Results
+Boys 100 Meter Dash
+     Name                         School                      Prelims          H#
+Preliminaries
+   1 Cayer, Dylan                 Mt. Valley High School        11.95 q         2
+Boys 100 Meter Dash
+     Name                         School                       Finals               Points
+Finals
+   1 Gallant, Brent               Mt. Valley High School        11.39                 10
+Boys 800 Meter Run
+     Name                         School                       Finals               Points
+   4 Clark, Troy                  Lisbon High School          2:09.80                  4
+   5 Burke, Joshua                Mt. Valley High School     J2:09.80                  2
+(Boys 800 Meter Run)
+     Name                         School                       Finals               Points
+   8 Talmage, Taylor              Mt. Abram                   2:14.58
+ --- Lincoln, Corey               Wiscasset High School            DQ
+Boys 4x100 Meter Relay
+     Team                         Relay                        Finals          H#   Points
+   1 Mt. Valley High School       A                             46.31           2     10
+      1) Westleigh, Eric   2) Blais, Jon        3) Cayer, Dylan      4) Gallant, Brent
+""")
+    rl = ev.pop()
+    assert (rl['event'], rl['is_relay'], rl['results'][0]['school'], rl['results'][0]['result'], len(rl['results'][0]['athletes'])) == (
+        'Boys 4x100 Meter Relay', True, 'Mt. Valley High School A', '46.31', 4)   # the squad letter goes when the file is written
+    dq = ev[-1]['results'].pop()
+    assert (dq['athlete'], dq['place'], dq['result']) == ('Lincoln, Corey', None, 'DQ')
+    assert [(e['event'], r['athlete'], r['school'], r['result'], r['type']) for e in ev for r in e['results']] == [
+        ('Boys 100 Meter Dash', 'Cayer, Dylan', 'Mt. Valley High School', '11.95', 'Prelims'),
+        ('Boys 100 Meter Dash', 'Gallant, Brent', 'Mt. Valley High School', '11.39', 'Finals'),
+        ('Boys 800 Meter Run', 'Clark, Troy', 'Lisbon High School', '2:09.80', 'Finals'),
+        ('Boys 800 Meter Run', 'Burke, Joshua', 'Mt. Valley High School', '2:09.80', 'Finals'),
+        ('Boys 800 Meter Run', 'Talmage, Taylor', 'Mt. Abram', '2:14.58', 'Finals')]
+
+
 def test_milesplit_first_heading_without_its_first_letter():
     """Lisbon 2017: the paste starts 'irls 100 Meter Dash' and all 30 finishers went unread."""
     from backend import milesplit as M

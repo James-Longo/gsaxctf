@@ -380,7 +380,8 @@ class VerticalTokensParser(BaseParser):
 
 class ParagraphNewsParser(BaseParser):
     HEADER_RE = re.compile(r'^(Girls|Boys|Women|Men)\s+(.{3,60})$', re.I)
-    RELAY_ENTRY = re.compile(r"^(\d+|--)[,.]\s*(.+?)\s+'?([A-D])'?\s+([\dO:.]+|DNF|DQ|DNS)$")
+    # "Morse High School 'A' 48.06", "Mt. Ararat 'B' x57.81" (exhibition), "HAMPDEN ACADEMY (Jeremy Tyler , ... ), 50.50"
+    RELAY_ENTRY = re.compile(r"^(?:\d+|--)[,.]\s*(.+?)(?:\s+'?[A-D]'?|\s*\(([^)]*)\),?)\s+([xX]?)([\dO:.]+|DNF|DQ|DNS)$")
     INDIV_ENTRY = re.compile(r'^(\d+|--)[,.]\s*(.+)$')
 
     def parse(self, text, meet_url, season_type):
@@ -437,10 +438,12 @@ class ParagraphNewsParser(BaseParser):
                 if is_relay:
                     m = self.RELAY_ENTRY.match(entry)
                     if m:
-                        mark = m.group(4).replace('O', '0')
-                        results.append({'school': m.group(2).strip(), 'result': mark,
-                                        'athletes': [], 'grade': '',
-                                        'type': 'Prelims' if is_prelim else 'Finals'})
+                        row = {'school': m.group(1).strip(), 'result': m.group(4).replace('O', '0'),
+                               'athletes': [x.strip() for x in (m.group(2) or '').split(',') if x.strip()],
+                               'grade': '', 'type': 'Prelims' if is_prelim else 'Finals'}
+                        if m.group(3):
+                            row['exhibition'] = True
+                        results.append(row)
                     continue
                 m = self.INDIV_ENTRY.match(entry)
                 if not m:
