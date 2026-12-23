@@ -2867,6 +2867,42 @@ FILE_CODES = {
     ('Outdoor', 2004, 'wmc04'): {'Gorham High School indoor tra': 'me-hs-gorham'},
     ('Outdoor', 2004, 'ban17april04b'): {'Nokomis Region High': 'me-hs-nokomis'},
     ('Outdoor', 2004, 'ban17april04g'): {'Nokomis Region High': 'me-hs-nokomis'},
+    # 2026-12-23: the relays' runners are Elan's in their own events at this meet
+    ('Outdoor', 2003, 'ham17may03'): {'Buccaneers': 'me-hs-elan'},
+    # 2026-12-23: Scots is Bonny Eagle: 21 of 21 athletes on its other sheets, and the meet's Bonny Eagle relays
+    ('Outdoor', 2005, 'smaab'): {'Scots': 'me-hs-bonny-eagle'},
+    # 2026-12-23: the 'Gng' athletes of these high-school meets are Gray-New Gloucester HS; the relay label went to the middle school
+    ('Indoor', 2004, 'wmcboys'): {'Gng High School': 'me-hs-gray-ng'},
+    ('Indoor', 2004, 'wmcgirls'): {'Gng High School': 'me-hs-gray-ng'},
+    ('Indoor', 2005, 'wmc1A'): {'Gng High School': 'me-hs-gray-ng'},
+    ('Indoor', 2005, 'wmc2a'): {'Gng High School': 'me-hs-gray-ng'},
+    ('Indoor', 2005, 'wmc3'): {'Gng High School': 'me-hs-gray-ng'},
+    ('Indoor', 2005, 'wmc4'): {'Gng High School': 'me-hs-gray-ng'},
+    ('Indoor', 2005, 'wmc5a'): {'Gng High School': 'me-hs-gray-ng'},
+    ('Indoor', 2005, 'wmcchamps'): {'Gng High School': 'me-hs-gray-ng'},
+    # 2026-12-23: the club-named relays' runners are the Newport/Nokomis middle-school athletes of the same sheet
+    ('Outdoor', 2009, 'almquistboys'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2009, 'almquistgirls'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2010, 'almquistboys'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2010, 'almquistgirls'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2010, 'ellsworthmiddleboys_may18'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2010, 'ellsworthmiddlegirls_may18'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2016, 'Bucksport-MS-boys'): {'Warriors Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2016, 'Bucksport-MS-girls'): {'Warriors Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2016, 'Reed-Brook-boys'): {'Warriors Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2016, 'Reeds-Brook-girls'): {'Warriors Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2017, 'EMMSTL-Boys-5.15.17'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2017, 'EMMSTL-Girls-5.15.17'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2017, 'Reeds-Brook-boys'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2017, 'Reeds-Brook-girls'): {'Warrior Track Club': 'me-ms-nokomis'},
+    ('Outdoor', 2017, 'brewermsboys_may18'): {'Warrior Track Club': 'me-ms-nokomis'},
+    # 2026-12-23: relay label of the sheet's Skowhegan ('Indoor') / HTC / Hawks-Hermon / Wiscasset HS / Exeter athletes
+    ('Indoor', 2011, 'kvac7'): {'Indoor Track and Field': 'me-hs-skowhegan'},
+    ('Outdoor', 2014, 'ms-almquist-middle-school-invitational-2014'): {'Hawks 2014': 'club-hermon-hawks-tc'},
+    ('Outdoor', 2021, 'wagner_ms_meet_results_5.10.21'): {'Hawks (Hermon) track Club': 'me-ms-hermon'},
+    ('Outdoor', 2021, 'Results-Wiscasett'): {'Wiscasset Middle High School': 'me-hs-wiscasset'},
+    ('Outdoor', 2021, 'Results'): {'Wiscasset Middle High School': 'me-hs-wiscasset'},
+    ('Outdoor', 2016, '160505Falmouth'): {'Exeter': 'oos-nh-phillips-exeter-academy'},
 }
 
 # Out-of-state schools printed 'Town, ST' at the Festival of Champions (2004-05 festival heats, 2022 FOC). The resolver reads

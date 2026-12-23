@@ -1,40 +1,40 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2160563,
+"exact/alias": 2160471,
 "code": 258076,
 "truncation": 123781,
-"athlete-continuity": 52704,
-"mascot": 28638,
-"bare name + level context": 28544,
-"manual (file rule)": 27019,
+"athlete-continuity": 52677,
+"mascot": 28634,
+"bare name + level context": 28517,
+"manual (file rule)": 27184,
 "co-op label": 15432,
-"unresolved": 12659,
+"unresolved": 12654,
 "state-tagged (auto entry)": 9911,
-"spelling (fuzzy)": 3205,
+"spelling (fuzzy)": 3197,
 "file-expansion": 2219,
 "debris-salvage": 1323,
 "debris": 757,
 "later-hs": 642,
-"ambiguous": 575,
+"ambiguous": 573,
 "co-op label -> host (co-op not active)": 183,
 "blank": 173,
 "company": 145
 },
 "methods_by_strings": {
-"exact/alias": 4362,
+"exact/alias": 4360,
 "state-tagged (auto entry)": 1572,
-"unresolved": 1168,
+"unresolved": 1166,
 "code": 670,
 "truncation": 538,
 "debris": 481,
 "debris-salvage": 479,
 "athlete-continuity": 442,
-"manual (file rule)": 303,
+"manual (file rule)": 309,
 "spelling (fuzzy)": 272,
-"bare name + level context": 84,
+"bare name + level context": 83,
 "co-op label": 80,
-"mascot": 37,
+"mascot": 36,
 "ambiguous": 23,
 "file-expansion": 12,
 "later-hs": 2
@@ -3183,10 +3183,12 @@
 "id": "me-hs-bonny-eagle",
 "method": "nickname+athletes",
 "by_id": {
-"me-hs-bonny-eagle": 4399,
-"me-hs-poland": 27
+"me-hs-bonny-eagle": 4426
 },
 "context_dependent": true,
+"flags": [
+"athletes disagree with file rule (me-hs-bonny-eagle -> me-hs-poland, 2/2)"
+],
 "how": "mascot"
 },
 "Edward Littl": {
@@ -16382,8 +16384,9 @@
 "id": "club-warrior-tc",
 "method": "exact",
 "by_id": {
-"club-warrior-tc": 255,
-"me-ms-rsu19": 31
+"club-warrior-tc": 237,
+"me-ms-rsu19": 31,
+"me-ms-nokomis": 18
 },
 "context_dependent": true,
 "flags": [
@@ -17308,6 +17311,9 @@
 ],
 "id": "me-hs-elan",
 "method": "exact",
+"flags": [
+"athletes contradict name match (me-hs-elan -> me-hs-bucksport, 6/22)"
+],
 "how": "exact/alias"
 },
 "Hall Dale Middle School": {
@@ -22605,8 +22611,18 @@
 2026
 ],
 "id": "oos-nh-exeter-high-school",
-"method": "exact",
-"how": "exact/alias"
+"method": "manual (file rule)",
+"by_id": {
+"oos-nh-exeter-high-school": 70,
+"oos-nh-phillips-exeter-academy": 66
+},
+"context_dependent": true,
+"by_season": {
+"Outdoor": "oos-nh-phillips-exeter-academy",
+"Indoor": "oos-nh-exeter-high-school",
+"XC": "oos-nh-exeter-high-school"
+},
+"how": "manual (file rule)"
 },
 "Buckfield Junior-Senior High School": {
 "rows": 136,
@@ -32382,7 +32398,7 @@
 "id": "me-hs-elan",
 "method": "athlete-continuity (overrode code)",
 "flags": [
-"athletes contradict name match (me-hs-bucksport -> me-hs-elan, 20/20)"
+"athletes contradict name match (me-hs-bucksport -> me-hs-elan, 21/21)"
 ],
 "how": "athlete-continuity"
 },
@@ -44071,9 +44087,13 @@
 2004,
 2005
 ],
-"id": "me-ms-gray-ng",
-"method": "bare-name+other-level",
-"how": "bare name + level context"
+"id": "me-hs-gray-ng",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-gray-ng": 27
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Portland High SC": {
 "rows": 27,
@@ -53071,11 +53091,9 @@
 "id": "club-hermon-hawks-tc",
 "method": "manual (file rule)",
 "by_id": {
-"club-hermon-hawks-tc": 15,
-"None": 2
+"club-hermon-hawks-tc": 17
 },
 "context_dependent": true,
-"unresolved_rows": 2,
 "how": "manual (file rule)"
 },
 "Jonesport-Beals HS": {
@@ -54302,6 +54320,11 @@
 ],
 "id": "club-warrior-tc",
 "method": "fuzzy",
+"by_id": {
+"club-warrior-tc": 8,
+"me-ms-nokomis": 8
+},
+"context_dependent": true,
 "how": "spelling (fuzzy)"
 },
 "Gorham Rec": {
@@ -70935,9 +70958,13 @@
 2021,
 2021
 ],
-"id": "me-ms-wiscasset",
-"method": "exact",
-"how": "exact/alias"
+"id": "me-hs-wiscasset",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-wiscasset": 8
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Veazie Middl": {
 "rows": 8,
@@ -74097,9 +74124,15 @@
 2021,
 2021
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-ms-hermon",
+"method": "manual (file rule)",
+"by_id": {
+"me-ms-hermon": 4,
+"None": 3
+},
+"context_dependent": true,
+"unresolved_rows": 3,
+"how": "manual (file rule)"
 },
 "Warsaw Middfe School": {
 "rows": 7,
@@ -84083,9 +84116,13 @@
 2003,
 2003
 ],
-"id": "me-hs-georges-valley",
-"method": "nickname",
-"how": "mascot"
+"id": "me-hs-elan",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-elan": 4
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Cape Ann Crusade": {
 "rows": 4,
@@ -119492,9 +119529,13 @@
 2011,
 2011
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-skowhegan",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-skowhegan": 1
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Una-Falmouth": {
 "rows": 1,
@@ -146505,6 +146546,7 @@
 "Searsport": "me-hs-searsport"
 },
 "2003/Outdoor/ham17may03": {
+"Buccaneers": "me-hs-elan",
 "Caribou": "me-hs-caribou",
 "Fort Kent": "me-hs-fort-kent",
 "PCHS": "me-hs-piscataquis"
@@ -147659,6 +147701,7 @@
 "Falmouth": "me-hs-falmouth",
 "Fryeburg": "me-hs-fryeburg",
 "Gng": "me-hs-gray-ng",
+"Gng High School": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Gorham High School indoor tra": null,
 "Greely": "me-hs-greely",
@@ -150066,6 +150109,7 @@
 "Falmouth": "me-hs-falmouth",
 "Free": "me-hs-freeport",
 "Gng": "me-hs-gray-ng",
+"Gng High School": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Hall-Dale": "me-hs-hall-dale",
@@ -150077,6 +150121,7 @@
 },
 "2005/Indoor/wmc2a": {
 "Gng": "me-hs-gray-ng",
+"Gng High School": "me-hs-gray-ng",
 "Greely": "me-hs-greely",
 "TRP": "me-hs-traip",
 "Warriors": "me-hs-wells"
@@ -150099,6 +150144,7 @@
 "Free": "me-hs-freeport",
 "Freeport High School": "me-hs-freeport",
 "Gng": "me-hs-gray-ng",
+"Gng High School": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Hall-Dale": "me-hs-hall-dale",
@@ -150113,6 +150159,7 @@
 "Falmouth": "me-hs-falmouth",
 "Free": "me-hs-freeport",
 "Gng": "me-hs-gray-ng",
+"Gng High School": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Hall-Dale": "me-hs-hall-dale",
@@ -150127,6 +150174,7 @@
 "Cape": "me-hs-cape-elizabeth",
 "Falmouth": "me-hs-falmouth",
 "Gng": "me-hs-gray-ng",
+"Gng High School": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "Richmond": "me-hs-richmond"
@@ -150144,6 +150192,7 @@
 "Falmouth": "me-hs-falmouth",
 "Free": "me-hs-freeport",
 "Gng": "me-hs-gray-ng",
+"Gng High School": "me-hs-gray-ng",
 "Gorham": "me-hs-gorham",
 "Greely": "me-hs-greely",
 "North Yarmouth Academy": "me-hs-nya",
@@ -150858,7 +150907,7 @@
 "NOBLE": "me-hs-noble",
 "Sanford": "me-hs-sanford",
 "Scarborough": "me-hs-scarborough",
-"Scots": "me-hs-poland",
+"Scots": "me-hs-bonny-eagle",
 "Thornton Academy": "me-hs-thornton",
 "Trojans": null,
 "WI": null,
@@ -163654,7 +163703,7 @@
 "Mount Desert Island": "me-ms-mdi-elementary",
 "Newport": "me-ms-nokomis",
 "Orono": "me-ms-orono",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2009/Outdoor/almquistgirls": {
 "BangorChristian": "me-ms-bangor-christian",
@@ -163669,7 +163718,7 @@
 "Mount Desert Island": "me-ms-mdi-elementary",
 "Newport": "me-ms-nokomis",
 "Orono": "me-ms-orono",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2009/Outdoor/andyvalley_april30": {
 "MAMS": "me-ms-mt-ararat"
@@ -167577,7 +167626,7 @@
 "Mount Desert Isl": "me-ms-mdi-elementary",
 "Mount Desert Island": "me-ms-mdi-elementary",
 "Newport": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2010/Outdoor/almquistgirls": {
 "Brewer": "me-ms-brewer",
@@ -167589,7 +167638,7 @@
 "Mount Desert Isl": "me-ms-mdi-elementary",
 "Mount Desert Island": "me-ms-mdi-elementary",
 "Newport": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2010/Outdoor/aroostookmeet_may18": {
 "Caribou": "me-hs-caribou",
@@ -168028,7 +168077,7 @@
 "Calvary Chapel": "me-ms-calvary-chapel",
 "Ellsworth": "me-ms-ellsworth",
 "Newport": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2010/Outdoor/ellsworthmiddlegirls_may10": {
 "BangorChristian": "me-ms-bangor-christian",
@@ -168043,7 +168092,7 @@
 "Calvary Chapel": "me-ms-calvary-chapel",
 "Ellsworth": "me-ms-ellsworth",
 "Newport": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2010/Outdoor/erskine_may4": {
 "Lawrence": "me-hs-lawrence",
@@ -170937,6 +170986,7 @@
 },
 "2011/Indoor/kvac7": {
 "Indoor": "me-hs-skowhegan",
+"Indoor Track and Field": "me-hs-skowhegan",
 "Lawrence": "me-hs-lawrence",
 "Lawrence High School": "me-hs-lawrence",
 "Mt. Blue": "me-hs-mt-blue",
@@ -171250,6 +171300,7 @@
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Brunswick": "me-hs-brunswick",
 "Ellsworth": "me-hs-ellsworth",
+"Exeter": "oos-nh-exeter-high-school",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Gorham": "me-hs-gorham",
@@ -183516,7 +183567,7 @@
 "Blue Hill": "me-ms-blue-hill",
 "Brewer": "me-ms-brewer",
 "Bucksport": "me-ms-bucksport",
-"Hawks 2014": null,
+"Hawks 2014": "club-hermon-hawks-tc",
 "LMS": "me-ms-leonard",
 "MDI": "me-ms-mdi-elementary",
 "Mattanawcook": "me-ms-mattanawcook",
@@ -183769,7 +183820,8 @@
 "2014/Outdoor/ms-pcms-middle-school-meet-2014": {
 "Hawks 2014": "club-hermon-hawks-tc",
 "Mattanawcook": "me-ms-mattanawcook",
-"Warriors Track": "club-warrior-tc"
+"Warriors Track": "club-warrior-tc",
+"Warriors Track Club": "club-warrior-tc"
 },
 "2014/Outdoor/ms-piscataquis-ms-meet-2014": {
 "Mattanawcook": "me-ms-mattanawcook",
@@ -185655,6 +185707,7 @@
 "Central": null,
 "Chariho - RI": "oos-auto-ri-chariho-richmond",
 "Ellsworth": "me-hs-ellsworth",
+"Exeter": "oos-nh-exeter-high-school",
 "Falmouth": "me-hs-falmouth",
 "Falmouth ME": "me-hs-falmouth",
 "Farmington": "col-umf",
@@ -189120,6 +189173,7 @@
 "Win": "me-hs-winthrop"
 },
 "2016/Outdoor/160505Falmouth": {
+"Exeter": "oos-nh-phillips-exeter-academy",
 "Falmouth": "me-hs-falmouth",
 "NYA": "me-hs-nya",
 "North Yarmouth Academy": "me-hs-nya",
@@ -189176,7 +189230,8 @@
 "Milford": "me-ms-lewis-libby",
 "Mount Desert": "me-ms-mdi-elementary",
 "Orono": "me-ms-orono",
-"Piscataquis": "me-ms-piscataquis"
+"Piscataquis": "me-ms-piscataquis",
+"Warriors Track Club": "club-warrior-tc"
 },
 "2016/Outdoor/Almquist-girls": {
 "Bangor Christian": "me-ms-bangor-christian",
@@ -189191,7 +189246,8 @@
 "Milford": "me-ms-lewis-libby",
 "Mount Desert": "me-ms-mdi-elementary",
 "Orono": "me-ms-orono",
-"Piscataquis": "me-ms-piscataquis"
+"Piscataquis": "me-ms-piscataquis",
+"Warriors Track Club": "club-warrior-tc"
 },
 "2016/Outdoor/Aloha-Relays": {
 "Southern Mai": "col-usm",
@@ -189239,7 +189295,8 @@
 "Bucksport": "me-ms-bucksport",
 "Ellsworth": "me-ms-ellsworth",
 "MDI": "me-ms-mdi-elementary",
-"Newport": "me-ms-nokomis"
+"Newport": "me-ms-nokomis",
+"Warriors Track Club": "me-ms-nokomis"
 },
 "2016/Outdoor/Bucksport-MS-boys-Results-4-27-16": {
 "Blue Hill": "me-ms-blue-hill",
@@ -189252,7 +189309,8 @@
 "Bucksport": "me-ms-bucksport",
 "Ellsworth": "me-ms-ellsworth",
 "MDI": "me-ms-mdi-elementary",
-"Newport": "me-ms-nokomis"
+"Newport": "me-ms-nokomis",
+"Warriors Track Club": "me-ms-nokomis"
 },
 "2016/Outdoor/Bucksport-MS-girls-results-4-27-16": {
 "Blue Hill": "me-ms-blue-hill",
@@ -189596,11 +189654,13 @@
 },
 "2016/Outdoor/PCMS-meet-boys": {
 "Milford": "me-ms-lewis-libby",
-"War": "club-warrior-tc"
+"War": "club-warrior-tc",
+"Warriors Track Club": "club-warrior-tc"
 },
 "2016/Outdoor/PCMS-meet-girls": {
 "Milford": "me-ms-lewis-libby",
-"War": "club-warrior-tc"
+"War": "club-warrior-tc",
+"Warriors Track Club": "club-warrior-tc"
 },
 "2016/Outdoor/Reed-Brook-boys": {
 "Bangor Christian": "me-ms-bangor-christian",
@@ -189608,7 +189668,8 @@
 "Hermon": "me-ms-hermon",
 "Newport": "me-ms-nokomis",
 "ORO": "me-ms-orono",
-"Orono": "me-ms-orono"
+"Orono": "me-ms-orono",
+"Warriors Track Club": "me-ms-nokomis"
 },
 "2016/Outdoor/Reeds-Brook-girls": {
 "Bangor Christian": "me-ms-bangor-christian",
@@ -189616,7 +189677,8 @@
 "Hermon": "me-ms-hermon",
 "Newport": "me-ms-nokomis",
 "ORO": "me-ms-orono",
-"Orono": "me-ms-orono"
+"Orono": "me-ms-orono",
+"Warriors Track Club": "me-ms-nokomis"
 },
 "2016/Outdoor/Results": {
 "Cape": "me-ms-cape-elizabeth",
@@ -193701,13 +193763,13 @@
 "Milford": "me-ms-lewis-libby",
 "Nokomis": "me-ms-nokomis",
 "SMS": "me-ms-sedomocha",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2017/Outdoor/EMMSTL-Girls-5.15.17": {
 "Milford": "me-ms-lewis-libby",
 "Nokomis": "me-ms-nokomis",
 "SMS": "me-ms-sedomocha",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2017/Outdoor/Ellsworth-MS-boys": {
 "Ellsworth": "me-ms-ellsworth"
@@ -194039,7 +194101,7 @@
 "LMS": "me-ms-leonard",
 "Nokomis": "me-ms-nokomis",
 "SMS": "me-ms-sedomocha",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2017/Outdoor/Reeds-Brook-boys-1": {
 "Mattanawcook": "me-ms-mattanawcook",
@@ -194049,7 +194111,7 @@
 "LMS": "me-ms-leonard",
 "Nokomis": "me-ms-nokomis",
 "SMS": "me-ms-sedomocha",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2017/Outdoor/Reeds-Brook-girls-1": {
 "Mattanawcook": "me-ms-mattanawcook",
@@ -194849,7 +194911,7 @@
 "MDI": "me-ms-mdi-elementary",
 "Mount Desert Island Middle Sch": "me-ms-mdi-elementary",
 "Nokomis": "me-ms-nokomis",
-"Warrior Track Club": "club-warrior-tc"
+"Warrior Track Club": "me-ms-nokomis"
 },
 "2017/Outdoor/brewermsboysmay11": {
 "Brewer": "me-ms-brewer",
@@ -203450,6 +203512,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Central": null,
 "Cumberland": "oos-auto-ri-cumberland",
+"Exeter": "oos-nh-exeter-high-school",
 "Falmouth": "me-hs-falmouth",
 "Gorham": "me-hs-gorham",
 "Hall-Dale": "me-hs-hall-dale",
@@ -203503,6 +203566,7 @@
 "Caribou": "me-hs-caribou",
 "Central": null,
 "Cumberland": "oos-auto-ri-cumberland",
+"Exeter": "oos-nh-exeter-high-school",
 "Falmouth": "me-hs-falmouth",
 "Framingham": "oos-ma-framingham-high-school",
 "Freeport": "me-hs-freeport",
@@ -208477,6 +208541,7 @@
 "Bucksport": "me-ms-bucksport",
 "CMS": "me-ms-central",
 "Ellsworth": "me-ms-ellsworth",
+"Hawks (Hermon) track Club": null,
 "Mattanawcook": "me-ms-mattanawcook",
 "Nokomis": "me-ms-nokomis"
 },
@@ -208825,7 +208890,8 @@
 },
 "2021/Outdoor/Results": {
 "Boothbay": "me-hs-boothbay",
-"Wiscasset": "me-hs-wiscasset"
+"Wiscasset": "me-hs-wiscasset",
+"Wiscasset Middle High School": "me-hs-wiscasset"
 },
 "2021/Outdoor/Results-2": {
 "Brewer": "me-hs-brewer",
@@ -208900,7 +208966,8 @@
 "Boothbay": "me-hs-boothbay",
 "Mountain Valley": "me-hs-mountain-valley",
 "Winthrop": "me-hs-winthrop",
-"Wiscasset": "me-hs-wiscasset"
+"Wiscasset": "me-hs-wiscasset",
+"Wiscasset Middle High School": "me-hs-wiscasset"
 },
 "2021/Outdoor/Results-Womens-5.04.21": {
 "Central": "me-hs-central",
@@ -209462,6 +209529,7 @@
 "Yarmouth High School": "me-hs-yarmouth"
 },
 "2021/Outdoor/nokomis_ms_meet_results_5.18.21": {
+"Hawks (Hermon) track Club": null,
 "Nokomis": "me-ms-nokomis"
 },
 "2021/Outdoor/old_town_ms_meet_results_5.12.21": {
@@ -209626,6 +209694,7 @@
 },
 "2021/Outdoor/wagner_ms_meet_results_5.10.21": {
 "CMS": "me-ms-central",
+"Hawks (Hermon) track Club": "me-ms-hermon",
 "Nokomis": "me-ms-nokomis"
 },
 "2021/Outdoor/wells-meet-results": {
@@ -212086,6 +212155,7 @@
 "Brunswick": "me-hs-brunswick",
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Cony": "me-hs-cony",
+"Exeter": "oos-nh-exeter-high-school",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Gorham": "me-hs-gorham",
@@ -212795,6 +212865,7 @@
 "Central": null,
 "Cranston East": "oos-ri-cranston-high-school-west",
 "Cumberland": "oos-auto-ri-cumberland",
+"Exeter": "oos-nh-exeter-high-school",
 "Exeter-West": null,
 "Falmouth": "me-hs-falmouth",
 "Farmington": "oos-auto-ct-farmington",
@@ -215704,6 +215775,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Cumberland": "oos-auto-ri-cumberland",
 "Dedham": "oos-auto-ma-dedham",
+"Exeter": "oos-nh-exeter-high-school",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Gardiner": "me-hs-gardiner",
@@ -217428,6 +217500,7 @@
 "2024/Indoor/usmrelays2023": {
 "Bonny Eagle": "me-hs-bonny-eagle",
 "Cape Elizabeth": "me-hs-cape-elizabeth",
+"Exeter": "oos-nh-exeter-high-school",
 "Freeport High School": "me-hs-freeport",
 "Gray New Glo": "me-hs-gray-ng",
 "Islesboro Ce": "me-hs-islesboro",
@@ -220795,6 +220868,7 @@
 "Dedham": "oos-auto-ma-dedham",
 "Dennis-Yarmo": null,
 "Dirigo": "me-hs-dirigo",
+"Exeter": "oos-nh-exeter-high-school",
 "Exeter-West": null,
 "Falmouth": "me-hs-falmouth",
 "Framingham": "oos-ma-framingham-high-school",
@@ -223078,6 +223152,7 @@
 "Cumberland": "oos-auto-ri-cumberland",
 "Dirigo": "me-hs-dirigo",
 "Ellsworth": "me-hs-ellsworth",
+"Exeter": "oos-nh-exeter-high-school",
 "Farmington": "oos-auto-ct-farmington",
 "Framingham": null,
 "Freeport": "me-hs-freeport",
@@ -223127,6 +223202,7 @@
 "Cape Elizabeth": "me-hs-cape-elizabeth",
 "Cumberland": "oos-auto-ri-cumberland",
 "Ellsworth": "me-hs-ellsworth",
+"Exeter": "oos-nh-exeter-high-school",
 "Exeter-West": "oos-auto-ri-exeter-w-gr",
 "Falmouth": "me-hs-falmouth",
 "Farmington": "oos-auto-ct-farmington",
@@ -224347,6 +224423,7 @@
 "Camden Hills": "me-hs-camden-hills",
 "Caribou": "me-hs-caribou",
 "Dirigo": "me-hs-dirigo",
+"Exeter": "oos-nh-exeter-high-school",
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
 "Hopkinton": null,
@@ -224368,6 +224445,7 @@
 "Caribou": "me-hs-caribou",
 "Cumberland": "oos-auto-ri-cumberland",
 "Dirigo": "me-hs-dirigo",
+"Exeter": "oos-nh-exeter-high-school",
 "Exeter-West": null,
 "Falmouth": "me-hs-falmouth",
 "Freeport": "me-hs-freeport",
@@ -224595,7 +224673,13 @@
 "Ellsworth High School": "me-hs-ellsworth",
 "Elm Street School": "me-ms-elm-street",
 "Erskine Academy": "me-hs-erskine",
-"Exeter High School": "oos-nh-exeter-high-school",
+"Exeter High School": {
+"id": "oos-nh-phillips-exeter-academy",
+"held": {
+"oos-nh-phillips-exeter-academy": 66,
+"oos-nh-exeter-high-school": 30
+}
+},
 "Falmouth High School": "me-hs-falmouth",
 "Falmouth Middle School": "me-ms-falmouth",
 "Forest Hills Consolidated School": "me-hs-forest-hills",
@@ -224729,8 +224813,8 @@
 "LimestoneMSSM": {
 "id": "coop-limestone-mssm",
 "held": {
-"coop-limestone-mssm": 3029,
-"me-hs-limestone": 340,
+"coop-limestone-mssm": 3026,
+"me-hs-limestone": 339,
 "me-hs-mssm": 21
 }
 },
@@ -230416,20 +230500,6 @@
 ],
 "id": null,
 "method": "manual (file rule: unidentified)",
-"how": "unresolved"
-},
-{
-"raw": "Hawks (Hermon) track Club",
-"rows": 7,
-"seasons": {
-"Outdoor": 7
-},
-"years": [
-2021,
-2021
-],
-"id": null,
-"method": "unresolved",
 "how": "unresolved"
 },
 {
@@ -240605,20 +240675,6 @@
 },
 {
 "raw": "h Worcester/Mackenzie",
-"rows": 1,
-"seasons": {
-"Indoor": 1
-},
-"years": [
-2011,
-2011
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Indoor Track and Field",
 "rows": 1,
 "seasons": {
 "Indoor": 1
