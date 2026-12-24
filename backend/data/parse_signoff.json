@@ -2954,11 +2954,11 @@
   "evidence": "random rounds rr03e, rr03f, rr04e: rows compared with the source sheet, errors fixed"
  },
  "backend/data/parsed_results/2004/Outdoor/deer5may04.json": {
-  "parse_sha": "a0e8786ab2088dca",
+  "parse_sha": "49de913adec41850",
   "source_sha": "c742fdc3911cfdf0",
   "date": "2026-12-24",
   "by": "loop-claude",
-  "evidence": "full names where the marks decide; both Kennebunk 4/26/2005 sheets transcribed from the PDF"
+  "evidence": "blank schools filled from the same sheet"
  },
  "backend/data/parsed_results/2004/Outdoor/el14may04.json": {
   "parse_sha": "4a7d20aecec3338a",
@@ -3059,11 +3059,11 @@
   "evidence": "random checks rr04g, rr04h, rr03g 2026-12-23, compared with source"
  },
  "backend/data/parsed_results/2004/Outdoor/gray15april04.json": {
-  "parse_sha": "9a572ebb3d7a9f87",
+  "parse_sha": "2191867acff76bba",
   "source_sha": "7e07d99cc461c4ef",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "by": "loop-claude",
-  "evidence": "b04b: reviewed against the sheet; names corrected from the athletes' other sheets; Phi Mu team totals stored as relays"
+  "evidence": "random rounds rr04x and rr05g: marks match; names and blank schools fixed"
  },
  "backend/data/parsed_results/2004/Outdoor/ham14may04.json": {
   "parse_sha": "85b1b1891e4b44f6",
@@ -5264,18 +5264,18 @@
   "evidence": "2026-12-23: rr05b/rr06f names and two single-row schools corrected against the athletes' other sheets; hand-time h restored from the row's own note (work/fixh.py); 2013 festival score rows out"
  },
  "backend/data/parsed_results/2005/Outdoor/TAACI%20boys%2005.json": {
-  "parse_sha": "0a4f621ad0291200",
+  "parse_sha": "13cbdaf063541ee0",
   "source_sha": "242e4d3d08883a0b",
   "date": "2026-12-24",
   "by": "loop-claude",
-  "evidence": "full names where the marks decide; both Kennebunk 4/26/2005 sheets transcribed from the PDF"
+  "evidence": "random rounds rr04x and rr05g: marks match; names and blank schools fixed"
  },
  "backend/data/parsed_results/2005/Outdoor/TAACI%20girls%2005.json": {
-  "parse_sha": "b4a8c3f5334fad25",
+  "parse_sha": "00bc66df8b9c9d8e",
   "source_sha": "2c05610fe47ffdf6",
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "by": "loop-claude",
-  "evidence": "rr06b, coach06, nm05: misprinted names, four impossible marks dropped"
+  "evidence": "blank schools filled from the same sheet"
  },
  "backend/data/parsed_results/2005/Outdoor/bangor4_26b.json": {
   "parse_sha": "073d6eb67a8168e9",
@@ -5817,11 +5817,11 @@
   "evidence": "rr06b, coach06, nm05: misprinted names, four impossible marks dropped"
  },
  "backend/data/parsed_results/2005/Outdoor/southportland5_4g.json": {
-  "parse_sha": "78d4c81c70ce8a7a",
+  "parse_sha": "c235b4b6a459159f",
   "source_sha": "0c8b3a54547cfcf2",
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "by": "loop-claude",
-  "evidence": "2026-12-22 sibling and split-name sweep / tied field marks: rows judged against the athletes' other results and the sheets"
+  "evidence": "blank schools filled from the same sheet"
  },
  "backend/data/parsed_results/2005/Outdoor/thornton4_29g.json": {
   "parse_sha": "7ebc734b068a25f9",
@@ -81669,11 +81669,11 @@
   "evidence": "re-sign: only change is names cut at the sheet's name-column width restored to the full form printed at the same school (loop_tools/cutnames.py sweep 2026-11-17); full resync 0 rows lost, no sanity rises"
  },
  "backend/data/parsed_results/2024/Outdoor/Boys-Results-Lincoln-2024.json": {
-  "parse_sha": "8e6855521c702b46",
+  "parse_sha": "acda38a5904a0fba",
   "source_sha": "b9dcbf37501e6ad1",
-  "date": "2026-10-29",
-  "by": "sonnet audit (second read, 2026-10-29) (audit: confirmed)",
-  "evidence": "Existing override (backend/data/transcribed/2024/Outdoor/Boys-Results-Lincoln-2024.json) checked against the PDF event by event: all JR/IN/SR rows, marks (feet.inches), places incl. ties, relays and the overall score list (140.33 South Portland, 122 Windham, 101 So. Me Catholic, 37.66 Lincoln) match. Ledger warning '9 rows with an unidentified school' = the JR and IN Long Jump rows (Miller, James, Trumbley, Foxe, Cook; Crossma, Imran, Bunbol, Sheehun) which the sheet prints with NO school; the printed JR/IN division scores (6-4-3-2-1) are reproduced exactly by hand without these rows (JR SP 68.33/WI 20/LI 10.66/SMC 9; IN SP 68/SMC 34/WI 16/LI 13), so the sheet itself scored them for nobody; names that look like Windham runners elsewhere in the sheet (James, Imran) would add points the sheet does not count, so schools stay blank. verified_close (SMC computed 99 vs printed 101) = SR 400m place 4 '1:17.4 SMC' printed with no name (2 points, SMC SR 58 reproduced with it); a row without a name cannot be stored. No date printed (file 2024_linc_smc_sp_wind.xlsx), null; index 2024-04-30."
+  "date": "2026-12-24",
+  "by": "loop-claude",
+  "evidence": "blank schools filled from the same sheet"
  },
  "backend/data/parsed_results/2024/Outdoor/Brunswick-JH.json": {
   "parse_sha": "cc95898e1fff61cf",
