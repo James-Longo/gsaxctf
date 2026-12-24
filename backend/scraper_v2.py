@@ -2479,15 +2479,18 @@ class Sub5ScraperV2:
 
     def web_date_days(self, date_str):
         """Every day a season-index date cell names: "January 9/10, 2015" ->
-        both days, "June 3-4, 2005" -> June 3 and 4. One day for a plain date."""
+        both days, "June 3-4, 2005" -> June 3 and 4, "June 3 & 10, 2006" (rained out,
+        run a week later) -> just those two. One day for a plain date."""
         first = self.parse_web_date(date_str)
         if not first:
             return set()
         days = {first}
-        m = re.search(r'(\d{1,2})\s*[-&/]\s*(\d{1,2})(?=\s*,|\s+\d{4})', date_str or '')
+        m = re.search(r'(\d{1,2})\s*([-&/])\s*(\d{1,2})(?=\s*,|\s+\d{4})', date_str or '')
         if m:
-            a, b = int(m.group(1)), int(m.group(2))
-            if a < b <= a + 6:
+            a, b = int(m.group(1)), int(m.group(3))
+            if m.group(2) == '&' and a < b <= a + 14:
+                days.add(first[:8] + f'{b:02d}')
+            elif a < b <= a + 6:
                 from datetime import date as _d, timedelta
                 d0 = _d.fromisoformat(first)
                 days |= {(d0 + timedelta(days=i)).isoformat() for i in range(b - a + 1)}

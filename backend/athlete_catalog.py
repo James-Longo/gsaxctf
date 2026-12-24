@@ -336,6 +336,20 @@ def same_letters(a, b):
     return (a or '').lower().split() == (b or '').lower().split()
 
 
+# first names cut off at a sheet's column width ('Russell-Bickford, Jennif'); only cuts that are no name themselves
+# and can end one way ('Micha', 'Corin', 'Natali', 'Alexandr' are names)
+CUT_FIRSTS = {'jennif': 'Jennifer', 'samanth': 'Samantha', 'samant': 'Samantha', 'rebecc': 'Rebecca',
+              'courtn': 'Courtney', 'zachar': 'Zachary', 'anthon': 'Anthony', 'jessic': 'Jessica',
+              'jacqueli': 'Jacqueline', 'meliss': 'Melissa', 'phoeb': 'Phoebe', 'dominiq': 'Dominique',
+              'chelse': 'Chelsea', 'mercede': 'Mercedes', 'ashto': 'Ashton', 'isaa': 'Isaac'}
+
+
+def whole_first(name):
+    """The shown name with a first name cut by the sheet's column written out."""
+    first, _, rest = name.partition(' ')
+    return f'{CUT_FIRSTS[first.lower()]} {rest}' if rest and first.lower() in CUT_FIRSTS else name
+
+
 def display_name(names_counts, first_freq=None, meets=None):
     """Canonical spelling for a cluster: a clean First Last in proper case,
     then the spelling with the most results (both word orders of one spelling
@@ -1617,7 +1631,7 @@ def build(rows=None, quiet=False):
             gender_conflicts.append(dict(
                 id=cid, gender=gender, rows=dict(by_g),
                 other=sorted(r for e in es if e['g'] != gender for r in e['races'])[:20]))
-        a = dict(id=cid, name=display_name(names, first_freq, name_meets), gender=gender, unit=es[0]['unit'],
+        a = dict(id=cid, name=whole_first(display_name(names, first_freq, name_meets)), gender=gender, unit=es[0]['unit'],
                  class_of=grads.most_common(1)[0][0] if grads else None,
                  primary_team=teams.most_common(1)[0][0], teams=sorted(teams),
                  sports=sorted(seasons), rows=sum(e['n'] for e in es),

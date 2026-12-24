@@ -1307,7 +1307,7 @@ def test_multi_day_web_date_keeps_the_files_own_day():
     assert s.web_date_days('December 28/29, 2021') == {'2021-12-28', '2021-12-29'}
     assert s.web_date_days('June 3-4, 2005') == {'2005-06-03', '2005-06-04'}
     assert s.web_date_days('October 25, 2008') == {'2008-10-25'}
-    assert s.web_date_days('June 3 & 10, 2006') == {'2006-06-03'}
+    assert s.web_date_days('June 3 & 10, 2006') == {'2006-06-03', '2006-06-10'}  # Class A states, rained out June 3
 
 
 def test_team_scores_reader_formats():

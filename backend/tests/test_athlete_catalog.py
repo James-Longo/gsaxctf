@@ -256,6 +256,12 @@ def test_display_name_counts_hyphen_forms_together_and_weighs_meets():
     assert display_name({'C Greeley': 28, 'Cody Greeley': 15}, None, m) == 'Cody Greeley'
 
 
+def test_first_name_cut_at_the_column_is_written_out():
+    from backend.athlete_catalog import whole_first
+    assert whole_first('Jennif Russell-Bickford') == 'Jennifer Russell-Bickford'
+    assert whole_first('Micha Jones') == 'Micha Jones' and whole_first('Jennif') == 'Jennif'
+
+
 def test_class_year_settles_only_when_grades_agree():
     from collections import Counter
     hs = [dict(unit='me-hs-x', ays={2018, 2019, 2020})]
