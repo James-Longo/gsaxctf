@@ -113,6 +113,15 @@ def test_surname_after_the_runner_graduated_is_not_her():
     assert not any('Lauren Lessard' in g and len([n for n in g if n == 'Lessard']) > 1 for g in groups)
     assert _together(groups, 'Lauren Lessard', 'Lessard')
 
+
+def test_high_school_surname_before_the_runners_freshman_year_is_not_her():
+    # Thornton: a 'Clark' raced the year before Kira Clark was a freshman; the 'Clark' of the year after may be Kira
+    hs = dict(unit='me-hs-thornton', team='Thornton Academy', event='Girls 5K Cross Country')
+    kira = [r[:10] + (9,) + r[11:] for r in [_row('Kira Clark', 2004, 'SMAA', '21:10', **hs), _row('Kira Clark', 2004, 'Festival', '21:00', **hs)]]
+    assert not _together(_runners(kira + [_row('Clark', 2003, 'Thornton Invite', '21:30', sid='clark--2003-xc', **hs)]), 'Kira Clark', 'Clark')
+    assert _together(_runners(kira + [_row('Clark', 2005, 'Thornton Invite', '21:05', sid='clark--2005-xc', **hs)]), 'Kira Clark', 'Clark')
+
+
 def test_two_schools_starting_one_year_join_in_either_order():
     # Riggs Peterson: Woodland XC in the fall of 2021, Union 122 from the spring of 2022 on
     w = dict(unit='me-ms-woodland', team='Woodland Elementary School')

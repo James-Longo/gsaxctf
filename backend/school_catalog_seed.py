@@ -2657,7 +2657,7 @@ FILE_CODES = {
     # 2005/Outdoor/TAACI%20boys%2005: K=Kennebunk High School (5/6); S=Sanford High School (13/15)
     ('Outdoor', 2005, 'TAACI%20boys%2005'): {'K': 'me-hs-kennebunk', 'S': 'me-hs-sanford'},
     # 2005/Outdoor/TAACI%20girls%2005: B=Biddeford High School (7/8); K=Kennebunk High School (6/6); S=Sanford High School (3/4); Sa=Sanford High School (2/2)
-    ('Outdoor', 2005, 'TAACI%20girls%2005'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk', 'S': 'me-hs-sanford', 'Sa': 'me-hs-sanford'},
+    ('Outdoor', 2005, 'TAACI%20girls%2005'): {'B': 'me-hs-biddeford', 'K': 'me-hs-kennebunk', 'M': 'me-hs-massabesic', 'S': 'me-hs-sanford', 'Sa': 'me-hs-sanford'},
     # 2005/Outdoor/marshwood4_26boys: D=Deering High School (14/16); Md=Marshwood High School (11/12); Wi=Windham High School (9/9)
     ('Outdoor', 2005, 'marshwood4_26boys'): {'D': 'me-hs-deering', 'Md': 'me-hs-marshwood', 'Wi': 'me-hs-windham'},
     # 2005/Outdoor/massabesic5_18: M=Massabesic High School (8/8)

@@ -915,6 +915,9 @@ def resolve_by_roster(roster, pairs):
                 return False
             if not near:
                 return set(e['ays']) <= set(f['ays'])
+            # (a high school's 'Clark' of spring 2004 is not Kira Clark, a freshman the next winter)
+            if f['grads'] and '-hs-' in f['key'].split('|')[0] and min(e['ays']) < f['grads'].most_common(1)[0][0] - 3:
+                return False
             # a season away: the runner's full name printed the year before or after
             return (all(min(abs(a - b) for b in f['ays']) <= 1 for a in e['ays'])
                     and (_mark_gap(e, f) or 0) <= .2)
