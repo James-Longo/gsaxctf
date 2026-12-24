@@ -1,13 +1,13 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2164526,
-"code": 258272,
+"exact/alias": 2164480,
+"code": 258238,
 "truncation": 123793,
-"athlete-continuity": 52196,
+"athlete-continuity": 52257,
 "mascot": 28633,
 "bare name + level context": 28519,
-"manual (file rule)": 27706,
+"manual (file rule)": 27725,
 "co-op label": 15433,
 "unresolved": 12538,
 "state-tagged (auto entry)": 9898,
@@ -25,12 +25,12 @@
 "exact/alias": 4359,
 "state-tagged (auto entry)": 1571,
 "unresolved": 1158,
-"code": 670,
+"code": 669,
 "truncation": 539,
 "debris": 481,
 "debris-salvage": 479,
-"athlete-continuity": 441,
-"manual (file rule)": 316,
+"athlete-continuity": 440,
+"manual (file rule)": 318,
 "spelling (fuzzy)": 271,
 "bare name + level context": 83,
 "co-op label": 81,
@@ -2331,6 +2331,9 @@
 "hs": "me-hs-sanford",
 "ms": "me-ms-sanford"
 },
+"flags": [
+"athletes contradict name match (me-hs-sanford -> me-hs-windham, 2/2)"
+],
 "how": "exact/alias"
 },
 "Dragons": {
@@ -13879,7 +13882,8 @@
 "ms": "me-ms-maranacook"
 },
 "flags": [
-"athletes contradict name match (me-hs-maranacook -> me-hs-marshwood, 8/8)"
+"athletes contradict name match (me-hs-maranacook -> me-hs-marshwood, 8/8)",
+"athletes disagree with file rule (me-hs-marshwood -> me-hs-noble, 2/2)"
 ],
 "how": "code"
 },
@@ -40421,8 +40425,8 @@
 2014
 ],
 "id": "me-ms-greely",
-"method": "code+ms-race",
-"how": "code"
+"method": "athlete-continuity (name suggested me-hs-greely)",
+"how": "athlete-continuity"
 },
 "Coe-Brown NH": {
 "rows": 34,
@@ -43633,12 +43637,12 @@
 2011
 ],
 "id": "me-hs-sanford",
-"method": "athlete-continuity",
+"method": "manual (file rule)",
 "by_id": {
 "me-hs-sanford": 28
 },
 "context_dependent": true,
-"how": "athlete-continuity"
+"how": "manual (file rule)"
 },
 "South Portalnd": {
 "rows": 28,
@@ -92046,8 +92050,12 @@
 2007
 ],
 "id": "me-hs-madison",
-"method": "athlete-continuity",
-"how": "athlete-continuity"
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-madison": 3
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Wash. Aca.": {
 "rows": 3,
@@ -158397,6 +158405,7 @@
 "Boothbay": "me-hs-boothbay",
 "Hall-Dale": "me-hs-hall-dale",
 "Jv Lisbon": "me-hs-lisbon",
+"Jv Madison 1": "me-hs-madison",
 "Jv Madison 2": "me-hs-madison",
 "Lisbon": "me-hs-lisbon",
 "Madison": "me-hs-madison",

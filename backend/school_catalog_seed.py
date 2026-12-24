@@ -1624,7 +1624,7 @@ FILE_RULES = [
     (['M'], 'XC', (2006, 2006), r'^kennebunk9_15boys$', 'me-hs-massabesic'),
     (['B'], 'XC', (2006, 2006), r'^thorntonboys10_13$', 'me-hs-biddeford'),
     (['Jv Lisbon'], 'XC', (2007, 2007), r'^MVC\-Girls\-10\-13$', 'me-hs-lisbon'),
-    (['Jv Madison 2'], 'XC', (2007, 2007), r'^MVC\-Girls\-10\-13$', 'me-hs-madison'),
+    (['Jv Madison 1', 'Jv Madison 2'], 'XC', (2007, 2007), r'^MVC\-Girls\-10\-13$', 'me-hs-madison'),
     (['G'], 'XC', (2007, 2007), r'^elgirls8_31$', 'me-hs-gardiner'),
     (['Mo'], 'XC', (2007, 2007), r'^elgirls8_31$', 'me-hs-morse'),
     (['Or'], 'XC', (2007, 2007), r'^ellsworthjvgirls$', 'me-hs-orono'),
@@ -2519,7 +2519,7 @@ FILE_CODES = {
     # 2011/XC/poland_sept30 "Poland Regional High School": P=Poland Regional (score 31/60 = ours; named in meet name+source+team block; surnames 14/14); W=Waynflete School (score 17/26 = ours; named in source+team block; surnames 18/18)
     ('XC', 2011, 'poland_sept30'): {'P': 'me-hs-poland', 'W': 'me-hs-waynflete'},
     # 2011/XC/sanfordboys_sept23 "Deering, Scarborough, Biddeford @ Sanford": B=Biddeford (named in meet name; surnames 9/9); D=Deering (score 57 = ours; named in meet name+team block; surnames 14/14); SC=Scarborough (named in meet name; surnames 20/20)
-    ('XC', 2011, 'sanfordboys_sept23'): {'B': 'me-hs-biddeford', 'D': 'me-hs-deering', 'SC': 'me-hs-scarborough'},
+    ('XC', 2011, 'sanfordboys_sept23'): {'B': 'me-hs-biddeford', 'D': 'me-hs-deering', 'SA': 'me-hs-sanford', 'SC': 'me-hs-scarborough'},
     # 2011/XC/sanfordgirls_sept23 "Deering, Scarborough, Biddeford @ Sanford": B=Biddeford (named in meet name; surnames 2/3); D=Deering (score 71 ~ ours 63; named in meet name+team block); SA=Sanford (score 35 = ours; named in meet name+team block; surnames 10/12); SC=Scarborough (named in meet name; surnames 6/9)
     ('XC', 2011, 'sanfordgirls_sept23'): {'B': 'me-hs-biddeford', 'D': 'me-hs-deering', 'SA': 'me-hs-sanford', 'SC': 'me-hs-scarborough'},
     # 2011/XC/yorkjrboys "Jr Boys Middle School Cross Country Festival at Fort Foster": Y=York MS (surnames 3/3)

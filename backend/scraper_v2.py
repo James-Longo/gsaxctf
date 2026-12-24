@@ -665,6 +665,17 @@ def initial_only(name):
     return len(first.rstrip('.')) == 1
 
 
+def xc_copy_by_row(k1, k2, meet_days):
+    """A sub5 XC sheet and a MileSplit copy of the same day: never drop one of them whole.
+    The larger one (MileSplit's boys + girls page) won, and took with it the runners only the
+    sub5 sheet lists (Sanford boys 9/23/2011: Miles 19:49, Dubois 24:00). The runner by runner
+    pass further down pairs the rows and keeps sub5's."""
+    if k1[1] != 'XC' or str(k1[2]).startswith('ms-') == str(k2[2]).startswith('ms-'):
+        return False
+    d1, d2 = (meet_days[k].most_common(1)[0][0] for k in (k1, k2))
+    return d1 == d2 and d1[:4].isdigit()
+
+
 def twin_drop_rule(drop_meets, winner_of, by_season, collector):
     """Return dropped(p) for the meets posted twice: a dropped copy's row goes only when
     a kept copy holds its race. A MileSplit copy leaves out races 'already held from' the
@@ -3722,12 +3733,14 @@ class Sub5ScraperV2:
         meet_rows = {}
         meet_initials = collections.Counter()
         meet_fine = collections.Counter()      # marks printed to hundredths (FAT)
+        meet_days = collections.defaultdict(collections.Counter)
         for perfs in collector.values():
             for p in perfs:
                 key = (p['year'], p['season'], p['meet_name'])
                 meet_rows.setdefault(key, set()).add(dup_row_key(p))
                 meet_initials[key] += initial_only(p.get('athlete_name'))
                 meet_fine[key] += bool(re.search(r'\.\d\d$', str(p.get('mark') or '')))
+                meet_days[key][str(p.get('date') or '')[:10]] += 1
         by_season = {}
         for key, rows in meet_rows.items():
             if len(rows) >= 20:
@@ -3764,6 +3777,8 @@ class Sub5ScraperV2:
                 for j in range(i + 1, len(pairs)):
                     (k1, r1), (k2, r2) = pairs[i], pairs[j]
                     if k1 in drop_meets or k2 in drop_meets:
+                        continue
+                    if xc_copy_by_row(k1, k2, meet_days):
                         continue
                     smaller = min(len(r1), len(r2))
                     if smaller and len(r1 & r2) / smaller >= 0.6:
