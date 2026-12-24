@@ -754,10 +754,10 @@
 "how": "exact/alias"
 },
 "Windham": {
-"rows": 14258,
+"rows": 14261,
 "seasons": {
 "Indoor": 5801,
-"Outdoor": 6503,
+"Outdoor": 6506,
 "XC": 1954
 },
 "years": [
@@ -767,7 +767,7 @@
 "id": "me-hs-windham",
 "method": "exact",
 "by_id": {
-"me-hs-windham": 12990,
+"me-hs-windham": 12993,
 "me-ms-windham": 1238,
 "None": 30
 },
@@ -956,10 +956,10 @@
 "how": "exact/alias"
 },
 "Deering": {
-"rows": 11028,
+"rows": 11030,
 "seasons": {
 "Indoor": 5922,
-"Outdoor": 4087,
+"Outdoor": 4089,
 "XC": 1019
 },
 "years": [
@@ -1158,10 +1158,10 @@
 "how": "exact/alias"
 },
 "Marshwood": {
-"rows": 9892,
+"rows": 9897,
 "seasons": {
 "Indoor": 2801,
-"Outdoor": 4380,
+"Outdoor": 4385,
 "XC": 2711
 },
 "years": [
@@ -1171,7 +1171,7 @@
 "id": "me-hs-marshwood",
 "method": "exact",
 "by_id": {
-"me-hs-marshwood": 9450,
+"me-hs-marshwood": 9455,
 "me-ms-marshwood": 442
 },
 "context_dependent": true,
@@ -31302,29 +31302,6 @@
 "method": "exact",
 "how": "exact/alias"
 },
-"Unknown": {
-"rows": 64,
-"seasons": {
-"XC": 18,
-"Outdoor": 44,
-"Indoor": 2
-},
-"years": [
-2003,
-2026
-],
-"id": "x-unknown",
-"method": "exact",
-"by_id": {
-"x-unknown": 62,
-"me-hs-thornton": 2
-},
-"context_dependent": true,
-"flags": [
-"athletes contradict name match (x-unknown -> me-hs-thornton, 2/2)"
-],
-"how": "exact/alias"
-},
 "MORSE HIGH SCHOOL": {
 "rows": 64,
 "seasons": {
@@ -32842,8 +32819,8 @@
 2014,
 2026
 ],
-"id": "me-hs-upper-kennebec",
-"method": "stem",
+"id": "me-hs-valley",
+"method": "exact",
 "how": "exact/alias"
 },
 "Burlington": {
@@ -33234,6 +33211,29 @@
 ],
 "id": "me-hs-woodland",
 "method": "exact",
+"how": "exact/alias"
+},
+"Unknown": {
+"rows": 54,
+"seasons": {
+"XC": 18,
+"Outdoor": 34,
+"Indoor": 2
+},
+"years": [
+2003,
+2026
+],
+"id": "x-unknown",
+"method": "exact",
+"by_id": {
+"x-unknown": 52,
+"me-hs-thornton": 2
+},
+"context_dependent": true,
+"flags": [
+"athletes contradict name match (x-unknown -> me-hs-thornton, 2/2)"
+],
 "how": "exact/alias"
 },
 "Scarborough - ME": {
@@ -97731,7 +97731,7 @@
 2023,
 2023
 ],
-"id": "me-hs-upper-kennebec",
+"id": "me-hs-valley",
 "method": "bare-name",
 "how": "bare name + level context"
 },
@@ -99681,7 +99681,7 @@
 2005,
 2005
 ],
-"id": "me-hs-upper-kennebec",
+"id": "me-hs-valley",
 "method": "stem",
 "how": "exact/alias"
 },
@@ -145319,7 +145319,7 @@
 2025,
 2025
 ],
-"id": "me-hs-upper-kennebec",
+"id": "me-hs-valley",
 "method": "truncation",
 "how": "truncation"
 },
@@ -152100,7 +152100,6 @@
 "Marshwood": "me-hs-marshwood",
 "TA": "me-hs-thornton",
 "Thornton": "me-hs-thornton",
-"Unknown": "x-unknown",
 "Win": "me-hs-windham",
 "Windham": "me-hs-windham"
 },
@@ -226232,10 +226231,6 @@
 "Central High School": "me-hs-central",
 "Central Middle School": "me-ms-central",
 "CentralDexter indoor track": "me-hs-central",
-"Chapel": {
-"id": null,
-"basis": "name only (no joined rows)"
-},
 "Chariho Regional High School": "oos-ri-chariho-regional-high-school",
 "Charlottetown Rural High School": "oos-pei-charlottetown-rural-high-school",
 "Cherryfield Elementary School": "me-ms-cherryfield",
@@ -226631,20 +226626,13 @@
 "Tremont Consolidated School": "me-ms-tremont",
 "Trenton Elementary School": "me-ms-trenton",
 "Tripp Middle School": "me-ms-tripp",
-"Trojans": "me-hs-thornton",
 "Troy A Howard Middle School": "me-ms-troy-howard",
 "Trumbull High School": "oos-ct-trumbull-high-school",
 "UnaFalmouth": null,
 "Unattached": "x-unattached",
 "Union 122 combined middleschool team": "me-ms-union-122",
-"Unknown blank": {
-"id": "x-unknown",
-"held": {
-"x-unknown": 13,
-"me-hs-scarborough": 2
-}
-},
-"Upper Kennebec Valley JuniorSenior High School": "me-hs-upper-kennebec",
+"Unknown blank": "x-unknown",
+"Upper Kennebec Valley JuniorSenior High School": "me-hs-valley",
 "Upper Kennebec Valley Middle School": "me-ms-upper-kennebec",
 "Valley High School": "me-hs-valley",
 "Valley River Mid": null,

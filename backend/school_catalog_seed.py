@@ -311,7 +311,10 @@ ME_HS = [
       'No. Yarmouth Academy'], ['NYA'], ['Panthers'], {}),
     ('me-hs-richmond', 'Richmond High School', 'Richmond', 'Richmond',
      ['Richmond', 'Richmond HS', 'Richmond High'], ['RICH', 'RIC'], ['Bobcats'], {}),
-    ('me-hs-valley', 'Valley High School', 'Bingham', 'Valley', ['Valley', 'Valley HS'], [], ['Cavaliers'],
+    # one school with two names: sheets of one week print either (Hartwell, Short and Louis in fall 2025; both at foxcroft5_20 2005)
+    ('me-hs-valley', 'Valley High School', 'Bingham', 'Valley',
+     ['Valley', 'Valley HS', 'Upper Kennebec Valley Junior-Senior High School', 'Upper Kennebec Valley High School',
+      'Upper Kennebec Valley', 'Upper Kennebec', 'Upper Kenneb', 'UK Valley High School'], [], ['Cavaliers'],
      {'middle_grades': 'me-ms-upper-kennebec'}),
     ('me-hs-forest-hills', 'Forest Hills Consolidated School', 'Jackman', 'Forest Hills',
      ['Forest Hills', 'Forest Hills HS'], [], ['Tigers'], {}),
@@ -407,9 +410,6 @@ ME_HS = [
     ('me-hs-casco-bay', 'Casco Bay High School', 'Portland', None, ['Casco Bay', 'Casco Bay HS', 'Casco Bay High School'], [], [], {}),
     ('me-hs-means', 'Maine Academy of Natural Sciences', 'Hinckley', None,
      ['Maine Academy of Natural Sciences', 'MeANS'], [], [], {}),
-    ('me-hs-upper-kennebec', 'Upper Kennebec Valley Junior-Senior High School', 'Bingham', None,
-     ['Upper Kennebec Valley', 'Upper Kennebec', 'Upper Kenneb', 'UK Valley High School'], [], [],
-     {'successor': 'me-hs-valley', 'middle_grades': 'me-ms-upper-kennebec'}),
     ('me-hs-lubec', 'Lubec High School', 'Lubec', None, ['Lubec', 'Lubec High School', 'Lubec High Schoo'], [], [], {'years': [None, 2010]}),   # closed June 2010
     ('me-hs-elan', 'Elan School', 'Poland', None,
      ['Elan', 'Elan School', 'The Elan School', 'ELAN School'], ['ELAN'], [],
