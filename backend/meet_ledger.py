@@ -60,6 +60,8 @@ def source_of(stem, doc):
         return 'coolrunning'
     if p == 'pph-manual':
         return 'press-herald'
+    if p == 'perf-manual':
+        return 'season-list'
     if stem.startswith('fiveks-'):
         return 'fiveksport'
     return 'sub5'

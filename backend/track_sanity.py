@@ -74,7 +74,7 @@ def counts(rows, year, season):
                 if BARE.match(m) and ft >= 3 and ft >= 0.8 * len(sec):
                     hits['bare number among feet-inches'].append((meet, ev, r['athlete_name'], m))
         sexes = {r['event'].split()[0] for r in rs}
-        if len({'Boys', 'Girls'} & sexes) == 1 and not re.search(r'boy|girl|men|women', meet, re.I):
+        if len({'Boys', 'Girls'} & sexes) == 1 and not re.search(r'boy|girl|men|women|^perf-', meet, re.I):  # perf- = season lists
             hits['one-gender meet'].append((meet, sorted(sexes), len(rs)))
         dates = {r['date'] for r in rs if r['date']}
         if len(dates) > 1:
