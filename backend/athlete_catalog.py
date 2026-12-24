@@ -901,6 +901,21 @@ def resolve_by_roster(roster, pairs):
 
     def one_runner(cs):
         return all(frozenset((x['key'], y['key'])) in joined for x, y in itertools.combinations(cs, 2))
+    # a two-word surname printed alone ('St. Amand') is not a first and a last name: of two sisters,
+    # Melissa and Jessica St Amand, it is the one on the team those years, or neither
+    tails = collections.defaultdict(list)
+    for f in full:
+        if len(f['toks']) >= 3:
+            tails[tuple(f['toks'][1:])].append(f)
+    for e in roster:
+        fs = [f for f in tails.get(tuple(e['toks']), []) if f is not e] if len(e['toks']) >= 2 else []
+        if len(fs) < 2 or one_runner(fs):
+            continue
+        here = [f for f in fs if set(e['ays']) <= set(f['ays']) and not e['races'] & f['races']]
+        off = {f['key'] for f in fs if not (one_runner(here) and f in here)}
+        for p in pairs:
+            if p['label'] == 'auto' and e['key'] in (p['a'], p['b']) and (p['b'] if p['a'] == e['key'] else p['a']) in off:
+                p['label'] = 'resolved'
     for e in roster:
         sf = _short_form(e)
         if not sf or any(len(m) > 1 for r, m in e['race_marks'].items() if r.split('|')[2] == 'XC'):
@@ -1257,7 +1272,10 @@ def _side(es, ys, cut):
     a, b = _clear_class(es, left[0], left[-1]), _clear_class(es, right[0], right[-1])
     if a and b:
         return True if abs(a - b) >= 3 else False if abs(a - b) <= 1 else None
-    young = 3 if es[0]['unit'].startswith('me-ms-') else 5
+    # (across two or more empty years, no grade printed before them, 6 at a high school: Hermon's Emily Bell put the shot in the winter
+    # of 2003; the one of 2006-07 was in grade 5 then)
+    young = 3 if es[0]['unit'].startswith('me-ms-') else 6 if '-hs-' in es[0]['unit'] and right[0] - left[-1] > 2 \
+        and not _class_votes(es, left[0], left[-1]) else 5
     for year, other in ((a, right), (b, left)):
         if year and not any(young <= 12 - (year - y) <= 14 for y in other):
             return True

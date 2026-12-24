@@ -126,6 +126,16 @@ def test_high_school_surname_before_the_runners_freshman_year_is_not_her():
     assert len(got) == 2, got
 
 
+def test_a_two_word_surname_alone_never_joins_two_sisters():
+    # Erskine: Melissa St Amand 2003-04, Jessica 2005-06, a bare 'St. Amand' in 2004
+    hs = dict(unit='me-hs-erskine', team='Erskine Academy', event='Girls 5K Cross Country')
+    rows = [_row('Melissa St Amand', y, f'KVAC {y}', '21:10', **hs) for y in (2003, 2004)] + \
+           [_row('Jessica St Amand', y, f'KVAC {y}', '21:40', **hs) for y in (2005, 2006)] + [_row('St. Amand', 2004, 'Cony', '21:05', **hs)]
+    got = _runners(rows)
+    assert _together(got, 'Melissa St Amand', 'St. Amand')
+    assert not _together(got, 'Melissa St Amand', 'Jessica St Amand')
+
+
 def test_two_schools_starting_one_year_join_in_either_order():
     # Riggs Peterson: Woodland XC in the fall of 2021, Union 122 from the spring of 2022 on
     w = dict(unit='me-ms-woodland', team='Woodland Elementary School')
@@ -433,6 +443,12 @@ def test_printed_grades_of_two_classes_with_years_empty_between():
     # a senior in 2006, a freshman in 2009: five school years, but two people
     rows = _career('Mohamed Ibrahim', [2005, 2006], 11) + _career('Mohamed Ibrahim', [2009, 2010], 9)
     assert _cuts(rows)[0] == {'mohamed-ibrahim-me-hs-madison': [2010]}
+
+
+def test_a_grade_school_child_in_a_high_school_meet_years_before_is_another_person():
+    # Hermon's Emily Bell: results in 2003, then a freshman in 2007; next door in time, she may be an early starter
+    assert _cuts(_career('Emily Bell', [2003], None) + _career('Emily Bell', [2007, 2008], 9))[0] == {'emily-bell-me-hs-madison': [2008]}
+    assert _cuts(_career('Emily Bell', [2005], None) + _career('Emily Bell', [2007, 2008], 9))[0] == {}
 
 
 def test_a_long_career_nothing_explains_is_reported_not_cut():
