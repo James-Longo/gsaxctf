@@ -2872,6 +2872,8 @@ FILE_CODES = {
     # 2026-12-23: Scots is Bonny Eagle: 21 of 21 athletes on its other sheets, and the meet's Bonny Eagle relays
     ('Outdoor', 2005, 'smaab'): {'Scots': 'me-hs-bonny-eagle'},
     # 2026-12-23: whole teams filed under the wrong school; counts = athletes found under the right one on their other sheets that year
+    ('Outdoor', 2005, 'camden5_3'): {'ICS': 'me-hs-islesboro'},   # a high-school meet; Anderson and Cowles are on its other high-school sheets
+    ('Outdoor', 2005, 'ehsboys562005'): {'Chapel': 'me-hs-calvary-chapel'},   # the relay and the team score (86) print 'Chapel'; its athletes at this meet are Calvary Chapel's
     ('Outdoor', 2005, 'scarborough5_20'): {'WHS': 'me-hs-windham'},   # Westbrook is spelled out on this sheet; 29 of 29 are WIND at smaab
     ('Outdoor', 2008, 'ms_orono_girls_5.1.08'): {'Lincoln': 'me-ms-mattanawcook'},   # the town of Lincoln: 30 of 30
     ('Outdoor', 2008, 'ms_orono_boys_5.1.08'): {'Lincoln': 'me-ms-mattanawcook'},   # the town of Lincoln: 28 of 28

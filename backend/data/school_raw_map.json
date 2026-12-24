@@ -2,14 +2,14 @@
 "_meta": {
 "methods_by_rows": {
 "exact/alias": 2164424,
-"code": 258286,
+"code": 258268,
 "truncation": 123780,
 "athlete-continuity": 52196,
 "mascot": 28633,
 "bare name + level context": 28519,
-"manual (file rule)": 27613,
+"manual (file rule)": 27631,
 "co-op label": 15432,
-"unresolved": 12654,
+"unresolved": 12653,
 "state-tagged (auto entry)": 9911,
 "spelling (fuzzy)": 3197,
 "file-expansion": 2219,
@@ -24,13 +24,13 @@
 "methods_by_strings": {
 "exact/alias": 4357,
 "state-tagged (auto entry)": 1572,
-"unresolved": 1166,
+"unresolved": 1165,
 "code": 670,
 "truncation": 538,
 "debris": 481,
 "debris-salvage": 479,
 "athlete-continuity": 441,
-"manual (file rule)": 313,
+"manual (file rule)": 314,
 "spelling (fuzzy)": 272,
 "bare name + level context": 83,
 "co-op label": 80,
@@ -7249,25 +7249,6 @@
 "method": "code",
 "how": "code"
 },
-"SP": {
-"rows": 1468,
-"seasons": {
-"XC": 704,
-"Indoor": 421,
-"Outdoor": 343
-},
-"years": [
-2003,
-2024
-],
-"id": "me-hs-south-portland",
-"method": "code",
-"by_id": {
-"me-hs-south-portland": 1468
-},
-"context_dependent": true,
-"how": "code"
-},
 "St. Dominic": {
 "rows": 1468,
 "seasons": {
@@ -7282,6 +7263,25 @@
 "id": "me-hs-st-dominic",
 "method": "exact",
 "how": "exact/alias"
+},
+"SP": {
+"rows": 1467,
+"seasons": {
+"XC": 704,
+"Indoor": 421,
+"Outdoor": 342
+},
+"years": [
+2003,
+2024
+],
+"id": "me-hs-south-portland",
+"method": "code",
+"by_id": {
+"me-hs-south-portland": 1467
+},
+"context_dependent": true,
+"how": "code"
 },
 "Carrabec High School": {
 "rows": 1465,
@@ -19092,8 +19092,8 @@
 "id": "me-ms-islesboro",
 "method": "code",
 "by_id": {
-"me-ms-islesboro": 164,
-"me-hs-islesboro": 45
+"me-ms-islesboro": 147,
+"me-hs-islesboro": 62
 },
 "context_dependent": true,
 "how": "code"
@@ -99691,9 +99691,15 @@
 2005,
 2005
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-calvary-chapel",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-calvary-chapel": 1,
+"None": 1
+},
+"context_dependent": true,
+"unresolved_rows": 1,
+"how": "manual (file rule)"
 },
 "Upper Kennebec Valley HS": {
 "rows": 2,
@@ -151550,7 +151556,7 @@
 "Orono": "me-hs-orono"
 },
 "2005/Outdoor/camden5_3": {
-"ICS": "me-ms-islesboro",
+"ICS": "me-hs-islesboro",
 "Mta": "me-hs-mt-ararat"
 },
 "2005/Outdoor/centralmainefrosh": {
@@ -151694,6 +151700,12 @@
 "Wiscassett": "me-hs-wiscasset",
 "Yarmouth": "me-hs-yarmouth",
 "Yarmouth High School": "me-hs-yarmouth"
+},
+"2005/Outdoor/ehsboys562005": {
+"Chapel": "me-hs-calvary-chapel"
+},
+"2005/Outdoor/ehsgirls562005": {
+"Chapel": null
 },
 "2005/Outdoor/el4_21_05": {
 "Bulldogs": "me-hs-lawrence",
@@ -236787,20 +236799,6 @@
 },
 {
 "raw": "1/2",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2005,
-2005
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Chapel",
 "rows": 2,
 "seasons": {
 "Outdoor": 2
