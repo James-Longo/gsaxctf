@@ -5281,6 +5281,16 @@ def test_high_school_meet_at_a_middle_school_is_not_graded_ms():
     assert grades('Aroostook Track Meet - 5/21/2003') == ['MS', 'MS']
 
 
+def test_class_year_grades():
+    """New England 2006 prints graduation years ('06 York'), read as grade 6; Dartmouth 2016 prints '09' for grade 9."""
+    from backend.scraper_v2 import class_year_grades as f
+    assert f(['06', '07', '08', '09'], 2006, 'Outdoor') == {'06': '12', '07': '11', '08': '10', '09': '9'}
+    assert f(['05', '08', '11', '9'], 2004, 'XC') == {'05': '12', '08': '9'}
+    assert f(['14', '17', ''], 2014, 'Indoor') == {'14': '12', '17': '9'}
+    assert f(['32'], 2026, 'Indoor') == {'32': '6'}
+    assert f(['09', '10', '12'], 2008, 'Indoor') == {}
+    assert f(['09', '99', '26', None, 'JR'], 2016, 'Indoor') == {}
+
 if __name__ == '__main__':
     qaqc._ensure_team_mapping()
     failed = 0

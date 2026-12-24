@@ -792,6 +792,22 @@ _LEG_GRADE = re.compile(r'\s+(?:FR|SO|JR|SR|Fr|So|Jr|Sr|[5-9]|1[0-2])$')
 _LEG_GRADE_CAPS = re.compile(r'\s+(?:FR|SO|JR|SR)$')
 
 
+def class_year_grades(grades, year, season):
+    """{printed: grade} for the graduation years a sheet prints in its grade column: '06' in spring 2006 is grade
+    12, '17' at the 2014 Bowdoin Relays grade 9. '09' alone is a zero-padded grade 9 (Hy-Tek), a class year only
+    beside another one ('06', '08'); a plain '10' to '12' reads as a grade."""
+    ay = int(year) + (season == 'XC')
+    out = {}
+    for g in {str(g).strip() for g in grades if g}:
+        m = re.fullmatch(r"'?(\d\d)", g)
+        left = 2000 + int(m.group(1)) - ay if m else -1
+        if m and (int(m.group(1)) > 12 and 0 <= left <= 7 or re.fullmatch(r'0[5-8]', g) and 0 <= left <= 3):
+            out[g] = str(12 - left)
+    if any(g.startswith('0') for g in out) and 0 <= 2009 - ay <= 3:
+        out['09'] = str(12 - (2009 - ay))
+    return out
+
+
 def heading_grade(event_name):
     """The one grade a race heading names ('Boys 100 Meter Dash 7th grade', 'Girls 6th 100 Meter',
     'Grade 8 Shot Put'), or None: a range ('5th/6th', '7th & 8th', '6th and under', 'open') names none.
@@ -3200,6 +3216,9 @@ class Sub5ScraperV2:
                             for r in eb.get('results') or [] if hg else []:
                                 if isinstance(r, dict):
                                     head_grades[(r.get('athlete') or r.get('athlete_name') or '', r.get('school') or r.get('team') or '')].add(hg)
+                class_years = class_year_grades(
+                    [r.get('grade') for eb in parsed_events if isinstance(eb, dict)
+                     for r in eb.get('results') or [eb] if isinstance(r, dict)], year, season)
                 event_dates = (file_data.get("event_dates") or {}) if isinstance(file_data, dict) else {}
                 for event_block in parsed_events:
                     if isinstance(event_block, dict) and "results" in event_block:
@@ -3271,10 +3290,11 @@ class Sub5ScraperV2:
                         # the place column was empty, so the class slid into the school's. The school map already
                         # reads the whole string; only the class is recovered)
                         row_grade = r.get("grade", "")
+                        row_grade = class_years.get(str(row_grade).strip(), row_grade)
                         zp = re.fullmatch(r'0([5-9])', row_grade.strip()) if isinstance(row_grade, str) else None
                         if zp and 2000 + int(zp.group(1)) < int(year):
                             # zero-padded Hy-Tek grade ('09 Mt Ararat ME', Dartmouth 2016): a class of 2009
-                            # can't run in 2016, so it is grade 9; '06' in 2004 is a class year, left as printed
+                            # can't run in 2016, so it is grade 9
                             row_grade = zp.group(1)
                         if isinstance(row_grade, str) and re.fullmatch(r'\s*[-\u2013\u2014]+\s*', row_grade):
                             row_grade = ''   # a dash for 'no year' (Marshwood/Sanford/Wells MS 2026, second sheet)
