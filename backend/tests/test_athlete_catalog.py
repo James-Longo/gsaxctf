@@ -120,6 +120,10 @@ def test_high_school_surname_before_the_runners_freshman_year_is_not_her():
     kira = [r[:10] + (9,) + r[11:] for r in [_row('Kira Clark', 2004, 'SMAA', '21:10', **hs), _row('Kira Clark', 2004, 'Festival', '21:00', **hs)]]
     assert not _together(_runners(kira + [_row('Clark', 2003, 'Thornton Invite', '21:30', sid='clark--2003-xc', **hs)]), 'Kira Clark', 'Clark')
     assert _together(_runners(kira + [_row('Clark', 2005, 'Thornton Invite', '21:05', sid='clark--2005-xc', **hs)]), 'Kira Clark', 'Clark')
+    # nor by way of the 'Clark' of Kira's own season
+    both = [_row('Clark', 2003, 'Thornton Invite', '21:30', sid='clark--2003-xc', **hs), _row('Clark', 2004, 'Thornton Invite', '21:05', sid='clark--2004-xc', **hs)]
+    got = _runners(kira + both)
+    assert len(got) == 2, got
 
 
 def test_two_schools_starting_one_year_join_in_either_order():

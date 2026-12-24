@@ -977,6 +977,12 @@ def resolve_by_roster(roster, pairs):
             if f and y in by_key and _short_form(by_key[y]) and f['grads'] \
                     and max(by_key[y]['ays']) > f['grads'].most_common(1)[0][0]:
                 p['label'] = 'resolved'
+            # (nor one before that runner's freshman year: 'Smith' 2003 is not Nicole, class of 2011;
+            # an eighth grader printed in full on the team that year stays)
+            if f and y in by_key and _short_form(by_key[y]) and f['grads'] and '-hs-' in f['key'].split('|')[0] \
+                    and min(by_key[y]['ays']) < f['grads'].most_common(1)[0][0] - 3 \
+                    and not set(by_key[y]['ays']) <= set(f['ays']):
+                p['label'] = 'resolved'
 
 
 # ---------------------------------------------------------------------------
