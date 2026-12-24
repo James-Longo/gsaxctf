@@ -1,16 +1,16 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2164460,
-"code": 258272,
-"truncation": 123780,
+"exact/alias": 2164526,
+"code": 258276,
+"truncation": 123793,
 "athlete-continuity": 52195,
 "mascot": 28633,
 "bare name + level context": 28519,
-"manual (file rule)": 27680,
-"co-op label": 15432,
-"unresolved": 12630,
-"state-tagged (auto entry)": 9911,
+"manual (file rule)": 27705,
+"co-op label": 15433,
+"unresolved": 12539,
+"state-tagged (auto entry)": 9898,
 "spelling (fuzzy)": 3196,
 "file-expansion": 2219,
 "debris-salvage": 1323,
@@ -22,18 +22,18 @@
 "company": 145
 },
 "methods_by_strings": {
-"exact/alias": 4357,
-"state-tagged (auto entry)": 1572,
-"unresolved": 1163,
+"exact/alias": 4359,
+"state-tagged (auto entry)": 1571,
+"unresolved": 1158,
 "code": 670,
-"truncation": 538,
+"truncation": 539,
 "debris": 481,
 "debris-salvage": 479,
 "athlete-continuity": 441,
-"manual (file rule)": 314,
+"manual (file rule)": 316,
 "spelling (fuzzy)": 271,
 "bare name + level context": 83,
-"co-op label": 80,
+"co-op label": 81,
 "mascot": 36,
 "ambiguous": 23,
 "file-expansion": 12,
@@ -3308,10 +3308,10 @@
 "how": "truncation"
 },
 "TA": {
-"rows": 4058,
+"rows": 4061,
 "seasons": {
 "Indoor": 2005,
-"Outdoor": 1285,
+"Outdoor": 1288,
 "XC": 768
 },
 "years": [
@@ -3321,7 +3321,7 @@
 "id": "me-hs-thornton",
 "method": "code",
 "by_id": {
-"me-hs-thornton": 4013,
+"me-hs-thornton": 4016,
 "me-ms-thornton": 45
 },
 "context_dependent": true,
@@ -7249,6 +7249,25 @@
 "method": "code",
 "how": "code"
 },
+"SP": {
+"rows": 1468,
+"seasons": {
+"XC": 704,
+"Indoor": 421,
+"Outdoor": 343
+},
+"years": [
+2003,
+2024
+],
+"id": "me-hs-south-portland",
+"method": "code",
+"by_id": {
+"me-hs-south-portland": 1468
+},
+"context_dependent": true,
+"how": "code"
+},
 "St. Dominic": {
 "rows": 1468,
 "seasons": {
@@ -7263,25 +7282,6 @@
 "id": "me-hs-st-dominic",
 "method": "exact",
 "how": "exact/alias"
-},
-"SP": {
-"rows": 1467,
-"seasons": {
-"XC": 704,
-"Indoor": 421,
-"Outdoor": 342
-},
-"years": [
-2003,
-2024
-],
-"id": "me-hs-south-portland",
-"method": "code",
-"by_id": {
-"me-hs-south-portland": 1467
-},
-"context_dependent": true,
-"how": "code"
 },
 "Carrabec High School": {
 "rows": 1465,
@@ -10303,10 +10303,10 @@
 "how": "exact/alias"
 },
 "K": {
-"rows": 760,
+"rows": 761,
 "seasons": {
 "XC": 641,
-"Outdoor": 119
+"Outdoor": 120
 },
 "years": [
 2003,
@@ -10315,7 +10315,7 @@
 "id": "me-hs-kennebunk",
 "method": "manual (file rule)",
 "by_id": {
-"me-hs-kennebunk": 567,
+"me-hs-kennebunk": 568,
 "me-ms-kennebunk": 176,
 "me-ms-king": 16,
 "None": 1
@@ -13957,12 +13957,10 @@
 "id": "me-hs-portland",
 "method": "athlete-continuity",
 "by_id": {
-"me-hs-portland": 199,
-"me-hs-poland": 186,
-"None": 6
+"me-hs-portland": 205,
+"me-hs-poland": 186
 },
 "context_dependent": true,
-"unresolved_rows": 6,
 "by_season": {
 "XC": "me-hs-poland",
 "Indoor": "me-hs-portland",
@@ -32537,9 +32535,13 @@
 "method": "athlete-continuity",
 "by_id": {
 "me-hs-ellsworth": 56,
-"None": 1
+"me-ms-easton": 1
 },
-"unresolved_rows": 1,
+"context_dependent": true,
+"by_season": {
+"Outdoor": "me-hs-ellsworth",
+"XC": "me-ms-easton"
+},
 "how": "athlete-continuity"
 },
 "02-Granite S": {
@@ -36545,9 +36547,9 @@
 2008,
 2008
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "oos-ct-hyde-school-at-woodstock",
+"method": "exact",
+"how": "exact/alias"
 },
 "Traip XC": {
 "rows": 43,
@@ -47713,9 +47715,9 @@
 2014,
 2014
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "oos-ct-hyde-school-at-woodstock",
+"method": "stem",
+"how": "exact/alias"
 },
 "Molly Ockutt": {
 "rows": 23,
@@ -55181,9 +55183,13 @@
 2008,
 2008
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "oos-ct-hyde-school-at-woodstock",
+"method": "manual (file rule)",
+"by_id": {
+"oos-ct-hyde-school-at-woodstock": 15
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "Winthrop HS": {
 "rows": 15,
@@ -58301,9 +58307,9 @@
 2005,
 2005
 ],
-"id": "oos-auto-ct-hyde",
-"method": "exact+state-tail",
-"how": "state-tagged (auto entry)"
+"id": "oos-ct-hyde-school-at-woodstock",
+"method": "truncation+state-tail",
+"how": "truncation"
 },
 "Hanover - NH": {
 "rows": 13,
@@ -101947,9 +101953,13 @@
 2010,
 2010
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "me-hs-berwick",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-berwick": 2
+},
+"context_dependent": true,
+"how": "manual (file rule)"
 },
 "10 St. Dominic Regional High": {
 "rows": 2,
@@ -113646,9 +113656,9 @@
 2005,
 2005
 ],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
+"id": "coop-limestone-mssm",
+"method": "exact",
+"how": "co-op label"
 },
 "Sant Bani": {
 "rows": 1,
@@ -152078,7 +152088,7 @@
 "2005/Outdoor/southportland5_4g": {
 "K": "me-hs-kennebunk",
 "Kennebunk": "me-hs-kennebunk",
-"P": null,
+"P": "me-hs-portland",
 "SP": "me-hs-south-portland",
 "TA": "me-hs-thornton"
 },
@@ -163078,6 +163088,7 @@
 },
 "2008/XC/hydeboys_oct18": {
 "H-B": "me-hs-hyde",
+"H-W": "oos-ct-hyde-school-at-woodstock",
 "R": "me-hs-richmond"
 },
 "2008/XC/hydegirls10_2": {
@@ -163086,6 +163097,7 @@
 },
 "2008/XC/hydegirls_oct18": {
 "H-B": "me-hs-hyde",
+"H-W": "oos-ct-hyde-school-at-woodstock",
 "R": "me-hs-richmond"
 },
 "2008/XC/jv_ot_meet_9.30.08": {
@@ -169374,6 +169386,7 @@
 "Sumner Memorial High School": "me-hs-sumner"
 },
 "2010/Outdoor/hebron_april24": {
+"Ber": "me-hs-berwick",
 "Hebron Academy": "me-hs-hebron",
 "North Yarmouth Academy": "me-hs-nya"
 },
@@ -176777,6 +176790,7 @@
 "Tigers": "me-hs-biddeford"
 },
 "2012/Outdoor/boys_bangor_may_7_2012": {
+"EXC": "me-hs-ellsworth",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -177328,6 +177342,7 @@
 "Old Orchard Beach": "me-hs-old-orchard"
 },
 "2012/Outdoor/girls_bangor_may_7_2012": {
+"EXC": "me-hs-ellsworth",
 "Mattanawcook": "me-hs-mattanawcook",
 "Mattanawcook Academy": "me-hs-mattanawcook",
 "Old Town": "me-hs-old-town",
@@ -211680,7 +211695,7 @@
 },
 "2021/XC/alms-xc-meet-1-girls-results": {
 "CCS": "me-ms-caribou",
-"EXC": null,
+"EXC": "me-ms-easton",
 "Woodland": "me-ms-woodland"
 },
 "2021/XC/auburn-girls-resuts": {
@@ -226119,7 +226134,6 @@
 "Auburn Middle School": "me-ms-auburn",
 "Augusta Track Club": "club-augusta-track",
 "Austin Preparatory School": "oos-ma-austin-preparatory-school",
-"BER": null,
 "Bangor Christian Schools": "me-hs-bangor-christian",
 "Bangor Christian Schools middle grades": "me-ms-bangor-christian",
 "Bangor ChristianPenobscot Christian": "me-hs-bangor-christian",
@@ -226225,7 +226239,7 @@
 "Durham Community School": "me-ms-durham",
 "DurhamFreeport combined RSU 5 MS team": "me-ms-durham-freeport",
 "EO Smith High School": "oos-ct-e-o-smith-high-school",
-"EXC": null,
+"EXC": "me-ms-easton",
 "East Grand School": "me-hs-east-grand",
 "East Greenwich High School": "oos-ri-east-greenwich-high-school",
 "Easton JuniorSenior High School": "me-hs-easton",
@@ -226281,7 +226295,6 @@
 "Greenville Consolidated School": "me-hs-greenville",
 "Greenville School middle grades": "me-ms-greenville",
 "HAWK": null,
-"HW": null,
 "HallDale High School": "me-hs-hall-dale",
 "HallDale Middle School": "me-ms-hall-dale",
 "Hampden Academy": "me-hs-hampden",
@@ -226318,6 +226331,7 @@
 },
 "HoultonHodgdonGHCA": "coop-houlton-hodgdon",
 "Hyde School": "me-hs-hyde",
+"Hyde School at Woodstock": "oos-ct-hyde-school-at-woodstock",
 "Indian Island School": "me-ms-indian-island",
 "Indoor TF": null,
 "Islesboro Central School": "me-hs-islesboro",
@@ -226341,10 +226355,6 @@
 "King Middle School": "me-ms-king",
 "KingsEdgehill School": "oos-ns-king-s-edgehill-school",
 "Knicks Track Club": {
-"id": null,
-"basis": "name only (no joined rows)"
-},
-"LCSMSSM High School": {
 "id": null,
 "basis": "name only (no joined rows)"
 },
@@ -226491,7 +226501,6 @@
 "id": null,
 "basis": "name only (no joined rows)"
 },
-"P I": null,
 "Pelham High School": "oos-nh-pelham-high-school",
 "Pembroke HS": null,
 "Pemetic Elementary School": "me-ms-pemetic",
@@ -227522,20 +227531,6 @@
 },
 {
 "raw": "06-Ruff Kutz Tr",
-"rows": 43,
-"seasons": {
-"Outdoor": 43
-},
-"years": [
-2008,
-2008
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "Hyde-Woodstock",
 "rows": 43,
 "seasons": {
 "Outdoor": 43
@@ -228607,20 +228602,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Hyde School - Woodstock",
-"rows": 23,
-"seasons": {
-"Outdoor": 23
-},
-"years": [
-2014,
-2014
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "Rock City St",
 "rows": 23,
 "seasons": {
@@ -229419,20 +229400,6 @@
 "years": [
 2007,
 2007
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "H-W",
-"rows": 15,
-"seasons": {
-"XC": 15
-},
-"years": [
-2008,
-2008
 ],
 "id": null,
 "method": "unresolved",
@@ -237114,20 +237081,6 @@
 "how": "unresolved"
 },
 {
-"raw": "Ber",
-"rows": 2,
-"seasons": {
-"Outdoor": 2
-},
-"years": [
-2010,
-2010
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
 "raw": "Pr Raci",
 "rows": 2,
 "seasons": {
@@ -240306,20 +240259,6 @@
 "rows": 1,
 "seasons": {
 "Indoor": 1
-},
-"years": [
-2005,
-2005
-],
-"id": null,
-"method": "unresolved",
-"how": "unresolved"
-},
-{
-"raw": "LCS/MSSM High School",
-"rows": 1,
-"seasons": {
-"Outdoor": 1
 },
 "years": [
 2005,

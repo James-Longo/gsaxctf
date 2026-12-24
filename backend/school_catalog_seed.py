@@ -608,7 +608,7 @@ COOPS = [
          evidence=['MPA OT 2025-26 C "Lisbon/Oak Hill"']),
     dict(id='coop-limestone-mssm', label='Limestone/MSSM', host='me-hs-mssm',
          members=['me-hs-limestone', 'me-hs-mssm'], seasons=['XC', 'Indoor', 'Outdoor'], genders=['Boys', 'Girls'],
-         years=[None, None], labels=['Limestone/MSSM', 'Limestone/MS', 'LCS/MSSM', 'Lim/MSSM', 'LIM/MSSM',
+         years=[None, None], labels=['Limestone/MSSM', 'Limestone/MS', 'LCS/MSSM', 'LCS/MSSM High School', 'Lim/MSSM', 'LIM/MSSM',
                                      'LimestoneMSSM'],
          evidence=['observed labels only (pre-2026 MPA lists not recovered)']),
     dict(id='coop-lisbon-st-dom', label='Lisbon/St. Dominic', host='me-hs-lisbon',
@@ -1353,6 +1353,7 @@ _OOS_SIMPLE = [
     ('CT', 'Joel Barlow High School', ['Joel Barlow']),
     ('CT', 'Tolland High School', ['Tolland']),
     ('CT', 'Greenwich High School', ['Greenwich']),
+    ('CT', 'Hyde School at Woodstock', ['Hyde-Woodstock']),
     ('PEI', 'Colonel Gray High School', ['Colonel Gray']),
     ('PEI', 'Charlottetown Rural High School', ['Charlottetown Rural', 'Charlottetown']),
     ('NS', 'J.H. Gillis Regional High School', ['JH Gillis', 'J.H. Gillis', 'Gillis']),
@@ -2668,7 +2669,10 @@ FILE_CODES = {
     # 2005/Outdoor/sanford4_27g: C=Cheverus High School (5/7); S=Sanford High School (6/7)
     ('Outdoor', 2005, 'sanford4_27g'): {'C': 'me-hs-cheverus', 'S': 'me-hs-sanford'},
     # 2005/Outdoor/southportland5_4g: K=Kennebunk High School (12/15)
-    ('Outdoor', 2005, 'southportland5_4g'): {'K': 'me-hs-kennebunk'},
+    ('Outdoor', 2005, 'southportland5_4g'): {'K': 'me-hs-kennebunk', 'P': 'me-hs-portland'},   # P: team line 'Portland 22'; Roberts, Mozdzynski, Alexander
+    ('XC', 2021, 'alms-xc-meet-1-girls-results'): {'EXC': 'me-ms-easton'},   # Brenna Carlow, Easton in every other meet that fall
+    ('XC', 2008, 'hydeboys_oct18'): {'H-W': 'oos-ct-hyde-school-at-woodstock'},   # team list: Hyde-Bath, Richmond High School, Hyde-Woodstock
+    ('XC', 2008, 'hydegirls_oct18'): {'H-W': 'oos-ct-hyde-school-at-woodstock'},
     # 2005/Outdoor/thornton4_29g: M=Marshwood High School (2/3)
     ('Outdoor', 2005, 'thornton4_29g'): {'M': 'me-hs-marshwood', 'Win': 'me-hs-windham'},
     # 2005/Outdoor/westbrook5_10: M=Catherine McAuley High School (7/7); S=Sanford High School (5/5); W=Westbrook High School (7/9)
@@ -2853,7 +2857,7 @@ FILE_CODES = {
     # 'Sabers' at the Foxcroft middle-school meet: its relay prints 'Calvary Chapel Middle School' and all ten run for Calvary elsewhere
     ('Outdoor', 2010, 'foxcroftmiddlegirls_may13'): {'WTC': 'club-warrior-tc', 'Sabers': 'me-hs-calvary-chapel'},
     ('Outdoor', 2010, 'foxcroftmiddleboys_may13'): {'Sabers': 'me-hs-calvary-chapel'},
-    ('Outdoor', 2010, 'hebron_april24'): {'N': 'me-hs-nya'},
+    ('Outdoor', 2010, 'hebron_april24'): {'N': 'me-hs-nya', 'Ber': 'me-hs-berwick'},   # Ber: Berwick Academy (prep-school meet)
     ('Outdoor', 2010, 'portlandboys_may17'): {'P': 'me-hs-portland'},   # SMAA at Fitzpatrick: SP, Cheverus, Deering, Portland
     ('Outdoor', 2010, 'gardiner_may13'): {'OAK': 'me-hs-oak-hill'},   # Ashley Beauparlant
     ('Outdoor', 2010, 'ms-smaa-boys-biddeford-marshwood-portland-windham-2010'): {'Porland': 'me-hs-portland'},
