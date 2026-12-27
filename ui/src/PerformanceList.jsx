@@ -1715,6 +1715,7 @@ function SeasonEntries({
                                                     const isDraftLeg = inLineup && !st.isEntered
                                                     const legDet = estimateLegDetail(ev, marksByAthlete[n], { season })
                                                     const legHint = fmtLegHint(legDet)
+                                                    const legPts = isActiveLeg && st.actEntry?.optimizedPts > 0 ? st.actEntry.optimizedPts / 4 : 0
                                                     const wasBaseLeg = !!(st.baseRel && baselineKeys.has(st.k) && relayRunners(st.baseRel).includes(n))
                                                     const isModLeg = isActiveLeg !== wasBaseLeg
                                                     const legSourceText = legDet
@@ -1722,6 +1723,7 @@ function SeasonEntries({
                                                         : 'No leg time estimate'
                                                     const tipText = [
                                                         short(ev),
+                                                        legPts > 0 ? `+${+legPts.toFixed(2)} pts (1/4 of +${+st.actEntry.optimizedPts.toFixed(1)})` : '',
                                                         legSourceText,
                                                         isActiveLeg ? 'On relay · Click to remove leg'
                                                             : isDraftLeg ? `Selected (${st.runners.length}/4 legs) · Click to remove`
@@ -1731,8 +1733,12 @@ function SeasonEntries({
                                                     return (
                                                         <td key={ev} className="num">
                                                             <Tip styled className={btnCls} aria-pressed={inLineup} onClick={() => toggleAthleteRelayLeg(ev, n)} tip={tipText}>
-                                                                <span>{inLineup ? 'leg' : (legHint || 'leg')}</span>
-                                                                {inLineup && legHint && <span className="ps-leg-sub">{legHint}</span>}
+                                                                <span>{legHint || 'leg'}</span>
+                                                                {legPts > 0 ? (
+                                                                    <span className="ps-cell-pts">+{+legPts.toFixed(2)}</span>
+                                                                ) : isDraftLeg ? (
+                                                                    <span className="ps-leg-sub">{st.runners.length}/4</span>
+                                                                ) : null}
                                                             </Tip>
                                                         </td>
                                                     )
@@ -1784,16 +1790,21 @@ function SeasonEntries({
                             const indEvs = candInd[n] || {}
                             const count = athleteCounts[n] || 0
                             const athEvents = [...new Set([...seasonRelays, ...Object.keys(indEvs)])].sort((a, b) => order(a) - order(b))
-                            const athPts = Object.values(indEvs).reduce((sum, entry) => {
+                            const indPts = Object.values(indEvs).reduce((sum, entry) => {
                                 const act = activeMap.get(entryKey(entry))
                                 return sum + (act?.optimizedPts || 0)
                             }, 0)
+                            const relPts = seasonRelays.reduce((sum, ev) => {
+                                const st = relayState[ev]
+                                return sum + (st.isEntered && st.runners.includes(n) && st.actEntry?.optimizedPts > 0 ? st.actEntry.optimizedPts / 4 : 0)
+                            }, 0)
+                            const athPts = indPts + relPts
                             return (
                                 <div key={n} className="ps-ath-card">
                                     <div className="ps-ath-card-head">
                                         <AthleteLinks name={n} athleteId={athleteIds[n]} team={team} isRelay={false} onOpenProfile={onOpenProfile} />
                                         <div className="ps-ath-card-meta">
-                                            {athPts > 0 && <span className="ps-ath-card-pts">+{+athPts.toFixed(1)}</span>}
+                                            {athPts > 0 && <span className="ps-ath-card-pts">+{+athPts.toFixed(2)}</span>}
                                             <span className={`ps-ev-count ${count > eventLimit ? 'ps-over' : count === eventLimit ? 'ps-full' : ''}`}>
                                                 {count}/{eventLimit}
                                             </span>
@@ -1808,6 +1819,7 @@ function SeasonEntries({
                                                 const isDraftLeg = inLineup && !st.isEntered
                                                 const legDet = estimateLegDetail(ev, marksByAthlete[n], { season })
                                                 const legHint = fmtLegHint(legDet)
+                                                const legPts = isActiveLeg && st.actEntry?.optimizedPts > 0 ? st.actEntry.optimizedPts / 4 : 0
                                                 const wasBaseLeg = !!(st.baseRel && baselineKeys.has(st.k) && relayRunners(st.baseRel).includes(n))
                                                 const isModLeg = isActiveLeg !== wasBaseLeg
                                                 const cls = `ps-m-chip ps-m-relay-chip ${isActiveLeg ? 'ps-entered' : isDraftLeg ? 'ps-draft-leg' : 'ps-avail'} ${isModLeg ? (isActiveLeg ? 'ps-mod-in' : 'ps-mod-out') : ''}`
@@ -1818,6 +1830,9 @@ function SeasonEntries({
                                                         <span className="ps-m-chip-mark">
                                                             {isActiveLeg ? (legHint || 'leg') : isDraftLeg ? `${st.runners.length}/4` : (legHint || 'leg')}
                                                         </span>
+                                                        {legPts > 0 && (
+                                                            <span className="ps-cell-pts">+{+legPts.toFixed(2)}</span>
+                                                        )}
                                                     </button>
                                                 )
                                             }

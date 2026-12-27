@@ -267,3 +267,59 @@ test('autoAssignRelays deduplicates replaced recorded relays when recomputing sl
     assert.equal(bRelays.length, 1, 'should contain only the replacement auto relay for team B, not both')
     assert.ok(!relayRunners(bRelays[0]).includes('Star'))
 })
+
+test('autoAssignRelays commits higher-scoring relay first so lower relay does not displace a 0.5-pt event', () => {
+    // Mirrors Owen Hughes (GSA 2027 Indoor): 2 pts in High Jump, 0.5 pts in Pole Vault, 0 pts in 200m.
+    // 4x800 scores 4 pts (1.0/leg > 0.5), 4x200 scores 1 pt (0.25/leg <= 0.5).
+    // Even if 4x200 is listed first, 4x800 must claim the 0-pt slot so Pole Vault (0.5) stays intact.
+    const mk = (pvcTeam, athlete_name, ev, mark, potentialPts, tempRank) => ({
+        pvcTeam, athlete_name, event: `Boys ${ev}`, originalCanonical: ev,
+        mark, potentialPts, tempRank, groupTitle: `Boys ${ev} (Indoor 2027)`,
+    })
+    const allInd = [
+        // Opponents so Owen scores +2 in HJ (5th), +0.5 in PV (tied 6th), 0 in 200m & 800m
+        ...[1, 2, 3, 4].map(i => mk('Opp', `HJ${i}`, 'High Jump', `5-${10 - i}`, TABLE[i - 1], i)),
+        ...[1, 2, 3, 4, 5].map(i => mk('Opp', `PV${i}`, 'Pole Vault', `${13 - i}-0`, TABLE[i - 1], i)),
+        mk('Opp', 'PV6', 'Pole Vault', '7-6', 0.5, 6),
+        ...[1, 2, 3, 4, 5, 6].map(i => mk('Opp', `S${i}`, '200m Dash', `23.${i}0`, TABLE[i - 1], i)),
+        ...[1, 2, 3, 4, 5, 6].map(i => mk('Opp', `M${i}`, '800m Run', `2:0${i}.00`, TABLE[i - 1], i)),
+        // Team A: Owen has 2 scoring events (HJ +2, PV +0.5 -> 1 open slot) and is faster than A5 in both 200m and 800m
+        mk('A', 'Owen', 'High Jump', '5-0', 2, 5),
+        mk('A', 'Owen', 'Pole Vault', '7-6', 0.5, 6),
+        mk('A', 'Owen', '200m Dash', '26.50', 0, 12),
+        mk('A', 'Owen', '800m Run', '2:22.00', 0, 8),
+        mk('A', 'A2', '800m Run', '2:20.00', 0, 8),
+        mk('A', 'A3', '800m Run', '2:25.00', 0, 9),
+        mk('A', 'A4', '800m Run', '2:30.00', 0, 10),
+        mk('A', 'A5', '800m Run', '2:40.00', 0, 11),
+        mk('A', 'A2', '200m Dash', '27.00', 0, 13),
+        mk('A', 'A3', '200m Dash', '27.50', 0, 13),
+        mk('A', 'A4', '200m Dash', '27.80', 0, 13),
+        mk('A', 'A5', '200m Dash', '28.00', 0, 14),
+    ]
+    const recRel = [
+        ...[1, 2, 3].map(i => ({
+            isRelay: true, pvcTeam: `R${i}`, athlete_name: `R${i}a, R${i}b, R${i}c, R${i}d`,
+            event: 'Boys 4x800m Relay', mark: `8:${30 + i * 5}.00`, potentialPts: TABLE[i - 1], tempRank: i,
+            groupTitle: 'Boys 4x800m Relay (Indoor 2027)',
+        })),
+        ...[1, 2, 3, 4, 5].map(i => ({
+            isRelay: true, pvcTeam: `S${i}`, athlete_name: `S${i}a, S${i}b, S${i}c, S${i}d`,
+            event: 'Boys 4x200m Relay', mark: `1:${35 + i}.00`, potentialPts: TABLE[i - 1], tempRank: i,
+            groupTitle: 'Boys 4x200m Relay (Indoor 2027)',
+        })),
+    ]
+    const opts = slow([])
+    const base = chooseEntries(allInd, recRel, 3, opts)
+    const { baselineEntries } = autoAssignRelays(allInd, recRel, base, 3, {
+        seasonRelays: ['4x200m Relay', '4x800m Relay'], season: 'Indoor', year: '2027', ...opts,
+    })
+    const owenInd = baselineEntries.filter(e => !e.isRelay && e.athlete_name === 'Owen').map(e => e.originalCanonical)
+    assert.ok(owenInd.includes('High Jump'), 'Owen keeps High Jump (+2)')
+    assert.ok(owenInd.includes('Pole Vault'), 'Owen keeps Pole Vault (+0.5)')
+    const rel4x8 = baselineEntries.find(e => e.isRelay && e.pvcTeam === 'A' && e.event === 'Boys 4x800m Relay')
+    const rel4x2 = baselineEntries.find(e => e.isRelay && e.pvcTeam === 'A' && e.event === 'Boys 4x200m Relay')
+    assert.ok(rel4x8 && relayRunners(rel4x8).includes('Owen'), 'Owen runs the 4-pt 4x800 relay')
+    assert.ok(rel4x2 && !relayRunners(rel4x2).includes('Owen'), 'Owen is not pulled off PV for the 1-pt 4x200 relay')
+})
+

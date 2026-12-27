@@ -407,6 +407,8 @@ export function autoAssignRelays(individual, recordedRelays, baselineEntries, li
     const EPS = 1e-9
 
     for (const gender of ['Boys', 'Girls']) {
+        // Precompute candidates and recorded relay times for every scoring relay in this gender
+        const relayJobs = new Map() // ev -> { relayBase, tab, recTimes, teamsNeeding, candsByTeam }
         for (const relayBase of seasonRelays) {
             const ev = `${gender} ${relayBase}`
             const tab = table ? table({ event: ev, isRelay: true }) : [10, 8, 6, 4, 2, 1]
@@ -431,86 +433,90 @@ export function autoAssignRelays(individual, recordedRelays, baselineEntries, li
                     candsByTeam.set(team, cands)
                 }
             })
-            if (!teamsNeeding.length) continue
+            if (teamsNeeding.length) {
+                relayJobs.set(ev, { relayBase, tab, recTimes, teamsNeeding, candsByTeam })
+            }
+        }
+        if (!relayJobs.size) continue
 
-            const teamInfo = (team) => candsByTeam.get(team).map(c => {
-                const inds = athInd.get(c.who) || []
-                const rels = athRelCount.get(c.who) || 0
-                const open = (inds.length + rels) < limit
-                const low = inds[0] || null
-                const cost = open ? 0 : (low ? (curPtsByKey.get(entryKey(low)) ?? 0) : Infinity)
-                return { ...c, open, low, cost }
-            })
+        const teamInfo = (cands) => cands.map(c => {
+            const inds = athInd.get(c.who) || []
+            const rels = athRelCount.get(c.who) || 0
+            const open = (inds.length + rels) < limit
+            const low = inds[0] || null
+            const cost = open ? 0 : (low ? (curPtsByKey.get(entryKey(low)) ?? 0) : Infinity)
+            return { ...c, open, low, cost }
+        })
 
-            const ptsFor = (sec, otherTimes) => {
-                const rank = 1 + otherTimes.filter(x => x < sec - EPS).length
-                const tied = 1 + otherTimes.filter(x => Math.abs(x - sec) <= EPS).length
-                return tiePoints(tab, rank, tied)
+        const ptsFor = (tab, sec, otherTimes) => {
+            const rank = 1 + otherTimes.filter(x => x < sec - EPS).length
+            const tied = 1 + otherTimes.filter(x => Math.abs(x - sec) <= EPS).length
+            return tiePoints(tab, rank, tied)
+        }
+
+        const evalTeam = (cands, tab, otherTimes) => {
+            const items = teamInfo(cands)
+            let best = null
+            const consider = (pick, requireShare) => {
+                if (pick.length < 4) return
+                const sec = pick.reduce((s, c) => s + c.sec, 0)
+                const actualPts = ptsFor(tab, sec, otherTimes)
+                if (requireShare) {
+                    for (const c of pick) {
+                        if (!c.open && !(actualPts / 4 > c.cost + EPS)) return
+                    }
+                }
+                const droppedCost = pick.reduce((s, c) => s + (c.open ? 0 : c.cost), 0)
+                const net = actualPts - droppedCost
+                const droppedCount = pick.filter(c => !c.open).length
+                if (!best
+                    || net > best.net + EPS
+                    || (Math.abs(net - best.net) <= EPS && (sec < best.sec - EPS
+                        || (Math.abs(sec - best.sec) <= EPS && droppedCount < best.droppedCount)))) {
+                    best = { runners: pick, sec, pts: actualPts, net, droppedCount }
+                }
             }
 
-            const evalTeam = (team, otherTimes) => {
-                const items = teamInfo(team)
-                let best = null
-                const consider = (pick, requireShare) => {
-                    if (pick.length < 4) return
-                    const sec = pick.reduce((s, c) => s + c.sec, 0)
-                    const actualPts = ptsFor(sec, otherTimes)
-                    if (requireShare) {
-                        for (const c of pick) {
-                            if (!c.open && !(actualPts / 4 > c.cost + EPS)) return
-                        }
-                    }
-                    const droppedCost = pick.reduce((s, c) => s + (c.open ? 0 : c.cost), 0)
-                    const net = actualPts - droppedCost
-                    const droppedCount = pick.filter(c => !c.open).length
-                    if (!best
-                        || net > best.net + EPS
-                        || (Math.abs(net - best.net) <= EPS && (sec < best.sec - EPS
-                            || (Math.abs(sec - best.sec) <= EPS && droppedCount < best.droppedCount)))) {
-                        best = { runners: pick, sec, pts: actualPts, net, droppedCount }
-                    }
+            // Evaluate every scoring point tier P (1/4 * P > lowest individual event pts)
+            const tiers = [...new Set(tab)].filter(p => p > 0)
+            for (const P of tiers) {
+                const share = P / 4
+                const elig = items.filter(c => c.open || (c.low && c.cost < share - EPS))
+                if (elig.length < 4) continue
+                const fastest = [...elig].sort((a, b) => a.sec - b.sec || (b.open - a.open) || a.cost - b.cost || a.name.localeCompare(b.name)).slice(0, 4)
+                consider(fastest, true)
+                const zeroCost = elig.filter(c => c.cost === 0)
+                if (zeroCost.length >= 4) {
+                    const fastestFree = [...zeroCost].sort((a, b) => a.sec - b.sec || (b.open - a.open) || a.name.localeCompare(b.name)).slice(0, 4)
+                    consider(fastestFree, true)
                 }
-
-                // Evaluate every scoring point tier P (1/4 * P > lowest individual event pts)
-                const tiers = [...new Set(tab)].filter(p => p > 0)
-                for (const P of tiers) {
-                    const share = P / 4
-                    const elig = items.filter(c => c.open || (c.low && c.cost < share - EPS))
-                    if (elig.length < 4) continue
-                    const fastest = [...elig].sort((a, b) => a.sec - b.sec || (b.open - a.open) || a.cost - b.cost || a.name.localeCompare(b.name)).slice(0, 4)
-                    consider(fastest, true)
-                    const zeroCost = elig.filter(c => c.cost === 0)
-                    if (zeroCost.length >= 4) {
-                        const fastestFree = [...zeroCost].sort((a, b) => a.sec - b.sec || (b.open - a.open) || a.name.localeCompare(b.name)).slice(0, 4)
-                        consider(fastestFree, true)
-                    }
-                }
-
-                // Zero-cost fallback so every team with 4+ open/0-pt athletes still runs a relay
-                const freeElig = items.filter(c => c.open || (c.low && c.cost === 0))
-                if (freeElig.length >= 4) {
-                    const fallback = [...freeElig].sort((a, b) => (b.open - a.open) || a.sec - b.sec || a.name.localeCompare(b.name)).slice(0, 4)
-                    consider(fallback, false)
-                }
-
-                return best
             }
 
-            // Initialize picks with each team's zero-cost/cheapest 4 so initial field times are realistic
+            // Zero-cost fallback so every team with 4+ open/0-pt athletes still runs a relay
+            const freeElig = items.filter(c => c.open || (c.low && c.cost === 0))
+            if (freeElig.length >= 4) {
+                const fallback = [...freeElig].sort((a, b) => (b.open - a.open) || a.sec - b.sec || a.name.localeCompare(b.name)).slice(0, 4)
+                consider(fallback, false)
+            }
+
+            return best
+        }
+
+        // Pass 1: Estimate every relay's field independently (without locking athlete slots yet)
+        const prelimPicks = new Map() // ev -> Map(team -> pick)
+        relayJobs.forEach((job, ev) => {
             const picks = new Map()
-            teamsNeeding.forEach(team => {
-                const items = teamInfo(team)
+            job.teamsNeeding.forEach(team => {
+                const items = teamInfo(job.candsByTeam.get(team))
                 const init = [...items].sort((a, b) => (b.open - a.open) || a.cost - b.cost || a.sec - b.sec || a.name.localeCompare(b.name)).slice(0, 4)
-                picks.set(team, { runners: init, sec: init.reduce((s, c) => s + c.sec, 0) })
+                picks.set(team, { runners: init, sec: init.reduce((s, c) => s + c.sec, 0), pts: 0, net: 0 })
             })
-
-            // Iterate to fixed point (converges in 2-3 passes)
             for (let pass = 0; pass < 3; pass++) {
                 let changed = false
-                for (const team of teamsNeeding) {
-                    const otherTimes = [...recTimes]
+                for (const team of job.teamsNeeding) {
+                    const otherTimes = [...job.recTimes]
                     picks.forEach((p, t) => { if (t !== team && p) otherTimes.push(p.sec) })
-                    const next = evalTeam(team, otherTimes)
+                    const next = evalTeam(job.candsByTeam.get(team), job.tab, otherTimes)
                     const prevSig = picks.get(team)?.runners.map(r => r.name).join(',') || ''
                     const nextSig = next?.runners.map(r => r.name).join(',') || ''
                     if (nextSig !== prevSig) {
@@ -520,36 +526,67 @@ export function autoAssignRelays(individual, recordedRelays, baselineEntries, li
                 }
                 if (!changed) break
             }
+            prelimPicks.set(ev, picks)
+        })
 
-            // Commit each team's chosen auto-relay and drop displaced lowest-scoring individual events
-            teamsNeeding.forEach(team => {
-                const p = picks.get(team)
-                if (!p) return
-                autoRelays.push({
-                    isRelay: true,
-                    isAutoRelay: true,
-                    pvcTeam: team,
-                    team,
-                    event: ev,
-                    originalCanonical: relayBase,
-                    derivedType: season || '',
-                    derivedYear: year || '',
-                    groupTitle: `${ev} (${season || ''} ${year || ''})`.trim(),
-                    athlete_name: p.runners.map(c => c.name).join(', '),
-                    mark: formatTime(p.sec),
-                    potentialPts: 0,
-                    tempRank: 999,
-                })
-                p.runners.forEach(c => {
-                    const inds = athInd.get(c.who) || []
-                    const rels = athRelCount.get(c.who) || 0
-                    const wasFull = (inds.length + rels) >= limit
-                    athRelCount.set(c.who, rels + 1)
-                    if (wasFull && inds.length > 0) {
-                        const dropped = inds.shift()
-                        droppedIndKeys.add(entryKey(dropped))
-                    }
-                })
+        // Pass 2: Commit (team, relay) pairs greedily by highest current anticipated relay points
+        // so higher-scoring relays always get first pick of open slots and a lower-scoring relay
+        // never displaces a scoring individual event (e.g. Pole Vault) when share <= event pts.
+        const remaining = []
+        relayJobs.forEach((job, ev) => {
+            job.teamsNeeding.forEach(team => remaining.push({ ev, team }))
+        })
+
+        while (remaining.length > 0) {
+            let bestIdx = 0
+            let bestEval = null
+            for (let i = 0; i < remaining.length; i++) {
+                const { ev, team } = remaining[i]
+                const job = relayJobs.get(ev)
+                const picks = prelimPicks.get(ev)
+                const otherTimes = [...job.recTimes]
+                picks.forEach((p, t) => { if (t !== team && p) otherTimes.push(p.sec) })
+                const cand = evalTeam(job.candsByTeam.get(team), job.tab, otherTimes)
+                const pts = cand?.pts ?? -1
+                const net = cand?.net ?? -Infinity
+                const bPts = bestEval?.pts ?? -1
+                const bNet = bestEval?.net ?? -Infinity
+                if (!bestEval
+                    || pts > bPts + EPS
+                    || (Math.abs(pts - bPts) <= EPS && net > bNet + EPS)) {
+                    bestIdx = i
+                    bestEval = cand
+                }
+            }
+            const { ev, team } = remaining.splice(bestIdx, 1)[0]
+            const job = relayJobs.get(ev)
+            const picks = prelimPicks.get(ev)
+            picks.set(team, bestEval)
+            if (!bestEval) continue
+            autoRelays.push({
+                isRelay: true,
+                isAutoRelay: true,
+                pvcTeam: team,
+                team,
+                event: ev,
+                originalCanonical: job.relayBase,
+                derivedType: season || '',
+                derivedYear: year || '',
+                groupTitle: `${ev} (${season || ''} ${year || ''})`.trim(),
+                athlete_name: bestEval.runners.map(c => c.name).join(', '),
+                mark: formatTime(bestEval.sec),
+                potentialPts: 0,
+                tempRank: 999,
+            })
+            bestEval.runners.forEach(c => {
+                const inds = athInd.get(c.who) || []
+                const rels = athRelCount.get(c.who) || 0
+                const wasFull = (inds.length + rels) >= limit
+                athRelCount.set(c.who, rels + 1)
+                if (wasFull && inds.length > 0) {
+                    const dropped = inds.shift()
+                    droppedIndKeys.add(entryKey(dropped))
+                }
             })
         }
     }
