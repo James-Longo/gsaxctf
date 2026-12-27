@@ -579,7 +579,7 @@ function App() {
           ) : activeTab === 'sim' ? (
             sport === 'xc'
               ? <XCPostseasonSim followTeam={selectedTeam} />
-              : <PerformanceList performances={allPerformances} isBetter={isBetter} manifest={manifest} loadTeamData={loadTeamData} season={SPORTS[sport].season} />
+              : <PerformanceList performances={allPerformances} isBetter={isBetter} manifest={manifest} loadTeamData={loadTeamData} season={SPORTS[sport].season} followTeam={selectedTeam} />
           ) : activeTab === 'pr-pop' ? (
             <PRPopCalculator performances={sportPerformances(allPerformances)} selectedTeam={selectedTeam} isBetter={isBetter} manifest={manifest} loadTeamData={loadTeamData} />
           ) : activeTab === 'practice' ? (

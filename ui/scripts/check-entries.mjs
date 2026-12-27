@@ -3,7 +3,7 @@
 //   npm --prefix ui run check:entries
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { backToBack, slowAfter, chooseEntries, placePoints, tiePoints } from '../src/postseasonEntries.js'
+import { backToBack, slowAfter, chooseEntries, placePoints, tiePoints, entryKey, relayRunners, applyEntryOverrides } from '../src/postseasonEntries.js'
 
 const INDOOR = ['4x800m Relay', '55m Hurdles', '55m Dash', '1 Mile Run', '400m Dash', '800m Run', '200m Dash', '2 Mile Run', '4x200m Relay',
     'Shot Put', 'Long Jump']
@@ -99,4 +99,48 @@ test('a relay a runner has no room for does not run', () => {
     assert.equal(got.filter(e => e.isRelay).length, 0)
     assert.deepEqual(events(got, 'A'), ['200m Dash', '55m Dash', 'Long Jump'])
     assert.deepEqual(events(got, 'B'), ['55m Dash'])
+})
+
+test('applyEntryOverrides scratches and adds individual entries and recomputes back-to-back slowdowns', () => {
+    const a400 = ind('A', '400m Dash', 10, 1, '52.00')
+    const a800 = ind('A', '800m Run', 10, 1, '2:00.00')
+    const aLJ = ind('A', 'Long Jump', 8, 2, '20-00')
+    const a55 = ind('A', '55m Dash', 10, 1, '6.80')
+    const allInd = [a55, a400, a800, aLJ, ...field800]
+    const opts = slow([])
+    // Baseline leaves out the 800 because LJ matches the slowed 800's 8 points
+    const base = chooseEntries(allInd, [], 3, opts)
+    assert.deepEqual(events(base, 'A'), ['400m Dash', '55m Dash', 'Long Jump'])
+    // Empty overrides returns baseline unchanged
+    assert.equal(applyEntryOverrides(allInd, [], base, {}, opts), base)
+    // Force 800 in while keeping 400 -> 800 gets back-to-back slowdown
+    const added = applyEntryOverrides(allInd, [], base, { [entryKey(a800)]: true, [entryKey(aLJ)]: false }, opts)
+    assert.deepEqual(events(added, 'A'), ['400m Dash', '55m Dash', '800m Run'])
+    const added800 = added.find(e => e.athlete_name === 'A' && e.event === 'Boys 800m Run')
+    assert.equal(added800.simMark, '2:03.60')
+    assert.equal(added800.after, 'Boys 400m Dash')
+    // Now also scratch the 400 -> 800 runs fresh with no slowdown
+    const fresh800 = applyEntryOverrides(allInd, [], base, { [entryKey(a800)]: true, [entryKey(a400)]: false }, opts)
+    assert.deepEqual(events(fresh800, 'A'), ['55m Dash', '800m Run', 'Long Jump'])
+    const unSlowed = fresh800.find(e => e.athlete_name === 'A' && e.event === 'Boys 800m Run')
+    assert.equal(unSlowed.slow, undefined)
+    assert.equal(unSlowed.simMark, undefined)
+})
+
+test('applyEntryOverrides toggles relays and parses relayRunners cleanly', () => {
+    assert.deepEqual(relayRunners(relay('4x200m Relay', 'A, B, C, D', 6)), ['A', 'B', 'C', 'D'])
+    assert.deepEqual(relayRunners(relay('4x200m Relay', 'Orono High School', 6)), [])
+    const allInd = [ind('A', '55m Dash', 10), ind('A', '200m Dash', 10), ind('A', 'Long Jump', 10), ind('B', '55m Dash', 0, 9)]
+    const r = relay('4x200m Relay', 'A, B, C, D', 2)
+    const base = chooseEntries(allInd, [r], 3)
+    assert.equal(base.filter(e => e.isRelay).length, 0)
+    // Force dropped relay back in
+    const withRelay = applyEntryOverrides(allInd, [r], base, { [entryKey(r)]: true })
+    assert.equal(withRelay.filter(e => e.isRelay).length, 1)
+    // Force an active relay out
+    const r2 = relay('4x800m Relay', 'B, C, D, E', 8)
+    const base2 = chooseEntries(allInd, [r2], 3)
+    assert.equal(base2.filter(e => e.isRelay).length, 1)
+    const withoutRelay = applyEntryOverrides(allInd, [r2], base2, { [entryKey(r2)]: false })
+    assert.equal(withoutRelay.filter(e => e.isRelay).length, 0)
 })

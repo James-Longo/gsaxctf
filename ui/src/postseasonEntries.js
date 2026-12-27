@@ -118,8 +118,32 @@ function bestSet(cands, limit, value) {
 }
 
 // the runners a relay's season best names ('A, B, C, D'; a bare team name is no runner)
-const runners = (relay) => [...new Set((relay.athlete_name || '').split(',').map(n => n.trim())
+export const relayRunners = (relay) => [...new Set((relay.athlete_name || '').split(',').map(n => n.trim())
     .filter(n => n && !/school|relay/i.test(n)))]
+
+/** Stable key for one individual or relay entry within a season. */
+export const entryKey = (entry) => entry.isRelay
+    ? `rel|${entry.pvcTeam}|${entry.event}`
+    : `ind|${entry.pvcTeam}|${entry.athlete_id ?? entry.athlete_name}|${entry.event}`
+
+// Build a scorer for an individual entry run `pct` slower than its season best.
+function makeSlowed(individual, table) {
+    const fields = new Map()  // event -> every athlete's season best, in seconds
+    const field = (event) => {
+        if (!fields.has(event)) fields.set(event, individual.filter(e => e.event === event).map(e => parseMark(e.mark)).filter(p => p.valid).map(p => p.value))
+        return fields.get(event)
+    }
+    return (entry, pct) => {
+        const parsed = parseMark(entry.mark)
+        const t = parsed.value * (1 + pct)
+        const all = field(entry.event)
+        const rank = 1 + all.filter(x => x < t - 1e-9).length - (pct > 0 ? 1 : 0)
+        // the others at the same time (a season best kept as it is counts itself in `all`)
+        const tied = all.filter(x => Math.abs(x - t) <= 1e-9).length + (pct > 0 ? 1 : 0)
+        const pts = table ? tiePoints(table(entry), rank, tied) : (entry.potentialPts || 0)
+        return { pct, t, rank, pts }
+    }
+}
 
 /** The entries that run: each athlete's best set of at most `limit` events, relay legs
  * included; a relay runs when every runner of its season-best lineup keeps the leg. Entries
@@ -141,7 +165,7 @@ const runners = (relay) => [...new Set((relay.athlete_name || '').split(',').map
  * points the pair adds say little (1-2 points 13%, 7 or more 29%). Team predictions tie with
  * no back-to-back pairs at all (winner called -0.6 +/- 0.4 points, podium teams -0.1 +/- 0.2). */
 export function chooseEntries(individual, relays, limit, { after, table } = {}) {
-    const legs = new Map(relays.map(r => [r, runners(r)]))
+    const legs = new Map(relays.map(r => [r, relayRunners(r)]))
     const cands = new Map()   // 'team|name' -> the athlete's possible entries
     const add = (team, name, c) => {
         const k = `${team}|${name}`
@@ -151,26 +175,13 @@ export function chooseEntries(individual, relays, limit, { after, table } = {}) 
     individual.forEach(e => add(e.pvcTeam, e.athlete_name, { entry: e, pts: e.potentialPts, rank: e.tempRank || 999 }))
     relays.forEach(r => legs.get(r).forEach(n => add(r.pvcTeam, n, { entry: r, leg: true, pts: r.potentialPts, rank: r.tempRank || 999 })))
 
-    // an entry's points and rank at a time `pct` slower than its season best
-    const fields = new Map()  // event -> every athlete's season best, in seconds
-    const field = (event) => {
-        if (!fields.has(event)) fields.set(event, individual.filter(e => e.event === event).map(e => parseMark(e.mark)).filter(p => p.valid).map(p => p.value))
-        return fields.get(event)
-    }
-    const slowed = (c, pct) => {
-        const t = parseMark(c.entry.mark).value * (1 + pct)
-        const all = field(c.entry.event)
-        const rank = 1 + all.filter(x => x < t - 1e-9).length - (pct > 0 ? 1 : 0)
-        // the others at the same time (a season best kept as it is counts itself in `all`)
-        const tied = all.filter(x => Math.abs(x - t) <= 1e-9).length + (pct > 0 ? 1 : 0)
-        return { pct, t, rank, pts: tiePoints(table(c.entry), rank, tied) }
-    }
+    const slowed = makeSlowed(individual, table)
     // each entry of a set as it would be run: [candidate, null or its slower run and the race before]
     const runs = (set) => set.map(c => {
         let hit = null
         if (after && !c.leg) set.forEach(d => {
             const a = d === c || d.leg ? null : after(d.entry, c.entry)
-            if (a && a[0] === c.entry && (!hit || a[1] > hit.pct)) hit = { ...slowed(c, a[1]), first: d.entry }
+            if (a && a[0] === c.entry && (!hit || a[1] > hit.pct)) hit = { ...slowed(c.entry, a[1]), first: d.entry }
         })
         return [c, hit]
     })
@@ -194,4 +205,36 @@ export function chooseEntries(individual, relays, limit, { after, table } = {}) 
     const entered = [...pick.values()].flatMap(set => runs(set).filter(([c]) => !c.leg)
         .map(([c, hit]) => hit ? { ...c.entry, slow: hit.pct, after: hit.first.event, simMark: formatTime(hit.t), potentialPts: hit.pts, tempRank: hit.rank } : c.entry))
     return [...entered, ...relays.filter(r => !out.has(r))]
+}
+
+/** Apply user entry overrides ({ [entryKey]: boolean }) on top of `baseline` entries,
+ * recomputing back-to-back race slowdowns for every athlete's resulting individual set. */
+export function applyEntryOverrides(individual, relays, baseline, overrides, { after, table } = {}) {
+    if (!overrides || Object.keys(overrides).length === 0) return baseline
+    const baseSet = new Set(baseline.map(entryKey))
+    const keep = (e) => {
+        const k = entryKey(e)
+        return Object.prototype.hasOwnProperty.call(overrides, k) ? !!overrides[k] : baseSet.has(k)
+    }
+    const pickedInd = individual.filter(keep)
+    const pickedRel = relays.filter(keep)
+    if (!after) return [...pickedInd, ...pickedRel]
+
+    const slowed = makeSlowed(individual, table)
+    const byAthlete = new Map()
+    pickedInd.forEach(e => {
+        const who = `${e.pvcTeam}|${e.athlete_id ?? e.athlete_name}`
+        if (!byAthlete.has(who)) byAthlete.set(who, [])
+        byAthlete.get(who).push(e)
+    })
+    const entered = [...byAthlete.values()].flatMap(set => set.map(e => {
+        let hit = null
+        set.forEach(d => {
+            if (d === e) return
+            const a = after(d, e)
+            if (a && a[0] === e && (!hit || a[1] > hit.pct)) hit = { ...slowed(e, a[1]), first: d }
+        })
+        return hit ? { ...e, slow: hit.pct, after: hit.first.event, simMark: formatTime(hit.t), potentialPts: hit.pts, tempRank: hit.rank } : e
+    }))
+    return [...entered, ...pickedRel]
 }

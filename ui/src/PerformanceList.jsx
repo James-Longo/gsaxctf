@@ -1,8 +1,8 @@
-import { Fragment, useState, useMemo, useEffect } from 'react'
+import { Fragment, useState, useMemo, useEffect, useCallback } from 'react'
 import { parseMark, normalizeEvent, isDistanceEvent, asset, fetchGz } from './utils'
 import './App.css'
 import Tip from './Tip'
-import { eventSlot, slowAfter, chooseEntries, placePoints } from './postseasonEntries'
+import { eventSlot, slowAfter, chooseEntries, placePoints, entryKey, relayRunners, applyEntryOverrides } from './postseasonEntries'
 
 // Typical championship mark vs the mean of an athlete's two best marks that season, as a
 // log-scale spread by event family: robust SD of the misses over 164 PVC/EMITL and state
@@ -73,7 +73,7 @@ function mulberry32(a) {
     }
 }
 
-function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, season }) {
+function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, season, followTeam = 'George Stevens Academy' }) {
     // Derive the current season and year from today's date.
     const getDefaultSeason = () => {
         const now = new Date();
@@ -94,14 +94,16 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
     // `season` (from the site's sport switch) pins Indoor or Outdoor
     const [filterSeason, setFilterSeason] = useState(season || defaultSeason)
     useEffect(() => { if (season) setFilterSeason(season) }, [season])
-    const [filterEvent, setFilterEvent] = useState('All')
+    const [filterEvent] = useState('All')
     const [expandedTeams, setExpandedTeams] = useState({})
     const [gender, setGender] = useState('Boys')
     const g = gender.toLowerCase()
     const ofGender = (event) => (event || '').startsWith(gender)
-    const [targetTeam, setTargetTeam] = useState('George Stevens Academy')
     const [competitionType, setCompetitionType] = useState('PVC');
     const [view, setView] = useState('entries')
+    const [entryOverrides, setEntryOverrides] = useState({})
+    const [entriesTeam, setEntriesTeam] = useState(null)
+    useEffect(() => { setEntryOverrides({}) }, [filterYear, filterSeason, competitionType])
     const squash = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     // A store team belongs to a listed school when its name contains the
     // school's short key ("Central/Dexter (indoor track)" is Central and
@@ -195,22 +197,24 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         [competitionType, filterYear, filterSeason])
 
     // This competition's championship per gender: the PVC (indoor: EMITL) small-school
-    // meet, or the state meet of the team being optimized (else the class most listed schools ran in).
+    // meet, or the state meet of the followed team (else the class most listed schools ran in).
+    const refTeam = followTeam && followTeam !== 'All' ? followTeam : 'George Stevens Academy'
     const champIds = useMemo(() => {
         const src = champFile
         if (!src || !baseSchools) return ''
+        const refSchool = schoolOf(refTeam, baseSchools)
         const ids = []
         for (const g of ['Boys', 'Girls']) {
             const cs = src.champs.filter(c => c.gender === g && (competitionType === 'PVC'
                 ? c.kind === 'conf' && /small|all/i.test(c.division || '')
                 : c.kind === 'state'))
             const count = c => c.teams.filter(t => schoolOf(t.team, baseSchools)).length
-            const ranIn = c => c.teams.some(t => schoolOf(t.team, baseSchools) === targetTeam)
+            const ranIn = c => refSchool ? c.teams.some(t => schoolOf(t.team, baseSchools) === refSchool) : false
             cs.sort((a, b) => (ranIn(b) - ranIn(a)) || (count(b) - count(a)))
             if (cs.length) ids.push(cs[0].id)
         }
         return ids.join(',')
-    }, [champFile, baseSchools, competitionType, targetTeam])
+    }, [champFile, baseSchools, competitionType, refTeam])
     // (keyed by id, so picking another team in the same class recomputes nothing)
     const champs = useMemo(() => {
         if (!champIds || !champFile) return null
@@ -227,6 +231,11 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         }))
         return out
     }, [baseSchools, champs])
+
+    const targetTeam = useMemo(() => {
+        if (!followTeam || followTeam === 'All') return null
+        return activeSchools ? schoolOf(followTeam, activeSchools) : followTeam
+    }, [followTeam, activeSchools])
 
 
     // A championship is predicted from results before it, never after.
@@ -513,56 +522,12 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         return finalGroups;
     }, [filteredData, isBetter, SCORING_EVENTS, filterSeason]);
 
-    const optimizedData = useMemo(() => {
-        if (filterYear === 'All' || filterSeason === 'All' || Object.keys(groupedData).length === 0) {
-            return groupedData;
-        }
-
-
-        // 1. Extract all entries
-        let individualEntries = [];
-        let relayEntries = [];
-
-        Object.entries(groupedData).forEach(([groupTitle, results]) => {
-            results.forEach(res => {
-                const entry = { ...res, groupTitle };
-                if (res.isRelay) relayEntries.push(entry);
-                else individualEntries.push(entry);
-            });
-        });
-
-        // 2. Initial Potential Score Pass
-        const calculatePoints = (entries) => {
-            const groups = {};
-            entries.forEach(e => {
-                if (!groups[e.groupTitle]) groups[e.groupTitle] = [];
-                groups[e.groupTitle].push(e);
-            });
-
-            Object.values(groups).forEach(results => {
-                results.sort((a, b) => isBetter(a.mark, b.mark) ? -1 : isBetter(b.mark, a.mark) ? 1 : 0);
-                const scoringRules = rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay)
-
-                placePoints(results, r => r.mark, scoringRules)
-                    .forEach(({ rank, pts }, i) => { results[i].tempRank = rank; results[i].potentialPts = pts });
-            });
-        };
-
-        calculatePoints([...individualEntries, ...relayEntries]);
-
-        // 3. Each athlete's entries: EVENT_LIMIT at most, relay legs included; the second of two
-        // back-to-back races is run slower (simMark) and entered only if it still adds points
-        const finalEntries = chooseEntries(individualEntries, relayEntries, EVENT_LIMIT, {
-            after: slowAfter(SCORING_EVENTS, filteredData, p => normalizeEvent(p.event, filterSeason)),
-            table: e => rulesFor(SCORING_TABLES, e.event, e.isRelay),
-        });
-
-        // 4. Re-rank based on optimized selections
+    const scoreGroups = useCallback((entries) => {
         const finalGroups = {};
         Object.keys(groupedData).forEach(k => { finalGroups[k] = [] });   // meet order
-        finalEntries.forEach(e => {
+        entries.forEach(e => {
             if (!finalGroups[e.groupTitle]) finalGroups[e.groupTitle] = [];
-            finalGroups[e.groupTitle].push(e);
+            finalGroups[e.groupTitle].push({ ...e });
         });
 
         Object.values(finalGroups).forEach(results => {
@@ -576,7 +541,157 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
         Object.keys(finalGroups).forEach(k => { if (!finalGroups[k].length) delete finalGroups[k] });
         return finalGroups;
+    }, [groupedData, isBetter, SCORING_TABLES]);
+
+    const baselinePlan = useMemo(() => {
+        if (filterYear === 'All' || filterSeason === 'All' || Object.keys(groupedData).length === 0) {
+            return { individualEntries: [], relayEntries: [], baselineEntries: [], baselineKeys: new Set(), after: null, table: null };
+        }
+
+        // 1. Extract all entries
+        const individualEntries = [];
+        const relayEntries = [];
+
+        Object.entries(groupedData).forEach(([groupTitle, results]) => {
+            results.forEach(res => {
+                const entry = { ...res, groupTitle };
+                if (res.isRelay) relayEntries.push(entry);
+                else individualEntries.push(entry);
+            });
+        });
+
+        // 2. Initial Potential Score Pass
+        const groups = {};
+        [...individualEntries, ...relayEntries].forEach(e => {
+            if (!groups[e.groupTitle]) groups[e.groupTitle] = [];
+            groups[e.groupTitle].push(e);
+        });
+
+        Object.values(groups).forEach(results => {
+            results.sort((a, b) => isBetter(a.mark, b.mark) ? -1 : isBetter(b.mark, a.mark) ? 1 : 0);
+            const scoringRules = rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay);
+
+            placePoints(results, r => r.mark, scoringRules)
+                .forEach(({ rank, pts }, i) => { results[i].tempRank = rank; results[i].potentialPts = pts });
+        });
+
+        // 3. Each athlete's entries: EVENT_LIMIT at most, relay legs included; the second of two
+        // back-to-back races is run slower (simMark) and entered only if it still adds points
+        const after = slowAfter(SCORING_EVENTS, filteredData, p => normalizeEvent(p.event, filterSeason));
+        const table = e => rulesFor(SCORING_TABLES, e.event, e.isRelay);
+        const baselineEntries = chooseEntries(individualEntries, relayEntries, EVENT_LIMIT, { after, table });
+        const baselineKeys = new Set(baselineEntries.map(entryKey));
+
+        return { individualEntries, relayEntries, baselineEntries, baselineKeys, after, table };
     }, [groupedData, filteredData, filterYear, filterSeason, isBetter, EVENT_LIMIT, SCORING_TABLES, SCORING_EVENTS]);
+
+    const baselineTeamPts = useMemo(() => {
+        const out = { boys: {}, girls: {} };
+        if (!baselinePlan.baselineEntries.length) return out;
+        const baseGroups = scoreGroups(baselinePlan.baselineEntries);
+        Object.values(baseGroups).forEach(results => {
+            if (!results.length) return;
+            const eg = (results[0].event || '').toLowerCase().includes('girls') ? 'girls' : 'boys';
+            results.forEach(res => {
+                if (res.optimizedPts > 0) out[eg][res.pvcTeam] = (out[eg][res.pvcTeam] || 0) + res.optimizedPts;
+            });
+        });
+        return out;
+    }, [baselinePlan.baselineEntries, scoreGroups]);
+
+    const optimizedData = useMemo(() => {
+        if (filterYear === 'All' || filterSeason === 'All' || Object.keys(groupedData).length === 0) {
+            return groupedData;
+        }
+        const { individualEntries, relayEntries, baselineEntries, after, table } = baselinePlan;
+        const finalEntries = applyEntryOverrides(individualEntries, relayEntries, baselineEntries, entryOverrides, { after, table });
+        return scoreGroups(finalEntries);
+    }, [groupedData, filterYear, filterSeason, baselinePlan, entryOverrides, scoreGroups]);
+
+    const overrideSummary = useMemo(() => {
+        const keysByTeam = {};
+        const allKeys = [];
+        const changesByTeam = {};
+        let totalChanges = 0;
+
+        const candidates = [...baselinePlan.individualEntries, ...baselinePlan.relayEntries];
+        candidates.forEach(e => {
+            if (!(e.event || '').startsWith(gender)) return;
+            const k = entryKey(e);
+            if (!Object.prototype.hasOwnProperty.call(entryOverrides, k)) return;
+            totalChanges++;
+            allKeys.push(k);
+            changesByTeam[e.pvcTeam] = (changesByTeam[e.pvcTeam] || 0) + 1;
+            if (!keysByTeam[e.pvcTeam]) keysByTeam[e.pvcTeam] = [];
+            keysByTeam[e.pvcTeam].push(k);
+        });
+
+        const countsByTeam = {};
+        Object.values(optimizedData).forEach(results => {
+            if (!results.length || !(results[0].event || '').startsWith(gender)) return;
+            results.forEach(r => {
+                const t = r.pvcTeam;
+                if (!countsByTeam[t]) countsByTeam[t] = {};
+                if (r.isRelay) {
+                    relayRunners(r).forEach(n => { countsByTeam[t][n] = (countsByTeam[t][n] || 0) + 1 });
+                } else {
+                    countsByTeam[t][r.athlete_name] = (countsByTeam[t][r.athlete_name] || 0) + 1;
+                }
+            });
+        });
+
+        const overLimitByTeam = {};
+        let totalOverLimit = 0;
+        Object.entries(countsByTeam).forEach(([team, map]) => {
+            const over = Object.entries(map)
+                .filter(([, count]) => count > EVENT_LIMIT)
+                .map(([name, count]) => ({ name, count }))
+                .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+            if (over.length) {
+                overLimitByTeam[team] = over;
+                totalOverLimit += over.length;
+            }
+        });
+
+        const modifiedTeams = Object.keys(changesByTeam).sort((a, b) => changesByTeam[b] - changesByTeam[a] || a.localeCompare(b));
+        return { totalChanges, changesByTeam, keysByTeam, allKeys, modifiedTeams, overLimitByTeam, totalOverLimit };
+    }, [baselinePlan.individualEntries, baselinePlan.relayEntries, entryOverrides, optimizedData, gender, EVENT_LIMIT]);
+
+    const toggleEntry = useCallback((entry) => {
+        const k = entryKey(entry);
+        const inBase = baselinePlan.baselineKeys.has(k);
+        setEntryOverrides(prev => {
+            const cur = Object.prototype.hasOwnProperty.call(prev, k) ? prev[k] : inBase;
+            const nextVal = !cur;
+            if (nextVal === inBase) {
+                if (!Object.prototype.hasOwnProperty.call(prev, k)) return prev;
+                const copy = { ...prev };
+                delete copy[k];
+                return copy;
+            }
+            return { ...prev, [k]: nextVal };
+        });
+    }, [baselinePlan.baselineKeys]);
+
+    const resetTeamEntries = useCallback((team) => {
+        const keys = overrideSummary.keysByTeam[team];
+        if (!keys || !keys.length) return;
+        setEntryOverrides(prev => {
+            const copy = { ...prev };
+            keys.forEach(k => delete copy[k]);
+            return copy;
+        });
+    }, [overrideSummary.keysByTeam]);
+
+    const resetAllEntries = useCallback(() => {
+        const keys = overrideSummary.allKeys;
+        if (!keys.length) return;
+        setEntryOverrides(prev => {
+            const copy = { ...prev };
+            keys.forEach(k => delete copy[k]);
+            return copy;
+        });
+    }, [overrideSummary.allKeys]);
 
     const optimizedTeamScores = useMemo(() => {
         if (filterYear === 'All' || filterSeason === 'All') return { incomplete: true };
@@ -805,9 +920,11 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             <div className="xs-bar ps-tabs">
                 <div className="xs-seg" role="group" aria-label="View">
                     <Tip styled className={view === 'entries' ? 'active' : ''} onClick={() => setView('entries')}
-                        tip={`Each team's entries from this season's marks, relay legs included (${EVENT_LIMIT} events at most; a race right after another is slowed, and entered only if it still adds points)`}>Entries</Tip>
+                        tip={`Every team optimizes its own entries from this season's marks, relay legs included (${EVENT_LIMIT} events at most; a race right after another is slowed, and entered only if it still adds points). Click cells to adjust any team's entries.`}>
+                        Entries{overrideSummary.totalChanges > 0 ? ` (${overrideSummary.totalChanges})` : ''}
+                    </Tip>
                     <Tip styled className={view === 'outcomes' ? 'active' : ''} onClick={() => setView('outcomes')}
-                        tip="Team and event results simulated from this season's marks">Outcomes</Tip>
+                        tip="Team and event results simulated from the active entries">Outcomes</Tip>
                 </div>
                 <div className="xs-seg" role="group" aria-label="Gender">
                     {['Boys', 'Girls'].map(x => (
@@ -834,33 +951,71 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                     </div>
                     )}
                     <div className="filter-group">
-                        <label><Tip tip="State meet: The state meet of the team being optimized">Competition</Tip></label>
+                        <label><Tip tip="Every team optimizes its own entries. State meet uses the followed team's state class.">Competition</Tip></label>
                         <select value={competitionType} onChange={e => setCompetitionType(e.target.value)}>
                             <option value="PVC">PVC Small Schools</option>
                             <option value="States">State meet</option>
                             <option value="Everyone">Everyone</option>
                         </select>
                     </div>
-                    <div className="filter-group">
-                        <label>Optimize For</label>
-                        <select value={targetTeam} onChange={e => setTargetTeam(e.target.value)}>
-                            {[...new Set(Object.values(activeSchools || getStateSchools(filterYear, filterSeason)))].map(t => (
-                                <option key={t} value={t}>{t}</option>
-                            ))}
-                        </select>
-                    </div>
                     <div className="record-count">{`${filteredData.length} Results`}</div>
                 </div>
             </div>
 
-            {view === 'entries' && <SeasonEntries data={optimizedData} ofGender={ofGender}
-                teams={(optimizedTeamScores[g] || []).map(t => t.team)} targetTeam={targetTeam} order={eventOrder}
-                actual={actual?.[g]} squash={squash} meet={champCutoff?.meet} />}
+            {view === 'entries' && <SeasonEntries
+                allIndividual={baselinePlan.individualEntries}
+                allRelays={baselinePlan.relayEntries}
+                activeData={optimizedData}
+                overrides={entryOverrides}
+                onToggle={toggleEntry}
+                onResetTeam={resetTeamEntries}
+                onResetAll={resetAllEntries}
+                overrideSummary={overrideSummary}
+                eventLimit={EVENT_LIMIT}
+                ofGender={ofGender}
+                standings={optimizedTeamScores[g] || []}
+                baselinePts={baselineTeamPts[g] || {}}
+                odds={placeOdds[g] || {}}
+                selectedTeam={entriesTeam}
+                onSelectTeam={setEntriesTeam}
+                targetTeam={targetTeam}
+                order={eventOrder}
+                actual={actual?.[g]}
+                squash={squash}
+                meet={champCutoff?.meet} />}
 
             {view === 'outcomes' && <>
+            {overrideSummary.totalChanges > 0 && (
+                <div className="ps-custom-bar">
+                    <div className="ps-custom-info">
+                        <strong>Custom entries</strong>
+                        <span>
+                            {overrideSummary.totalChanges} {overrideSummary.totalChanges === 1 ? 'change' : 'changes'} across{' '}
+                            {overrideSummary.modifiedTeams.map((t, idx) => (
+                                <Fragment key={t}>
+                                    {idx > 0 ? ', ' : ''}
+                                    <button type="button" className="text-btn ps-link-btn"
+                                        onClick={() => { setEntriesTeam(t); setView('entries') }}>{t}</button>
+                                </Fragment>
+                            ))}
+                        </span>
+                        {overrideSummary.totalOverLimit > 0 && (
+                            <span className="ps-limit-pill">
+                                {overrideSummary.totalOverLimit} {overrideSummary.totalOverLimit === 1 ? 'athlete' : 'athletes'} over {EVENT_LIMIT}-event limit
+                            </span>
+                        )}
+                    </div>
+                    <div className="ps-custom-actions">
+                        <button type="button" className="ps-action-btn" onClick={() => setView('entries')}>Edit entries</button>
+                        <button type="button" className="ps-action-btn ps-action-reset" onClick={resetAllEntries}>Reset to auto</button>
+                    </div>
+                </div>
+            )}
+
             {optimizedTeamScores && !optimizedTeamScores.incomplete && (() => {
                 const pts = Object.fromEntries(optimizedTeamScores[g].map(t => [t.team, t]))
                 const odds = placeOdds[g]
+                const basePts = baselineTeamPts[g] || {}
                 // season-best points order; teams with entries but no points after them
                 const teams = [...optimizedTeamScores[g].map(t => t.team),
                     ...Object.keys(odds).filter(t => !pts[t]).sort((a, b) => (odds[a][3] - odds[b][3]))]
@@ -876,7 +1031,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                                     <tr>
                                         <th className="num">#</th><th>Team</th>
                                         {PLACES.map(p => <th key={p} className="num"><Tip tip={`Share of ${SIMS} simulated meets, marks varying as at past championships`}>{p}</Tip></th>)}
-                                        <th className="num"><Tip tip="Points with each team's entries at their season bests">Pts</Tip></th>
+                                        <th className="num"><Tip tip="Points with each team's active entries at their season bests">Pts</Tip></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -884,15 +1039,29 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                                     {teams.map((team, i) => {
                                         const key = `${team}-${g}`
                                         const o = odds[team]
+                                        const curPts = pts[team]?.pts ?? 0
+                                        const delta = overrideSummary.totalChanges > 0 ? curPts - (basePts[team] ?? 0) : 0
                                         return (
                                             <Fragment key={team}>
                                                 <tr className={`xs-team ${team === targetTeam ? 'xs-follow' : ''} ${expandedTeams[key] ? 'xs-sel' : ''}`}
                                                     onClick={() => setExpandedTeams(prev => ({ ...prev, [key]: !prev[key] }))}>
                                                     <td className="num">{i + 1}</td>
-                                                    <td><button type="button" className="text-btn" aria-expanded={!!expandedTeams[key]}
-                                                        onClick={(e) => { e.stopPropagation(); setExpandedTeams(prev => ({ ...prev, [key]: !prev[key] })) }}>{team}</button></td>
+                                                    <td>
+                                                        <button type="button" className="text-btn" aria-expanded={!!expandedTeams[key]}
+                                                            onClick={(e) => { e.stopPropagation(); setExpandedTeams(prev => ({ ...prev, [key]: !prev[key] })) }}>{team}</button>
+                                                        {overrideSummary.changesByTeam[team] > 0 && (
+                                                            <span className="xs-chip ps-edited-chip">edited</span>
+                                                        )}
+                                                    </td>
                                                     {[0, 1, 2, 3].map(k => <td key={k} className={`num ${k < 3 ? pctCls(o?.[k]) : 'xs-plain'}`}>{o ? pct(o[k]) : ''}</td>)}
-                                                    <td className="num">{(pts[team]?.pts ?? 0).toFixed(1)}</td>
+                                                    <td className="num">
+                                                        {curPts.toFixed(1)}
+                                                        {Math.abs(delta) >= 0.05 && (
+                                                            <span className={`ps-delta ${delta > 0 ? 'ps-delta-up' : 'ps-delta-dn'}`}>
+                                                                {delta > 0 ? '+' : '−'}{Math.abs(delta).toFixed(1)}
+                                                            </span>
+                                                        )}
+                                                    </td>
                                                 </tr>
                                                 {expandedTeams[key] && pts[team] && (
                                                     <tr className="ps-breakdown"><td colSpan={7}>
@@ -1015,75 +1184,257 @@ function SlowChip({ r }) {
         +{+(100 * r.slow).toFixed(1)}%</Tip>
 }
 
-/** One team's entries from this season's marks: every athlete and event (relay legs
- * included, within the event limit), each cell the season best that earned the entry, with
- * the slowdown of a race run right after another;
- * for a meet already run, a check where the athlete (or relay) entered. */
-function SeasonEntries({ data, ofGender, teams, targetTeam, order, actual, squash, meet }) {
-    const sections = Object.values(data).filter(rs => rs.length && ofGender(rs[0].event))
-    const all = [...new Set([...teams, ...sections.flatMap(rs => rs.map(r => r.pvcTeam))])]
-    const [pick, setPick] = useState(null)
-    const team = pick && all.includes(pick) ? pick : all.includes(targetTeam) ? targetTeam : all[0]
+/** One team's entries from this season's marks: every athlete and event they have a mark in
+ * (relay legs included), clickable to add or scratch entries and see the live effect on team
+ * standings; for a meet already run, a check where the athlete (or relay) entered. */
+function SeasonEntries({
+    allIndividual, allRelays, activeData, overrides, onToggle, onResetTeam, onResetAll,
+    overrideSummary, eventLimit, ofGender, standings, baselinePts, odds,
+    selectedTeam, onSelectTeam, targetTeam, order, actual, squash, meet
+}) {
+    const genderInd = allIndividual.filter(e => ofGender(e.event))
+    const genderRel = allRelays.filter(e => ofGender(e.event))
+    const standingMap = Object.fromEntries(standings.map((t, idx) => [t.team, { ...t, rank: idx + 1 }]))
+    const scoringTeams = standings.map(t => t.team)
+    const otherTeams = [...new Set([...genderInd.map(e => e.pvcTeam), ...genderRel.map(e => e.pvcTeam)])]
+        .filter(t => !standingMap[t])
+        .sort((a, b) => a.localeCompare(b))
+    const all = [...scoringTeams, ...otherTeams]
+    const team = selectedTeam && all.includes(selectedTeam)
+        ? selectedTeam
+        : (targetTeam && all.includes(targetTeam) ? targetTeam : all[0])
+
     const short = ev => ev.replace(/^(Boys|Girls) /, '')
-    const athletes = {}, relay = {}
+    const check = v => v == null ? '' : v ? ' ✓' : ''
     const ran = (ev, name) => {
         const act = actual?.events[ev]
         if (!act) return null
         return act.some(a => a.team === team && (name == null || squash(a.n) === squash(name)))
     }
-    sections.forEach(rs => rs.forEach(r => {
+
+    // Active entries for the selected team, indexed by entryKey
+    const activeMap = new Map()
+    Object.values(activeData).forEach(rs => {
+        if (!rs.length || !ofGender(rs[0].event)) return
+        rs.forEach(r => { if (r.pvcTeam === team) activeMap.set(entryKey(r), r) })
+    })
+
+    // All candidate entries for the selected team from this season's marks
+    const candAthletes = {}, candRelays = {}
+    genderRel.forEach(r => {
         if (r.pvcTeam !== team) return
-        const ev = r.event
-        if (r.isRelay) {
-            relay[ev] = r
-            ;(r.athlete_name || '').split(',').map(n => n.trim()).filter(Boolean)
-                .forEach(n => { ((athletes[n] = athletes[n] || {}))[ev] = { ...r, leg: true } })
-        } else ((athletes[r.athlete_name] = athletes[r.athlete_name] || {}))[ev] = r
-    }))
-    const events = [...new Set([...Object.keys(relay), ...Object.values(athletes).flatMap(Object.keys)])]
+        candRelays[r.event] = r
+        relayRunners(r).forEach(n => {
+            if (!candAthletes[n]) candAthletes[n] = {}
+            candAthletes[n][r.event] = { entry: r, leg: true }
+        })
+    })
+    genderInd.forEach(r => {
+        if (r.pvcTeam !== team) return
+        if (!candAthletes[r.athlete_name]) candAthletes[r.athlete_name] = {}
+        candAthletes[r.athlete_name][r.event] = { entry: r, leg: false }
+    })
+
+    const events = [...new Set([...Object.keys(candRelays), ...Object.values(candAthletes).flatMap(Object.keys)])]
         .sort((a, b) => order(a) - order(b))
-    const pts = evs => Object.values(evs).reduce((t, r) => t + (r.leg ? 0 : r.optimizedPts || 0), 0)
-    const names = Object.keys(athletes).sort((a, b) => pts(athletes[b]) - pts(athletes[a]) || a.localeCompare(b))
-    const check = v => v == null ? '' : v ? ' ✓' : ''
-    const tip = (r, v) => [r.leg ? `Relay leg, team ${r.mark}` : r.optimizedPts > 0 ? `+${r.optimizedPts.toFixed(1)}` : '',
-        v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : 'Did not enter'].filter(Boolean).join(' · ')
+
+    // Sort athlete rows by baseline potential points so rows never jump around while clicking cells
+    const basePotential = evs => Object.values(evs).reduce((t, c) => t + (c.leg ? 0 : c.entry.potentialPts || 0), 0)
+    const names = Object.keys(candAthletes).sort((a, b) =>
+        basePotential(candAthletes[b]) - basePotential(candAthletes[a])
+        || Object.keys(candAthletes[b]).length - Object.keys(candAthletes[a]).length
+        || a.localeCompare(b))
+
+    const teamChanges = overrideSummary.changesByTeam[team] || 0
+    const teamOver = overrideSummary.overLimitByTeam[team] || []
+    const otherOverTeams = Object.keys(overrideSummary.overLimitByTeam).filter(t => t !== team)
+
+    // Live standings strip: top 5 teams, plus the selected team if outside the top 5
+    const rankedTeams = [...scoringTeams, ...otherTeams.filter(t => odds[t]).sort((a, b) => (odds[a][3] - odds[b][3]))]
+    const topStrip = rankedTeams.slice(0, 5)
+    const extraSelected = team && !topStrip.includes(team) ? team : null
+
+    const renderStripTeam = (t) => {
+        const idx = rankedTeams.indexOf(t)
+        const rank = idx >= 0 ? idx + 1 : null
+        const curPts = standingMap[t]?.pts ?? 0
+        const delta = overrideSummary.totalChanges > 0 ? curPts - (baselinePts[t] ?? 0) : 0
+        const winPct = odds[t] ? pct(odds[t][0]) : ''
+        const edited = (overrideSummary.changesByTeam[t] || 0) > 0
+        return (
+            <button key={t} type="button"
+                className={`ps-live-team ${t === team ? 'active' : ''} ${edited ? 'ps-live-edited' : ''}`}
+                onClick={() => onSelectTeam(t)}>
+                {rank != null && <span className="ps-live-rank">{rank}.</span>}
+                <span className="ps-live-name">{t}</span>
+                <span className="ps-live-pts">{curPts.toFixed(1)}</span>
+                {Math.abs(delta) >= 0.05 && (
+                    <span className={`ps-delta ${delta > 0 ? 'ps-delta-up' : 'ps-delta-dn'}`}>
+                        {delta > 0 ? '+' : '−'}{Math.abs(delta).toFixed(1)}
+                    </span>
+                )}
+                {winPct && <span className="ps-live-win">{winPct}</span>}
+            </button>
+        )
+    }
+
     return (
         <div className="ps-entries">
-            <div className="filter-bar analyzer-filters">
+            {topStrip.length > 0 && (
+                <div className="ps-live-standings" aria-label="Projected standings">
+                    <span className="ps-live-label">Projected</span>
+                    <div className="ps-live-list">
+                        {topStrip.map(renderStripTeam)}
+                        {extraSelected && <span className="ps-live-sep" aria-hidden="true">|</span>}
+                        {extraSelected && renderStripTeam(extraSelected)}
+                    </div>
+                </div>
+            )}
+
+            <div className="filter-bar analyzer-filters ps-entries-bar">
                 <div className="filter-group">
                     <label>Team</label>
-                    <select value={team || ''} onChange={e => setPick(e.target.value)}>
-                        {all.map(t => <option key={t} value={t}>{t}</option>)}
+                    <select value={team || ''} onChange={e => onSelectTeam(e.target.value)}>
+                        {all.map(t => {
+                            const c = overrideSummary.changesByTeam[t] || 0
+                            return <option key={t} value={t}>{c > 0 ? `${t} (${c} edited)` : t}</option>
+                        })}
                     </select>
                 </div>
+                {teamChanges > 0 && (
+                    <button type="button" className="ps-action-btn" onClick={() => onResetTeam(team)}>Reset team</button>
+                )}
+                {overrideSummary.totalChanges > 0 && (
+                    <button type="button" className="ps-action-btn ps-action-reset" onClick={onResetAll}>
+                        Reset all ({overrideSummary.totalChanges})
+                    </button>
+                )}
+                <span className="ps-entries-hint">
+                    Click any mark to add or scratch (limit: {eventLimit} events)
+                </span>
             </div>
-            {names.length === 0 && Object.keys(relay).length === 0 ? (
+
+            {(teamOver.length > 0 || otherOverTeams.length > 0) && (
+                <div className="ps-limit-warn">
+                    {teamOver.length > 0 && (
+                        <span>
+                            Over {eventLimit}-event limit: {teamOver.map(a => `${a.name} (${a.count}/${eventLimit})`).join(', ')}
+                        </span>
+                    )}
+                    {otherOverTeams.length > 0 && (
+                        <span>
+                            {teamOver.length > 0 ? ' · Also over limit: ' : `Over ${eventLimit}-event limit on: `}
+                            {otherOverTeams.map((t, idx) => (
+                                <Fragment key={t}>
+                                    {idx > 0 ? ', ' : ''}
+                                    <button type="button" className="text-btn ps-link-btn" onClick={() => onSelectTeam(t)}>{t}</button>
+                                </Fragment>
+                            ))}
+                        </span>
+                    )}
+                </div>
+            )}
+
+            {names.length === 0 && Object.keys(candRelays).length === 0 ? (
                 <div className="empty-state"><p>No entries.</p></div>
             ) : (
                 <div className="table-container">
                     <table className="performance-table xs-table ps-entry-grid">
-                        <thead><tr><th>Athlete</th>{events.map(ev => <th key={ev} className="num">{short(ev)}</th>)}</tr></thead>
+                        <thead>
+                            <tr>
+                                <th>Athlete</th>
+                                {events.map(ev => <th key={ev} className="num"><Tip tip={short(ev)}>{shortEvent(ev)}</Tip></th>)}
+                            </tr>
+                        </thead>
                         <tbody>
-                            {Object.keys(relay).length > 0 && (
+                            {Object.keys(candRelays).length > 0 && (
                                 <tr className="ps-relay-row">
                                     <td>Relay team</td>
                                     {events.map(ev => {
-                                        const r = relay[ev]
-                                        const v = r ? ran(ev) : null
-                                        return <td key={ev} className={`num ${v ? 'ps-in' : ''}`}>{r && <Tip tip={tip(r, v)}>{r.mark}{check(v)}</Tip>}</td>
+                                        const r = candRelays[ev]
+                                        if (!r) return <td key={ev} className="num"></td>
+                                        const k = entryKey(r)
+                                        const actEntry = activeMap.get(k)
+                                        const isEntered = !!actEntry
+                                        const isMod = Object.prototype.hasOwnProperty.call(overrides, k)
+                                        const v = ran(ev)
+                                        const lineup = relayRunners(r)
+                                        const tipText = [
+                                            isEntered && actEntry.optimizedPts > 0 ? `+${actEntry.optimizedPts.toFixed(1)} pts` : '',
+                                            lineup.length ? `Lineup: ${lineup.join(', ')}` : '',
+                                            v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : 'Did not enter',
+                                            isEntered ? 'Click to scratch relay' : 'Click to enter relay'
+                                        ].filter(Boolean).join(' · ')
+                                        const btnCls = `ps-cell-btn ${isEntered ? 'ps-entered' : 'ps-avail'} ${isMod ? (isEntered ? 'ps-mod-in' : 'ps-mod-out') : ''}`
+                                        return (
+                                            <td key={ev} className={`num ${isEntered && v ? 'ps-in' : ''}`}>
+                                                <Tip styled className={btnCls} aria-pressed={isEntered} onClick={() => onToggle(r)} tip={tipText}>
+                                                    <span>{r.mark}{check(v)}</span>
+                                                    {isEntered && actEntry.optimizedPts > 0 && (
+                                                        <span className="ps-cell-pts">+{+actEntry.optimizedPts.toFixed(1)}</span>
+                                                    )}
+                                                </Tip>
+                                            </td>
+                                        )
                                     })}
                                 </tr>
                             )}
-                            {names.map(n => (
-                                <tr key={n}>
-                                    <td className="athlete-name-cell">{n}</td>
-                                    {events.map(ev => {
-                                        const r = athletes[n][ev]
-                                        const v = r && !r.leg ? ran(ev, n) : null   // (relay legs: the file names no legs)
-                                        return <td key={ev} className={`num ${v ? 'ps-in' : ''}`}>{r && <Tip tip={tip(r, v)}>{r.leg ? 'leg' : r.mark}{check(v)}</Tip>}{r && !r.leg && <SlowChip r={r} />}</td>
-                                    })}
-                                </tr>
-                            ))}
+                            {names.map(n => {
+                                const evs = candAthletes[n]
+                                const count = Object.values(evs).reduce((acc, c) => acc + (activeMap.has(entryKey(c.entry)) ? 1 : 0), 0)
+                                return (
+                                    <tr key={n}>
+                                        <td className="athlete-name-cell">
+                                            <div className="ps-ath-cell">
+                                                <span>{n}</span>
+                                                <span className={`ps-ev-count ${count > eventLimit ? 'ps-over' : count === eventLimit ? 'ps-full' : ''}`}>
+                                                    {count}/{eventLimit}
+                                                </span>
+                                            </div>
+                                        </td>
+                                        {events.map(ev => {
+                                            const c = evs[ev]
+                                            if (!c) return <td key={ev} className="num"></td>
+                                            const k = entryKey(c.entry)
+                                            const actEntry = activeMap.get(k)
+                                            const isEntered = !!actEntry
+                                            const isMod = Object.prototype.hasOwnProperty.call(overrides, k)
+                                            const v = !c.leg ? ran(ev, n) : null   // (relay legs: the file names no legs)
+                                            const tipText = c.leg
+                                                ? [
+                                                    `Relay leg, team ${c.entry.mark}`,
+                                                    isEntered && actEntry.optimizedPts > 0 ? `+${actEntry.optimizedPts.toFixed(1)} pts` : '',
+                                                    isEntered ? 'Click to scratch relay' : 'Click to enter relay'
+                                                ].filter(Boolean).join(' · ')
+                                                : isEntered
+                                                    ? [
+                                                        actEntry.optimizedPts > 0 ? `+${actEntry.optimizedPts.toFixed(1)} pts` : '0 pts',
+                                                        v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : 'Did not enter',
+                                                        isMod ? 'Added' : '',
+                                                        'Click to scratch'
+                                                    ].filter(Boolean).join(' · ')
+                                                    : [
+                                                        isMod ? 'Scratched' : 'Not entered',
+                                                        `Season best ${c.entry.mark}`,
+                                                        v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : '',
+                                                        count >= eventLimit ? `Click to enter (exceeds ${eventLimit}-event limit)` : 'Click to enter'
+                                                    ].filter(Boolean).join(' · ')
+                                            const btnCls = `ps-cell-btn ${isEntered ? 'ps-entered' : 'ps-avail'} ${isMod ? (isEntered ? 'ps-mod-in' : 'ps-mod-out') : ''} ${c.leg ? 'ps-leg-btn' : ''}`
+                                            return (
+                                                <td key={ev} className={`num ${isEntered && v ? 'ps-in' : ''}`}>
+                                                    <Tip styled className={btnCls} aria-pressed={isEntered} onClick={() => onToggle(c.entry)} tip={tipText}>
+                                                        <span>{c.leg ? 'leg' : c.entry.mark}{check(v)}</span>
+                                                        {!c.leg && isEntered && actEntry.optimizedPts > 0 && (
+                                                            <span className="ps-cell-pts">+{+actEntry.optimizedPts.toFixed(1)}</span>
+                                                        )}
+                                                    </Tip>
+                                                    {!c.leg && isEntered && <SlowChip r={actEntry} />}
+                                                </td>
+                                            )
+                                        })}
+                                    </tr>
+                                )
+                            })}
                         </tbody>
                     </table>
                 </div>
