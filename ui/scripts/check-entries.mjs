@@ -3,7 +3,7 @@
 //   npm --prefix ui run check:entries
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { backToBack, slowAfter, chooseEntries, placePoints, tiePoints, entryKey, relayRunners, applyEntryOverrides, estimateLegSeconds, estimateRelayTime, suggestRelayLineup, mergeCustomRelays } from '../src/postseasonEntries.js'
+import { backToBack, slowAfter, chooseEntries, placePoints, tiePoints, entryKey, relayRunners, applyEntryOverrides, estimateLegDetail, estimateLegSeconds, estimateRelayTime, suggestRelayLineup, autoAssignRelays, mergeCustomRelays } from '../src/postseasonEntries.js'
 
 const INDOOR = ['4x800m Relay', '55m Hurdles', '55m Dash', '1 Mile Run', '400m Dash', '800m Run', '200m Dash', '2 Mile Run', '4x200m Relay',
     'Shot Put', 'Long Jump']
@@ -172,4 +172,98 @@ test('relay time estimation, lineup suggestion, and custom relay merge work for 
     const finalEntries = applyEntryOverrides([], merged.relays, [], merged.overrides)
     assert.equal(finalEntries.length, 1)
     assert.equal(finalEntries[0].isCustomRelay, true)
+})
+
+test('estimateLegDetail uses actual leg results first and Owen\'s Predictor fits otherwise', () => {
+    const exact = estimateLegDetail('Boys 4x200m Relay', { '200m Dash': '24.50', '55m Dash': '6.80' }, { season: 'Indoor' })
+    assert.equal(exact.source, 'result')
+    assert.equal(exact.seconds, 24.5)
+    // No 200m mark: uses 55m Dash (highest R^2 fit for Indoor Boys 200m Dash)
+    const pred55 = estimateLegDetail('Boys 4x200m Relay', { '55m Dash': '7.00', 'Long Jump': '18-00' }, { season: 'Indoor' })
+    assert.equal(pred55.source, 'predictor')
+    assert.equal(pred55.fromEvent, '55m Dash')
+    assert.ok(pred55.seconds > 22 && pred55.seconds < 27)
+    // Field-only jumper still gets an Owen's Predictor leg estimate
+    const predLJ = estimateLegDetail('Boys 4x200m Relay', { 'Long Jump': '18-00' }, { season: 'Indoor' })
+    assert.equal(predLJ.source, 'predictor')
+    assert.equal(predLJ.fromEvent, 'Long Jump')
+    assert.ok(predLJ.seconds > 23 && predLJ.seconds < 30)
+})
+
+test('autoAssignRelays enters unrecorded relays respecting open slots and 1/4 relay points vs lowest event', () => {
+    const mk = (team, name, event, mark, pts, rank = 1) => ({
+        pvcTeam: team, athlete_id: `${team}|${name}`, athlete_name: name,
+        event: `Boys ${event}`, mark, potentialPts: pts, tempRank: rank, groupTitle: `Boys ${event} (Indoor 2027)`
+    })
+    // Star scores 10, 8, 6 (min=6 > 10/4=2.5) -> must NOT be pulled into 4x800
+    // Mid scores 10, 8, 1 (min=1 < 10/4=2.5) -> SHOULD be pulled into 4x800 (dropping 1-pt Shot Put)
+    // Open1, Open2, Open3 each have < 3 events -> open slots, eligible
+    const allInd = [
+        mk('GSA', 'Star', '55m Dash', '6.60', 10, 1),
+        mk('GSA', 'Star', '200m Dash', '23.00', 10, 1),
+        mk('GSA', 'Star', '400m Dash', '51.00', 10, 1),
+        mk('GSA', 'Star', '800m Run', '1:58.00', 10, 1),
+        mk('GSA', 'Mid', '1 Mile Run', '4:30.00', 10, 1),
+        mk('GSA', 'Mid', '2 Mile Run', '9:50.00', 10, 1),
+        mk('GSA', 'Mid', 'Shot Put', '30-00', 1, 6),
+        mk('GSA', 'Open1', '800m Run', '2:10.00', 8, 2),
+        mk('GSA', 'Open2', '800m Run', '2:15.00', 6, 3),
+        mk('GSA', 'Open3', '800m Run', '2:20.00', 4, 4),
+        // Five opponents in Shot Put so Mid's Shot Put truly scores 1 pt (6th place)
+        ...[1, 2, 3, 4, 5].map(i => mk('Opp', `T${i}`, 'Shot Put', `${50 - i}-00`, TABLE[i - 1], i)),
+        // Opponent recorded 4x800 at 9:10.00 -> Mid(est~2:04)+Open1+Open2+Open3 (~8:49) beats 9:10 for 10 pts!
+    ]
+    const recRel = [{
+        isRelay: true, pvcTeam: 'Opp', athlete_name: 'R1, R2, R3, R4',
+        event: 'Boys 4x800m Relay', mark: '9:10.00', potentialPts: 10, tempRank: 1, groupTitle: 'Boys 4x800m Relay (Indoor 2027)'
+    }]
+    const base = chooseEntries(allInd, recRel, 3, { table: () => TABLE })
+    const { baselineEntries, autoRelays } = autoAssignRelays(allInd, recRel, base, 3, {
+        seasonRelays: ['4x800m Relay'], season: 'Indoor', year: '2027', table: () => TABLE
+    })
+    assert.equal(autoRelays.length, 1)
+    assert.equal(autoRelays[0].pvcTeam, 'GSA')
+    const legs = relayRunners(autoRelays[0])
+    assert.ok(!legs.includes('Star'), 'Star (lowest event 10 pts) must not be pulled into 4x800')
+    assert.ok(legs.includes('Mid'), 'Mid (lowest event 1 pt < 2.5) should be pulled into 4x800')
+    assert.ok(legs.includes('Open1') && legs.includes('Open2') && legs.includes('Open3'))
+    // Mid's 1-pt Shot Put must be dropped so Mid stays at 3/3 events
+    const midInd = baselineEntries.filter(e => !e.isRelay && e.athlete_name === 'Mid')
+    assert.equal(midInd.length, 2)
+    assert.ok(!midInd.some(e => e.event === 'Boys Shot Put'))
+})
+
+test('autoAssignRelays deduplicates replaced recorded relays when recomputing slowdowns', () => {
+    const mk = (team, name, event, mark, pts, rank = 1) => ({
+        pvcTeam: team, athlete_id: `${team}|${name}`, athlete_name: name,
+        event: `Boys ${event}`, mark, potentialPts: pts, tempRank: rank, groupTitle: `Boys ${event} (Indoor 2027)`
+    })
+    // Star has 3 10-pt events so recorded 4x800 with Star is dropped by chooseEntries;
+    // autoAssignRelays builds a replacement 4x800 using Alt1..Alt4 (pulling Alt1 from a 0-pt event).
+    // With `after` supplied, the old recorded 4x800 must NOT reappear alongside the auto replacement!
+    const allInd = [
+        mk('B', 'Star', '55m Dash', '6.60', 10, 1),
+        mk('B', 'Star', '200m Dash', '23.00', 10, 1),
+        mk('B', 'Star', '400m Dash', '51.00', 10, 1),
+        mk('B', 'Alt1', '1 Mile Run', '5:00.00', 10, 1),
+        mk('B', 'Alt1', '2 Mile Run', '11:00.00', 0, 7),
+        mk('B', 'Alt1', '800m Run', '2:15.00', 10, 1),
+        ...[1, 2, 3, 4, 5, 6].map(i => mk('Opp', `D${i}`, '2 Mile Run', `10:0${i}.00`, TABLE[i - 1], i)),
+        mk('B', 'Alt2', '800m Run', '2:18.00', 8, 2),
+        mk('B', 'Alt3', '800m Run', '2:20.00', 6, 3),
+        mk('B', 'Alt4', '800m Run', '2:22.00', 4, 4),
+    ]
+    const recRel = [{
+        isRelay: true, pvcTeam: 'B', athlete_name: 'Star, Alt2, Alt3, Alt4',
+        event: 'Boys 4x800m Relay', mark: '8:50.00', potentialPts: 2, tempRank: 5, groupTitle: 'Boys 4x800m Relay (Indoor 2027)'
+    }]
+    const opts = slow([])
+    const base = chooseEntries(allInd, recRel, 3, opts)
+    assert.equal(base.filter(e => e.isRelay).length, 0)
+    const { baselineEntries } = autoAssignRelays(allInd, recRel, base, 3, {
+        seasonRelays: ['4x800m Relay'], season: 'Indoor', year: '2027', ...opts
+    })
+    const bRelays = baselineEntries.filter(e => e.isRelay && e.pvcTeam === 'B')
+    assert.equal(bRelays.length, 1, 'should contain only the replacement auto relay for team B, not both')
+    assert.ok(!relayRunners(bRelays[0]).includes('Star'))
 })

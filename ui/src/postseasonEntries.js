@@ -1,5 +1,6 @@
 // Which entries the Postseason Simulator gives each athlete (PerformanceList.jsx).
 import { isDistanceEvent, parseMark, formatTime } from './utils.js'
+import { RELAY_PREDICTOR_FITS } from './relayPredictorFits.js'
 
 const base = (event) => event.replace(/^(Boys|Girls) /, '')
 
@@ -239,36 +240,73 @@ export function applyEntryOverrides(individual, relays, baseline, overrides, { a
     return [...entered, ...pickedRel]
 }
 
-// Individual events (in preference order) and conversion factors used to estimate one leg
-// of each relay when a team hasn't recorded that relay or edits its lineup.
-const RELAY_LEG_SOURCES = {
-    '4x100m Relay': [['100m Dash', 1.0], ['200m Dash', 0.495], ['55m Dash', 1.78], ['400m Dash', 0.24]],
-    '4x200m Relay': [['200m Dash', 1.0], ['400m Dash', 0.47], ['100m Dash', 2.06], ['55m Dash', 3.55]],
-    '4x400m Relay': [['400m Dash', 1.0], ['200m Dash', 2.15], ['800m Run', 0.455], ['100m Dash', 4.45]],
-    '4x800m Relay': [['800m Run', 1.0], ['1600m Run', 0.475], ['1 Mile Run', 0.472], ['400m Dash', 2.25], ['3200m Run', 0.225], ['2 Mile Run', 0.224]],
+// Exact individual leg event and safe clamping bounds (seconds) for each relay.
+const RELAY_LEG_META = {
+    '4x100m Relay': { legEvent: '100m Dash', min: 10.5, max: 24.0, fallback: [['200m Dash', 0.495], ['55m Dash', 1.78], ['400m Dash', 0.24]] },
+    '4x200m Relay': { legEvent: '200m Dash', min: 21.5, max: 48.0, fallback: [['400m Dash', 0.47], ['100m Dash', 2.06], ['55m Dash', 3.55]] },
+    '4x400m Relay': { legEvent: '400m Dash', min: 48.0, max: 115.0, fallback: [['200m Dash', 2.15], ['800m Run', 0.455], ['100m Dash', 4.45]] },
+    '4x800m Relay': { legEvent: '800m Run', min: 110.0, max: 280.0, fallback: [['1600m Run', 0.475], ['1 Mile Run', 0.472], ['400m Dash', 2.25], ['3200m Run', 0.225], ['2 Mile Run', 0.224]] },
 }
 
-/** Estimated leg time in seconds for one athlete from their map of base event -> best mark string. */
-export function estimateLegSeconds(relayEvent, athleteMarks) {
-    const sources = RELAY_LEG_SOURCES[base(relayEvent)]
-    if (!sources || !athleteMarks) return null
-    for (const [ev, factor] of sources) {
+const genderOf = (event) => (event || '').startsWith('Girls') ? 'Girls' : 'Boys'
+
+/** Estimate one athlete's leg time for `relayEvent` from their map of `{ [baseEvent]: mark }`.
+ * Prefers an actual season-best result in the exact leg distance; otherwise uses the highest-R^2
+ * same-season Owen's Predictor linear fit from any of the athlete's other marks.
+ * Returns `{ seconds, source: 'result' | 'predictor' | 'ratio', fromEvent }` or null. */
+export function estimateLegDetail(relayEvent, athleteMarks, { season } = {}) {
+    const meta = RELAY_LEG_META[base(relayEvent)]
+    if (!meta || !athleteMarks) return null
+    // 1. Actual result in the exact leg distance
+    const exactRaw = athleteMarks[meta.legEvent]
+    if (exactRaw) {
+        const p = parseMark(exactRaw)
+        if (p.valid && p.isTime && p.value > 0) {
+            return { seconds: p.value, source: 'result', fromEvent: meta.legEvent }
+        }
+    }
+    // 2. Owen's Predictor same-season fits, ordered by R^2 descending
+    const g = genderOf(relayEvent)
+    const seasonsToTry = season ? [season] : (base(relayEvent) === '4x200m Relay' ? ['Indoor'] : ['Outdoor', 'Indoor'])
+    for (const s of seasonsToTry) {
+        const fits = RELAY_PREDICTOR_FITS[`${s}|${g}|${meta.legEvent}`]
+        if (!fits) continue
+        for (const [srcEvent, slope, intercept] of fits) {
+            const raw = athleteMarks[srcEvent]
+            if (!raw) continue
+            const p = parseMark(raw, isDistanceEvent(srcEvent))
+            if (!p.valid || !(p.value > 0)) continue
+            const pred = slope * p.value + intercept
+            if (Number.isFinite(pred) && pred > 0) {
+                const clamped = Math.min(meta.max, Math.max(meta.min, pred))
+                return { seconds: clamped, source: 'predictor', fromEvent: srcEvent }
+            }
+        }
+    }
+    // 3. Fallback ratio if no predictor key matched
+    for (const [ev, factor] of meta.fallback) {
         const raw = athleteMarks[ev]
         if (!raw) continue
         const p = parseMark(raw)
-        if (p.valid && p.isTime && p.value > 0) return p.value * factor
+        if (p.valid && p.isTime && p.value > 0) {
+            return { seconds: Math.min(meta.max, Math.max(meta.min, p.value * factor)), source: 'ratio', fromEvent: ev }
+        }
     }
     return null
 }
 
-/** Estimate a 4-leg relay mark from its runners' season-best individual marks.
- * `marksByAthlete` maps athlete_name -> { [baseEvent]: markString }.
- * Returns `{ mark, seconds }` when all 4 runners have an estimable time, else null. */
-export function estimateRelayTime(relayEvent, runners, marksByAthlete) {
+/** Estimated leg time in seconds for one athlete from their map of base event -> best mark string. */
+export function estimateLegSeconds(relayEvent, athleteMarks, opts = {}) {
+    return estimateLegDetail(relayEvent, athleteMarks, opts)?.seconds ?? null
+}
+
+/** Estimate a 4-leg relay mark from its runners' season-best marks (using actual results or
+ * Owen's Predictor). Returns `{ mark, seconds }` when all 4 runners have an estimate, else null. */
+export function estimateRelayTime(relayEvent, runners, marksByAthlete, opts = {}) {
     if (!runners || runners.length < 4) return null
     let total = 0
     for (let i = 0; i < 4; i++) {
-        const leg = estimateLegSeconds(relayEvent, marksByAthlete[runners[i]])
+        const leg = estimateLegSeconds(relayEvent, marksByAthlete[runners[i]], opts)
         if (leg == null) return null
         total += leg
     }
@@ -277,15 +315,260 @@ export function estimateRelayTime(relayEvent, runners, marksByAthlete) {
 
 /** Pick the fastest 4-runner lineup for `relayEvent`, preferring athletes who still have
  * room under `eventLimit` before falling back to the fastest remaining runners. */
-export function suggestRelayLineup(relayEvent, rosterNames, marksByAthlete, eventCounts = {}, eventLimit = 4) {
+export function suggestRelayLineup(relayEvent, rosterNames, marksByAthlete, eventCounts = {}, eventLimit = 4, opts = {}) {
     const scored = [...new Set(rosterNames)]
-        .map(name => ({ name, sec: estimateLegSeconds(relayEvent, marksByAthlete[name]), count: eventCounts[name] || 0 }))
+        .map(name => ({ name, sec: estimateLegSeconds(relayEvent, marksByAthlete[name], opts), count: eventCounts[name] || 0 }))
         .filter(x => x.sec != null)
         .sort((a, b) => (a.count >= eventLimit) - (b.count >= eventLimit) || a.sec - b.sec || a.name.localeCompare(b.name))
     const picked = scored.slice(0, 4)
     if (picked.length < 4) return { runners: picked.map(x => x.name), mark: '' }
     const total = picked.reduce((s, x) => s + x.sec, 0)
     return { runners: picked.map(x => x.name), mark: formatTime(total), seconds: total }
+}
+
+/** Auto-assign relays for every team that does not already have an active recorded relay in
+ * each scoring relay event (since teams do not need a regular-season qualifying mark to run
+ * a postseason relay). Uses actual leg results or Owen's Predictor to pick the fastest valid
+ * 4-runner lineup where each athlete either has an open event slot (< limit) or 1/4 of the
+ * anticipated relay points exceeds their lowest-scoring entered individual event's points.
+ * Pulled-in full athletes drop their lowest-scoring individual event to stay within `limit`. */
+export function autoAssignRelays(individual, recordedRelays, baselineEntries, limit, { seasonRelays = [], season = '', year = '', after, table } = {}) {
+    if (!seasonRelays.length) return { baselineEntries, autoRelays: [] }
+
+    const activeInd = baselineEntries.filter(e => !e.isRelay)
+    const activeRecordedRel = baselineEntries.filter(e => e.isRelay)
+
+    // Score currently entered individual events so every athlete's lowest-scoring event has real points
+    const curPtsByKey = new Map()
+    const curRankByKey = new Map()
+    const indByEvent = new Map()
+    activeInd.forEach(e => {
+        if (!indByEvent.has(e.event)) indByEvent.set(e.event, [])
+        indByEvent.get(e.event).push(e)
+    })
+    indByEvent.forEach(rows => {
+        const run = r => r.simMark || r.mark
+        rows.sort((a, b) => {
+            const pa = parseMark(run(a), isDistanceEvent(a.event))
+            const pb = parseMark(run(b), isDistanceEvent(b.event))
+            if (!pa.valid && !pb.valid) return 0
+            if (!pa.valid) return 1
+            if (!pb.valid) return -1
+            return pa.isTime ? pa.value - pb.value : pb.value - pa.value
+        })
+        const tab = table ? table(rows[0]) : [10, 8, 6, 4, 2, 1]
+        placePoints(rows, run, tab).forEach(({ rank, pts }, i) => {
+            const k = entryKey(rows[i])
+            curPtsByKey.set(k, pts)
+            curRankByKey.set(k, rank ?? 999)
+        })
+    })
+
+    // Per-athlete state: active individual entries (sorted lowest-scoring first), relay leg count, and all season marks
+    const athInd = new Map()       // 'team|name' -> Entry[]
+    const athRelCount = new Map()  // 'team|name' -> number
+    const athMarks = new Map()     // 'team|name' -> { [baseEvent]: mark }
+    const rosters = { Boys: new Map(), Girls: new Map() } // gender -> team -> Set<name>
+    const addRoster = (g, team, name) => {
+        if (!rosters[g].has(team)) rosters[g].set(team, new Set())
+        rosters[g].get(team).add(name)
+    }
+
+    individual.forEach(e => {
+        const g = genderOf(e.event)
+        addRoster(g, e.pvcTeam, e.athlete_name)
+        const who = `${e.pvcTeam}|${e.athlete_name}`
+        if (!athMarks.has(who)) athMarks.set(who, {})
+        athMarks.get(who)[base(e.event)] = e.mark
+    })
+    recordedRelays.forEach(r => {
+        const g = genderOf(r.event)
+        relayRunners(r).forEach(n => addRoster(g, r.pvcTeam, n))
+    })
+    activeInd.forEach(e => {
+        const who = `${e.pvcTeam}|${e.athlete_name}`
+        if (!athInd.has(who)) athInd.set(who, [])
+        athInd.get(who).push(e)
+    })
+    athInd.forEach(list => {
+        list.sort((a, b) => (curPtsByKey.get(entryKey(a)) ?? 0) - (curPtsByKey.get(entryKey(b)) ?? 0)
+            || (curRankByKey.get(entryKey(b)) ?? 999) - (curRankByKey.get(entryKey(a)) ?? 999))
+    })
+    activeRecordedRel.forEach(r => {
+        relayRunners(r).forEach(n => {
+            const who = `${r.pvcTeam}|${n}`
+            athRelCount.set(who, (athRelCount.get(who) || 0) + 1)
+        })
+    })
+
+    const hasActiveRecorded = new Set(activeRecordedRel.map(r => `${r.pvcTeam}|${r.event}`))
+    const autoRelays = []
+    const droppedIndKeys = new Set()
+    const EPS = 1e-9
+
+    for (const gender of ['Boys', 'Girls']) {
+        for (const relayBase of seasonRelays) {
+            const ev = `${gender} ${relayBase}`
+            const tab = table ? table({ event: ev, isRelay: true }) : [10, 8, 6, 4, 2, 1]
+            const recTimes = activeRecordedRel
+                .filter(r => r.event === ev)
+                .map(r => parseMark(r.mark))
+                .filter(p => p.valid && p.value > 0)
+                .map(p => p.value)
+
+            const teamsNeeding = []
+            const candsByTeam = new Map()
+            rosters[gender].forEach((namesSet, team) => {
+                if (hasActiveRecorded.has(`${team}|${ev}`)) return
+                const cands = []
+                namesSet.forEach(name => {
+                    const who = `${team}|${name}`
+                    const det = estimateLegDetail(ev, athMarks.get(who), { season })
+                    if (det != null) cands.push({ name, who, sec: det.seconds, source: det.source })
+                })
+                if (cands.length >= 4) {
+                    teamsNeeding.push(team)
+                    candsByTeam.set(team, cands)
+                }
+            })
+            if (!teamsNeeding.length) continue
+
+            const teamInfo = (team) => candsByTeam.get(team).map(c => {
+                const inds = athInd.get(c.who) || []
+                const rels = athRelCount.get(c.who) || 0
+                const open = (inds.length + rels) < limit
+                const low = inds[0] || null
+                const cost = open ? 0 : (low ? (curPtsByKey.get(entryKey(low)) ?? 0) : Infinity)
+                return { ...c, open, low, cost }
+            })
+
+            const ptsFor = (sec, otherTimes) => {
+                const rank = 1 + otherTimes.filter(x => x < sec - EPS).length
+                const tied = 1 + otherTimes.filter(x => Math.abs(x - sec) <= EPS).length
+                return tiePoints(tab, rank, tied)
+            }
+
+            const evalTeam = (team, otherTimes) => {
+                const items = teamInfo(team)
+                let best = null
+                const consider = (pick, requireShare) => {
+                    if (pick.length < 4) return
+                    const sec = pick.reduce((s, c) => s + c.sec, 0)
+                    const actualPts = ptsFor(sec, otherTimes)
+                    if (requireShare) {
+                        for (const c of pick) {
+                            if (!c.open && !(actualPts / 4 > c.cost + EPS)) return
+                        }
+                    }
+                    const droppedCost = pick.reduce((s, c) => s + (c.open ? 0 : c.cost), 0)
+                    const net = actualPts - droppedCost
+                    const droppedCount = pick.filter(c => !c.open).length
+                    if (!best
+                        || net > best.net + EPS
+                        || (Math.abs(net - best.net) <= EPS && (sec < best.sec - EPS
+                            || (Math.abs(sec - best.sec) <= EPS && droppedCount < best.droppedCount)))) {
+                        best = { runners: pick, sec, pts: actualPts, net, droppedCount }
+                    }
+                }
+
+                // Evaluate every scoring point tier P (1/4 * P > lowest individual event pts)
+                const tiers = [...new Set(tab)].filter(p => p > 0)
+                for (const P of tiers) {
+                    const share = P / 4
+                    const elig = items.filter(c => c.open || (c.low && c.cost < share - EPS))
+                    if (elig.length < 4) continue
+                    const fastest = [...elig].sort((a, b) => a.sec - b.sec || (b.open - a.open) || a.cost - b.cost || a.name.localeCompare(b.name)).slice(0, 4)
+                    consider(fastest, true)
+                    const zeroCost = elig.filter(c => c.cost === 0)
+                    if (zeroCost.length >= 4) {
+                        const fastestFree = [...zeroCost].sort((a, b) => a.sec - b.sec || (b.open - a.open) || a.name.localeCompare(b.name)).slice(0, 4)
+                        consider(fastestFree, true)
+                    }
+                }
+
+                // Zero-cost fallback so every team with 4+ open/0-pt athletes still runs a relay
+                const freeElig = items.filter(c => c.open || (c.low && c.cost === 0))
+                if (freeElig.length >= 4) {
+                    const fallback = [...freeElig].sort((a, b) => (b.open - a.open) || a.sec - b.sec || a.name.localeCompare(b.name)).slice(0, 4)
+                    consider(fallback, false)
+                }
+
+                return best
+            }
+
+            // Initialize picks with each team's zero-cost/cheapest 4 so initial field times are realistic
+            const picks = new Map()
+            teamsNeeding.forEach(team => {
+                const items = teamInfo(team)
+                const init = [...items].sort((a, b) => (b.open - a.open) || a.cost - b.cost || a.sec - b.sec || a.name.localeCompare(b.name)).slice(0, 4)
+                picks.set(team, { runners: init, sec: init.reduce((s, c) => s + c.sec, 0) })
+            })
+
+            // Iterate to fixed point (converges in 2-3 passes)
+            for (let pass = 0; pass < 3; pass++) {
+                let changed = false
+                for (const team of teamsNeeding) {
+                    const otherTimes = [...recTimes]
+                    picks.forEach((p, t) => { if (t !== team && p) otherTimes.push(p.sec) })
+                    const next = evalTeam(team, otherTimes)
+                    const prevSig = picks.get(team)?.runners.map(r => r.name).join(',') || ''
+                    const nextSig = next?.runners.map(r => r.name).join(',') || ''
+                    if (nextSig !== prevSig) {
+                        picks.set(team, next)
+                        changed = true
+                    }
+                }
+                if (!changed) break
+            }
+
+            // Commit each team's chosen auto-relay and drop displaced lowest-scoring individual events
+            teamsNeeding.forEach(team => {
+                const p = picks.get(team)
+                if (!p) return
+                autoRelays.push({
+                    isRelay: true,
+                    isAutoRelay: true,
+                    pvcTeam: team,
+                    team,
+                    event: ev,
+                    originalCanonical: relayBase,
+                    derivedType: season || '',
+                    derivedYear: year || '',
+                    groupTitle: `${ev} (${season || ''} ${year || ''})`.trim(),
+                    athlete_name: p.runners.map(c => c.name).join(', '),
+                    mark: formatTime(p.sec),
+                    potentialPts: 0,
+                    tempRank: 999,
+                })
+                p.runners.forEach(c => {
+                    const inds = athInd.get(c.who) || []
+                    const rels = athRelCount.get(c.who) || 0
+                    const wasFull = (inds.length + rels) >= limit
+                    athRelCount.set(c.who, rels + 1)
+                    if (wasFull && inds.length > 0) {
+                        const dropped = inds.shift()
+                        droppedIndKeys.add(entryKey(dropped))
+                    }
+                })
+            })
+        }
+    }
+
+    if (!autoRelays.length) return { baselineEntries, autoRelays: [] }
+
+    const allRelays = [...activeRecordedRel, ...autoRelays]
+    const survivingInd = activeInd.filter(e => !droppedIndKeys.has(entryKey(e)))
+    if (droppedIndKeys.size > 0 && after) {
+        // Recompute back-to-back slowdowns cleanly now that displaced individual events were dropped
+        const autoKeys = new Set(autoRelays.map(entryKey))
+        const mergedRelays = [...recordedRelays.filter(r => !autoKeys.has(entryKey(r))), ...autoRelays]
+        const overrides = {}
+        droppedIndKeys.forEach(k => { overrides[k] = false })
+        autoRelays.forEach(r => { overrides[entryKey(r)] = true })
+        const rebuilt = applyEntryOverrides(individual, mergedRelays, baselineEntries, overrides, { after, table })
+        return { baselineEntries: rebuilt, autoRelays }
+    }
+    return { baselineEntries: [...survivingInd, ...allRelays], autoRelays }
 }
 
 /** Merge user-defined/edited relays (`customRelays`: { [relKey]: { team, event, runners, mark, active } })

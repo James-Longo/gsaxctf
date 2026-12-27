@@ -2564,123 +2564,46 @@ body {
   text-decoration: underline;
 }
 
-/* Relays editor section on Entries tab */
-.ps-relays-section { margin-bottom: 12px; }
-.ps-relays-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
-  gap: 8px;
+/* Inline relay legs & compact mobile relay summary strip */
+.ps-leg-sub { font-size: 0.68rem; font-weight: 400; color: #64748b; }
+.ps-cell-btn.ps-draft-leg,
+.ps-m-chip.ps-draft-leg {
+  background: #fffbeb;
+  border: 1px dashed #d97706;
+  color: #92400e;
+  font-weight: 600;
 }
-.ps-relay-card {
+.ps-m-relay-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
-  padding: 9px 11px;
-  background: white;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
 }
-.ps-relay-card.ps-relay-active { border-color: #cbd5e0; background: #fbfcfd; }
-.ps-relay-card.ps-relay-off { background: #fafafa; }
-.ps-relay-card.ps-relay-mod { border-color: rgba(128, 0, 0, 0.35); }
-.ps-relay-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.ps-relay-title-group {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-.ps-relay-name { font-weight: 600; font-size: 0.88rem; color: #1e293b; }
-.ps-relay-mark { font-variant-numeric: tabular-nums; font-size: 0.86rem; font-weight: 600; color: #2d3748; }
-.ps-relay-none { font-size: 0.78rem; color: #94a3b8; font-style: italic; }
-.ps-relay-pts { font-size: 0.76rem; font-weight: 700; color: #2f855a; font-variant-numeric: tabular-nums; }
-.ps-relay-btns { display: flex; align-items: center; gap: 5px; }
-.ps-relay-toggle {
-  padding: 4px 9px;
-  border: 1px solid #cbd5e0;
-  border-radius: 6px;
-  background: white;
-  color: #334155;
-  font-size: 0.76rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.ps-relay-toggle:hover { border-color: #800000; color: #800000; }
-.ps-relay-toggle.active { background: #800000; border-color: #800000; color: white; }
-.ps-relay-edit-btn {
-  padding: 4px 8px;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  background: white;
-  color: #475569;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-.ps-relay-edit-btn:hover { border-color: #94a3b8; color: #1e293b; }
-.ps-relay-legs-summary { display: flex; flex-wrap: wrap; gap: 4px; }
-.ps-leg-pill {
+.ps-m-relay-pills { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.ps-m-relay-pill {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: #f1f5f9;
-  color: #334155;
-  font-size: 0.75rem;
-}
-.ps-leg-pill.ps-over { background: #fee2e2; color: #b91c1c; font-weight: 600; }
-.ps-leg-cnt { font-size: 0.68rem; color: #64748b; font-variant-numeric: tabular-nums; }
-.ps-leg-pill.ps-over .ps-leg-cnt { color: #b91c1c; }
-.ps-relay-editor {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 6px;
-  border-top: 1px solid #e2e8f0;
-}
-.ps-relay-time-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.ps-relay-time-row label { font-size: 0.76rem; font-weight: 600; color: #475569; }
-.ps-relay-time-input {
-  width: 96px;
-  padding: 4px 7px;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 9px;
   border: 1px solid #cbd5e0;
-  border-radius: 5px;
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-}
-.ps-relay-time-input.ps-invalid { border-color: #c53030; background: #fff5f5; }
-.ps-relay-leg-selects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-.ps-leg-field {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 0.72rem;
-  color: #64748b;
-}
-.ps-leg-field select {
-  width: 100%;
-  padding: 4px 6px;
-  border: 1px solid #cbd5e0;
-  border-radius: 5px;
+  border-radius: 6px;
   background: white;
-  font-size: 0.78rem;
-  color: #1e293b;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
 }
+.ps-m-relay-pill.active {
+  border-color: #cbd5e0;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 600;
+}
+.ps-m-relay-pill.ps-live-edited { border-style: dashed; border-color: #800000; }
 
 /* Outcomes event filter */
 .ps-event-filter {
