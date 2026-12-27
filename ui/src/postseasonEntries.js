@@ -238,3 +238,97 @@ export function applyEntryOverrides(individual, relays, baseline, overrides, { a
     }))
     return [...entered, ...pickedRel]
 }
+
+// Individual events (in preference order) and conversion factors used to estimate one leg
+// of each relay when a team hasn't recorded that relay or edits its lineup.
+const RELAY_LEG_SOURCES = {
+    '4x100m Relay': [['100m Dash', 1.0], ['200m Dash', 0.495], ['55m Dash', 1.78], ['400m Dash', 0.24]],
+    '4x200m Relay': [['200m Dash', 1.0], ['400m Dash', 0.47], ['100m Dash', 2.06], ['55m Dash', 3.55]],
+    '4x400m Relay': [['400m Dash', 1.0], ['200m Dash', 2.15], ['800m Run', 0.455], ['100m Dash', 4.45]],
+    '4x800m Relay': [['800m Run', 1.0], ['1600m Run', 0.475], ['1 Mile Run', 0.472], ['400m Dash', 2.25], ['3200m Run', 0.225], ['2 Mile Run', 0.224]],
+}
+
+/** Estimated leg time in seconds for one athlete from their map of base event -> best mark string. */
+export function estimateLegSeconds(relayEvent, athleteMarks) {
+    const sources = RELAY_LEG_SOURCES[base(relayEvent)]
+    if (!sources || !athleteMarks) return null
+    for (const [ev, factor] of sources) {
+        const raw = athleteMarks[ev]
+        if (!raw) continue
+        const p = parseMark(raw)
+        if (p.valid && p.isTime && p.value > 0) return p.value * factor
+    }
+    return null
+}
+
+/** Estimate a 4-leg relay mark from its runners' season-best individual marks.
+ * `marksByAthlete` maps athlete_name -> { [baseEvent]: markString }.
+ * Returns `{ mark, seconds }` when all 4 runners have an estimable time, else null. */
+export function estimateRelayTime(relayEvent, runners, marksByAthlete) {
+    if (!runners || runners.length < 4) return null
+    let total = 0
+    for (let i = 0; i < 4; i++) {
+        const leg = estimateLegSeconds(relayEvent, marksByAthlete[runners[i]])
+        if (leg == null) return null
+        total += leg
+    }
+    return { seconds: total, mark: formatTime(total) }
+}
+
+/** Pick the fastest 4-runner lineup for `relayEvent`, preferring athletes who still have
+ * room under `eventLimit` before falling back to the fastest remaining runners. */
+export function suggestRelayLineup(relayEvent, rosterNames, marksByAthlete, eventCounts = {}, eventLimit = 4) {
+    const scored = [...new Set(rosterNames)]
+        .map(name => ({ name, sec: estimateLegSeconds(relayEvent, marksByAthlete[name]), count: eventCounts[name] || 0 }))
+        .filter(x => x.sec != null)
+        .sort((a, b) => (a.count >= eventLimit) - (b.count >= eventLimit) || a.sec - b.sec || a.name.localeCompare(b.name))
+    const picked = scored.slice(0, 4)
+    if (picked.length < 4) return { runners: picked.map(x => x.name), mark: '' }
+    const total = picked.reduce((s, x) => s + x.sec, 0)
+    return { runners: picked.map(x => x.name), mark: formatTime(total), seconds: total }
+}
+
+/** Merge user-defined/edited relays (`customRelays`: { [relKey]: { team, event, runners, mark, active } })
+ * into the season's `allRelays` and `overrides` map before calling `applyEntryOverrides`. */
+export function mergeCustomRelays(allRelays, customRelays, overrides, { season, year } = {}) {
+    if (!customRelays || Object.keys(customRelays).length === 0) {
+        return { relays: allRelays, overrides }
+    }
+    const nextOverrides = { ...overrides }
+    const seen = new Set()
+    const relays = allRelays.map(r => {
+        const k = entryKey(r)
+        const c = customRelays[k]
+        if (!c) return r
+        seen.add(k)
+        nextOverrides[k] = !!c.active
+        return {
+            ...r,
+            athlete_name: (c.runners || []).filter(Boolean).join(', '),
+            mark: c.mark || r.mark,
+            isCustomRelay: true,
+        }
+    })
+    Object.entries(customRelays).forEach(([k, c]) => {
+        if (seen.has(k) || !c) return
+        nextOverrides[k] = !!c.active
+        if (!c.mark || !parseMark(c.mark).valid) return
+        const baseName = base(c.event)
+        relays.push({
+            isRelay: true,
+            pvcTeam: c.team,
+            team: c.team,
+            event: c.event,
+            originalCanonical: baseName,
+            derivedType: season || '',
+            derivedYear: year || '',
+            groupTitle: `${c.event} (${season || ''} ${year || ''})`.trim(),
+            athlete_name: (c.runners || []).filter(Boolean).join(', '),
+            mark: c.mark,
+            potentialPts: 0,
+            tempRank: 999,
+            isCustomRelay: true,
+        })
+    })
+    return { relays, overrides: nextOverrides }
+}

@@ -2551,3 +2551,292 @@ body {
 .ps-exp .ps-exp-total { font-weight: 600; }
 .ps-exp .xs-follow td:nth-child(2) { font-weight: normal; }
 .ps-exp .xs-follow td:first-child { font-weight: 600; }
+
+/* Clickable athlete profile links in simulator */
+.ps-athlete-link {
+  color: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+}
+.ps-athlete-link:hover, .ps-athlete-link:focus-visible {
+  color: #800000;
+  text-decoration: underline;
+}
+
+/* Relays editor section on Entries tab */
+.ps-relays-section { margin-bottom: 12px; }
+.ps-relays-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 8px;
+}
+.ps-relay-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ps-relay-card.ps-relay-active { border-color: #cbd5e0; background: #fbfcfd; }
+.ps-relay-card.ps-relay-off { background: #fafafa; }
+.ps-relay-card.ps-relay-mod { border-color: rgba(128, 0, 0, 0.35); }
+.ps-relay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ps-relay-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ps-relay-name { font-weight: 600; font-size: 0.88rem; color: #1e293b; }
+.ps-relay-mark { font-variant-numeric: tabular-nums; font-size: 0.86rem; font-weight: 600; color: #2d3748; }
+.ps-relay-none { font-size: 0.78rem; color: #94a3b8; font-style: italic; }
+.ps-relay-pts { font-size: 0.76rem; font-weight: 700; color: #2f855a; font-variant-numeric: tabular-nums; }
+.ps-relay-btns { display: flex; align-items: center; gap: 5px; }
+.ps-relay-toggle {
+  padding: 4px 9px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  background: white;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ps-relay-toggle:hover { border-color: #800000; color: #800000; }
+.ps-relay-toggle.active { background: #800000; border-color: #800000; color: white; }
+.ps-relay-edit-btn {
+  padding: 4px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: white;
+  color: #475569;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.ps-relay-edit-btn:hover { border-color: #94a3b8; color: #1e293b; }
+.ps-relay-legs-summary { display: flex; flex-wrap: wrap; gap: 4px; }
+.ps-leg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.75rem;
+}
+.ps-leg-pill.ps-over { background: #fee2e2; color: #b91c1c; font-weight: 600; }
+.ps-leg-cnt { font-size: 0.68rem; color: #64748b; font-variant-numeric: tabular-nums; }
+.ps-leg-pill.ps-over .ps-leg-cnt { color: #b91c1c; }
+.ps-relay-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+}
+.ps-relay-time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ps-relay-time-row label { font-size: 0.76rem; font-weight: 600; color: #475569; }
+.ps-relay-time-input {
+  width: 96px;
+  padding: 4px 7px;
+  border: 1px solid #cbd5e0;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.ps-relay-time-input.ps-invalid { border-color: #c53030; background: #fff5f5; }
+.ps-relay-leg-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.ps-leg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+.ps-leg-field select {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid #cbd5e0;
+  border-radius: 5px;
+  background: white;
+  font-size: 0.78rem;
+  color: #1e293b;
+}
+
+/* Outcomes event filter */
+.ps-event-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+.ps-event-filter label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.ps-event-filter select {
+  padding: 5px 10px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  background: white;
+  font-size: 0.86rem;
+  color: #1e293b;
+}
+
+/* Responsive desktop/mobile helpers */
+.ps-mobile-only { display: none; }
+.ps-sub-team, .ps-m-pts, .ps-m-act-detail, .ps-m-pred-score { display: none; }
+.ps-section-h { font-size: 0.92rem; margin: 12px 0 8px; color: #2d3748; }
+
+/* Mobile Athlete Cards (Entries) */
+.ps-ath-cards { display: none; flex-direction: column; gap: 8px; }
+.ps-ath-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: white;
+}
+.ps-ath-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.ps-ath-card-head .ps-athlete-link { font-weight: 600; font-size: 0.92rem; color: #1e293b; }
+.ps-ath-card-meta { display: flex; align-items: center; gap: 6px; flex: none; }
+.ps-ath-card-pts { font-size: 0.78rem; font-weight: 700; color: #2f855a; font-variant-numeric: tabular-nums; }
+.ps-m-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ps-m-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.ps-m-chip.ps-entered {
+  background: #f1f5f9;
+  border-color: #cbd5e0;
+  color: #0f172a;
+  font-weight: 600;
+}
+.ps-m-chip.ps-entered.ps-in { background: #f0fff4; border-color: #9ae6b4; }
+.ps-m-chip.ps-avail {
+  background: white;
+  border: 1px dashed #cbd5e0;
+  color: #94a3b8;
+  font-weight: 400;
+}
+.ps-m-chip.ps-mod-in {
+  border-color: #800000;
+  background: rgba(128, 0, 0, 0.08);
+  color: #600000;
+}
+.ps-m-chip.ps-mod-out {
+  text-decoration: line-through;
+  color: #9b2c2c;
+  border: 1px dashed rgba(155, 44, 44, 0.45);
+  background: rgba(155, 44, 44, 0.04);
+}
+.ps-m-chip-ev { font-size: 0.74rem; font-weight: 700; opacity: 0.82; }
+.ps-m-chip-mark { font-variant-numeric: tabular-nums; }
+.ps-m-slow { font-size: 0.68rem; color: #92400e; background: #fef3c7; padding: 0 4px; border-radius: 4px; }
+
+/* Mobile Expected Points Cards (Outcomes) */
+.ps-exp-cards { display: none; flex-direction: column; gap: 7px; margin: 10px 0 14px; }
+.ps-exp-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: white;
+}
+.ps-exp-card.ps-exp-follow { background: #fdf5f5; border-color: rgba(128, 0, 0, 0.28); }
+.ps-exp-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ps-exp-card-team { font-weight: 600; font-size: 0.86rem; color: #1e293b; }
+.ps-exp-card-tot { font-weight: 700; font-size: 0.88rem; font-variant-numeric: tabular-nums; color: #1e293b; }
+.ps-exp-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.ps-exp-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+.ps-exp-pill-ev { color: #64748b; font-weight: 600; }
+.ps-exp-pill-v { color: #1e293b; font-weight: 600; }
+
+@media (max-width: 768px) {
+  .ps-desktop-only { display: none !important; }
+  .ps-mobile-only { display: block; }
+  .ps-ath-cards.ps-mobile-only { display: flex; }
+  .ps-exp-cards.ps-mobile-only { display: flex; }
+
+  .ps-live-standings { padding: 7px 8px; }
+  .ps-live-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .ps-live-team { flex: none; font-size: 0.78rem; padding: 4px 7px; }
+  .ps-entries-hint { margin-left: 0; width: 100%; font-size: 0.75rem; }
+  .ps-relay-leg-selects { grid-template-columns: 1fr; }
+
+  /* Outcomes tables on mobile: fit cleanly without horizontal scrolling */
+  .ps-col-hide-m { display: none; }
+  .ps-standings-table th, .ps-standings-table td { padding: 6px 4px; font-size: 0.78rem; }
+  .ps-standings-table .ps-delta { display: block; margin-left: 0; font-size: 0.7rem; }
+  .ps-breakdown td { padding: 6px 8px 8px 14px !important; }
+  .ps-breakdown .breakdown-row { gap: 6px; font-size: 0.78rem; flex-wrap: wrap; }
+
+  .ps-event-table .ps-col-team,
+  .ps-event-table .ps-col-pts,
+  .ps-event-table .ps-col-act-res,
+  .ps-event-table .ps-col-act-pts { display: none; }
+  .ps-event-table th { white-space: nowrap; }
+  .ps-event-table th, .ps-event-table td { padding: 7px 6px; font-size: 0.82rem; vertical-align: top; }
+  .ps-event-table .ps-col-rank { width: 1%; white-space: nowrap; }
+  .ps-sub-team { display: block; font-size: 0.74rem; color: #64748b; margin-top: 2px; }
+  .ps-m-pts { display: inline-block; font-size: 0.74rem; font-weight: 600; color: #2f855a; margin-top: 1px; }
+  .ps-m-act-detail { display: block; font-size: 0.74rem; color: #475569; white-space: nowrap; }
+  .ps-m-pred-score { display: block; font-size: 0.72rem; color: #64748b; }
+  .ps-result-table th, .ps-result-table td { padding: 6px 5px; font-size: 0.78rem; }
+}

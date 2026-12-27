@@ -1,8 +1,8 @@
 import { Fragment, useState, useMemo, useEffect, useCallback } from 'react'
-import { parseMark, normalizeEvent, isDistanceEvent, asset, fetchGz } from './utils'
+import { parseMark, formatTime, normalizeEvent, isDistanceEvent, asset, fetchGz } from './utils'
 import './App.css'
 import Tip from './Tip'
-import { eventSlot, slowAfter, chooseEntries, placePoints, entryKey, relayRunners, applyEntryOverrides } from './postseasonEntries'
+import { eventSlot, slowAfter, chooseEntries, placePoints, entryKey, relayRunners, applyEntryOverrides, estimateLegSeconds, estimateRelayTime, suggestRelayLineup, mergeCustomRelays } from './postseasonEntries'
 
 // Typical championship mark vs the mean of an athlete's two best marks that season, as a
 // log-scale spread by event family: robust SD of the misses over 164 PVC/EMITL and state
@@ -73,7 +73,7 @@ function mulberry32(a) {
     }
 }
 
-function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, season, followTeam = 'George Stevens Academy' }) {
+function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, season, followTeam = 'George Stevens Academy', onOpenProfile }) {
     // Derive the current season and year from today's date.
     const getDefaultSeason = () => {
         const now = new Date();
@@ -102,8 +102,11 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
     const [competitionType, setCompetitionType] = useState('PVC');
     const [view, setView] = useState('entries')
     const [entryOverrides, setEntryOverrides] = useState({})
+    const [customRelays, setCustomRelays] = useState({})
     const [entriesTeam, setEntriesTeam] = useState(null)
-    useEffect(() => { setEntryOverrides({}) }, [filterYear, filterSeason, competitionType])
+    const [outcomesEvent, setOutcomesEvent] = useState('All')
+    useEffect(() => { setEntryOverrides({}); setCustomRelays({}) }, [filterYear, filterSeason, competitionType])
+    useEffect(() => { setOutcomesEvent('All') }, [filterYear, filterSeason, gender, competitionType])
     const squash = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     // A store team belongs to a listed school when its name contains the
     // school's short key ("Central/Dexter (indoor track)" is Central and
@@ -523,25 +526,38 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
     }, [filteredData, isBetter, SCORING_EVENTS, filterSeason]);
 
     const scoreGroups = useCallback((entries) => {
-        const finalGroups = {};
-        Object.keys(groupedData).forEach(k => { finalGroups[k] = [] });   // meet order
+        const rawGroups = {};
+        Object.keys(groupedData).forEach(k => { rawGroups[k] = [] });
         entries.forEach(e => {
-            if (!finalGroups[e.groupTitle]) finalGroups[e.groupTitle] = [];
-            finalGroups[e.groupTitle].push({ ...e });
+            if (!rawGroups[e.groupTitle]) rawGroups[e.groupTitle] = [];
+            rawGroups[e.groupTitle].push({ ...e });
         });
 
-        Object.values(finalGroups).forEach(results => {
+        const keys = Object.keys(rawGroups).filter(k => rawGroups[k].length > 0).sort((a, b) => {
+            const evA = rawGroups[a][0]?.event || '';
+            const evB = rawGroups[b][0]?.event || '';
+            const oa = eventSlot(SCORING_EVENTS, evA);
+            const ob = eventSlot(SCORING_EVENTS, evB);
+            if (oa !== ob) return oa - ob;
+            const gA = evA.startsWith('Girls') ? 0 : 1;
+            const gB = evB.startsWith('Girls') ? 0 : 1;
+            return gA - gB;
+        });
+
+        const finalGroups = {};
+        keys.forEach(k => {
+            const results = rawGroups[k];
             const run = r => r.simMark || r.mark;   // a back-to-back second race at its slower time
             results.sort((a, b) => isBetter(run(a), run(b)) ? -1 : isBetter(run(b), run(a)) ? 1 : 0);
             const scoringRules = results.length ? rulesFor(SCORING_TABLES, results[0].event, results[0].isRelay) : []
 
             placePoints(results, run, scoringRules)
                 .forEach(({ rank, pts }, i) => { results[i].calculatedRank = rank; results[i].optimizedPts = pts });
+            finalGroups[k] = results;
         });
 
-        Object.keys(finalGroups).forEach(k => { if (!finalGroups[k].length) delete finalGroups[k] });
         return finalGroups;
-    }, [groupedData, isBetter, SCORING_TABLES]);
+    }, [groupedData, isBetter, SCORING_TABLES, SCORING_EVENTS]);
 
     const baselinePlan = useMemo(() => {
         if (filterYear === 'All' || filterSeason === 'All' || Object.keys(groupedData).length === 0) {
@@ -599,18 +615,24 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         return out;
     }, [baselinePlan.baselineEntries, scoreGroups]);
 
+    const mergedState = useMemo(() => mergeCustomRelays(
+        baselinePlan.relayEntries, customRelays, entryOverrides, { season: filterSeason, year: filterYear }
+    ), [baselinePlan.relayEntries, customRelays, entryOverrides, filterSeason, filterYear]);
+
     const optimizedData = useMemo(() => {
         if (filterYear === 'All' || filterSeason === 'All' || Object.keys(groupedData).length === 0) {
             return groupedData;
         }
-        const { individualEntries, relayEntries, baselineEntries, after, table } = baselinePlan;
-        const finalEntries = applyEntryOverrides(individualEntries, relayEntries, baselineEntries, entryOverrides, { after, table });
+        const { individualEntries, baselineEntries, after, table } = baselinePlan;
+        const finalEntries = applyEntryOverrides(individualEntries, mergedState.relays, baselineEntries, mergedState.overrides, { after, table });
         return scoreGroups(finalEntries);
-    }, [groupedData, filterYear, filterSeason, baselinePlan, entryOverrides, scoreGroups]);
+    }, [groupedData, filterYear, filterSeason, baselinePlan, mergedState, scoreGroups]);
 
     const overrideSummary = useMemo(() => {
         const keysByTeam = {};
         const allKeys = [];
+        const customKeysByTeam = {};
+        const allCustomKeys = [];
         const changesByTeam = {};
         let totalChanges = 0;
 
@@ -619,11 +641,21 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             if (!(e.event || '').startsWith(gender)) return;
             const k = entryKey(e);
             if (!Object.prototype.hasOwnProperty.call(entryOverrides, k)) return;
+            if (Object.prototype.hasOwnProperty.call(customRelays, k)) return;
             totalChanges++;
             allKeys.push(k);
             changesByTeam[e.pvcTeam] = (changesByTeam[e.pvcTeam] || 0) + 1;
             if (!keysByTeam[e.pvcTeam]) keysByTeam[e.pvcTeam] = [];
             keysByTeam[e.pvcTeam].push(k);
+        });
+
+        Object.entries(customRelays).forEach(([k, c]) => {
+            if (!c || !(c.event || '').startsWith(gender)) return;
+            totalChanges++;
+            allCustomKeys.push(k);
+            changesByTeam[c.team] = (changesByTeam[c.team] || 0) + 1;
+            if (!customKeysByTeam[c.team]) customKeysByTeam[c.team] = [];
+            customKeysByTeam[c.team].push(k);
         });
 
         const countsByTeam = {};
@@ -654,11 +686,19 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
         });
 
         const modifiedTeams = Object.keys(changesByTeam).sort((a, b) => changesByTeam[b] - changesByTeam[a] || a.localeCompare(b));
-        return { totalChanges, changesByTeam, keysByTeam, allKeys, modifiedTeams, overLimitByTeam, totalOverLimit };
-    }, [baselinePlan.individualEntries, baselinePlan.relayEntries, entryOverrides, optimizedData, gender, EVENT_LIMIT]);
+        return { totalChanges, changesByTeam, keysByTeam, allKeys, customKeysByTeam, allCustomKeys, modifiedTeams, overLimitByTeam, totalOverLimit };
+    }, [baselinePlan.individualEntries, baselinePlan.relayEntries, entryOverrides, customRelays, optimizedData, gender, EVENT_LIMIT]);
 
     const toggleEntry = useCallback((entry) => {
         const k = entryKey(entry);
+        if (entry.isRelay && Object.prototype.hasOwnProperty.call(customRelays, k)) {
+            setCustomRelays(prev => {
+                const c = prev[k];
+                if (!c) return prev;
+                return { ...prev, [k]: { ...c, active: !c.active } };
+            });
+            return;
+        }
         const inBase = baselinePlan.baselineKeys.has(k);
         setEntryOverrides(prev => {
             const cur = Object.prototype.hasOwnProperty.call(prev, k) ? prev[k] : inBase;
@@ -671,27 +711,65 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             }
             return { ...prev, [k]: nextVal };
         });
-    }, [baselinePlan.baselineKeys]);
+    }, [baselinePlan.baselineKeys, customRelays]);
+
+    const saveCustomRelay = useCallback((team, event, payload) => {
+        const k = `rel|${team}|${event}`;
+        setCustomRelays(prev => {
+            if (!payload) {
+                if (!Object.prototype.hasOwnProperty.call(prev, k)) return prev;
+                const copy = { ...prev };
+                delete copy[k];
+                return copy;
+            }
+            return { ...prev, [k]: { team, event, ...payload } };
+        });
+        // Clear any plain toggle override for the same relay so customRelays owns its state
+        setEntryOverrides(prev => {
+            if (!Object.prototype.hasOwnProperty.call(prev, k)) return prev;
+            const copy = { ...prev };
+            delete copy[k];
+            return copy;
+        });
+    }, []);
 
     const resetTeamEntries = useCallback((team) => {
         const keys = overrideSummary.keysByTeam[team];
-        if (!keys || !keys.length) return;
-        setEntryOverrides(prev => {
-            const copy = { ...prev };
-            keys.forEach(k => delete copy[k]);
-            return copy;
-        });
-    }, [overrideSummary.keysByTeam]);
+        const cKeys = overrideSummary.customKeysByTeam[team];
+        if (keys && keys.length) {
+            setEntryOverrides(prev => {
+                const copy = { ...prev };
+                keys.forEach(k => delete copy[k]);
+                return copy;
+            });
+        }
+        if (cKeys && cKeys.length) {
+            setCustomRelays(prev => {
+                const copy = { ...prev };
+                cKeys.forEach(k => delete copy[k]);
+                return copy;
+            });
+        }
+    }, [overrideSummary.keysByTeam, overrideSummary.customKeysByTeam]);
 
     const resetAllEntries = useCallback(() => {
         const keys = overrideSummary.allKeys;
-        if (!keys.length) return;
-        setEntryOverrides(prev => {
-            const copy = { ...prev };
-            keys.forEach(k => delete copy[k]);
-            return copy;
-        });
-    }, [overrideSummary.allKeys]);
+        const cKeys = overrideSummary.allCustomKeys;
+        if (keys.length) {
+            setEntryOverrides(prev => {
+                const copy = { ...prev };
+                keys.forEach(k => delete copy[k]);
+                return copy;
+            });
+        }
+        if (cKeys.length) {
+            setCustomRelays(prev => {
+                const copy = { ...prev };
+                cKeys.forEach(k => delete copy[k]);
+                return copy;
+            });
+        }
+    }, [overrideSummary.allKeys, overrideSummary.allCustomKeys]);
 
     const optimizedTeamScores = useMemo(() => {
         if (filterYear === 'All' || filterSeason === 'All') return { incomplete: true };
@@ -712,6 +790,9 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                     scores[gender][team].breakdown.push({
                         event: res.event,
                         athlete: res.athlete_name || "Unknown",
+                        athlete_id: res.athlete_id,
+                        isRelay: !!res.isRelay,
+                        team,
                         mark: res.mark,
                         pts: res.optimizedPts,
                         groupTitle: groupTitle
@@ -762,7 +843,7 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
             if (eg !== g) return
             const sd = CHAMP_SPREAD[eventFamily(results[0].event)]
             const rows = results.map(r => {
-                const own = (seasonMarks[`${r.event}|${r.isRelay ? r.pvcTeam : `${r.athlete_id}|${r.pvcTeam}`}`] || []).slice().sort((a, b) => a - b)
+                const own = r.isCustomRelay ? [] : (seasonMarks[`${r.event}|${r.isRelay ? r.pvcTeam : `${r.athlete_id}|${r.pvcTeam}`}`] || []).slice().sort((a, b) => a - b)
                 const best = own.length ? own.slice(0, 2) : [logMark(r.mark, r.event)]
                 return best[0] == null ? null : { team: r.pvcTeam, mu: (best[0] + (best[1] ?? best[0])) / 2 + Math.log(1 + (r.slow || 0)) }
             }).filter(Boolean)
@@ -964,10 +1045,14 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
 
             {view === 'entries' && <SeasonEntries
                 allIndividual={baselinePlan.individualEntries}
-                allRelays={baselinePlan.relayEntries}
+                recordedRelays={baselinePlan.relayEntries}
+                allRelays={mergedState.relays}
+                seasonRelays={SCORING_EVENTS.filter(ev => /Relay/i.test(ev)).map(ev => `${gender} ${ev}`)}
+                customRelays={customRelays}
                 activeData={optimizedData}
-                overrides={entryOverrides}
+                overrides={mergedState.overrides}
                 onToggle={toggleEntry}
+                onSaveCustomRelay={saveCustomRelay}
                 onResetTeam={resetTeamEntries}
                 onResetAll={resetAllEntries}
                 overrideSummary={overrideSummary}
@@ -982,7 +1067,8 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                 order={eventOrder}
                 actual={actual?.[g]}
                 squash={squash}
-                meet={champCutoff?.meet} />}
+                meet={champCutoff?.meet}
+                onOpenProfile={onOpenProfile} />}
 
             {view === 'outcomes' && <>
             {overrideSummary.totalChanges > 0 && (
@@ -1026,11 +1112,15 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                     <div className="ps-standings">
                         {missing.length > 0 && <p className="xs-note ps-missing">No results for: {missing.join(', ')}</p>}
                         <div className="table-container">
-                            <table className="performance-table xs-table">
+                            <table className="performance-table xs-table ps-standings-table">
                                 <thead>
                                     <tr>
                                         <th className="num">#</th><th>Team</th>
-                                        {PLACES.map(p => <th key={p} className="num"><Tip tip={`Share of ${SIMS} simulated meets, marks varying as at past championships`}>{p}</Tip></th>)}
+                                        {PLACES.map((p, idx) => (
+                                            <th key={p} className={`num ${idx === 3 ? 'ps-col-hide-m' : ''}`}>
+                                                <Tip tip={`Share of ${SIMS} simulated meets, marks varying as at past championships`}>{p}</Tip>
+                                            </th>
+                                        ))}
                                         <th className="num"><Tip tip="Points with each team's active entries at their season bests">Pts</Tip></th>
                                     </tr>
                                 </thead>
@@ -1053,7 +1143,9 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                                                             <span className="xs-chip ps-edited-chip">edited</span>
                                                         )}
                                                     </td>
-                                                    {[0, 1, 2, 3].map(k => <td key={k} className={`num ${k < 3 ? pctCls(o?.[k]) : 'xs-plain'}`}>{o ? pct(o[k]) : ''}</td>)}
+                                                    {[0, 1, 2, 3].map(k => (
+                                                        <td key={k} className={`num ${k < 3 ? pctCls(o?.[k]) : 'xs-plain ps-col-hide-m'}`}>{o ? pct(o[k]) : ''}</td>
+                                                    ))}
                                                     <td className="num">
                                                         {curPts.toFixed(1)}
                                                         {Math.abs(delta) >= 0.05 && (
@@ -1067,8 +1159,10 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                                                     <tr className="ps-breakdown"><td colSpan={7}>
                                                         {pts[team].breakdown.map((item, j) => (
                                                             <div key={j} className="breakdown-row">
-                                                                <button type="button" className="text-btn b-event clickable-event" onClick={(e) => { e.stopPropagation(); scrollToEvent(item.groupTitle) }}>{item.event}</button>
-                                                                <span className="b-athlete">{item.athlete}</span>
+                                                                <button type="button" className="text-btn b-event clickable-event" onClick={(e) => { e.stopPropagation(); setOutcomesEvent('All'); scrollToEvent(item.groupTitle) }}>{item.event.replace(/^(Boys|Girls) /, '')}</button>
+                                                                <span className="b-athlete">
+                                                                    <AthleteLinks name={item.athlete} athleteId={item.athlete_id} team={item.team} isRelay={item.isRelay} onOpenProfile={onOpenProfile} />
+                                                                </span>
                                                                 <span className="b-pts">+{item.pts.toFixed(1)}</span>
                                                             </div>
                                                         ))}
@@ -1093,26 +1187,56 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                 const total = t => events.reduce((s, ev) => s + (exp[t][ev] || 0), 0)
                 const cell = v => v >= 0.05 ? v.toFixed(1) : ''
                 return (
-                    <div className="table-container ps-exp">
-                        <table className="performance-table xs-table ps-entry-grid">
-                            <thead>
-                                <tr>
-                                    <th><Tip tip={`Expected points: mean of ${SIMS} simulated meets`}>Team</Tip></th>
-                                    {events.map(ev => <th key={ev} className="num"><Tip tip={ev.replace(/^(Boys|Girls) /, '')}>{shortEvent(ev)}</Tip></th>)}
-                                    <th className="num">Total</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {teams.map(t => (
-                                    <tr key={t} className={t === targetTeam ? 'xs-follow' : ''}>
-                                        <td>{t}</td>
-                                        {events.map(ev => <td key={ev} className="num">{cell(exp[t][ev] || 0)}</td>)}
-                                        <td className="num ps-exp-total">{total(t).toFixed(1)}</td>
+                    <>
+                        <div className="table-container ps-exp ps-desktop-only">
+                            <table className="performance-table xs-table ps-entry-grid">
+                                <thead>
+                                    <tr>
+                                        <th><Tip tip={`Expected points: mean of ${SIMS} simulated meets`}>Team</Tip></th>
+                                        {events.map(ev => <th key={ev} className="num"><Tip tip={ev.replace(/^(Boys|Girls) /, '')}>{shortEvent(ev)}</Tip></th>)}
+                                        <th className="num">Total</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                                </thead>
+                                <tbody>
+                                    {teams.map(t => (
+                                        <tr key={t} className={t === targetTeam ? 'xs-follow' : ''}>
+                                            <td>{t}</td>
+                                            {events.map(ev => <td key={ev} className="num">{cell(exp[t][ev] || 0)}</td>)}
+                                            <td className="num ps-exp-total">{total(t).toFixed(1)}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div className="ps-exp-cards ps-mobile-only" aria-label="Expected points by event">
+                            <h3 className="ps-section-h">Expected points by event</h3>
+                            {teams.map(t => {
+                                const tot = total(t)
+                                if (tot < 0.05) return null
+                                const scoringEvs = events
+                                    .map(ev => ({ ev, v: exp[t][ev] || 0 }))
+                                    .filter(x => x.v >= 0.05)
+                                    .sort((a, b) => b.v - a.v)
+                                return (
+                                    <div key={t} className={`ps-exp-card ${t === targetTeam ? 'ps-exp-follow' : ''}`}>
+                                        <div className="ps-exp-card-head">
+                                            <span className="ps-exp-card-team">{t}</span>
+                                            <span className="ps-exp-card-tot">{tot.toFixed(1)}</span>
+                                        </div>
+                                        <div className="ps-exp-pills">
+                                            {scoringEvs.map(({ ev, v }) => (
+                                                <span key={ev} className="ps-exp-pill">
+                                                    <span className="ps-exp-pill-ev">{shortEvent(ev)}</span>
+                                                    <span className="ps-exp-pill-v">{v.toFixed(1)}</span>
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                    </>
                 )
             })()}
 
@@ -1120,60 +1244,126 @@ function PostseasonSimulator({ performances, isBetter, manifest, loadTeamData, s
                 <TrackResultPanel actual={actual} predicted={optimizedTeamScores} odds={placeOdds} gender={g} targetTeam={targetTeam} meet={champCutoff?.meet} />
             )}
 
-            {<div className="analyzer-results">
-                {Object.keys(optimizedData).length > 0 ? (
-                    Object.entries(optimizedData).filter(([, results]) => ofGender(results[0]?.event)).map(([groupTitle, results]) => {
-                        const { rows, act } = eventRows(results)
-                        return (
-                        <div key={groupTitle} id={`event-${groupTitle.replace(/[^a-z0-9]/gi, '-')}`} className="event-section">
-                            <h3 className="event-title">
-                                {results[0].event}
-                                <span className="event-meta">{results[0].derivedType} {results[0].derivedYear}</span>
-                            </h3>
-                            <div className="table-container">
-                            <table className="performance-table">
-                                <thead>
-                                    <tr>
-                                        <th><Tip tip="Rank by the scoring basis">{act ? 'Pred.' : 'Rank'}</Tip></th>
-                                        <th>Name</th>
-                                        <th>Team</th>
-                                        <th>Mark</th>
-                                        <th><Tip tip="Predicted points">Points</Tip></th>
-                                        {act && <th className="ps-act"><Tip tip={`Place at ${champCutoff?.meet || 'the championship'}`}>Place</Tip></th>}
-                                        {act && <th><Tip tip="Mark at the championship">Result</Tip></th>}
-                                        {act && <th><Tip tip="Points scored">Pts</Tip></th>}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {rows.map(({ pred: res, act: a }, idx) => (
-                                        <tr key={idx} className={res ? '' : 'ps-unpredicted'}>
-                                            <td>{res ? res.calculatedRank : '–'}</td>
-                                            <td className="athlete-name-cell">{res ? res.athlete_name : a.n}
-                                                {!res && <Tip glue className="xs-chip" tip="Scored, but not among the predicted entries">not predicted</Tip>}</td>
-                                            <td>{res ? res.pvcTeam : a.team}</td>
-                                            <td className="mark-cell">{res ? res.mark : ''}{res && <SlowChip r={res} />}</td>
-                                            <td className="points-cell">
-                                                {res && res.optimizedPts > 0 ? `+${res.optimizedPts.toFixed(1)}` : '-'}
-                                            </td>
-                                            {act && <td className="ps-act"><Tip tip={a ? '' : 'Did not compete in this event at the championship'}>{a ? a.pl : '–'}</Tip></td>}
-                                            {act && <td className="mark-cell">{a ? a.m : ''}</td>}
-                                            {act && <td className="points-cell">{a?.pts ? `+${a.pts}` : ''}</td>}
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                            </div>
+            {(() => {
+                const genderEvents = Object.entries(optimizedData).filter(([, results]) => ofGender(results[0]?.event))
+                const visibleEvents = outcomesEvent === 'All'
+                    ? genderEvents
+                    : genderEvents.filter(([, results]) => results[0]?.event === outcomesEvent)
+                return (
+                <div className="analyzer-results">
+                    {genderEvents.length > 1 && (
+                        <div className="ps-event-filter">
+                            <label htmlFor="ps-outcomes-event">Event</label>
+                            <select id="ps-outcomes-event" value={outcomesEvent} onChange={e => setOutcomesEvent(e.target.value)}>
+                                <option value="All">All events ({genderEvents.length})</option>
+                                {genderEvents.map(([, results]) => (
+                                    <option key={results[0].event} value={results[0].event}>
+                                        {results[0].event.replace(/^(Boys|Girls) /, '')}
+                                    </option>
+                                ))}
+                            </select>
                         </div>
-                    )})
-                ) : (
-                    <div className="empty-state">
-                        <p>No results match your filters.</p>
-                    </div>
-                )}
-            </div>}
+                    )}
+                    {visibleEvents.length > 0 ? (
+                        visibleEvents.map(([groupTitle, results]) => {
+                            const { rows, act } = eventRows(results)
+                            const isRelayEv = !!results[0]?.isRelay
+                            return (
+                            <div key={groupTitle} id={`event-${groupTitle.replace(/[^a-z0-9]/gi, '-')}`} className="event-section">
+                                <h3 className="event-title">
+                                    {results[0].event}
+                                    <span className="event-meta">{results[0].derivedType} {results[0].derivedYear}</span>
+                                </h3>
+                                <div className="table-container">
+                                <table className={`performance-table ps-event-table ${act ? 'ps-has-act' : ''}`}>
+                                    <thead>
+                                        <tr>
+                                            <th className="num ps-col-rank"><Tip tip="Rank by the scoring basis">{act ? 'Pred.' : '#'}</Tip></th>
+                                            <th>Name</th>
+                                            <th className="ps-col-team">Team</th>
+                                            <th className="num">Mark</th>
+                                            <th className="num ps-col-pts"><Tip tip="Predicted points">Points</Tip></th>
+                                            {act && <th className="num ps-act"><Tip tip={`Place at ${champCutoff?.meet || 'the championship'}`}>Place</Tip></th>}
+                                            {act && <th className="num ps-col-act-res"><Tip tip="Mark at the championship">Result</Tip></th>}
+                                            {act && <th className="num ps-col-act-pts"><Tip tip="Points scored">Pts</Tip></th>}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {rows.map(({ pred: res, act: a }, idx) => {
+                                            const teamName = res ? res.pvcTeam : a.team
+                                            const athName = res ? res.athlete_name : a.n
+                                            return (
+                                            <tr key={idx} className={`${res ? '' : 'ps-unpredicted'} ${teamName === targetTeam ? 'xs-follow' : ''}`}>
+                                                <td className="num ps-col-rank">{res ? res.calculatedRank : '–'}</td>
+                                                <td className="athlete-name-cell">
+                                                    <div className="ps-name-wrap">
+                                                        <AthleteLinks name={athName} athleteId={res?.athlete_id} team={teamName} isRelay={isRelayEv} onOpenProfile={onOpenProfile} />
+                                                        {!res && <Tip glue className="xs-chip" tip="Scored, but not among the predicted entries">not predicted</Tip>}
+                                                    </div>
+                                                    <div className="ps-sub-team">{teamName}</div>
+                                                </td>
+                                                <td className="ps-col-team">{teamName}</td>
+                                                <td className="num mark-cell">
+                                                    <div>{res ? res.mark : '–'}{res && <SlowChip r={res} />}</div>
+                                                    {res && res.optimizedPts > 0 && (
+                                                        <div className="ps-m-pts">+{res.optimizedPts.toFixed(1)}</div>
+                                                    )}
+                                                </td>
+                                                <td className="num points-cell ps-col-pts">
+                                                    {res && res.optimizedPts > 0 ? `+${res.optimizedPts.toFixed(1)}` : '-'}
+                                                </td>
+                                                {act && (
+                                                    <td className="num ps-act">
+                                                        <div><Tip tip={a ? '' : 'Did not compete in this event at the championship'}>{a ? a.pl : '–'}</Tip></div>
+                                                        {a && <div className="ps-m-act-detail">{a.m}{a.pts ? <span className="ps-m-pts"> +{a.pts}</span> : ''}</div>}
+                                                    </td>
+                                                )}
+                                                {act && <td className="num mark-cell ps-col-act-res">{a ? a.m : ''}</td>}
+                                                {act && <td className="num points-cell ps-col-act-pts">{a?.pts ? `+${a.pts}` : ''}</td>}
+                                            </tr>
+                                        )})}
+                                    </tbody>
+                                </table>
+                                </div>
+                            </div>
+                        )})
+                    ) : (
+                        <div className="empty-state">
+                            <p>No results match your filters.</p>
+                        </div>
+                    )}
+                </div>
+                )
+            })()}
             </>}
         </div>
     );
+}
+
+/** Clickable athlete name(s) that open the athlete's profile. For relay entries, each named
+ * leg links to that runner's profile; bare school names remain plain text. */
+function AthleteLinks({ name, athleteId, team, isRelay, onOpenProfile }) {
+    if (!name) return null
+    if (!onOpenProfile) return <span>{name}</span>
+    if (isRelay) {
+        const legs = relayRunners({ athlete_name: name })
+        if (!legs.length) return <span>{name}</span>
+        return (
+            <>
+                {legs.map((runner, idx) => (
+                    <Fragment key={`${runner}-${idx}`}>
+                        {idx > 0 ? ', ' : ''}
+                        <button type="button" className="text-btn ps-athlete-link"
+                            onClick={(e) => { e.stopPropagation(); onOpenProfile({ name: runner, team }) }}>{runner}</button>
+                    </Fragment>
+                ))}
+            </>
+        )
+    }
+    return (
+        <button type="button" className="text-btn ps-athlete-link"
+            onClick={(e) => { e.stopPropagation(); onOpenProfile({ athleteId, name, team }) }}>{name}</button>
+    )
 }
 
 /** The slowdown of an entry run right after the athlete's race before ('+3%'). */
@@ -1184,19 +1374,24 @@ function SlowChip({ r }) {
         +{+(100 * r.slow).toFixed(1)}%</Tip>
 }
 
-/** One team's entries from this season's marks: every athlete and event they have a mark in
- * (relay legs included), clickable to add or scratch entries and see the live effect on team
- * standings; for a meet already run, a check where the athlete (or relay) entered. */
+/** One team's entries from this season's marks: all scoring relays (editable lineups & marks,
+ * even if not run yet this season) and every athlete's season marks; renders a matrix on
+ * desktop and compact tappable cards on mobile. */
 function SeasonEntries({
-    allIndividual, allRelays, activeData, overrides, onToggle, onResetTeam, onResetAll,
+    allIndividual, recordedRelays, allRelays, seasonRelays, customRelays,
+    activeData, overrides, onToggle, onSaveCustomRelay, onResetTeam, onResetAll,
     overrideSummary, eventLimit, ofGender, standings, baselinePts, odds,
-    selectedTeam, onSelectTeam, targetTeam, order, actual, squash, meet
+    selectedTeam, onSelectTeam, targetTeam, order, actual, squash, meet, onOpenProfile
 }) {
+    const [editingRelays, setEditingRelays] = useState({})
+    const [markDrafts, setMarkDrafts] = useState({})
+
     const genderInd = allIndividual.filter(e => ofGender(e.event))
-    const genderRel = allRelays.filter(e => ofGender(e.event))
+    const genderRecRel = recordedRelays.filter(e => ofGender(e.event))
+    const genderAllRel = allRelays.filter(e => ofGender(e.event))
     const standingMap = Object.fromEntries(standings.map((t, idx) => [t.team, { ...t, rank: idx + 1 }]))
     const scoringTeams = standings.map(t => t.team)
-    const otherTeams = [...new Set([...genderInd.map(e => e.pvcTeam), ...genderRel.map(e => e.pvcTeam)])]
+    const otherTeams = [...new Set([...genderInd.map(e => e.pvcTeam), ...genderAllRel.map(e => e.pvcTeam)])]
         .filter(t => !standingMap[t])
         .sort((a, b) => a.localeCompare(b))
     const all = [...scoringTeams, ...otherTeams]
@@ -1219,9 +1414,12 @@ function SeasonEntries({
         rs.forEach(r => { if (r.pvcTeam === team) activeMap.set(entryKey(r), r) })
     })
 
-    // All candidate entries for the selected team from this season's marks
-    const candAthletes = {}, candRelays = {}
-    genderRel.forEach(r => {
+    // Recorded season-best relays vs effective candidate relays (including custom relays)
+    const recRelayMap = {}
+    genderRecRel.forEach(r => { if (r.pvcTeam === team) recRelayMap[r.event] = r })
+
+    const candAthletes = {}, candRelays = {}, marksByAthlete = {}, athleteIds = {}
+    genderAllRel.forEach(r => {
         if (r.pvcTeam !== team) return
         candRelays[r.event] = r
         relayRunners(r).forEach(n => {
@@ -1233,6 +1431,9 @@ function SeasonEntries({
         if (r.pvcTeam !== team) return
         if (!candAthletes[r.athlete_name]) candAthletes[r.athlete_name] = {}
         candAthletes[r.athlete_name][r.event] = { entry: r, leg: false }
+        if (!marksByAthlete[r.athlete_name]) marksByAthlete[r.athlete_name] = {}
+        marksByAthlete[r.athlete_name][short(r.event)] = r.mark
+        if (r.athlete_id) athleteIds[r.athlete_name] = r.athlete_id
     })
 
     const events = [...new Set([...Object.keys(candRelays), ...Object.values(candAthletes).flatMap(Object.keys)])]
@@ -1244,6 +1445,11 @@ function SeasonEntries({
         basePotential(candAthletes[b]) - basePotential(candAthletes[a])
         || Object.keys(candAthletes[b]).length - Object.keys(candAthletes[a]).length
         || a.localeCompare(b))
+
+    const athleteCounts = {}
+    names.forEach(n => {
+        athleteCounts[n] = Object.values(candAthletes[n]).reduce((acc, c) => acc + (activeMap.has(entryKey(c.entry)) ? 1 : 0), 0)
+    })
 
     const teamChanges = overrideSummary.changesByTeam[team] || 0
     const teamOver = overrideSummary.overLimitByTeam[team] || []
@@ -1278,6 +1484,102 @@ function SeasonEntries({
         )
     }
 
+    // Relay card actions
+    const toggleRelayCard = (ev) => {
+        const k = `rel|${team}|${ev}`
+        const custom = customRelays[k]
+        const rec = recRelayMap[ev]
+        const isEntered = activeMap.has(k)
+        if (isEntered) {
+            if (custom) onSaveCustomRelay(team, ev, { ...custom, active: false })
+            else if (rec) onToggle(rec)
+            return
+        }
+        if (custom) {
+            if (custom.mark && parseMark(custom.mark).valid) {
+                onSaveCustomRelay(team, ev, { ...custom, active: true })
+            } else {
+                setEditingRelays(prev => ({ ...prev, [k]: true }))
+            }
+            return
+        }
+        if (rec) {
+            onToggle(rec)
+            return
+        }
+        // No recorded relay yet this season: auto-suggest 4 legs and estimate time
+        const sug = suggestRelayLineup(ev, names, marksByAthlete, athleteCounts, eventLimit)
+        const runners = sug.runners.length === 4 ? sug.runners : names.slice(0, 4)
+        const estMark = sug.mark || ''
+        onSaveCustomRelay(team, ev, { runners, mark: estMark, active: !!(estMark && parseMark(estMark).valid) })
+        setEditingRelays(prev => ({ ...prev, [k]: true }))
+    }
+
+    const updateRelayLeg = (ev, legIdx, runnerName) => {
+        const k = `rel|${team}|${ev}`
+        const custom = customRelays[k]
+        const rec = recRelayMap[ev]
+        const baseRunners = custom ? [...custom.runners] : (rec ? relayRunners(rec) : [])
+        while (baseRunners.length < 4) baseRunners.push('')
+        const prevName = baseRunners[legIdx]
+        const dupIdx = runnerName ? baseRunners.findIndex((r, idx) => idx !== legIdx && r === runnerName) : -1
+        baseRunners[legIdx] = runnerName
+        if (dupIdx >= 0) baseRunners[dupIdx] = prevName || ''
+        const est = estimateRelayTime(ev, baseRunners.filter(Boolean), marksByAthlete)
+        const keepCustomMark = custom?.customMark && custom?.mark
+        const nextMark = keepCustomMark ? custom.mark : (est?.mark || custom?.mark || rec?.mark || '')
+        const wasActive = custom ? custom.active : activeMap.has(k)
+        onSaveCustomRelay(team, ev, {
+            runners: baseRunners,
+            mark: nextMark,
+            customMark: !!keepCustomMark,
+            active: wasActive || !!(nextMark && parseMark(nextMark).valid),
+        })
+        if (!keepCustomMark) {
+            setMarkDrafts(prev => { const copy = { ...prev }; delete copy[k]; return copy })
+        }
+    }
+
+    const updateRelayMark = (ev, rawVal) => {
+        const k = `rel|${team}|${ev}`
+        setMarkDrafts(prev => ({ ...prev, [k]: rawVal }))
+        const trimmed = rawVal.trim()
+        const parsed = parseMark(trimmed)
+        if (!parsed.valid || !parsed.isTime || !(parsed.value > 0)) return
+        const custom = customRelays[k]
+        const rec = recRelayMap[ev]
+        const runners = custom ? custom.runners : (rec ? relayRunners(rec) : [])
+        onSaveCustomRelay(team, ev, {
+            runners,
+            mark: trimmed,
+            customMark: true,
+            active: custom ? custom.active : true,
+        })
+    }
+
+    const applyEstimatedRelayMark = (ev) => {
+        const k = `rel|${team}|${ev}`
+        const custom = customRelays[k]
+        const rec = recRelayMap[ev]
+        const runners = custom ? custom.runners : (rec ? relayRunners(rec) : [])
+        const est = estimateRelayTime(ev, runners.filter(Boolean), marksByAthlete)
+        if (!est) return
+        setMarkDrafts(prev => { const copy = { ...prev }; delete copy[k]; return copy })
+        onSaveCustomRelay(team, ev, {
+            runners,
+            mark: est.mark,
+            customMark: false,
+            active: custom ? custom.active : true,
+        })
+    }
+
+    const resetRelayCard = (ev) => {
+        const k = `rel|${team}|${ev}`
+        onSaveCustomRelay(team, ev, null)
+        setMarkDrafts(prev => { const copy = { ...prev }; delete copy[k]; return copy })
+        setEditingRelays(prev => { const copy = { ...prev }; delete copy[k]; return copy })
+    }
+
     return (
         <div className="ps-entries">
             {topStrip.length > 0 && (
@@ -1310,7 +1612,7 @@ function SeasonEntries({
                     </button>
                 )}
                 <span className="ps-entries-hint">
-                    Click any mark to add or scratch (limit: {eventLimit} events)
+                    Tap any mark to add or scratch (limit: {eventLimit} events)
                 </span>
             </div>
 
@@ -1335,109 +1637,280 @@ function SeasonEntries({
                 </div>
             )}
 
+            {team && seasonRelays.length > 0 && (
+                <div className="ps-relays-section" aria-label="Relays">
+                    <div className="ps-relays-grid">
+                        {seasonRelays.map(ev => {
+                            const k = `rel|${team}|${ev}`
+                            const rec = recRelayMap[ev]
+                            const custom = customRelays[k]
+                            const actEntry = activeMap.get(k)
+                            const isEntered = !!actEntry
+                            const isMod = !!custom || Object.prototype.hasOwnProperty.call(overrides, k)
+                            const runners = custom ? custom.runners : (rec ? relayRunners(rec) : [])
+                            const cleanRunners = runners.filter(Boolean)
+                            const currentMark = custom ? custom.mark : (rec ? rec.mark : '')
+                            const est = estimateRelayTime(ev, cleanRunners, marksByAthlete)
+                            const v = rec ? ran(ev) : null
+                            const isEditing = !!editingRelays[k]
+                            const draftMark = Object.prototype.hasOwnProperty.call(markDrafts, k) ? markDrafts[k] : currentMark
+                            const markValid = !draftMark || (parseMark(draftMark.trim()).valid && parseMark(draftMark.trim()).isTime)
+                            return (
+                                <div key={ev} className={`ps-relay-card ${isEntered ? 'ps-relay-active' : 'ps-relay-off'} ${isMod ? 'ps-relay-mod' : ''}`}>
+                                    <div className="ps-relay-head">
+                                        <div className="ps-relay-title-group">
+                                            <span className="ps-relay-name">{short(ev)}</span>
+                                            {currentMark ? (
+                                                <span className="ps-relay-mark">{currentMark}{check(v)}</span>
+                                            ) : (
+                                                <span className="ps-relay-none">Not run yet</span>
+                                            )}
+                                            {isEntered && actEntry.optimizedPts > 0 && (
+                                                <span className="ps-relay-pts">+{+actEntry.optimizedPts.toFixed(1)}</span>
+                                            )}
+                                            {custom && <span className="xs-chip ps-edited-chip">edited</span>}
+                                        </div>
+                                        <div className="ps-relay-btns">
+                                            <button type="button" className={`ps-relay-toggle ${isEntered ? 'active' : ''}`}
+                                                aria-pressed={isEntered} onClick={() => toggleRelayCard(ev)}>
+                                                {isEntered ? 'Entered' : (currentMark ? 'Enter' : 'Add')}
+                                            </button>
+                                            <button type="button" className="ps-relay-edit-btn"
+                                                aria-expanded={isEditing}
+                                                onClick={() => {
+                                                    if (!isEditing && !custom && !rec && names.length >= 4) {
+                                                        const sug = suggestRelayLineup(ev, names, marksByAthlete, athleteCounts, eventLimit)
+                                                        onSaveCustomRelay(team, ev, {
+                                                            runners: sug.runners.length === 4 ? sug.runners : names.slice(0, 4),
+                                                            mark: sug.mark || '',
+                                                            active: false,
+                                                        })
+                                                    }
+                                                    setEditingRelays(prev => ({ ...prev, [k]: !prev[k] }))
+                                                }}>
+                                                {isEditing ? 'Done' : 'Lineup'}
+                                            </button>
+                                            {custom && (
+                                                <button type="button" className="ps-relay-edit-btn" onClick={() => resetRelayCard(ev)}>Reset</button>
+                                            )}
+                                        </div>
+                                    </div>
+                                    {!isEditing && cleanRunners.length > 0 && (
+                                        <div className="ps-relay-legs-summary">
+                                            {cleanRunners.map((rName, idx) => {
+                                                const cnt = athleteCounts[rName] || 0
+                                                return (
+                                                    <span key={`${rName}-${idx}`} className={`ps-leg-pill ${cnt > eventLimit ? 'ps-over' : ''}`}>
+                                                        {rName}
+                                                        <span className="ps-leg-cnt">{cnt}/{eventLimit}</span>
+                                                    </span>
+                                                )
+                                            })}
+                                        </div>
+                                    )}
+                                    {isEditing && (
+                                        <div className="ps-relay-editor">
+                                            <div className="ps-relay-time-row">
+                                                <label htmlFor={`relay-time-${k}`}>Seed time</label>
+                                                <input id={`relay-time-${k}`} type="text"
+                                                    className={`ps-relay-time-input ${!markValid ? 'ps-invalid' : ''}`}
+                                                    placeholder="e.g. 9:15.00"
+                                                    value={draftMark}
+                                                    onChange={e => updateRelayMark(ev, e.target.value)} />
+                                                {est && est.mark !== currentMark && (
+                                                    <button type="button" className="ps-relay-edit-btn" onClick={() => applyEstimatedRelayMark(ev)}>
+                                                        Est. {est.mark}
+                                                    </button>
+                                                )}
+                                            </div>
+                                            <div className="ps-relay-leg-selects">
+                                                {[0, 1, 2, 3].map(idx => {
+                                                    const val = runners[idx] || ''
+                                                    const options = [...new Set([...(val ? [val] : []), ...names])]
+                                                    return (
+                                                        <label key={idx} className="ps-leg-field">
+                                                            <span>Leg {idx + 1}</span>
+                                                            <select value={val} onChange={e => updateRelayLeg(ev, idx, e.target.value)}>
+                                                                <option value="">-- Select --</option>
+                                                                {options.map(opt => {
+                                                                    const legSec = estimateLegSeconds(ev, marksByAthlete[opt])
+                                                                    const c = athleteCounts[opt] || 0
+                                                                    const meta = [legSec != null ? formatTime(legSec) : null, `${c}/${eventLimit}`].filter(Boolean).join(' · ')
+                                                                    return <option key={opt} value={opt}>{opt} ({meta})</option>
+                                                                })}
+                                                            </select>
+                                                        </label>
+                                                    )
+                                                })}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            )
+                        })}
+                    </div>
+                </div>
+            )}
+
             {names.length === 0 && Object.keys(candRelays).length === 0 ? (
                 <div className="empty-state"><p>No entries.</p></div>
             ) : (
-                <div className="table-container">
-                    <table className="performance-table xs-table ps-entry-grid">
-                        <thead>
-                            <tr>
-                                <th>Athlete</th>
-                                {events.map(ev => <th key={ev} className="num"><Tip tip={short(ev)}>{shortEvent(ev)}</Tip></th>)}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {Object.keys(candRelays).length > 0 && (
-                                <tr className="ps-relay-row">
-                                    <td>Relay team</td>
-                                    {events.map(ev => {
-                                        const r = candRelays[ev]
-                                        if (!r) return <td key={ev} className="num"></td>
-                                        const k = entryKey(r)
-                                        const actEntry = activeMap.get(k)
-                                        const isEntered = !!actEntry
-                                        const isMod = Object.prototype.hasOwnProperty.call(overrides, k)
-                                        const v = ran(ev)
-                                        const lineup = relayRunners(r)
-                                        const tipText = [
-                                            isEntered && actEntry.optimizedPts > 0 ? `+${actEntry.optimizedPts.toFixed(1)} pts` : '',
-                                            lineup.length ? `Lineup: ${lineup.join(', ')}` : '',
-                                            v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : 'Did not enter',
-                                            isEntered ? 'Click to scratch relay' : 'Click to enter relay'
-                                        ].filter(Boolean).join(' · ')
-                                        const btnCls = `ps-cell-btn ${isEntered ? 'ps-entered' : 'ps-avail'} ${isMod ? (isEntered ? 'ps-mod-in' : 'ps-mod-out') : ''}`
-                                        return (
-                                            <td key={ev} className={`num ${isEntered && v ? 'ps-in' : ''}`}>
-                                                <Tip styled className={btnCls} aria-pressed={isEntered} onClick={() => onToggle(r)} tip={tipText}>
-                                                    <span>{r.mark}{check(v)}</span>
-                                                    {isEntered && actEntry.optimizedPts > 0 && (
-                                                        <span className="ps-cell-pts">+{+actEntry.optimizedPts.toFixed(1)}</span>
-                                                    )}
-                                                </Tip>
-                                            </td>
-                                        )
-                                    })}
+                <>
+                    {/* Desktop: full Team x Event matrix */}
+                    <div className="table-container ps-desktop-only">
+                        <table className="performance-table xs-table ps-entry-grid">
+                            <thead>
+                                <tr>
+                                    <th>Athlete</th>
+                                    {events.map(ev => <th key={ev} className="num"><Tip tip={short(ev)}>{shortEvent(ev)}</Tip></th>)}
                                 </tr>
-                            )}
-                            {names.map(n => {
-                                const evs = candAthletes[n]
-                                const count = Object.values(evs).reduce((acc, c) => acc + (activeMap.has(entryKey(c.entry)) ? 1 : 0), 0)
-                                return (
-                                    <tr key={n}>
-                                        <td className="athlete-name-cell">
-                                            <div className="ps-ath-cell">
-                                                <span>{n}</span>
-                                                <span className={`ps-ev-count ${count > eventLimit ? 'ps-over' : count === eventLimit ? 'ps-full' : ''}`}>
-                                                    {count}/{eventLimit}
-                                                </span>
-                                            </div>
-                                        </td>
+                            </thead>
+                            <tbody>
+                                {Object.keys(candRelays).length > 0 && (
+                                    <tr className="ps-relay-row">
+                                        <td>Relay team</td>
                                         {events.map(ev => {
-                                            const c = evs[ev]
-                                            if (!c) return <td key={ev} className="num"></td>
-                                            const k = entryKey(c.entry)
+                                            const r = candRelays[ev]
+                                            if (!r) return <td key={ev} className="num"></td>
+                                            const k = entryKey(r)
                                             const actEntry = activeMap.get(k)
                                             const isEntered = !!actEntry
-                                            const isMod = Object.prototype.hasOwnProperty.call(overrides, k)
-                                            const v = !c.leg ? ran(ev, n) : null   // (relay legs: the file names no legs)
-                                            const tipText = c.leg
-                                                ? [
-                                                    `Relay leg, team ${c.entry.mark}`,
-                                                    isEntered && actEntry.optimizedPts > 0 ? `+${actEntry.optimizedPts.toFixed(1)} pts` : '',
-                                                    isEntered ? 'Click to scratch relay' : 'Click to enter relay'
-                                                ].filter(Boolean).join(' · ')
-                                                : isEntered
-                                                    ? [
-                                                        actEntry.optimizedPts > 0 ? `+${actEntry.optimizedPts.toFixed(1)} pts` : '0 pts',
-                                                        v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : 'Did not enter',
-                                                        isMod ? 'Added' : '',
-                                                        'Click to scratch'
-                                                    ].filter(Boolean).join(' · ')
-                                                    : [
-                                                        isMod ? 'Scratched' : 'Not entered',
-                                                        `Season best ${c.entry.mark}`,
-                                                        v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : '',
-                                                        count >= eventLimit ? `Click to enter (exceeds ${eventLimit}-event limit)` : 'Click to enter'
-                                                    ].filter(Boolean).join(' · ')
-                                            const btnCls = `ps-cell-btn ${isEntered ? 'ps-entered' : 'ps-avail'} ${isMod ? (isEntered ? 'ps-mod-in' : 'ps-mod-out') : ''} ${c.leg ? 'ps-leg-btn' : ''}`
+                                            const isMod = !!customRelays[k] || Object.prototype.hasOwnProperty.call(overrides, k)
+                                            const v = recRelayMap[ev] ? ran(ev) : null
+                                            const lineup = relayRunners(r)
+                                            const tipText = [
+                                                isEntered && actEntry.optimizedPts > 0 ? `+${actEntry.optimizedPts.toFixed(1)} pts` : '',
+                                                lineup.length ? `Lineup: ${lineup.join(', ')}` : '',
+                                                v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : 'Did not enter',
+                                                isEntered ? 'Click to scratch relay' : 'Click to enter relay'
+                                            ].filter(Boolean).join(' · ')
+                                            const btnCls = `ps-cell-btn ${isEntered ? 'ps-entered' : 'ps-avail'} ${isMod ? (isEntered ? 'ps-mod-in' : 'ps-mod-out') : ''}`
                                             return (
                                                 <td key={ev} className={`num ${isEntered && v ? 'ps-in' : ''}`}>
-                                                    <Tip styled className={btnCls} aria-pressed={isEntered} onClick={() => onToggle(c.entry)} tip={tipText}>
-                                                        <span>{c.leg ? 'leg' : c.entry.mark}{check(v)}</span>
-                                                        {!c.leg && isEntered && actEntry.optimizedPts > 0 && (
+                                                    <Tip styled className={btnCls} aria-pressed={isEntered} onClick={() => toggleRelayCard(ev)} tip={tipText}>
+                                                        <span>{r.mark}{check(v)}</span>
+                                                        {isEntered && actEntry.optimizedPts > 0 && (
                                                             <span className="ps-cell-pts">+{+actEntry.optimizedPts.toFixed(1)}</span>
                                                         )}
                                                     </Tip>
-                                                    {!c.leg && isEntered && <SlowChip r={actEntry} />}
                                                 </td>
                                             )
                                         })}
                                     </tr>
-                                )
-                            })}
-                        </tbody>
-                    </table>
-                </div>
+                                )}
+                                {names.map(n => {
+                                    const evs = candAthletes[n]
+                                    const count = athleteCounts[n] || 0
+                                    return (
+                                        <tr key={n}>
+                                            <td className="athlete-name-cell">
+                                                <div className="ps-ath-cell">
+                                                    <AthleteLinks name={n} athleteId={athleteIds[n]} team={team} isRelay={false} onOpenProfile={onOpenProfile} />
+                                                    <span className={`ps-ev-count ${count > eventLimit ? 'ps-over' : count === eventLimit ? 'ps-full' : ''}`}>
+                                                        {count}/{eventLimit}
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            {events.map(ev => {
+                                                const c = evs[ev]
+                                                if (!c) return <td key={ev} className="num"></td>
+                                                const k = entryKey(c.entry)
+                                                const actEntry = activeMap.get(k)
+                                                const isEntered = !!actEntry
+                                                const isMod = (c.leg && !!customRelays[k]) || Object.prototype.hasOwnProperty.call(overrides, k)
+                                                const v = !c.leg ? ran(ev, n) : null   // (relay legs: the file names no legs)
+                                                const tipText = c.leg
+                                                    ? [
+                                                        `Relay leg, team ${c.entry.mark}`,
+                                                        isEntered && actEntry.optimizedPts > 0 ? `+${actEntry.optimizedPts.toFixed(1)} pts` : '',
+                                                        isEntered ? 'Click to scratch relay' : 'Click to enter relay'
+                                                    ].filter(Boolean).join(' · ')
+                                                    : isEntered
+                                                        ? [
+                                                            actEntry.optimizedPts > 0 ? `+${actEntry.optimizedPts.toFixed(1)} pts` : '0 pts',
+                                                            v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : 'Did not enter',
+                                                            isMod ? 'Added' : '',
+                                                            'Click to scratch'
+                                                        ].filter(Boolean).join(' · ')
+                                                        : [
+                                                            isMod ? 'Scratched' : 'Not entered',
+                                                            `Season best ${c.entry.mark}`,
+                                                            v == null ? '' : v ? `Entered at ${meet || 'the championship'}` : '',
+                                                            count >= eventLimit ? `Click to enter (exceeds ${eventLimit}-event limit)` : 'Click to enter'
+                                                        ].filter(Boolean).join(' · ')
+                                                const btnCls = `ps-cell-btn ${isEntered ? 'ps-entered' : 'ps-avail'} ${isMod ? (isEntered ? 'ps-mod-in' : 'ps-mod-out') : ''} ${c.leg ? 'ps-leg-btn' : ''}`
+                                                return (
+                                                    <td key={ev} className={`num ${isEntered && v ? 'ps-in' : ''}`}>
+                                                        <Tip styled className={btnCls} aria-pressed={isEntered}
+                                                            onClick={() => c.leg ? toggleRelayCard(ev) : onToggle(c.entry)} tip={tipText}>
+                                                            <span>{c.leg ? 'leg' : c.entry.mark}{check(v)}</span>
+                                                            {!c.leg && isEntered && actEntry.optimizedPts > 0 && (
+                                                                <span className="ps-cell-pts">+{+actEntry.optimizedPts.toFixed(1)}</span>
+                                                            )}
+                                                        </Tip>
+                                                        {!c.leg && isEntered && <SlowChip r={actEntry} />}
+                                                    </td>
+                                                )
+                                            })}
+                                        </tr>
+                                    )
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {/* Mobile: tappable Athlete Cards (zero horizontal scrolling) */}
+                    <div className="ps-ath-cards ps-mobile-only" aria-label="Athlete entries">
+                        {names.map(n => {
+                            const evs = candAthletes[n]
+                            const count = athleteCounts[n] || 0
+                            const athEvents = Object.keys(evs).sort((a, b) => order(a) - order(b))
+                            const athPts = athEvents.reduce((sum, ev) => {
+                                const c = evs[ev]
+                                if (c.leg) return sum
+                                const act = activeMap.get(entryKey(c.entry))
+                                return sum + (act?.optimizedPts || 0)
+                            }, 0)
+                            return (
+                                <div key={n} className="ps-ath-card">
+                                    <div className="ps-ath-card-head">
+                                        <AthleteLinks name={n} athleteId={athleteIds[n]} team={team} isRelay={false} onOpenProfile={onOpenProfile} />
+                                        <div className="ps-ath-card-meta">
+                                            {athPts > 0 && <span className="ps-ath-card-pts">+{+athPts.toFixed(1)}</span>}
+                                            <span className={`ps-ev-count ${count > eventLimit ? 'ps-over' : count === eventLimit ? 'ps-full' : ''}`}>
+                                                {count}/{eventLimit}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div className="ps-m-chips">
+                                        {athEvents.map(ev => {
+                                            const c = evs[ev]
+                                            const k = entryKey(c.entry)
+                                            const actEntry = activeMap.get(k)
+                                            const isEntered = !!actEntry
+                                            const isMod = (c.leg && !!customRelays[k]) || Object.prototype.hasOwnProperty.call(overrides, k)
+                                            const v = !c.leg ? ran(ev, n) : null
+                                            const cls = `ps-m-chip ${isEntered ? 'ps-entered' : 'ps-avail'} ${isMod ? (isEntered ? 'ps-mod-in' : 'ps-mod-out') : ''} ${isEntered && v ? 'ps-in' : ''}`
+                                            return (
+                                                <button key={ev} type="button" className={cls} aria-pressed={isEntered}
+                                                    onClick={() => c.leg ? toggleRelayCard(ev) : onToggle(c.entry)}>
+                                                    <span className="ps-m-chip-ev">{shortEvent(ev)}</span>
+                                                    <span className="ps-m-chip-mark">{c.leg ? 'leg' : c.entry.mark}{check(v)}</span>
+                                                    {!c.leg && isEntered && actEntry.optimizedPts > 0 && (
+                                                        <span className="ps-cell-pts">+{+actEntry.optimizedPts.toFixed(1)}</span>
+                                                    )}
+                                                    {!c.leg && isEntered && actEntry.slow != null && (
+                                                        <span className="ps-m-slow">+{+(100 * actEntry.slow).toFixed(1)}%</span>
+                                                    )}
+                                                </button>
+                                            )
+                                        })}
+                                    </div>
+                                </div>
+                            )
+                        })}
+                    </div>
+                </>
             )}
         </div>
     )
@@ -1466,13 +1939,13 @@ function TrackResultPanel({ actual, predicted, odds, gender, targetTeam, meet })
                                 <span><b>{podium} of 3</b> podium teams picked{exact ? `, ${exact} in the exact place` : ''}</span>
                             </div>
                             <div className="table-container">
-                                <table className="performance-table xs-table">
+                                <table className="performance-table xs-table ps-result-table">
                                     <thead>
                                         <tr>
                                             <th className="num">Place</th><th>Team</th><th className="num">Score</th>
-                                            <th className="num"><Tip tip="Place in the simulated standings">Predicted<br />place</Tip></th>
-                                            <th className="num"><Tip tip="Predicted score">Pred.<br />score</Tip></th>
-                                            <th className="num"><Tip tip="Share of simulated meets in which the team finished top 3">Top 3<br />chance</Tip></th>
+                                            <th className="num"><Tip tip="Place in the simulated standings">Pred.<br />place</Tip></th>
+                                            <th className="num ps-col-hide-m"><Tip tip="Predicted score">Pred.<br />score</Tip></th>
+                                            <th className="num"><Tip tip="Share of simulated meets in which the team finished top 3">Top 3</Tip></th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1484,8 +1957,11 @@ function TrackResultPanel({ actual, predicted, odds, gender, targetTeam, meet })
                                                     <td className="num">{t.place}</td>
                                                     <td>{t.team}</td>
                                                     <td className="num">{+t.score.toFixed(2)}</td>
-                                                    <td className="num">{pp ?? '–'}{off ? <span className="xs-dim"> ({off > 0 ? '+' : '−'}{Math.abs(off)})</span> : null}</td>
-                                                    <td className="num">{pPts[t.team] != null ? +pPts[t.team].toFixed(1) : '–'}</td>
+                                                    <td className="num">
+                                                        <div>{pp ?? '–'}{off ? <span className="xs-dim"> ({off > 0 ? '+' : '−'}{Math.abs(off)})</span> : null}</div>
+                                                        {pPts[t.team] != null && <div className="ps-m-pred-score">{+pPts[t.team].toFixed(1)} pts</div>}
+                                                    </td>
+                                                    <td className="num ps-col-hide-m">{pPts[t.team] != null ? +pPts[t.team].toFixed(1) : '–'}</td>
                                                     <td className={`num ${pctCls(top3(odds[g][t.team]))}`}>{odds[g][t.team] ? pct(top3(odds[g][t.team])) : '–'}</td>
                                                 </tr>
                                             )

@@ -3,7 +3,7 @@
 //   npm --prefix ui run check:entries
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { backToBack, slowAfter, chooseEntries, placePoints, tiePoints, entryKey, relayRunners, applyEntryOverrides } from '../src/postseasonEntries.js'
+import { backToBack, slowAfter, chooseEntries, placePoints, tiePoints, entryKey, relayRunners, applyEntryOverrides, estimateLegSeconds, estimateRelayTime, suggestRelayLineup, mergeCustomRelays } from '../src/postseasonEntries.js'
 
 const INDOOR = ['4x800m Relay', '55m Hurdles', '55m Dash', '1 Mile Run', '400m Dash', '800m Run', '200m Dash', '2 Mile Run', '4x200m Relay',
     'Shot Put', 'Long Jump']
@@ -143,4 +143,33 @@ test('applyEntryOverrides toggles relays and parses relayRunners cleanly', () =>
     assert.equal(base2.filter(e => e.isRelay).length, 1)
     const withoutRelay = applyEntryOverrides(allInd, [r2], base2, { [entryKey(r2)]: false })
     assert.equal(withoutRelay.filter(e => e.isRelay).length, 0)
+})
+
+test('relay time estimation, lineup suggestion, and custom relay merge work for unrecorded and edited relays', () => {
+    const marks = {
+        A: { '800m Run': '2:10.00', '200m Dash': '24.00' },
+        B: { '800m Run': '2:15.00', '200m Dash': '25.00' },
+        C: { '800m Run': '2:20.00', '400m Dash': '56.00' },
+        D: { '800m Run': '2:25.00', '200m Dash': '26.50' },
+        E: { '800m Run': '2:40.00', '200m Dash': '27.00' },
+    }
+    assert.equal(estimateLegSeconds('Boys 4x800m Relay', marks.A), 130)
+    const est = estimateRelayTime('Boys 4x800m Relay', ['A', 'B', 'C', 'D'], marks)
+    assert.equal(est.mark, '9:10.00')
+    // Suggest lineup prefers athletes under the event limit
+    const sug = suggestRelayLineup('Boys 4x800m Relay', ['A', 'B', 'C', 'D', 'E'], marks, { A: 3 }, 3)
+    assert.deepEqual(sug.runners, ['B', 'C', 'D', 'E'])
+    assert.equal(sug.mark, '9:40.00')
+    // Merge a brand-new relay into an empty relay list
+    const key = 'rel|GSA|Boys 4x800m Relay'
+    const merged = mergeCustomRelays([], {
+        [key]: { team: 'GSA', event: 'Boys 4x800m Relay', runners: ['A', 'B', 'C', 'D'], mark: '9:10.00', active: true }
+    }, {}, { season: 'Indoor', year: '2027' })
+    assert.equal(merged.relays.length, 1)
+    assert.equal(merged.relays[0].mark, '9:10.00')
+    assert.equal(merged.relays[0].athlete_name, 'A, B, C, D')
+    assert.equal(merged.overrides[key], true)
+    const finalEntries = applyEntryOverrides([], merged.relays, [], merged.overrides)
+    assert.equal(finalEntries.length, 1)
+    assert.equal(finalEntries[0].isCustomRelay, true)
 })

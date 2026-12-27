@@ -518,6 +518,33 @@ function App() {
   // aria-sort on the sorted column's header only
   const ariaSort = (field) => sortField === field ? (sortDirection === 'asc' ? 'ascending' : 'descending') : undefined
 
+  const openAthleteProfile = useCallback(({ athleteId, name, team }) => {
+    const sq = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '')
+    const cid = athleteId ? (runnerOf[athleteId] || athleteId) : null
+    let ath = cid ? allAthletes.find(a => a.kind !== 'relay' && a.id === cid) : null
+    if (!ath && name) {
+      const targetName = sq(name)
+      const targetTeam = sq(team)
+      const sameName = allAthletes.filter(a => a.kind !== 'relay'
+        && (sq(a.name) === targetName || (a.aka || []).some(k => sq(k) === targetName)))
+      if (sameName.length === 1) ath = sameName[0]
+      else if (sameName.length > 1 && targetTeam) {
+        const teamMatch = (a) => [a.primary_team, ...(a.teams || [])].some(t => {
+          const st = sq(t)
+          return st && (st === targetTeam || st.includes(targetTeam) || targetTeam.includes(st))
+        })
+        ath = sameName.find(teamMatch) || sameName[0]
+      }
+    }
+    if (!ath) return
+    if (ath.primary_team) setSelectedTeam(ath.primary_team)
+    setSelectedAthlete(ath)
+    setActiveTab('athlete-profile')
+    const nextHash = `#${sport}/athlete-profile`
+    if (window.location.hash !== nextHash) window.location.hash = nextHash
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [allAthletes, runnerOf, sport])
+
   const toggleSplits = (id) => {
     setExpandedSplits(prev => {
       const next = new Set(prev)
@@ -579,7 +606,7 @@ function App() {
           ) : activeTab === 'sim' ? (
             sport === 'xc'
               ? <XCPostseasonSim followTeam={selectedTeam} />
-              : <PerformanceList performances={allPerformances} isBetter={isBetter} manifest={manifest} loadTeamData={loadTeamData} season={SPORTS[sport].season} followTeam={selectedTeam} />
+              : <PerformanceList performances={allPerformances} isBetter={isBetter} manifest={manifest} loadTeamData={loadTeamData} season={SPORTS[sport].season} followTeam={selectedTeam} onOpenProfile={openAthleteProfile} />
           ) : activeTab === 'pr-pop' ? (
             <PRPopCalculator performances={sportPerformances(allPerformances)} selectedTeam={selectedTeam} isBetter={isBetter} manifest={manifest} loadTeamData={loadTeamData} />
           ) : activeTab === 'practice' ? (
