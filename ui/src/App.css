@@ -2763,3 +2763,92 @@ body {
   .ps-m-pred-score { display: block; font-size: 0.72rem; color: #64748b; }
   .ps-result-table th, .ps-result-table td { padding: 6px 5px; font-size: 0.78rem; }
 }
+
+/* Season Performance List (SeasonPerformanceList.jsx & SummerTrack.jsx perf-list) */
+.pl-loading-banner {
+  background-color: rgba(128, 0, 0, 0.04);
+  border: 1px solid rgba(128, 0, 0, 0.12);
+  color: #600000;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+.pl-loading-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pl-loading-title { display: flex; align-items: center; gap: 10px; }
+.pl-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(128, 0, 0, 0.2);
+  border-top: 2px solid #800000;
+  border-radius: 50%;
+  display: inline-block;
+}
+.pl-loading-pct { font-size: 0.85rem; color: #718096; }
+.pl-loading-track {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.pl-loading-fill {
+  height: 100%;
+  background-color: #800000;
+  border-radius: 3px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pl-loading-rem {
+  font-size: 0.75rem;
+  font-weight: normal;
+  color: #718096;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.pl-loading-chip { background: rgba(0, 0, 0, 0.04); padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; }
+.pl-loading-more { font-size: 0.7rem; font-style: italic; }
+
+.pl-filters {
+  margin-top: 4px;
+  gap: 12px;
+  align-items: flex-end;
+}
+.pl-filters .searchselect input {
+  padding: 8px 26px 8px 10px;
+  border-radius: 6px;
+  border-color: #cbd5e0;
+  font-size: 0.875rem;
+}
+.pl-filters .record-count { margin-left: auto; align-self: flex-end; height: 34px; display: inline-flex; align-items: center; }
+.pl-search-bar { margin-bottom: 4px; }
+.pl-event-section { margin-bottom: 32px; }
+.pl-event-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.pl-event-table th, .pl-event-table td { padding: 9px 12px; font-size: 0.88rem; }
+.pl-event-table th.num, .pl-event-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-col-rank { width: 1%; white-space: nowrap; color: #4a5568; }
+.pl-team-btn { color: #4a5568; text-align: left; }
+.pl-team-btn:hover, .pl-team-btn:focus-visible { color: #800000; text-decoration: underline; }
+.pl-sub-team, .pl-m-date { display: none; }
+
+@media (max-width: 768px) {
+  .pl-event-table .pl-col-team,
+  .pl-event-table .pl-col-date,
+  .pl-event-table .pl-col-meet { display: none; }
+  .pl-event-table th, .pl-event-table td { padding: 7px 6px; font-size: 0.82rem; vertical-align: top; }
+  .pl-sub-team { display: block; font-size: 0.74rem; color: #64748b; margin-top: 2px; }
+  .pl-m-date { display: block; font-size: 0.72rem; font-weight: 400; color: #64748b; margin-top: 2px; }
+}
+

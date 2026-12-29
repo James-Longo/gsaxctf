@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "check:boards": "node scripts/check-boards.mjs",
-    "check:entries": "node --test scripts/check-entries.mjs"
+    "check:entries": "node --test scripts/check-entries.mjs",
+    "check:perf-list": "node --test scripts/check-perf-list.mjs"
   },
   "dependencies": {
     "@oddbird/popover-polyfill": "^0.7.3",

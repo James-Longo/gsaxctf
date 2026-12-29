@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { FIELD, ageRank, loadSummer } from './summerData'
+import { buildSummerPerformanceList } from './seasonPerfList'
 import SearchSelect from './SearchSelect'
 import Tip from './Tip'
 
@@ -7,14 +8,15 @@ import Tip from './Tip'
  * Summer track: the USATF Maine Youth Developmental Summer Series (14 & under).
  * Kids race for summer clubs in two-year age groups, so this tab has its own
  * data (ui/public/data/summer.json.gz from backend/summer_track.py): results
- * laid out like the school seasons', and a record board
- * by club, age group and event, kept apart from the school records.
+ * laid out like the school seasons', a season performance list, and a record
+ * board by club, age group and event, kept apart from the school records.
  */
 
 const HOME_CLUB = 'Blue Hill Peninsula'   // GSA's summer program
 // field marks and multi-event point totals ('Pentathlon'; its legs read as the leg)
 const higher = (e) => FIELD.test(e) || /^(tri|pent|hept|dec)athlon$/i.test(e)
 const SHOW = 2000   // rows rendered for all clubs at once (~140k rows); one club shows all
+const PERF_COLLAPSED_ROWS = 25
 const evRank = (e) => {
   const m = e.match(/^(\d+)/)
   if (FIELD.test(e)) return 10000 + e.charCodeAt(0)
@@ -38,12 +40,19 @@ export default function SummerTrack({ view }) {
   const [ageGroup, setAgeGroup] = useState('All')
   const [sortField, setSortField] = useState('date')
   const [sortDir, setSortDir] = useState('desc')
+  const [perfYear, setPerfYear] = useState('')
+  const [perfClub, setPerfClub] = useState('All')
+  const [perfGender, setPerfGender] = useState('Boys')
+  const [perfAgeGroup, setPerfAgeGroup] = useState('All')
+  const [perfEvent, setPerfEvent] = useState('All')
+  const [perfQuery, setPerfQuery] = useState('')
+  const [perfExpanded, setPerfExpanded] = useState({})
 
   useEffect(() => {
     loadSummer().then(setData).catch(e => setError(String(e)))
   }, [])
-  const rows = data?.rows || []
-  const runners = data?.runners || new Map()
+  const rows = useMemo(() => data?.rows || [], [data])
+  const runners = useMemo(() => data?.runners || new Map(), [data])
 
   // Maine series clubs first; clubs seen only at Junior Olympic / regional meets after
   const clubOptions = useMemo(() => {
@@ -62,6 +71,39 @@ export default function SummerTrack({ view }) {
     .sort((a, b) => a.name.localeCompare(b.name)), [runners, club])
 
   const years = useMemo(() => [...new Set(rows.map(r => r.year).filter(Boolean))].sort((a, b) => b - a), [rows])
+  const activePerfYear = perfYear && years.includes(perfYear) ? perfYear : (years[0] || '')
+
+  const perfSeasonRows = useMemo(() => {
+    if (view !== 'perf-list' || !activePerfYear) return []
+    return rows.filter(r => r.year === activePerfYear && r.gender === perfGender && (perfClub === 'All' || r.club === perfClub))
+  }, [view, rows, activePerfYear, perfGender, perfClub])
+
+  const perfAges = useMemo(() => [...new Set(perfSeasonRows.map(r => r.age_group).filter(Boolean))]
+    .sort((a, b) => ageRank(a) - ageRank(b)), [perfSeasonRows])
+
+  const perfEvents = useMemo(() => [...new Set(
+    perfSeasonRows
+      .filter(r => perfAgeGroup === 'All' || r.age_group === perfAgeGroup)
+      .map(r => r.event)
+      .filter(Boolean)
+  )].sort((a, b) => evRank(a) - evRank(b) || a.localeCompare(b)), [perfSeasonRows, perfAgeGroup])
+
+  const perfGroups = useMemo(() => {
+    if (view !== 'perf-list' || !activePerfYear) return []
+    const allGroups = buildSummerPerformanceList(rows, {
+      year: activePerfYear,
+      gender: perfGender,
+      club: perfClub,
+      ageGroup: perfAgeGroup,
+      event: perfEvent,
+      ageRank,
+    })
+    const q = perfQuery.trim().toLowerCase()
+    if (!q) return allGroups
+    return allGroups
+      .map(g => ({ ...g, entries: g.entries.filter(e => `${e.name} ${e.club} ${e.meet}`.toLowerCase().includes(q)) }))
+      .filter(g => g.entries.length > 0)
+  }, [view, rows, activePerfYear, perfGender, perfClub, perfAgeGroup, perfEvent, perfQuery])
 
   if (error) return <div className="summer-track"><p>Could not load summer results: {error}</p></div>
   if (!data) return <div className="summer-track"><p>Loading summer results...</p></div>
@@ -85,6 +127,146 @@ export default function SummerTrack({ view }) {
         placeholder="Search athletes..." minSearch={club === 'All' ? 2 : 0} />
     </div>
   )
+
+  if (view === 'perf-list') {
+    const totalEntries = perfGroups.reduce((sum, g) => sum + g.entries.length, 0)
+    const hasNarrowFilter = perfEvent !== 'All' || perfClub !== 'All' || perfQuery.trim().length > 0
+    return (
+      <div className="summer-track analyzer-container">
+        <div className="analyzer-header">
+          <h2>Performance List</h2>
+          <p className="subtitle">
+            Summer series season bests in rank order by age group and event.
+          </p>
+        </div>
+        <div className="xs-bar ps-tabs">
+          <div className="xs-seg" role="group" aria-label="Gender">
+            {['Boys', 'Girls', 'Mixed'].map(g => (
+              <button key={g} type="button" className={g === perfGender ? 'active' : ''}
+                onClick={() => { setPerfGender(g); setPerfEvent('All'); setPerfExpanded({}) }}>{g}</button>
+            ))}
+          </div>
+        </div>
+        <div className="filter-bar pl-filters">
+          <div className="filter-group">
+            <label htmlFor="summer-pl-year">Year</label>
+            <select id="summer-pl-year" value={activePerfYear} onChange={e => { setPerfYear(e.target.value); setPerfEvent('All'); setPerfExpanded({}) }}>
+              {years.map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+          </div>
+          <div className="filter-group">
+            <label htmlFor="summer-pl-club">Club</label>
+            <SearchSelect id="summer-pl-club" value={perfClub} onChange={c => { setPerfClub(c); setPerfExpanded({}) }} options={clubOptions} placeholder="Search clubs..." />
+          </div>
+          <div className="filter-group">
+            <label htmlFor="summer-pl-age"><Tip tip="USATF age group">Age group</Tip></label>
+            <select id="summer-pl-age" value={perfAgeGroup} onChange={e => { setPerfAgeGroup(e.target.value); setPerfEvent('All'); setPerfExpanded({}) }}>
+              <option value="All">All Ages</option>
+              {perfAges.map(a => <option key={a} value={a}>{a}</option>)}
+            </select>
+          </div>
+          <div className="filter-group">
+            <label htmlFor="summer-pl-event">Event</label>
+            <select id="summer-pl-event" value={perfEvent} onChange={e => { setPerfEvent(e.target.value); setPerfExpanded({}) }}>
+              <option value="All">All Events ({perfEvents.length})</option>
+              {perfEvents.map(ev => <option key={ev} value={ev}>{ev}</option>)}
+            </select>
+          </div>
+          <div className="record-count">
+            {perfGroups.length} {perfGroups.length === 1 ? 'list' : 'lists'} · {totalEntries.toLocaleString()} {totalEntries === 1 ? 'entry' : 'entries'}
+          </div>
+        </div>
+        <div className="xs-runner-bar pl-search-bar">
+          <input
+            className="xs-search"
+            aria-label="Filter athletes or clubs"
+            placeholder="Filter athletes, clubs, or meets"
+            value={perfQuery}
+            onChange={e => setPerfQuery(e.target.value)}
+          />
+          {perfClub !== 'All' && (
+            <button type="button" className="xs-clear" onClick={() => setPerfClub('All')}>
+              {perfClub} x
+            </button>
+          )}
+          {perfClub === 'All' && (
+            <button type="button" className="xs-clear ghost" onClick={() => setPerfClub(HOME_CLUB)}>
+              {HOME_CLUB}
+            </button>
+          )}
+        </div>
+        <div className="analyzer-results">
+          {perfGroups.length > 0 ? perfGroups.map(group => {
+            const isExpanded = hasNarrowFilter || !!perfExpanded[group.key]
+            const shownRows = isExpanded ? group.entries : group.entries.slice(0, PERF_COLLAPSED_ROWS)
+            const remaining = group.entries.length - shownRows.length
+            return (
+              <div key={group.key} className="event-section pl-event-section">
+                <h3 className="event-title">
+                  {perfGender} {group.event}
+                  {group.ageGroup && <span className="event-meta">{group.ageGroup}</span>}
+                  <span className="pl-event-count">{group.entries.length}</span>
+                </h3>
+                <div className="table-container">
+                  <table className="performance-table pl-event-table">
+                    <thead>
+                      <tr>
+                        <th className="num pl-col-rank">#</th>
+                        <th>Athlete</th>
+                        {perfClub === 'All' && <th className="pl-col-team">Club</th>}
+                        <th className="num">Season Best</th>
+                        <th className="pl-col-date">Date</th>
+                        <th className="pl-col-meet">Meet</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {shownRows.map((entry, idx) => (
+                        <tr key={`${entry.name}-${entry.club}-${idx}`} className={perfClub === 'All' && entry.club === HOME_CLUB ? 'xs-follow' : ''}>
+                          <td className="num pl-col-rank">{entry.rank}</td>
+                          <td className="athlete-name-cell">
+                            <div>
+                              {entry.name}
+                              {entry.age && <span className="xs-gr"> age {entry.age}</span>}
+                            </div>
+                            {perfClub === 'All' && <div className="pl-sub-team">{entry.club}</div>}
+                          </td>
+                          {perfClub === 'All' && (
+                            <td className="pl-col-team">
+                              <button type="button" className="text-btn pl-team-btn" onClick={() => setPerfClub(entry.club)}>
+                                {entry.club}
+                              </button>
+                            </td>
+                          )}
+                          <td className="num mark-cell">
+                            <div>{entry.mark}</div>
+                            {entry.date && <div className="pl-m-date">{entry.date}</div>}
+                          </td>
+                          <td className="pl-col-date record-date">{entry.date}</td>
+                          <td className="pl-col-meet">
+                            {entry.url
+                              ? <a className="meet-link" href={entry.url} target="_blank" rel="noopener noreferrer">{entry.meet}</a>
+                              : entry.meet}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {remaining > 0 && (
+                  <button type="button" className="xs-more"
+                    onClick={() => setPerfExpanded(prev => ({ ...prev, [group.key]: true }))}>
+                    Show all {group.entries.length} entries
+                  </button>
+                )}
+              </div>
+            )
+          }) : (
+            <div className="empty-state"><p>No season bests match your filters.</p></div>
+          )}
+        </div>
+      </div>
+    )
+  }
 
   if (view === 'records') {
     // best mark per runner, top 10 per gender / age group / event

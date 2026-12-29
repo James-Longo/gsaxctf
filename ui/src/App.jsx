@@ -22,6 +22,7 @@ import SummerTrack from './SummerTrack'
 import { loadSummer, profileRows } from './summerData'
 import XCPostseasonSim from './XCPostseasonSim'
 import RecordBoard from './RecordBoard'
+import SeasonPerformanceList from './SeasonPerformanceList'
 // the two chart views (recharts) load when first opened, not with the page
 const AthleteProfile = lazy(() => import('./AthleteProfile'))
 const ResultPredictor = lazy(() => import('./ResultPredictor'))
@@ -29,13 +30,13 @@ const ResultPredictor = lazy(() => import('./ResultPredictor'))
 // The site is split by sport. Each sport has its own tabs, and every view's
 // season filter is pinned to it. `team` tabs (track team tools) sit below a
 // divider.
-const TRACK_TABS = ['history', 'records', 'sim', 'pr-pop', 'athlete-profile', 'predictor']
+const TRACK_TABS = ['history', 'records', 'perf-list', 'sim', 'pr-pop', 'athlete-profile', 'predictor']
 const SPORTS = {
   xc: { label: 'Cross Country', season: 'XC', tabs: ['history', 'sim', 'xc-courses'], team: [] },
   indoor: { label: 'Indoor', season: 'Indoor', tabs: TRACK_TABS, team: ['footage'] },
   outdoor: { label: 'Outdoor', season: 'Outdoor', tabs: TRACK_TABS, team: ['practice', 'footage'] },
   // USATF Maine Youth Summer Series: clubs and age groups, its own data (backend/summer_track.py)
-  summer: { label: 'Summer', season: 'Summer', tabs: ['history', 'records', 'athlete-profile'], team: [] },
+  summer: { label: 'Summer', season: 'Summer', tabs: ['history', 'records', 'perf-list', 'athlete-profile'], team: [] },
 }
 // Athlete Profiles opens on this runner when no athlete is chosen
 const DEFAULT_PROFILE_ATHLETE = 'owen-cannon-george-stevens-academy'
@@ -43,7 +44,7 @@ const DEFAULT_PROFILE_ATHLETE = 'owen-cannon-george-stevens-academy'
 const PROFILE_SEASONS = ['Indoor', 'Outdoor']
 const sportTabs = (sp) => [...SPORTS[sp].tabs, ...SPORTS[sp].team]
 const TAB_LABELS = {
-  history: 'Results', records: 'Records', sim: 'Postseason Simulator', 'pr-pop': 'PR Pop', 'athlete-profile': 'Athlete Profiles',
+  history: 'Results', records: 'Records', 'perf-list': 'Performance List', sim: 'Postseason Simulator', 'pr-pop': 'PR Pop', 'athlete-profile': 'Athlete Profiles',
   'xc-courses': 'Courses', predictor: "Owen's Predictor", practice: 'Practice', footage: 'Footage',
 }
 // Days since July 1 (a season calendar, so indoor's Dec-Mar doesn't wrap),
@@ -603,6 +604,19 @@ function App() {
           <>
           {sport === 'summer' && activeTab !== 'athlete-profile' ? (
             <SummerTrack view={activeTab} />
+          ) : activeTab === 'perf-list' ? (
+            <SeasonPerformanceList
+              key={SPORTS[sport].season}
+              performances={allPerformances}
+              manifest={manifest}
+              loadTeamData={loadTeamData}
+              season={SPORTS[sport].season}
+              followTeam={selectedTeam}
+              runnerId={runnerId}
+              athletes={allAthletes}
+              meetLinks={meetLinks}
+              onOpenProfile={openAthleteProfile}
+            />
           ) : activeTab === 'sim' ? (
             sport === 'xc'
               ? <XCPostseasonSim followTeam={selectedTeam} />
