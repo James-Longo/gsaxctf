@@ -135,9 +135,6 @@ export default function SummerTrack({ view }) {
       <div className="summer-track analyzer-container">
         <div className="analyzer-header">
           <h2>Performance List</h2>
-          <p className="subtitle">
-            Summer series season bests in rank order by age group and event.
-          </p>
         </div>
         <div className="xs-bar ps-tabs">
           <div className="xs-seg" role="group" aria-label="Gender">

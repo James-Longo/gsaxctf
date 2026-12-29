@@ -257,9 +257,6 @@ function SeasonPerformanceList({
         <div className="analyzer-container">
             <div className="analyzer-header">
                 <h2>Performance List</h2>
-                <p className="subtitle">
-                    Season bests in rank order across every event, with no simulator entry limits or scratches.
-                </p>
             </div>
 
             {loadingState.isLoading && (
