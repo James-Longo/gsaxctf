@@ -7,7 +7,7 @@ outvote it), or when the runner has four different high-school years (the
 last is senior year), and every season fits grades 3-12 (3-8 at a middle
 school). Otherwise the runner is a case in
 `backend/data/grade_review_queue.json` (rebuilt by `athlete_catalog apply`,
-so by every resync), and a Sonnet agent decides it.
+so by every resync), and a reviewer agent decides it.
 
 ## A case
 
@@ -40,7 +40,7 @@ page only when the rows don't settle it. Use common sense:
 Write `{"decisions": [{"id": ..., "decision": "class", "class_of": [2021],
 "reason": "..."}]}` (`"decision": "unsure"` with no `class_of` when unsure),
 one short reason each naming the evidence. Import with
-`python3 -m backend.athlete_catalog class-import <files> --by "sonnet grade review YYYY-MM-DD"`;
+`python3 -m backend.athlete_catalog class-import <files> --by "agent grade review YYYY-MM-DD"`;
 the next `build` and `apply` fill the grades. A decision holds while the
 runner's most-printed class year is among its years.
 

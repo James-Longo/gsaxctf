@@ -1,8 +1,8 @@
 """
 routine.py - the site update routine's code steps.
 
-This replaces the weekly GitHub Action. A Claude routine (a scheduled task in
-the desktop app, with a browser) runs the agent procedure in
+This replaces the weekly GitHub Action. A scheduled agent routine (with a
+browser tool) runs the agent procedure in
 docs/agents/update-routine.md, which calls these steps and adds what code
 can't do: fetching Five K Sport files in the browser, reading results by hand
 when verification fails, and the athlete-identity review.

@@ -46,7 +46,7 @@ Western/coastal meets timed by Five K Sport are not on sub5. Their files sit on 
 ### 2. Deployment
 The site is hosted on **GitHub Pages**; a push to `main` is the deploy.
 `.github/workflows/deploy-pages.yml` builds `ui/` (sparse checkout, no
-backend archives) and publishes `ui/dist`. Updates come from the Claude
+backend archives) and publishes `ui/dist`. Updates come from the scheduled
 update routine (`docs/agents/update-routine.md`), which ends with
 `python3 -m backend.routine publish --yes` (commit + push).
 
@@ -64,6 +64,7 @@ team/year/season/id fields on load (see `loadTeamData` in App.jsx and
 Split data is stored as a JSON string in the `splits` column of the `performances` table in the database. When exporting to `data.json`, ensure they are parsed back into JSON arrays (handled in `export_for_web.py`). The parser detects splits formatted as `Cumulative (Split)` (e.g., `1:11.703 (35.439)`).
 
 ## UI & Documentation Standards
+- **No Slop or Filler Text:** Never add explanatory subtitles, redundant descriptions, or filler helper copy under headings or around controls. Keep headings, labels, and tables terse; use hover tooltips (`Tip`) only for genuinely non-obvious details.
 - **No Emojis:** Never use emojis in documentation, UI labels, or comments. Maintain a professional, clean aesthetic.
 
 ## Common Gotchas

@@ -2248,7 +2248,7 @@ def main():
     sub.add_parser('apply')
     im = sub.add_parser('review-import')
     im.add_argument('paths', nargs='+')
-    im.add_argument('--by', required=True, help='who decided, e.g. "sonnet-5.5 review" or "James Longo"')
+    im.add_argument('--by', required=True, help='who decided, e.g. "agent review" or "James Longo"')
     ci = sub.add_parser('class-import')
     ci.add_argument('paths', nargs='+')
     ci.add_argument('--by', required=True)

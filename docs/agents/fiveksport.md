@@ -25,29 +25,29 @@ Code: `backend/fiveksport.py`. Archive: `backend/data/fiveks_archive/`
    plain HTTP (its robots.txt allows it). An empty list means nothing to do.
 
 2. **Fetch each file in the browser.** Results files before team-score files
-   (team sheets are paired to results by content). With the built-in browser
-   (`mcp__Claude_Browser__*`):
-   1. `resize_window` to **1000 x 3000** on the tab, once per turn (the app
-      clears an emulated size when a turn ends). Word only lays out pages that
-      fit the viewport; with the pane hidden or small (800 x 220 was seen) it
-      lays out page 1 and stops.
-   2. `navigate` to the row's `url`, **exactly as printed**. Never retype or
+   (team sheets are paired to results by content). With the agent's browser
+   tool:
+   1. Resize the browser viewport to **1000 x 3000** on the tab, once per turn
+      (some browser tools reset emulated viewport sizes between turns). Word
+      only lays out pages that fit the viewport; with a hidden or small pane
+      (800 x 220 was seen) it lays out page 1 and stops.
+   2. Navigate to the row's `url`, **exactly as printed**. Never retype or
       shorten a URL; a wrong link lands on an OneDrive "Error" page.
-   3. wait ~5 s. The tab title becomes the document name
+   3. Wait ~5 s. The tab title becomes the document name
       (e.g. "Poland Boys Results.docx").
-   4. `javascript_tool`: run `OPEN_VIEWER_JS` from `backend/fiveksport.py`. The
+   4. Run `OPEN_VIEWER_JS` from `backend/fiveksport.py` in the page. The
       OneDrive page loads the Word viewer into a cross-site frame whose text
       cannot be read; this re-targets the viewer's own form so the viewer
       becomes the whole tab. Expect `{ok: true, filename: ...}`.
-   5. wait ~8 s. The tab is now `word-edit.officeapps.live.com` titled "Word".
-   6. `javascript_tool`: run `EXTRACT_JS` (takes 5-30 s). It scrolls until the
+   5. Wait ~8 s. The tab is now `word-edit.officeapps.live.com` titled "Word".
+   6. Run `EXTRACT_JS` in the page (takes 5-30 s). It scrolls until the
       laid-out pages stop changing, opens Word's own **Document stats** dialog
       (which counts the whole file whether or not the pane is visible), and
       returns `{rendered_pages, empty_pages, doc_stats, sha256, content_sha,
       text}`. `doc_stats` must not be null; if it is, run it again.
 
-   Steps 2-6 batch well in one `browser_batch` call; three files per batch is
-   fine.
+   Steps 2-6 batch well when the browser tool supports batched steps; three
+   files per batch is fine.
 
 3. **Save.**
    - `status: recheck` and `content_sha` equals `archived_content_sha`: the
@@ -157,10 +157,9 @@ Known gaps:
 
 ## Running it as a routine
 
-The weekly GitHub Action cannot do step 2. Five K Sport needs a scheduled
-**Claude routine** (an agent with a browser tool) that runs steps 1-5 for the
+The weekly GitHub Action cannot do step 2. Five K Sport needs a **scheduled
+agent routine** (an agent with a browser tool) that runs steps 1-5 for the
 current season and reports what it added. The routine must run where a
-browser tool exists: a desktop-app scheduled task, or a cloud session linked
-to a computer with the desktop app open. The browser pane does not need to be
-visible (step 2.1 covers that). The sub5 scrape can stay in the Action or move
-into the same routine.
+browser tool exists (e.g., a scheduled agent session with browser access). The
+browser pane does not need to be visible (step 2.1 covers that). The sub5
+scrape can stay in the Action or move into the same routine.

@@ -2,7 +2,7 @@
 
 This is how the site gets updated. It replaces the weekly GitHub Action
 (whose schedule is off; a manual run remains as a fallback). It runs as a
-Claude scheduled task in the desktop app on James's computer, because two
+scheduled agent task on James's computer, because two
 steps need an agent: Five K Sport results are read in a browser, and QAQC
 problems are settled by reading the results.
 
@@ -190,7 +190,7 @@ usually means a race the parser read as the wrong sex: its `other` races in
 Check new ones in this run's meets against the source file and fix the
 parser if it is a pattern.
 
-**MileSplit validation** (`docs/agents/missing-meets.md`, one Sonnet agent,
+**MileSplit validation** (`docs/agents/missing-meets.md`, one subagent,
 one season at a time):
 1. *Gaps*: `python3 -m backend.routine sources` (the seasons in progress:
    MileSplit's list pages refetched, since cached ones never show meets
@@ -237,7 +237,7 @@ person. Report the stats line.
 runner's class year. Runners whose printed grades disagree, or whose class
 year puts a season outside a school career, are cases in
 `backend/data/grade_review_queue.json`. Cases among this season's runners
-go to one Sonnet agent following `docs/agents/grade-review.md`; import its
+go to a subagent following `docs/agents/grade-review.md`; import its
 decisions with `class-import`, then `build` and `apply` again. Report the
 `class_issues` count.
 

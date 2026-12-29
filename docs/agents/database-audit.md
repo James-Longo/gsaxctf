@@ -29,9 +29,8 @@ seasons' XC predictions follow these corrections: rebuild them with
    (step 4's rules), rebuild, and those files come back to the queue for a
    final `confirmed`. Then `python3 -m backend.meet_ledger build` and
    `db_audit queue --n 60`.
-2. Split the list into 3 batches of 20 and give each to a **Sonnet** reviewer
-   with the reviewer instructions below (Agent tool, model "sonnet"). Run at
-   most 3 at a time.
+2. Split the list into 3 batches of 20 and give each to a reviewer subagent
+   with the reviewer instructions below. Run at most 3 at a time.
 3. Spot-check 3 verdicts per batch against `show`. A batch with a wrong
    `confirmed` is rerun.
 4. Apply what the reviewers report for the code: parser patterns (fix with a
