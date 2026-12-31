@@ -520,6 +520,25 @@ def test_rulings_on_two_printings_of_one_name():
     assert said('Bryan Cronin', 'different', 'same') == ['different']
 
 
+def test_a_ruling_reaches_a_name_printed_only_in_a_relay():
+    # John Bapst 2007: Margaret Lammert, one relay leg and no event of her own, is Molly Lammert
+    u = UNIT + '|Girls|'
+    four = 'Rebecca Cowan, Julia Stone, Margaret Lammert, Stesha Rudnicki'
+    rows = [_row(n, 2009, f'Meet {i}', f'15:0{i}', event='Girls 2 Mile Run CC')
+            for i, n in enumerate(('Molly Lammert', 'Rebecca Cowan', 'Julia Stone', 'Stesha Rudnicki'))]
+    rows.append(_row(four, 2009, 'Relays', '11:47.26', event='Girls 4x880 Yard Relay'))
+
+    def legs(said):
+        dec = ac.fold_decisions({ac.pair_key(u + 'Margaret Lammert', u + 'Molly Lammert'): dict(decision=said)})
+        ents, relays = ac.build_entities(rows)
+        groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), dec)
+        out, _, _ = ac.resolve_relays(relays, groups, ents, [], {}, dec)
+        return out[0]['legs']
+    molly = 'molly-lammert-' + UNIT
+    assert molly in legs('same')
+    assert molly not in legs('unsure') and molly not in legs('different')
+
+
 def test_recasing_a_name_keeps_its_store_id():
     assert ac.same_letters('MIKE MCCOLLETT', 'Mike McCollett')
     assert not ac.same_letters('MIKE MC COLLETT', 'Mike McCollett')

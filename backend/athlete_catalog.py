@@ -1652,7 +1652,7 @@ def build(rows=None, quiet=False):
         athletes.append(a)
         for sid in store_ids:
             member_of[sid] = cid
-    relay_out, n_legs, n_placed = resolve_relays(relays, groups, ents, athletes, member_of)
+    relay_out, n_legs, n_placed = resolve_relays(relays, groups, ents, athletes, member_of, decisions)
     say(f'{len(relay_out):,} relay teams; relay legs placed {n_placed:,}/{n_legs:,}')
 
     stats = dict(
@@ -1672,7 +1672,7 @@ def build(rows=None, quiet=False):
     return catalog, ents, pairs
 
 
-def resolve_relays(relays, groups, ents, athletes, member_of):
+def resolve_relays(relays, groups, ents, athletes, member_of, decisions=None):
     """Relay legs are runners: each printed leg goes to the catalog runner it
     is (match_leg over the team's roster, the same spelling grouping as every
     other event), one relay team is one school, gender and set of RUNNERS
@@ -1737,6 +1737,29 @@ def resolve_relays(relays, groups, ents, athletes, member_of):
             for gs in (leg_genders(r['gender']), other_genders(r['gender'])):
                 hit = {a for ay in r['ays'] for d in near_years for g in gs
                        for a in roster.get((r['unit'], g, ay + d), ()) if key in spell.get(a, ())}
+                if hit:
+                    break
+            if len(hit) == 1:
+                legs[i] = hit.pop()
+    # 2b. a name printed only in relays that a reviewer ruled to be a runner of the team
+    # (Margaret Lammert, one relay leg in 2007, is Molly Lammert)
+    ruled = collections.defaultdict(set)
+    for pk, d in (decisions or {}).items():
+        if d.get('decision') == 'same':
+            a, b = pk.split('||')
+            ruled[a].add(b)
+            ruled[b].add(a)
+    years_of = collections.defaultdict(set)
+    for k, c in cid_of.items():
+        years_of[c] |= set(ents[k]['ays'])
+    for k, (names, legs) in resolved.items():
+        r = relays[k]
+        for i, (x, c) in enumerate(zip(names, legs)):
+            if c is not None or len(clean_name(x)) < 2:
+                continue
+            for gs in (leg_genders(r['gender']), other_genders(r['gender'])):
+                hit = {cid_of[o] for g in gs for o in ruled.get(entity_key(r['unit'], g, x), ()) if o in cid_of}
+                hit = {a for a in hit if any(abs(y - ay) <= 4 for y in years_of[a] for ay in r['ays'])}
                 if hit:
                     break
             if len(hit) == 1:
