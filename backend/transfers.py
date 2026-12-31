@@ -6,13 +6,17 @@ needs other evidence. The name alone is not enough: of the same full names at tw
 years, about 70% of the rare names are one athlete, few of the common ones. So a pair is joined only when
 
   - no season has both schools, no race has both, four school years in all, and only two high-school
-    runners in the state have the name;
-  - printed grades give both one class and events and marks do not speak against it (a rare name) or speak
-    for it (any name); or, with no grades to compare, the name is rare and events and marks fit very well.
+    runners in the state have the name (or only two of that class, at schools that share runners);
+  - printed grades give both one class, and one of: events and marks fit; the name is rare and an event
+    is shared; the two schools share other runners (Maine Coast Waldorf in the fall, NYA in the spring:
+    no event in common, so marks say nothing);
+  - or, with no grades to compare, the name is rare and events and marks fit very well, or the schools
+    share runners.
 
 Events and marks are scored by weights fitted on careers whose answer is known (held out, a score of 3 passes
 29% of one-athlete careers and 0.6% of two-athlete pairs). Printed classes check the rule: unrelated runners
-agree 17% of the time, so the pairs that disagree say how many agree by chance: about 1 join in 100. Every
+agree 17% of the time, so the pairs that disagree say how many agree by chance: about 1 join in 100. (A rare
+name of one class with no event shared, at schools that share nobody, would be 1 in 10: a reviewer's.) Every
 other pair that fits is listed (catalog['transfers']) for a ruling in athlete_decisions.json, which joins or
 parts any two schools.
 
@@ -27,9 +31,10 @@ import sys
 
 EXPECT_MAX = 0.1       # other bearers of the name chance would give: first-name count x surname count / runners
 SCORE_MIN = 3.0        # log likelihood ratio, one athlete against two: no printed classes to compare
-RARE = 0.03            # one class and a name this rare ...
-CLASS_RARE_MIN = -1.0  # ... need only marks that do not speak against it
+RARE = 0.03            # a rare name
 CLASS_MIN = 2.0        # one class and any name
+WAY = 3                # two schools share runners: this many other rare names of one class at both
+WAY_EXPECT = 0.5       # one other such runner, an event shared: names no commoner than this
 SPAN = 3               # school years from the first to the last
 MIN_ROWS = 200         # an event needs this many marks to have a scale
 WEIGHTS = (-2.292, -1.392, 1.462, 1.047, -0.37, 0.329, -0.164, 0.357, 1.739, -0.277, -0.144)     # `fit`
@@ -132,10 +137,12 @@ def careers(groups, ents, rows):
     return out
 
 
-def one_athlete(expect, s, a, b):
+def one_athlete(expect, s, a, b, shared, way):
+    """expect, s: the name's commonness, the marks; a, b: printed classes; shared: an event at both schools;
+    way: other runners the two schools share."""
     if a and b:
-        return a == b and (s >= CLASS_MIN or (expect <= RARE and s >= CLASS_RARE_MIN))
-    return expect <= EXPECT_MAX and s >= SCORE_MIN
+        return a == b and (s >= CLASS_MIN or way >= WAY or shared and (expect <= RARE or way and expect <= WAY_EXPECT))
+    return expect <= EXPECT_MAX and s >= SCORE_MIN or expect <= RARE and way >= WAY
 
 
 def find(groups, ents, rows, decisions):
@@ -148,7 +155,7 @@ def find(groups, ents, rows, decisions):
     by_name = collections.defaultdict(list)
     for i, c in C.items():
         by_name[(c['name'], c['g'])].append(i)
-    joins, waiting, doubles = [], [], []
+    fits, joins, waiting, doubles = [], [], [], []
     for (name, g), ix in sorted(by_name.items()):
         expect = firsts[(name.split()[0], g)] * lasts[name.split()[-1]] / len(C)
         ix = sorted(ix, key=lambda i: C[i]['units'])
@@ -160,7 +167,8 @@ def find(groups, ents, rows, decisions):
                     continue
                 if any(decisions.get(pair_key(x, y), {}).get('decision') in ('different', 'unsure') for x in a['keys'] for y in b['keys']):
                     continue
-                s = round(score(profile(a['rows'], g, scale), profile(b['rows'], g, scale)), 2)
+                pa, pb = profile(a['rows'], g, scale), profile(b['rows'], g, scale)
+                s = round(score(pa, pb), 2)
                 got = dict(name=name, sex=g, schools=[a['units'], b['units']], score=s, expect=round(expect, 3), bearers=len(ix),
                            seasons=[[f'{y} {t}' for y, t in sorted(c['seasons'])] for c in (a, b)], classes=[a['grad'], b['grad']],
                            keys=[a['keys'][0], b['keys'][0]])
@@ -169,10 +177,20 @@ def find(groups, ents, rows, decisions):
                         doubles.append(got)
                 elif a['grad'] and b['grad'] and (abs(a['grad'] - b['grad']) > 1 or a['grad'] != b['grad'] and s < CLASS_MIN):
                     continue        # (a year apart with marks that fit may be a misprinted grade: a reviewer sees it)
-                elif len(ix) == 2 and one_athlete(expect, s, a['grad'], b['grad']):
-                    joins.append((i, j, got))
                 else:
-                    waiting.append(got)
+                    fits.append((i, j, got, bool(set(pa[0]) & set(pb[0])), {(x, y) for x in a['units'] for y in b['units']}))
+    one_class = [f for f in fits if f[2]['classes'][0] and f[2]['classes'][0] == f[2]['classes'][1]]
+    ways = collections.Counter(tuple(sorted(w)) for f in one_class if f[2]['expect'] <= RARE for w in f[4])
+    partners = collections.Counter(i for f in one_class for i in f[:2])
+    for i, j, got, shared, at in fits:
+        (a, b), expect = got['classes'], got['expect']
+        one = bool(a) and a == b
+        way = max(ways[tuple(sorted(w))] for w in at) - (one and expect <= RARE)
+        alone = got['bearers'] == 2 or one and way >= WAY and partners[i] == partners[j] == 1
+        if alone and one_athlete(expect, got['score'], a, b, shared, way):
+            joins.append((i, j, got))
+        else:
+            waiting.append(got)
 
     def odds(o):
         return (o['score'] - math.log(max(o['expect'], .003)), o['name'])

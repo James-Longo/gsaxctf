@@ -236,6 +236,17 @@ def test_a_lone_change_of_high_school_is_joined_by_events_and_marks():
     assert _moves(one + _spring(who, 2008, 'me-hs-orono', *runs))[0] == []
 
 
+def test_schools_that_share_runners_need_no_event_in_common():
+    # Maine Coast Waldorf in one season, NYA in the next: the events say nothing, the other runners do
+    a, b = 'me-hs-maine-coast-waldorf', 'me-hs-nya'
+    def runner(name):
+        return (_spring(name, 2005, a, ('1600 Meter Run', '5:40.0'), grade=10) + _spring(name, 2006, b, ('Shot Put', '22-00.00'), grade=11))
+    others = [r for n in ('Tavira Quellen', 'Brisa Underhay', 'Oona Vexford') for r in runner(n)]
+    assert _moves(runner('Shauna Lynchfield'))[:2] == [[], ['shauna lynchfield']]
+    got = _moves(runner('Shauna Lynchfield') + others)
+    assert len(got[0]) == 4 and got[1] == [], got
+
+
 def test_printed_classes_settle_a_change_of_high_school():
     # one race at the new school is too little for the marks alone; one printed class settles a rare name
     who, a, b = 'Shauna Lynchfield', 'me-hs-ellsworth', 'me-hs-gsa'
