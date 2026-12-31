@@ -100,7 +100,8 @@ def counts(rows, year, season):
         if not relay and re.search(r'\brelay$', name, re.I):
             hits['relay team as athlete'].append((r['meet_name'], r['team'], ev, name))
             continue
-        if not relay and (BAD_NAME.search(name) or len(re.sub(r'\W', '', name)) < 3):
+        # ("Josh Martin '07": one of two same-named teammates, told apart by class)
+        if not relay and (BAD_NAME.search(re.sub(r"(?<=[a-z]) '\d\d$", '', name)) or len(re.sub(r'\W', '', name)) < 3):
             hits['junk name'].append((r['meet_name'], r['team'], name))
         if not r['date'] or not re.match(r'\d{4}-\d\d-\d\d$', r['date']):
             hits['no date'].append((r['meet_name'], r['team']))
