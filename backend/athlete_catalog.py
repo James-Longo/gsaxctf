@@ -1404,7 +1404,7 @@ def formal_name(name, gender):
     return f'{f} {rest}' if f and rest else name
 
 
-def link_across_schools(groups, ents, debug=None):
+def link_across_schools(groups, ents, debug=None, first=None):
     """One runner at several schools: the same full name and sex at a middle school and then a high
     school (Bay School -> George Stevens Academy), or a transfer, joins into one runner when
       - the careers follow one another: each starts the year after the last ends or later, at most CHAIN_GAP
@@ -1414,6 +1414,8 @@ def link_across_schools(groups, ents, debug=None):
         racing at once are two girls), and no two parts ran one race;
       - each move is within a town, or along a route FEEDER_MIN different runners take (the data's own
         feeders: Reeds Brook -> Hampden, Cohen -> Bangor, Bay School -> GSA).
+    first: the debug of an earlier pass. Then only runners at several high schools (a transfer a
+    reviewer or transfers.py joined) are linked to their middle schools, on that pass's routes.
     Returns the merged groups and how many groups were joined."""
     from backend import school_catalog as sc
     schools = sc._load()[0]['schools']
@@ -1424,14 +1426,19 @@ def link_across_schools(groups, ents, debug=None):
             return 0
         return 0 if u.startswith('me-ms-') else 1 if u.startswith('me-hs-') else None
 
-    info = []
+    info, linked = [], set()
     for keys in groups:
         es = [ents[k] for k in keys]
-        units = {e['unit'] for e in es}
-        if len(units) != 1:
+        # (on the second pass a transfer, Ellsworth and one spring at GSA, is one part of the chain, at
+        # the school of most rows)
+        by_unit = collections.Counter()
+        for e in es:
+            by_unit[e['unit']] += e['n']
+        if len(by_unit) != 1 and (first is None or len({level(u) for u in by_unit}) != 1):
+            linked |= {(' '.join(e['toks']), e['g']) for e in es}
             info.append(None)
             continue
-        unit = units.pop()
+        unit = min(by_unit, key=lambda u: (-by_unit[u], u))
         names = collections.Counter()
         for e in es:
             t = e['toks']
@@ -1446,7 +1453,7 @@ def link_across_schools(groups, ents, debug=None):
         if not names or level(unit) is None or len(gs) != 1 or not ays:
             info.append(None)
             continue
-        info.append(dict(name=names.most_common(1)[0][0], names=set(names), g=gs.pop(), unit=unit,
+        info.append(dict(name=names.most_common(1)[0][0], names=set(names), g=gs.pop(), unit=unit, units=sorted(by_unit),
                          lo=ays[0], hi=ays[-1], sports=sports, races=set().union(*(e['races'] for e in es)),
                          grads=sum((e['grads'] for e in es), collections.Counter())))
     # (every spelling a runner has: 'Ariana' at Blue Hill, 'Arianna' at Bay School and GSA)
@@ -1517,8 +1524,15 @@ def link_across_schools(groups, ents, debug=None):
     # (a runner in two chains, by two spellings that met different runners: neither chain is trusted)
     seen = collections.Counter(i for c in chains for i in c)
     chains = [c for c in chains if all(seen[i] == 1 for i in c)]
+    if first is not None:
+        # (a runner of the name the first pass already placed at two schools: nothing more is guessed)
+        chains = [c for c in chains if any(len(info[i]['units']) > 1 for i in c)
+                  and not any((n, info[i]['g']) in linked for i in c for n in info[i]['names'])]
+        one_team |= first['one_team']
     routes = collections.defaultdict(set)
-    for c in chains:
+    for (u, v), who in (first or {}).get('routes', {}).items():
+        routes[(u, v)] |= who
+    for c in chains if first is None else ():
         for a, b in zip(c, c[1:]):
             if info[a]['unit'] != info[b]['unit']:
                 routes[(info[a]['unit'], info[b]['unit'])].add(info[a]['name'])
@@ -1556,7 +1570,7 @@ def link_across_schools(groups, ents, debug=None):
     for c in chains:
         run = [c[0]]
         for a, b in zip(c, c[1:]):
-            if supported(info[a]['unit'], info[b]['unit']):
+            if any(supported(u, v) for u in info[a]['units'] for v in info[b]['units']):
                 run.append(b)
                 continue
             if len(run) > 1:
@@ -1571,6 +1585,24 @@ def link_across_schools(groups, ents, debug=None):
     for c in joined:
         out.append([k for i in c for k in groups[i]])
     return out, sum(len(c) - 1 for c in joined)
+
+
+def link_schools(groups, ents, rows, decisions):
+    """All changes of school: the moves the data supports; then lone changes of high school, by name, class,
+    events and marks (transfers.py); then the middle schools of those. In this order a transfer takes no
+    evidence from the routes. Returns groups, runners linked, transfers joined, and two lists for a reviewer."""
+    from backend import transfers
+    moved, waiting, doubles = transfers.find(groups, ents, rows, decisions)
+    first = {}
+    groups, n = link_across_schools(groups, ents, first)
+    at = {k: i for i, ks in enumerate(groups) for k in ks}
+    pairs = [(at[o['keys'][0]], at[o['keys'][1]], o) for _, _, o in moved]
+    moved = [o for i, j, o in pairs if i != j]
+    groups = transfers.merge(groups, [p for p in pairs if p[0] != p[1]])
+    groups, more = link_across_schools(groups, ents, first=first)
+    at = {k: i for i, ks in enumerate(groups) for k in ks}
+    waiting, doubles = ([o for o in L if at[o['keys'][0]] != at[o['keys'][1]]] for L in (waiting, doubles))
+    return groups, n + more, moved, waiting, doubles
 
 
 def build(rows=None, quiet=False):
@@ -1595,8 +1627,10 @@ def build(rows=None, quiet=False):
     say(f'{len(table):,} names of two or more people years apart; {len(unexplained):,} careers of odd years')
     labels = collections.Counter(p['label'] for p in pairs)
     say(f'{len(ents):,} name entities, {len(relays):,} relay teams, {len(pairs):,} candidate pairs: {dict(labels)}')
-    groups, n_linked = link_across_schools(groups, ents)
+    groups, n_linked, moved, waiting, doubles = link_schools(groups, ents, rows, decisions)
+    say(f'{len(moved):,} more joined over a lone change of high school')
     say(f'{n_linked:,} runners joined across schools (middle school to high school, transfers)')
+    say(f'changes of school waiting for a ruling: {len(waiting):,}; one name at two schools in one season: {len(doubles):,}')
     # (how often each word leads a name rather than ends one: 'Ryan', 'Mitchell' are often first names but
     # mostly surnames, so 'Sylvia Ryan' and 'Dulcie Mitchell' are in First Last order)
     firsts = collections.Counter(e['toks'][0] for e in ents.values() if len(e['toks']) >= 2)
@@ -1666,6 +1700,7 @@ def build(rows=None, quiet=False):
         class_issues=dict(collections.Counter(a['class_issue'] for a in athletes if a.get('class_issue'))))
     say(json.dumps(stats))
     catalog = dict(stats=stats, athletes=athletes, relays=relay_out, member_of=member_of,
+                   transfers=dict(joined=moved, waiting=waiting, doubles=doubles),
                    refused=[dict(a=a, b=b, why=w, reason=r) for a, b, w, r in refused], long_careers=unexplained,
                    gender_conflicts=sorted(gender_conflicts, key=lambda c: -sum(c['rows'].values())))
     _write_gz(CATALOG_PATH, catalog)

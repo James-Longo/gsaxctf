@@ -174,6 +174,79 @@ def test_middle_school_to_its_high_school():
     assert _together(_runners(rows), 'Bella Cimeno', 'Bella Cimeno') and len(_runners(rows)) == 1
 
 
+def test_a_ruled_transfer_there_and_back_is_one_runner_and_keeps_the_middle_school():
+    # Shauna Lynch: Ellsworth but for one spring at GSA; two pages until a reviewer rules them one
+    g, t = 'Girls 5K Run CC', 'Girls 1600 Meter Run'
+    e, s = dict(unit='me-hs-ellsworth', team='Ellsworth High School'), dict(unit='me-hs-gsa', team='George Stevens Academy')
+    rows = [_row('Shauna Lynch', 2005, 'PVC Champs', '20:18', event=g, **e), _row('Shauna Lynch', 2006, 'MDI Meet', '5:37', event=t, **s),
+            _row('Shauna Lynch', 2006, 'PVC Champs', '20:02', event=g, **e)]
+    middle = [_row('Shauna Lynch', 2002, 'Coastal MS', '13:02', event=g, unit='me-ms-ellsworth', team='Ellsworth Middle School')]
+    pk = ac.pair_key('me-hs-ellsworth|Girls|Shauna Lynch', 'me-hs-gsa|Girls|Shauna Lynch')
+
+    def runners(rows, said=None):
+        ents, _ = ac.build_entities(rows)
+        dec = ac.fold_decisions({pk: dict(decision=said)}) if said else {}
+        groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), dec)
+        return len(ac.link_schools(groups, ents, rows, dec)[0])
+    assert runners(rows) == 2 and runners(rows, 'different') == 2 and runners(rows, 'same') == 1
+    assert runners(rows + middle, 'same') == 1       # (Ellsworth's middle school and high school: one town)
+
+
+def _moves(rows, dec=None, fill=400):
+    # (other runners of other names, so events have a scale and names a rarity)
+    import random
+    from backend import transfers
+    rows, rnd = list(rows), random.Random(1)
+    for i in range(fill):
+        name = ' '.join(''.join(rnd.choice('bcdfgklmnprstvw') + rnd.choice('aeiou') for _ in range(4)).title() for _ in range(2))
+        for ev, mid in (('Girls 1600 Meter Run', 380), ('Girls 800 Meter Run', 165), ('Girls Shot Put', None)):
+            m = f'{mid + i % 90}.{i % 10}' if mid else f'{18 + i % 14}-0{i % 10}.00'
+            rows.append(_row(name, 2006, f'Filler {i}', m,
+                             event=ev, unit='me-hs-york', team='York High School'))
+    dec = ac.fold_decisions(dec or {})
+    ents, _ = ac.build_entities(rows)
+    groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), dec)
+    moved, waiting, doubles = transfers.find(groups, ents, rows, dec)
+    assert len(transfers.merge(groups, moved)) == len(groups) - len(moved)
+    return [[o['name'] for o in L] for L in ([m[2] for m in moved], waiting, doubles)]
+
+
+def _spring(name, year, unit, *marks, grade=None):
+    out = []
+    for n, (ev, m) in enumerate(marks):
+        r = _row(name, year, f'{unit} meet {n}', m, event='Girls ' + ev, unit=unit, team=unit)
+        out.append(r[:4] + ('Outdoor', ac.academic_year(year, 'Outdoor')) + r[6:10] + (grade,) + r[11:])
+    return out
+
+
+def test_a_lone_change_of_high_school_is_joined_by_events_and_marks():
+    who, a, b = 'Shauna Lynchfield', 'me-hs-ellsworth', 'me-hs-gsa'
+    runs = (('1600 Meter Run', '5:28.4'), ('800 Meter Run', '2:33.3'))
+    there = _spring(who, 2005, a, *runs) + _spring(who, 2007, a, *runs)
+    one = there + _spring(who, 2006, b, ('1600 Meter Run', '5:29.0'), ('800 Meter Run', '2:32.0'))
+    assert _moves(one) == [['shauna lynchfield'], [], []]
+    # a reviewer's 'different' keeps them apart, and off the list
+    pk = ac.pair_key(f'{a}|Girls|{who}', f'{b}|Girls|{who}')
+    assert _moves(one, {pk: dict(decision='different')}) == [[], [], []]
+    # a thrower of the same name is not her: a reviewer sees the pair
+    assert _moves(there + _spring(who, 2006, b, ('Shot Put', '20-01.00'))) == [[], ['shauna lynchfield'], []]
+    # both schools in one season: never joined, listed as a doubtful school
+    assert _moves(one + _spring(who, 2006, a, *runs[:1]))[0] == []
+    # three schools' worth of the name: a reviewer decides
+    assert _moves(one + _spring(who, 2008, 'me-hs-orono', *runs))[0] == []
+
+
+def test_printed_classes_settle_a_change_of_high_school():
+    # one race at the new school is too little for the marks alone; one printed class settles a rare name
+    who, a, b = 'Shauna Lynchfield', 'me-hs-ellsworth', 'me-hs-gsa'
+    def pair(g1, g2):
+        return _moves(_spring(who, 2005, a, ('800 Meter Run', '2:40.0'), ('Shot Put', '22-00.00'), grade=g1)
+                      + _spring(who, 2006, b, ('800 Meter Run', '2:31.0'), grade=g2))
+    assert pair(None, None) == [[], ['shauna lynchfield'], []]
+    assert pair(10, 11) == [['shauna lynchfield'], [], []]
+    assert pair(10, 9)[0] == [] and pair(9, 12) == [[], [], []]
+
+
 def test_one_name_at_two_schools_at_once_is_two_runners():
     g = 'Girls 5K Run CC'
     rows = [_row('Emma Smith', 2012, 'Coastal MS', '13:10', event=g, unit='me-ms-bay-school', team='Bay School'),
