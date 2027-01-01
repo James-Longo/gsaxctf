@@ -704,6 +704,19 @@ def test_a_ruling_reaches_a_name_printed_only_in_a_relay():
     assert molly not in legs('unsure') and molly not in legs('different')
 
 
+def test_a_runner_printed_by_initial_takes_the_first_name_of_the_relays():
+    # Sanford 2007: 'A Daigle' jumps, Alyssa Daigle runs the relays
+    def named(name, *legs):
+        a = dict(id='x', name=name)
+        ac.name_from_legs([a], [([leg], ['x']) for leg in legs])
+        return a
+    assert named('A Daigle', 'Alyssa Daigle', 'Daigle') == dict(id='x', name='Alyssa Daigle', aka=['A Daigle'])
+    assert named('Daigle', 'Alyssa Daigle')['name'] == 'Alyssa Daigle'
+    assert named('A Daigle', 'Alyssa Daigle', 'Anna Daigle')['name'] == 'A Daigle'
+    assert named('B Daigle', 'Alyssa Daigle')['name'] == 'B Daigle'
+    assert named('Aly Daigle', 'Alyssa Daigle')['name'] == 'Aly Daigle'
+
+
 def test_recasing_a_name_keeps_its_store_id():
     assert ac.same_letters('MIKE MCCOLLETT', 'Mike McCollett')
     assert not ac.same_letters('MIKE MC COLLETT', 'Mike McCollett')

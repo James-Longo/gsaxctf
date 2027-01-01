@@ -1740,6 +1740,30 @@ def build(rows=None, quiet=False):
     return catalog, ents, pairs
 
 
+def name_from_legs(athletes, resolved):
+    """A runner whose own results print no first name ('A Daigle', 'Daigle') is called what the relays call
+    that runner ('Alyssa Daigle'), when they agree on one name."""
+    called = collections.defaultdict(collections.Counter)
+    for names, legs in resolved:
+        for x, c in zip(names, legs):
+            toks = clean_name(x)
+            if c is not None and len(toks) >= 2 and len(toks[0]) > 1:
+                called[c][tidy(x)] += 1
+    for a in athletes:
+        own = clean_name(a['name'])
+        full = called.get(a['id'])
+        if not full or not own or (len(own) >= 2 and len(own[0]) > 1):
+            continue
+        if len({' '.join(clean_name(x)) for x in full}) > 1:
+            continue
+        name = display_name(full)
+        toks = clean_name(name)
+        if toks[-1] != own[-1] or (len(own) >= 2 and toks[0][0] != own[0]):
+            continue
+        a['aka'] = sorted((set(a.get('aka') or ()) | {a['name']}) - {name})
+        a['name'] = name
+
+
 def resolve_relays(relays, groups, ents, athletes, member_of, decisions=None):
     """Relay legs are runners: each printed leg goes to the catalog runner it
     is (match_leg over the team's roster, the same spelling grouping as every
@@ -1900,6 +1924,7 @@ def resolve_relays(relays, groups, ents, athletes, member_of, decisions=None):
         for i, (x, c) in enumerate(zip(names, legs)):
             if c is None:
                 legs[i] = runner_of.get((r['unit'], '', ' '.join(clean_name(x))))
+    name_from_legs(athletes, resolved.values())
     merged, n_legs, n_placed = {}, 0, 0
     for k, r in relays.items():
         names, legs = resolved[k]
