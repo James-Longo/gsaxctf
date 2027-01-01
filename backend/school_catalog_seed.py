@@ -3015,7 +3015,7 @@ FILE_RULES += [
      'me-ms-nokomis'),
     (['Lincoln'], 'Outdoor', (2003, 2012),
      r'^(classb03|kvacb31may03|kvacb04[bg]|classb(boys|girls)|cony5_1|edwardlittle4_20|kvacclassb|watervillerelays|'
-     r'updated_class_b_girls_results_6\.2\.12)$', 'me-hs-lincoln-academy'),
+     r'updated_class_b_girls_results_6\.2\.12|ms-kvac-week-3-meet-4-2009)$', 'me-hs-lincoln-academy'),
     (['Lincoln'], 'Indoor', (2005, 2008), r'^(kvac4bb|classb\.txt|classbboys)$', 'me-hs-lincoln-academy'),
     (['Scarborough,MA, MA'], 'Outdoor', (2015, 2016), r'^(Results-2015|CentralMaineFreshmenresults)$', 'me-hs-scarborough'),
     (['Gardner'], 'Indoor', (2013, 2013), r'^class_b_girls_results_2\.18\.13$', 'me-hs-gardiner'),
@@ -3130,6 +3130,17 @@ FILE_RULES += [
     (['cataquis Community High Sch'], 'Outdoor', (2023, 2023), r'^tfmm4results1colnorecords$', 'me-hs-piscataquis'),
     (['sworth High School'], 'Outdoor', (2023, 2023), r'^tfmm4results1colnorecords$', 'me-hs-ellsworth'),
     (["ort Fairfield MS 'A'"], 'Outdoor', (2024, 2024), r'^alms\-tf\-meet\-1\-girls\-results$', 'me-ms-fort-fairfield'),
+]
+
+# 2027-01-01: MileSplit sheets that print one school by its team name; the athletes' other meets and the same
+# sheet's relay rows, printed in full, name the school
+FILE_RULES += [
+    (['Scots'], 'Outdoor', (2017, 2017), r'^ms-smaa-girlsdeering-massabesic-westbrook-bonny-eagle-2017$', 'me-hs-bonny-eagle'),
+    (['Scots'], 'Outdoor', (2018, 2018), r'^ms-smaa-bonny-eagle-gorham-windham-falmouth-2018$', 'me-hs-bonny-eagle'),
+    (['OHS'], 'Outdoor', (2018, 2018), r'^ms-waterville-relays-2018$', 'me-hs-oceanside'),
+    (['Bulldogs'], 'Outdoor', (2019, 2019), r'^ms-(vacation-invitational|smaagorham-noble-portland-westbrook)-2019$', 'me-hs-portland'),
+    (['Seacost Academy'], 'Outdoor', (2013, 2013), r'^ms-hyde-seacoast-sacopee-2013$', 'me-hs-seacoast-christian'),   # sheet typo
+    (['Lake Legion'], 'XC', (2010, 2010), r'^ms-ccc-cross-country-championship-2010$', 'me-ms-lake-region'),   # sheet typo
 ]
 
 FILE_RULES += [([raw], season, (year, year), '^' + _re.escape(stem) + '$', sid)

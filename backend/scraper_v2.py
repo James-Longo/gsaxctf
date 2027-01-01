@@ -808,6 +808,43 @@ def class_year_grades(grades, year, season):
     return out
 
 
+# (year, season, file, school): sheets whose '9' to '12' for that school are graduation years though no number shows
+# it; each one's runners have the other reading in every sheet that prints FR to SR (2027-01-01: 154 to 0)
+CLASS_YEAR_SHEETS = [
+    (2006, 'XC', r'(boys|girls|westboys|westgirls)combined\.txt|(classb|westb)(boys|girls)\.txt|classcboys\.txt', r'York X|No Yarmouth'),
+    (2007, 'Outdoor', r'classb(boys|girls)', r'York|Greely'),
+    (2007, 'XC', r'classc(boys|girls)west|combined%20west%20girls|west%20boys%20combined', r'North Yarmouth'),
+    (2008, 'XC', r'combined%20girls%20west\.txt|wmcboys|wmclasscgirlsrevised\.txt|girlsc\.txt', r'N\.? Yarmouth|North Yarmouth'),
+    (2009, 'Outdoor', r'classb(boys|girls)', r'Greely'),
+    (2009, 'XC', r'ms-2009-maine-xc-championships-2009|state(boys|girls)combined\.txt|statec(boys|girls)\.txt|wmclassc(boys|girls)', r'North Yarmouth'),
+    (2010, 'Outdoor', r'class_c_(boys|girls)_results_6\.9\.10', r'NYA'),
+]
+
+
+def class_year_teams(rows, year, season, stem=None):
+    """{school: {printed: grade}} for the '10' to '12' of a team that prints graduation years: where two or more of
+    its runners have a year that can only be one ('07', '14'), its '10' is the class of 2010 too, not a sophomore
+    (North Yarmouth, Greely and York 2006-2010). rows: (athlete, school, grade). A team with a plain 5 to 9, or a
+    number whose class has graduated, prints grades."""
+    ay = int(year) + (season == 'XC')
+    sure = class_year_grades([g for _, _, g in rows], year, season)
+    teams = collections.defaultdict(lambda: collections.defaultdict(set))
+    for a, s, g in rows:
+        teams[s][str(g or '').strip()].add(a)
+    out = {}
+    listed = [s for y, sea, f, s in CLASS_YEAR_SHEETS if (y, sea) == (int(year), season) and re.fullmatch(f, stem or '')]
+    for s, gs in teams.items():
+        if any(re.match(x, str(s)) for x in listed):
+            out[s] = {g: str(12 - (2000 + int(g) - ay)) for g in gs if re.fullmatch(r'0?9|1[0-4]', g) and 0 <= 2000 + int(g) - ay <= 4}
+            continue
+        plain = [g for g in gs if g in ('10', '11', '12')]
+        if not plain or len(set().union(*(gs[g] for g in gs if g in sure))) < 2 \
+                or any(re.fullmatch(r'[5-9]', g) or g in ('10', '11', '12') and 2000 + int(g) < ay for g in gs):
+            continue
+        out[s] = {g: str(12 - (2000 + int(g) - ay)) for g in plain}
+    return out
+
+
 def heading_grade(event_name):
     """The one grade a race heading names ('Boys 100 Meter Dash 7th grade', 'Girls 6th 100 Meter',
     'Grade 8 Shot Put'), or None: a range ('5th/6th', '7th & 8th', '6th and under', 'open') names none.
@@ -3222,6 +3259,10 @@ class Sub5ScraperV2:
                 class_years = class_year_grades(
                     [r.get('grade') for eb in parsed_events if isinstance(eb, dict)
                      for r in eb.get('results') or [eb] if isinstance(r, dict)], year, season)
+                team_years = class_year_teams(
+                    [(r.get('athlete') or r.get('athlete_name') or '', r.get('school') or r.get('team') or '', r.get('grade'))
+                     for eb in parsed_events if isinstance(eb, dict) and not eb.get('is_relay')
+                     for r in eb.get('results') or [eb] if isinstance(r, dict)], year, season, os.path.splitext(filename)[0])
                 event_dates = (file_data.get("event_dates") or {}) if isinstance(file_data, dict) else {}
                 for event_block in parsed_events:
                     if isinstance(event_block, dict) and "results" in event_block:
@@ -3258,8 +3299,9 @@ class Sub5ScraperV2:
                         continue
                     gender, event_canon_name = canon
                     # (a field-event relay -- 'Boys Long Jump Relay' at the EMITL, Bowdoin, Black Bear and MDI
-                    # relays -- is a team's summed marks, not an athlete's jump or throw)
-                    if season != 'XC' and is_relay and re.search(
+                    # relays; 'B - LJ - TM' at the Waterville relays -- is a team's summed marks, not an athlete's
+                    # jump or throw)
+                    if season != 'XC' and (is_relay or re.search(r'-\s*TM$', str(event_name).strip())) and re.search(
                             r'Jump|Vault|Put|Weight Throw|Hammer|Discus|Javelin', event_canon_name):
                         SYNC_DROPS[(meet_key, 'field-event relay (team total)')] += len(results_list)
                         SYNC_DROP_WHAT[('event', f'{year}_{season}', str(event_name)[:60])] += len(results_list)
@@ -3293,7 +3335,8 @@ class Sub5ScraperV2:
                         # the place column was empty, so the class slid into the school's. The school map already
                         # reads the whole string; only the class is recovered)
                         row_grade = r.get("grade", "")
-                        row_grade = class_years.get(str(row_grade).strip(), row_grade)
+                        row_grade = team_years.get(school, class_years).get(str(row_grade).strip()) or \
+                            class_years.get(str(row_grade).strip(), row_grade)
                         zp = re.fullmatch(r'0([5-9])', row_grade.strip()) if isinstance(row_grade, str) else None
                         if zp and 2000 + int(zp.group(1)) < int(year):
                             # zero-padded Hy-Tek grade ('09 Mt Ararat ME', Dartmouth 2016): a class of 2009

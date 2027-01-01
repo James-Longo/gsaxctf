@@ -715,9 +715,25 @@ def build_conf_champs(first=2008, last=2026):
     return sorted(out, key=lambda c: c['id'])
 
 
+def store_dates(champs):
+    """The championships with the dates the store files them under (in place).
+
+    Where a sheet's title and the store disagree (the 2006 Class A meet), the
+    champ takes the store's date, so its athletes join and the eve cutoff
+    falls before the meet's own marks. Read at every load: a date corrected
+    in the store reaches the championships without a rebuild of the list."""
+    with open(os.path.join(DATA, 'scrape_state.json'), encoding='utf-8') as f:
+        synced = json.load(f).get('synced_meets', {})
+    for c in champs:
+        d = synced.get(f"{c['year']}_{c['season']}_{c['file']}")
+        if d and re.match(r'^\d{4}-\d\d-\d\d$', d) and d != c['date']:
+            c['sheet_date'], c['date'] = c.get('sheet_date') or c['date'], d
+    return champs
+
+
 def load_champs():
     with open(CHAMPS_PATH, encoding='utf-8') as f:
-        return json.load(f)['champs']
+        return store_dates(json.load(f)['champs'])
 
 
 # ---------------------------------------------------------------------------
@@ -2255,17 +2271,7 @@ def main(argv=None):
     pp.add_argument('--out', help='pickle the predictions here')
     a = ap.parse_args(argv)
     if a.cmd == 'champs':
-        champs = build_champs() + build_conf_champs()
-        # the store files a meet under its sub5 index date where that and the
-        # sheet's title disagree (2006 Class A: index 6/3, title 6/10); the
-        # champ takes the store's date so its athletes join and the eve
-        # cutoff falls before the meet's own marks
-        synced = json.load(open(os.path.join(DATA, 'scrape_state.json'))).get('synced_meets', {})
-        for c in champs:
-            k = f"{c['year']}_{c['season']}_{c['file']}"
-            d = synced.get(k)
-            if d and re.match(r'^\d{4}-\d\d-\d\d$', d) and d != c['date']:
-                c['sheet_date'], c['date'] = c['date'], d
+        champs = store_dates(build_champs() + build_conf_champs())
         with open(CHAMPS_PATH, 'w', encoding='utf-8') as f:
             json.dump({'_doc': 'MPA state track meets by class and gender, found by '
                                'backend/track_postseason.py build_champs; edit by hand only to fix a pick.',

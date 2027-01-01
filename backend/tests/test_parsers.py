@@ -5281,6 +5281,17 @@ def test_high_school_meet_at_a_middle_school_is_not_graded_ms():
     assert grades('Aroostook Track Meet - 5/21/2003') == ['MS', 'MS']
 
 
+def test_class_year_teams():
+    """A team with graduation years prints them for every runner; a team with grades keeps its grades."""
+    from backend.scraper_v2 import class_year_teams as f
+    nya = [('a', 'NYA', '12'), ('b', 'NYA', '11'), ('c', 'NYA', '14'), ('d', 'NYA', '14')]
+    assert f(nya + [('e', 'Lisbon', '12'), ('f', 'Lisbon', '9')], 2010, 'XC') == {'NYA': {'12': '11', '11': '12'}}, 'NYA 2010: 12 is the class of 2012'
+    assert f([('a', 'York', '10'), ('b', 'York', '07'), ('c', 'York', '08')], 2007, 'Outdoor') == {'York': {'10': '9'}}, 'York 2007: 10 is a freshman'
+    assert f([('a', 'MAR', '11'), ('b', 'MAR', '12'), ('c', 'MAR', '13')], 2009, 'XC') == {}, 'one odd number is a typo'
+    assert f([('a', 'K', '30'), ('b', 'K', '31'), ('c', 'K', '8')], 2026, 'Indoor') == {}, 'a team that also prints grades'
+    assert f([('a', 'Greely', '11'), ('b', 'York', '11')], 2009, 'Outdoor', 'classbgirls') == {'Greely': {'11': '10'}}, 'a listed sheet, that school only'
+
+
 def test_class_year_grades():
     """New England 2006 prints graduation years ('06 York'), read as grade 6; Dartmouth 2016 prints '09' for grade 9."""
     from backend.scraper_v2 import class_year_grades as f

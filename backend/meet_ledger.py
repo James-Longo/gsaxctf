@@ -450,10 +450,13 @@ def has_code(m, code):
 
 def match(listing, meets, by_url, by_stem):
     mid = mile_meet_id(listing.get('url'))
-    if mid and mid in by_url:
-        return by_url[mid]
+    held = by_url.get(mid) if mid else None
+    if held and any(f['rows'] for f in held['files']):
+        return held
     if listing.get('match'):   # a reader's verdict: this listing is the meet stored as <stem>
         return by_stem.get((listing['year'], listing['season'], listing['match']))
+    if held:   # an import emptied because another file holds the meet: that file is the listing's "match"
+        return held
     code = meet_code(listing.get('name'))
     if code:   # "KVAC Meet 1A": the held file that names the same league and code, within a few days
         hits = [m for m in meets if m['year'] == listing['year'] and m['season'] == listing['season']
@@ -497,7 +500,7 @@ def build():
     for m in meets:
         for u in m['urls']:
             mid = mile_meet_id(u)
-            if mid:
+            if mid and (mid not in by_url or any(f['rows'] for f in m['files'])):
                 by_url[mid] = m
     rows = []
     for m in meets:
@@ -509,6 +512,7 @@ def build():
         ref = dict(site=l['site'], id=l.get('id'), url=l.get('url'), name=l.get('name'))
         if hit is not None:
             index[id(hit)]['listed'].append(ref)
+            index[id(hit)]['school_listing'] = index[id(hit)].get('school_listing') or l.get('kind', 'hs') in ('hs', 'ms')
             continue
         kind = l.get('kind', 'hs')
         if l.get('site') == 'milesplit' and l.get('url') and not re.match(r'https?://me\.milesplit', l['url']) and kind in ('hs', 'ms'):
@@ -519,7 +523,8 @@ def build():
     # a listed meet held only as team scores (its results sheet lost, e.g. a reused sub5 file name)
     # is still missing its results: 2018 WMC meet 2 of 1/5 was held as WMC2.htm's scores alone
     for r in rows:
-        if r['status'] == 'have' and r['listed'] and r['files'] and not any(f.get('rows') for f in r['files']):
+        # (a college or open meet of that day says nothing about the school meet's results)
+        if r.pop('school_listing', False) and r['status'] == 'have' and r['files'] and not any(f.get('rows') for f in r['files']):
             r['status'], r['why'] = 'missing', 'held only as team scores'
     for nf in load_not_found():
         rows.append(dict(year=nf['year'], season=nf['season'], date=None, name=nf['text'], status='not_found',
