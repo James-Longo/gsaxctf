@@ -22,6 +22,9 @@ name of one class with no event shared, at schools that share nobody, would be 1
 other pair that fits is listed (catalog['transfers']) for a ruling in athlete_decisions.json, which joins or
 parts any two schools.
 
+Then a runner of a team two schools share (Limestone/MSSM) is joined to the runner of that name at one of its
+schools (`at_home`): a shared team is not a change of school. Those left are compared with every other school.
+
     python3 -m backend.transfers list            pairs waiting for a ruling, likeliest first
     python3 -m backend.transfers list doubles    one rare name at two schools in one season: a wrong school code?
     python3 -m backend.transfers fit             fit the weights again and print the held-out errors
@@ -38,6 +41,7 @@ VERY_RARE = 0.01       # a name that is one athlete's alone
 CLASS_MIN = 2.0        # one class and any name
 WAY = 3                # two schools share runners: this many other rare names of one class at both
 WAY_EXPECT = 0.5       # one other such runner, an event shared: names no commoner than this
+HIGH = ('me-hs-', 'coop-')     # a high school, or a team two of them share (Limestone and MSSM)
 SPAN = 3               # school years from the first to the last
 MIN_ROWS = 200         # an event needs this many marks to have a scale
 WEIGHTS = (-2.292, -1.392, 1.462, 1.047, -0.37, 0.329, -0.164, 0.357, 1.739, -0.277, -0.144)     # `fit`
@@ -115,17 +119,17 @@ def score(a, b):
     return sum(w * x for w, x in zip(WEIGHTS, features(a, b)))
 
 
-def careers(groups, ents, rows):
+def careers(groups, ents, rows, high=HIGH):
     """The high-school part of each runner with a full name: dict per group index."""
     group_of = {sid: i for i, ks in enumerate(groups) for k in ks for sid in ents[k]['members']}
     mine = collections.defaultdict(list)
     for r in rows:
         i = group_of.get(r[7])
-        if i is not None and str(r[2]).startswith('me-hs-') and ',' not in r[6]:
-            mine[i].append((r[8].split(' ', 1)[-1], number(r[9]), r[5], (r[3], r[4]), (r[11], r[8]), r[2]))
+        if i is not None and str(r[2]).startswith(high) and ',' not in r[6]:
+            mine[i].append((r[8].split(' ', 1)[-1], number(r[9]), r[5], (r[3], r[4]), (r[3], r[4], r[11], r[8]), r[2]))
     out = {}
     for i, rr in mine.items():
-        es = [ents[k] for k in groups[i] if ents[k]['unit'].startswith('me-hs-')]
+        es = [ents[k] for k in groups[i] if ents[k]['unit'].startswith(high)]
         names, sexes, grads = collections.Counter(), collections.Counter(), collections.Counter()
         for e in es:
             if len(e['toks']) >= 2 and all(len(t) >= 2 for t in e['toks']):
@@ -134,10 +138,42 @@ def careers(groups, ents, rows):
             grads.update(e['grads'])
         g = sexes.most_common(1)[0][0] if sexes else None
         if names and g in ('Boys', 'Girls'):
-            out[i] = dict(name=min(names, key=lambda n: (-names[n], n)), g=g, rows=rr, keys=[k for k in groups[i]],
+            out[i] = dict(name=min(names, key=lambda n: (-names[n], n)), g=g, rows=rr, keys=[k for k in groups[i] if ents[k]['unit'].startswith(high)],
                           ays={r[2] for r in rr}, seasons={r[3] for r in rr}, races={r[4] for r in rr},
                           units=sorted({r[5] for r in rr}), grad=grads.most_common(1)[0][0] if grads else None)
     return out
+
+
+def at_home(groups, ents, rows, decisions):
+    """Pairs of group indexes: a runner on a shared team's page and the same name at the schools that share it."""
+    from backend import school_catalog as sc
+    from backend.athlete_catalog import pair_key
+    C = careers(groups, ents, rows)
+    schools_of = {c['id']: set(c['members']) for c in sc._load()[0].get('coops', [])}
+    by_name = collections.defaultdict(list)
+    for i, c in C.items():
+        by_name[(c['name'], c['g'])].append(i)
+
+    def fits(i, j):
+        a, b = C[i], C[j]
+        ays, grad = a['ays'] | b['ays'], a['grad'] or b['grad']
+        return not (a['races'] & b['races'] or max(ays) - min(ays) > SPAN or a['grad'] and b['grad'] and a['grad'] != b['grad']
+                    or grad and not all(grad - 3 <= y <= grad for y in ays)
+                    or any(decisions.get(pair_key(x, y), {}).get('decision') in ('different', 'unsure') for x in a['keys'] for y in b['keys']))
+
+    def own(i):
+        return set().union(*(schools_of.get(u, {u}) for u in C[i]['units']))
+
+    joins = []
+    for (name, g), ix in sorted(by_name.items()):
+        for i in sorted(ix, key=lambda i: C[i]['units']):
+            if not all(u in schools_of for u in C[i]['units']):
+                continue
+            # (Houlton shares a team with one school, and another with two: any pages of one school are one runner's)
+            home = [j for j in ix if j != i and own(i) & own(j) and fits(i, j)]
+            if all(own(j) & own(k) and fits(j, k) for j in home for k in home if j < k):
+                joins += [(i, j, C[i]['units'] + C[j]['units'] + [name]) for j in home]
+    return joins
 
 
 def one_athlete(expect, s, a, b, shared, way):
@@ -150,10 +186,10 @@ def one_athlete(expect, s, a, b, shared, way):
     return expect <= EXPECT_MAX and s >= SCORE_MIN or expect <= RARE and way >= WAY
 
 
-def find(groups, ents, rows, decisions):
+def find(groups, ents, rows, decisions, high=HIGH):
     """(joins, waiting, doubles): pairs of group indexes to join, and the pairs a reviewer should see."""
     from backend.athlete_catalog import pair_key
-    C = careers(groups, ents, rows)
+    C = careers(groups, ents, rows, high)
     scale = scales((c['g'], r) for c in C.values() for r in c['rows'])
     firsts = collections.Counter((c['name'].split()[0], c['g']) for c in C.values())
     lasts = collections.Counter(c['name'].split()[-1] for c in C.values())

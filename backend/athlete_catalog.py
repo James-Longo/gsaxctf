@@ -1064,7 +1064,7 @@ def settle_class(cid, grads, es, decisions):
     when two runners share the profile) while the printed grades are those
     reviewed or the most-printed year is among them; an 'unsure' holds until
     the printed grades change."""
-    hs = set().union(*[e['ays'] for e in es if e['unit'].startswith('me-hs-')])
+    hs = set().union(*[e['ays'] for e in es if e['unit'].startswith(('me-hs-', 'coop-'))])
     four = max(hs) if len(hs) == 4 and max(hs) - min(hs) == 3 else None
     if not grads:
         return ([four], None) if four else (None, None)
@@ -1434,6 +1434,8 @@ def link_across_schools(groups, ents, debug=None, first=None):
         by_unit = collections.Counter()
         for e in es:
             by_unit[e['unit']] += e['n']
+        # (a team the runner's school shares with another is that school)
+        by_unit = collections.Counter({u: n for u, n in by_unit.items() if not u.startswith('coop-')}) or by_unit
         if len(by_unit) != 1 and (first is None or len({level(u) for u in by_unit}) != 1):
             linked |= {(' '.join(e['toks']), e['g']) for e in es}
             info.append(None)
@@ -1588,17 +1590,21 @@ def link_across_schools(groups, ents, debug=None, first=None):
 
 
 def link_schools(groups, ents, rows, decisions):
-    """All changes of school: the moves the data supports; then lone changes of high school, by name, class,
-    events and marks (transfers.py); then the middle schools of those. In this order a transfer takes no
-    evidence from the routes. Returns groups, runners linked, transfers joined, and two lists for a reviewer."""
+    """All changes of school: the moves the data supports; lone changes of high school, by name, class, events
+    and marks (transfers.py, which takes no evidence from the routes); teams two schools share, and changes
+    to or from those; then the middle schools of all these. Returns groups, runners linked, transfers joined, and two lists for a reviewer."""
     from backend import transfers
-    moved, waiting, doubles = transfers.find(groups, ents, rows, decisions)
+    moved, _, _ = transfers.find(groups, ents, rows, decisions, 'me-hs-')
     first = {}
     groups, n = link_across_schools(groups, ents, first)
     at = {k: i for i, ks in enumerate(groups) for k in ks}
     pairs = [(at[o['keys'][0]], at[o['keys'][1]], o) for _, _, o in moved]
     moved = [o for i, j, o in pairs if i != j]
     groups = transfers.merge(groups, [p for p in pairs if p[0] != p[1]])
+    groups = transfers.merge(groups, transfers.at_home(groups, ents, rows, decisions))
+    pairs, waiting, doubles = transfers.find(groups, ents, rows, decisions)
+    moved += [o for _, _, o in pairs]
+    groups = transfers.merge(groups, pairs)
     groups, more = link_across_schools(groups, ents, first=first)
     at = {k: i for i, ks in enumerate(groups) for k in ks}
     waiting, doubles = ([o for o in L if at[o['keys'][0]] != at[o['keys'][1]]] for L in (waiting, doubles))

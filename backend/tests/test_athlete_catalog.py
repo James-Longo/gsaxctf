@@ -232,6 +232,9 @@ def test_a_lone_change_of_high_school_is_joined_by_events_and_marks():
     assert _moves(one, {pk: dict(decision='different')}) == [[], [], []]
     # a thrower of the same name is not her: a reviewer sees the pair
     assert _moves(there + _spring(who, 2006, b, ('Shot Put', '20-01.00'))) == [[], ['shauna lynchfield'], []]
+    # the state meet's file has one name every year: an event at it for each school is two races
+    again = [r[:11] + ('classagirls',) + r[12:] for r in one]
+    assert _moves(again)[0] == ['shauna lynchfield']
     # both schools in one season: never joined, listed as a doubtful school
     assert _moves(one + _spring(who, 2006, a, *runs[:1]))[0] == []
     # three schools' worth of the name: a reviewer decides
@@ -268,6 +271,34 @@ def test_printed_classes_settle_a_change_of_high_school():
     assert pair(None, None) == [[], ['shauna lynchfield'], []]
     assert pair(10, 11) == [['shauna lynchfield'], [], []]
     assert pair(10, 9)[0] == [] and pair(9, 12) == [[], [], []]
+
+
+def _shared(rows, dec=None):
+    from backend import transfers
+    dec = ac.fold_decisions(dec or {})
+    ents, _ = ac.build_entities(rows)
+    groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), dec)
+    return len(transfers.merge(groups, transfers.at_home(groups, ents, rows, dec)))
+
+
+def test_a_team_two_schools_share_is_not_a_change_of_school():
+    who, coop, home = 'Oona Vexford', 'coop-limestone-mssm', 'me-hs-mssm'
+    run, put = ('800 Meter Run', '2:40.0'), ('Shot Put', '22-00.00')
+    there = _spring(who, 2005, coop, run)
+    assert _shared(there + _spring(who, 2006, home, put)) == 1
+    # one season on both pages is still one runner
+    assert _shared(there + _spring(who, 2005, home, put)) == 1
+    # another school, another class, a graduate, a ruling: apart
+    assert _shared(there + _spring(who, 2006, 'me-hs-orono', put)) == 2
+    assert _shared(_spring(who, 2005, coop, run, grade=12) + _spring(who, 2006, home, put, grade=9)) == 2
+    assert _shared(_spring(who, 2005, coop, run, grade=12) + _spring(who, 2006, home, put)) == 2
+    pk = ac.pair_key(f'{coop}|Girls|{who}', f'{home}|Girls|{who}')
+    assert _shared(there + _spring(who, 2006, home, put), {pk: dict(decision='different')}) == 2
+    # the name at both of its schools: not settled here
+    assert _shared(there + _spring(who, 2006, home, put) + _spring(who, 2007, 'me-hs-limestone', put)) == 3
+    # two shared teams of one school, and the school
+    assert _shared(_spring(who, 2005, 'coop-houlton-ghca', run) + _spring(who, 2005, 'coop-houlton-hodgdon', put)
+                   + _spring(who, 2006, 'me-hs-houlton', put)) == 1
 
 
 def test_one_name_at_two_schools_at_once_is_two_runners():
