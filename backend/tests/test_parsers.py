@@ -5297,6 +5297,47 @@ def test_class_year_teams():
     assert f([('a', 'Greely', '11'), ('b', 'York', '11')], 2009, 'Outdoor', 'classbgirls') == {'Greely': {'11': '10'}}, 'a listed sheet, that school only'
 
 
+def test_wrong_distance():
+    """An 800 m walk filed as 1600 m is found by the walkers' own marks elsewhere; a slow race is not."""
+    from backend import race_checks as rc
+
+    def race(meet, event, marks, first=0, year='2013'):
+        return [dict(year=year, season='Outdoor', meet_name=meet, event=event, athlete_id=f'a{first + n}',
+                     athlete_name=f'A {n}', mark=m) for n, m in enumerate(marks)]
+    perfs = []
+    for i in range(0, 90, 3):
+        perfs += race(f'm{i}', 'Boys 1600 Meter Race Walk', ['9:30', '10:00', '11:00'], i)
+        perfs += race(f'n{i}', 'Boys 800 Meter Race Walk', ['4:30', '4:45', '5:15'], i)
+    perfs += race('third', 'Boys 1600 Meter Race Walk', ['9:40', '10:10', '10:50'])   # so the wrong race stands alone
+    perfs += race('bad','Boys 1600 Meter Race Walk', ['4:32', '4:50', '5:10'])
+    perfs += race('slow', 'Boys 1600 Meter Race Walk', ['10:05', '10:40', '11:50'], 3)
+    perfs += race('old', 'Boys 1600 Meter Race Walk', ['4:32', '4:50', '5:10'], year='2012')
+    got = rc.wrong_distance(perfs, {('2013', 'Outdoor')})
+    assert [(f['meet'], f['runners_off'], f['fits']) for f in got] == [('bad', 3, ['Boys 800 Meter Race Walk'])], got
+    few = [p for p in perfs if p['athlete_id'] in ('a0', 'a1', 'a2')]   # no usual ratio yet: the distances give it
+    assert [f['meet'] for f in rc.wrong_distance(few, {('2013', 'Outdoor')})] == ['bad']
+    assert rc.wrong_distance(perfs, {('2012', 'Outdoor')}) == []   # nothing else that year to compare with
+
+
+def test_misplaced_marks():
+    """A 16-06 tied for third with a 10-06, a 5:13 second behind a 5:55; not sheet junk, prelims or a disordered list."""
+    from backend import race_checks as rc
+
+    def ev(name, *rows, **kw):
+        return dict(event=name, gender='Boys', results=[dict(place=p, athlete=f'A{n}', school='X', result=m, **kw)
+                                                        for n, (p, m) in enumerate(rows)])
+
+    def marks(*events):
+        return [(f['event'], f['place'], f['mark']) for f in rc.misplaced_marks({'events': list(events)})]
+    assert marks(ev('Pole Vault', (1, '11-00'), (2, '11-00'), (3, '16-06.00'), (3, '10-06'), (5, '9-06'))) \
+        == [('Boys Pole Vault', 3, '16-06.00')]
+    assert marks(ev('1600 Meter Run', (1, '5:55'), (2, '5:13.2'), (3, '6:01'))) == [('Boys 1600 Meter Run', 2, '5:13.2')]
+    assert marks(ev('Discus Throw', (1, '90-02'), (2, '88-00'), (3, '0.50')),
+                 ev('Long Jump', (1, '14-00'), (2, '16-00'), (3, '13-00'), (4, '15-00')),
+                 ev('200 Meter Dash', (1, '25.0'), (2, '22.0'), (3, '26.0'), type='Prelims')) == []
+    assert rc.flag_key(dict(check='c', year='2026', mark='1')) != rc.flag_key(dict(check='c', year='2026', mark='2'))
+
+
 def test_class_year_grades():
     """New England 2006 prints graduation years ('06 York'), read as grade 6; Dartmouth 2016 prints '09' for grade 9."""
     from backend.scraper_v2 import class_year_grades as f

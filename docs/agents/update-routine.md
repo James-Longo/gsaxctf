@@ -168,6 +168,27 @@ neighbours, heading, the runner's other events that day) and decide:
    and say why in the file's notes.
 Never drop a mark only because it is a big improvement.
 
+**Race checks** (`wrong_distance` and `misplaced_marks` in the same report;
+backend/race_checks.py). They cover every meet of the season in progress, not
+only the new ones: a first meet can be judged only once its runners have raced
+elsewhere. A flag is listed until a run publishes, then not again.
+- `wrong_distance`: most runners of one race are off the same way against
+  their own marks at other meets that year. `ratio` is the race against those
+  marks (1.9 = nearly twice as slow), `fits` the events that would explain it.
+  Read the sheet and the meet's other copy. Relabel the race only when `fits`
+  names an event the meet would have held and the marks suit it. When every
+  time is off by about the same amount and no event fits, keep the places and
+  points and set the marks to NT, with a note. A slow race on a long or soft
+  lap, an early-season race or a handful of beginners is real: leave it.
+- `misplaced_marks`: one mark is clearly better than the place above it while
+  the rows around it are in order. Read the sheet, then the athlete's other
+  marks. A tie or another copy that proves the right mark: correct it. A mark
+  the athlete's others rule out: no mark (ND in field events, NT in races),
+  place kept. A mark the athlete's others support: the place is the error;
+  leave it.
+A correction to a file with a transcription (`backend/data/transcribed`) is
+made in both, or the next read of the sheet brings the old mark back.
+
 `python3 -m backend.track_sanity --season <Indoor|Outdoor> --show "bare number
 among feet-inches" <year>` lists field marks printed as a bare number ("2.75")
 in a section otherwise in feet-inches: sheet junk, usually last place. Drop
@@ -280,7 +301,7 @@ conference membership and divisions) and record the source in its
    the run of this commit, not just the newest run (that can be an earlier
    push): `gh run watch --exit-status $(gh run list --workflow deploy-pages.yml -L5 --json databaseId,headSha -q ".[] | select(.headSha == \"$(git rev-parse HEAD)\") | .databaseId")`.
 5. Report to James (the run's final message): new meets and performances,
-   QAQC results (mismatches, odd sections and unreadable times, and what was
+   QAQC results (mismatches, odd sections, unreadable times and race checks, and what was
    done), Five K Sport files added, the athlete catalog stats line,
    downstream products rebuilt (and XC predictions published or skipped), leads for the older-data process
    (older files with a pattern fixed this week, old files sub5 newly links),

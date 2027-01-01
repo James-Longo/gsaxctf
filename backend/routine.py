@@ -299,6 +299,11 @@ def qaqc():
         q.check_duplicate_meets(all_perfs, flags)
         q.check_gender_bleed(all_perfs, flags)
         q.check_event_sections(all_perfs, flags)
+        # races under the wrong distance and marks that do not fit their place, over the whole
+        # season: a first meet can only be judged once its runners have raced elsewhere
+        from backend import race_checks
+        synced = set(_load_json(os.path.join(DATA, 'scrape_state.json'), {}).get('synced_meets', {}))
+        race_flags = race_checks.check(all_perfs, current_seasons(), synced)
         del all_perfs, _by_file
         with open(os.path.join(DATA, 'qaqc_flags.json'), 'w', encoding='utf-8') as f:
             json.dump(flags, f, indent=1, ensure_ascii=False)
@@ -307,7 +312,6 @@ def qaqc():
         # catalog (backend/track_verify.py) replace the legacy track check
         from backend import track_verify
         track_verify.save(track_verify.check_all(quiet=True))
-    synced = set(_load_json(os.path.join(DATA, 'scrape_state.json'), {}).get('synced_meets', {}))
     state = _load_json(STATE_PATH, {})
     seen = set(state.get('reported_meets', []))
     if not seen:
@@ -330,6 +334,11 @@ def qaqc():
         perfs, _ = q.load_all_performances()
         flags = []
         q.check_event_sections(perfs, flags)
+    # a race flag is shown until the run that saw it publishes, then not again
+    reported = set(state.get('reported_race_flags', []))
+    state['pending_race_flags'] = sorted({race_checks.flag_key(f) for f in race_flags})
+    _save_state(state)
+    race_flags = [f for f in race_flags if race_checks.flag_key(f) not in reported]
     new_set = set(new)
     odd = [f for f in flags if f"{f['year']}_{f['season']}_{f['meet']}" in new_set]
     out = dict(new_meets=len(new), by_status=counts,
@@ -342,6 +351,9 @@ def qaqc():
                                 and f.get('ratio', 0) >= OUTLIER_REPORT
                                 and f"{f['year']}_{f['season']}_{f['meet']}" in new_set),
                                key=lambda f: -f['ratio']),
+               # read each on its sheet (update-routine.md, "Race checks")
+               wrong_distance=[f for f in race_flags if f['check'] == 'wrong-distance'],
+               misplaced_marks=[f for f in race_flags if f['check'] == 'misplaced-mark'],
                live_check=_live_check(new),
                report=report)
     print(json.dumps(out, indent=1))
@@ -370,6 +382,8 @@ def mark_reported():
     synced = set(_load_json(os.path.join(DATA, 'scrape_state.json'), {}).get('synced_meets', {}))
     state = _load_json(STATE_PATH, {})
     state['reported_meets'] = sorted(synced)
+    state['reported_race_flags'] = sorted(set(state.get('reported_race_flags', []))
+                                          | set(state.pop('pending_race_flags', [])))
     state['last_run'] = date.today().isoformat()
     _save_state(state)
 
