@@ -209,7 +209,7 @@ def _moves(rows, dec=None, fill=400):
     ents, _ = ac.build_entities(rows)
     groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), dec)
     moved, waiting, doubles = transfers.find(groups, ents, rows, dec)
-    assert len(transfers.merge(groups, moved)) == len(groups) - len(moved)
+    assert len(transfers.merge(groups, moved)) >= len(groups) - len(moved)      # (three schools: three pairs)
     return [[o['name'] for o in L] for L in ([m[2] for m in moved], waiting, doubles)]
 
 
@@ -250,6 +250,9 @@ def test_schools_that_share_runners_need_no_event_in_common():
     assert _moves(runner('Shauna Lynchfield'))[:2] == [[], ['shauna lynchfield']]
     got = _moves(runner('Shauna Lynchfield') + others)
     assert len(got[0]) == 4 and got[1] == [], got
+    # a ruling that joins one of the others leaves the rest joined
+    got = _moves(runner('Shauna Lynchfield') + others, {ac.pair_key(f'{a}|Girls|Oona Vexford', f'{b}|Girls|Oona Vexford'): dict(decision='same')})
+    assert sorted(got[0]) == ['brisa underhay', 'shauna lynchfield', 'tavira quellen'] and got[1] == [], got
 
 
 def test_a_very_rare_name_is_one_athlete_unless_the_class_says_no():
@@ -257,6 +260,12 @@ def test_a_very_rare_name_is_one_athlete_unless_the_class_says_no():
         return _moves(_spring('Oona Vexford', 2005, 'me-hs-ellsworth', ('800 Meter Run', '2:40.0'), grade=g1)
                       + _spring('Oona Vexford', 2006, 'me-hs-gsa', ('Shot Put', '22-00.00'), grade=g2))
     assert pair(None, None) == [['oona vexford'], [], []] and pair(10, None) == pair(None, 11) == pair(10, 11) == pair(None, None)
+    # three schools one after the other, and not when one of them has another class
+    def three(grade):
+        return _moves(_spring('Oona Vexford', 2005, 'me-hs-ellsworth', ('800 Meter Run', '2:40.0'), grade=10)
+                      + _spring('Oona Vexford', 2006, 'me-hs-gsa', ('Shot Put', '22-00.00'))
+                      + _spring('Oona Vexford', 2007, 'me-hs-orono', ('Shot Put', '23-00.00'), grade=grade), fill=1500)[0]
+    assert len(three(12)) == 3 and three(9) == []
     # graduated before the other school's season, or in eighth grade then: a reviewer sees the pair
     assert pair(12, None) == pair(None, 9) == [[], ['oona vexford'], []]
     assert pair(10, 9)[0] == []
@@ -294,6 +303,9 @@ def test_a_team_two_schools_share_is_not_a_change_of_school():
     assert _shared(_spring(who, 2005, coop, run, grade=12) + _spring(who, 2006, home, put)) == 2
     pk = ac.pair_key(f'{coop}|Girls|{who}', f'{home}|Girls|{who}')
     assert _shared(there + _spring(who, 2006, home, put), {pk: dict(decision='different')}) == 2
+    # a ruled move from a third school to the shared team: the page at its own school still joins
+    pk = ac.pair_key(f'{coop}|Girls|{who}', f'me-hs-orono|Girls|{who}')
+    assert _shared(_spring(who, 2004, 'me-hs-orono', put) + there + _spring(who, 2006, home, put), {pk: dict(decision='same')}) == 1
     # the name at both of its schools: not settled here
     assert _shared(there + _spring(who, 2006, home, put) + _spring(who, 2007, 'me-hs-limestone', put)) == 3
     # two shared teams of one school, and the school

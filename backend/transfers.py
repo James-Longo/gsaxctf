@@ -22,6 +22,9 @@ name of one class with no event shared, at schools that share nobody, would be 1
 other pair that fits is listed (catalog['transfers']) for a ruling in athlete_decisions.json, which joins or
 parts any two schools.
 
+Three schools or more (Jazmin Channon: Piscataquis, Central, Dexter) are joined when the name is rare, every two
+could be one athlete's and no printed class disagrees.
+
 Then a runner of a team two schools share (Limestone/MSSM) is joined to the runner of that name at one of its
 schools (`at_home`): a shared team is not a change of school. Those left are compared with every other school.
 
@@ -164,13 +167,17 @@ def at_home(groups, ents, rows, decisions):
     def own(i):
         return set().union(*(schools_of.get(u, {u}) for u in C[i]['units']))
 
+    def shared(i):
+        return set().union(*(schools_of.get(u, set()) for u in C[i]['units']))
+
     joins = []
     for (name, g), ix in sorted(by_name.items()):
         for i in sorted(ix, key=lambda i: C[i]['units']):
-            if not all(u in schools_of for u in C[i]['units']):
+            # (Sophie Moore, joined from Camden Hills to Limestone/MSSM, is still the one at MSSM)
+            if not shared(i):
                 continue
             # (Houlton shares a team with one school, and another with two: any pages of one school are one runner's)
-            home = [j for j in ix if j != i and own(i) & own(j) and fits(i, j)]
+            home = [j for j in ix if j != i and shared(i) & own(j) and fits(i, j)]
             if all(own(j) & own(k) and fits(j, k) for j in home for k in home if j < k):
                 joins += [(i, j, C[i]['units'] + C[j]['units'] + [name]) for j in home]
     return joins
@@ -220,8 +227,20 @@ def find(groups, ents, rows, decisions, high=HIGH):
                     continue        # (a year apart with marks that fit may be a misprinted grade: a reviewer sees it)
                 else:
                     fits.append((i, j, got, bool(set(pa[0]) & set(pb[0])), {(x, y) for x in a['units'] for y in b['units']}))
+    pairs_of = collections.Counter((f[2]['name'], f[2]['sex']) for f in fits)
+    printed = collections.defaultdict(set)
+    for f in fits:
+        printed[(f[2]['name'], f[2]['sex'])].update(set(f[2]['classes']) - {None})
     one_class = [f for f in fits if f[2]['classes'][0] and f[2]['classes'][0] == f[2]['classes'][1]]
     ways = collections.Counter(tuple(sorted(w)) for f in one_class if f[2]['expect'] <= RARE for w in f[4])
+    # (and the runners already joined, one class printed at both: a ruling on one is still a way for the next)
+    for c in C.values():
+        if len(c['units']) > 1 and firsts[(c['name'].split()[0], c['g'])] * lasts[c['name'].split()[-1]] / len(C) <= RARE:
+            printed_at = collections.defaultdict(collections.Counter)
+            for k in c['keys']:
+                printed_at[ents[k]['unit']].update(ents[k]['grads'])
+            top = {u: n.most_common(1)[0][0] for u, n in printed_at.items() if n}
+            ways.update((u, v) for u in top for v in top if u < v and top[u] == top[v])
     partners = collections.Counter(i for f in one_class for i in f[:2])
     for i, j, got, shared, at in fits:
         (a, b), expect = got['classes'], got['expect']
@@ -230,7 +249,9 @@ def find(groups, ents, rows, decisions, high=HIGH):
         # (a class printed at one school only: the seasons at the other are that class's four years --
         # Sally Li, GSA class of 2011, is not the one at Waynflete in 2012 and 2013)
         in_school = bool(a) == bool(b) or all((a or b) - 3 <= y <= (a or b) for y in C[j if a else i]['ays'])
-        alone = got['bearers'] == 2 or one and way >= WAY and partners[i] == partners[j] == 1
+        who, n = (got['name'], got['sex']), got['bearers']
+        whole = expect <= RARE and pairs_of[who] == n * (n - 1) // 2 and len(printed[who]) <= 1
+        alone = n == 2 or whole or one and way >= WAY and partners[i] == partners[j] == 1
         if alone and in_school and one_athlete(expect, got['score'], a, b, shared, way):
             joins.append((i, j, got))
         else:
