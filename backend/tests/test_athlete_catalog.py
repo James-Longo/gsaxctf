@@ -621,6 +621,29 @@ def test_a_reviewed_split_cuts_where_the_years_alone_prove_nothing():
     assert ac.find_namesakes(groups, ents, {sid: {'years': [2006]}})[0] == {sid: [2006]}
 
 
+def test_a_later_ruling_on_one_part_of_a_split_name_beats_the_older_one_on_the_name():
+    u = 'me-hs-madison|Boys|'
+    rows = _career('Josh Jones', [2007], 9) + _career('Joshua Jones', [2013], 12)
+    late = [r[:7] + ('josh-jones-me-hs-madison--from-2011',) + r[8:] for r in _career('Josh Jones', [2011, 2012], 10)]
+    ents, _ = ac.build_entities(rows + late)
+    assert u + 'josh jones @2011' in ents, sorted(ents)
+    dec = {ac.pair_key(u + 'josh jones', u + 'joshua jones'): dict(decision='different', date='2026-10-19'),
+           ac.pair_key(u + 'josh jones @2011', u + 'joshua jones'): dict(decision='same', date='2027-01-01')}
+    groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), dec)
+    assert _together(groups, u + 'josh jones @2011', u + 'joshua jones')
+    assert not _together(groups, u + 'josh jones', u + 'joshua jones')
+
+
+def test_a_split_name_is_split_on_the_shared_team_too():
+    # Jordan Brown of Gardiner: 2010-11, another from 2024, who ran indoors for a team shared with Lisbon
+    rows = _career('Jordan Brown', [2010, 2011], 10) + _career('Jordan Brown', [2024, 2025], 9)
+    shared = [r[:7] + ('jordan-brown-shared-indoor-track',) + r[8:] for r in _career('Jordan Brown', [2026], 11)]
+    ents, _ = ac.build_entities(rows + shared)
+    groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), {})
+    assert ac.find_namesakes(groups, ents)[0] == {
+        'jordan-brown-me-hs-madison': [2025], 'jordan-brown-shared-indoor-track': [2025]}
+
+
 def test_the_two_people_of_a_name_stay_apart_and_keep_their_spellings():
     from backend import json_store as js
     old = js.namesakes()

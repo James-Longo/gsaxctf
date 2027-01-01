@@ -1124,7 +1124,8 @@ def outdated(decided, pairs, ents):
         if dec != 'different':
             continue
         new = [{x for x, d in same[k].items() if d > day} for k in (a, b)]
-        if new[0] & new[1] or ((_short_form(ents[a]) or _short_form(ents[b]))
+        # (or the pair itself ruled again: 'Josh Jones' from 2011 is Joshua, the one before is not)
+        if same[a].get(b, '') > day or new[0] & new[1] or ((_short_form(ents[a]) or _short_form(ents[b]))
                                and (new[0] & auto[b] or new[1] & auto[a])):
             out.add(pair_key(a, b))
     return out
@@ -1396,6 +1397,16 @@ def find_namesakes(groups, ents, reviewed=None):
                 table[sid] = mine
     for sid, d in (reviewed or {}).items():
         table[sid] = sorted({*table.get(sid, []), *d['years']})
+    # the school's other teams too: Gardiner's Jordan Brown of 2024 is the one on its shared indoor team of 2026,
+    # not the one of 2010 whose id has no cut there
+    first = dict(table)
+    for e in ents.values():
+        cuts = {c for sid in e['sid_ays'] for c in first.get(sid, ())}
+        if cuts and not _short_form(e):
+            for sid, ays in e['sid_ays'].items():
+                mine = {c for c in cuts if c <= max(ays)}
+                if mine:
+                    table[sid] = sorted({*table.get(sid, []), *mine})
     return table, sorted(unexplained)
 
 
