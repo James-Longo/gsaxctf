@@ -11,7 +11,9 @@ years, about 70% of the rare names are one athlete, few of the common ones. So a
     is shared; the two schools share other runners (Maine Coast Waldorf in the fall, NYA in the spring:
     no event in common, so marks say nothing);
   - or, with no grades to compare, the name is rare and events and marks fit very well, or the schools
-    share runners.
+    share runners;
+  - or the name is very rare: of about 270 such pairs that do print both classes none is two or more
+    classes apart (strangers would be, half the time), so marks and events are not asked.
 
 Events and marks are scored by weights fitted on careers whose answer is known (held out, a score of 3 passes
 29% of one-athlete careers and 0.6% of two-athlete pairs). Printed classes check the rule: unrelated runners
@@ -32,6 +34,7 @@ import sys
 EXPECT_MAX = 0.1       # other bearers of the name chance would give: first-name count x surname count / runners
 SCORE_MIN = 3.0        # log likelihood ratio, one athlete against two: no printed classes to compare
 RARE = 0.03            # a rare name
+VERY_RARE = 0.01       # a name that is one athlete's alone
 CLASS_MIN = 2.0        # one class and any name
 WAY = 3                # two schools share runners: this many other rare names of one class at both
 WAY_EXPECT = 0.5       # one other such runner, an event shared: names no commoner than this
@@ -140,6 +143,8 @@ def careers(groups, ents, rows):
 def one_athlete(expect, s, a, b, shared, way):
     """expect, s: the name's commonness, the marks; a, b: printed classes; shared: an event at both schools;
     way: other runners the two schools share."""
+    if expect <= VERY_RARE:
+        return not (a and b) or a == b
     if a and b:
         return a == b and (s >= CLASS_MIN or way >= WAY or shared and (expect <= RARE or way and expect <= WAY_EXPECT))
     return expect <= EXPECT_MAX and s >= SCORE_MIN or expect <= RARE and way >= WAY
@@ -186,8 +191,11 @@ def find(groups, ents, rows, decisions):
         (a, b), expect = got['classes'], got['expect']
         one = bool(a) and a == b
         way = max(ways[tuple(sorted(w))] for w in at) - (one and expect <= RARE)
+        # (a class printed at one school only: the seasons at the other are that class's four years --
+        # Sally Li, GSA class of 2011, is not the one at Waynflete in 2012 and 2013)
+        in_school = bool(a) == bool(b) or all((a or b) - 3 <= y <= (a or b) for y in C[j if a else i]['ays'])
         alone = got['bearers'] == 2 or one and way >= WAY and partners[i] == partners[j] == 1
-        if alone and one_athlete(expect, got['score'], a, b, shared, way):
+        if alone and in_school and one_athlete(expect, got['score'], a, b, shared, way):
             joins.append((i, j, got))
         else:
             waiting.append(got)

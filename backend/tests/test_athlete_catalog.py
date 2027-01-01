@@ -196,9 +196,11 @@ def _moves(rows, dec=None, fill=400):
     # (other runners of other names, so events have a scale and names a rarity)
     import random
     from backend import transfers
+    # (and three more Shaunas: a rare name, not one that settles a pair by itself)
     rows, rnd = list(rows), random.Random(1)
     for i in range(fill):
         name = ' '.join(''.join(rnd.choice('bcdfgklmnprstvw') + rnd.choice('aeiou') for _ in range(4)).title() for _ in range(2))
+        name = f'Shauna {name.split()[1]}' if i < 3 else name
         for ev, mid in (('Girls 1600 Meter Run', 380), ('Girls 800 Meter Run', 165), ('Girls Shot Put', None)):
             m = f'{mid + i % 90}.{i % 10}' if mid else f'{18 + i % 14}-0{i % 10}.00'
             rows.append(_row(name, 2006, f'Filler {i}', m,
@@ -245,6 +247,16 @@ def test_schools_that_share_runners_need_no_event_in_common():
     assert _moves(runner('Shauna Lynchfield'))[:2] == [[], ['shauna lynchfield']]
     got = _moves(runner('Shauna Lynchfield') + others)
     assert len(got[0]) == 4 and got[1] == [], got
+
+
+def test_a_very_rare_name_is_one_athlete_unless_the_class_says_no():
+    def pair(g1, g2):
+        return _moves(_spring('Oona Vexford', 2005, 'me-hs-ellsworth', ('800 Meter Run', '2:40.0'), grade=g1)
+                      + _spring('Oona Vexford', 2006, 'me-hs-gsa', ('Shot Put', '22-00.00'), grade=g2))
+    assert pair(None, None) == [['oona vexford'], [], []] and pair(10, None) == pair(None, 11) == pair(10, 11) == pair(None, None)
+    # graduated before the other school's season, or in eighth grade then: a reviewer sees the pair
+    assert pair(12, None) == pair(None, 9) == [[], ['oona vexford'], []]
+    assert pair(10, 9)[0] == []
 
 
 def test_printed_classes_settle_a_change_of_high_school():
