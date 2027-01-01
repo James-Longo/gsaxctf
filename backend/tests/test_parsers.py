@@ -2826,6 +2826,11 @@ def test_short_name_store_id_per_season_and_sex():
     assert store_athlete_id('Bonsey', 'Falmouth', 2006, 'XC', 'Boys 4x800 Meter Relay', True) == 'bonsey-falmouth'
     assert store_athlete_id('Blackwell-Orr', 'South Portland', 2009, 'XC', 'Boys 5K').endswith('--2009-xc-b')
     assert store_athlete_id('Janey Blackwell-Orr', 'South Portland', 2009, 'XC', 'Girls 5K') == 'janey-blackwell-orr-south-portland'
+    # a two-word surname alone is a surname (the site's utils.js holds the same rule)
+    for n in ('St. Pierre', 'St.Pierre', 'St Pierre', 'Van Dintel', 'Van-Dessel', 'K St Charles', 'K. St.Charles', 'D Van Clief'):
+        assert store_athlete_id(n, 'Seacoast', 2009, 'Outdoor', 'Boys 800 Meter Run').endswith('--2009-outdoor-b'), n
+    for n in ('Luke St. Pierre', 'Van Connor', 'Stella Pierre'):
+        assert '--' not in store_athlete_id(n, 'Seacoast', 2009, 'Outdoor', 'Boys 800 Meter Run'), n
 
 
 

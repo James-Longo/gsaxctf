@@ -192,6 +192,15 @@ def _clean_name_impl(raw):
     toks = re.findall(r'[a-z]+', s)
     while len(toks) > 2 and toks[-1] in GRADE_TOKENS | SUFFIX_TOKENS:
         toks.pop()
+    # 'St. Pierre', 'StPierre' and 'Van Dintel', 'VanDintel' are one surname, with or without a first name
+    # (also turned around: 'Van Lonkhuyzen Ben', and 'Clair Abby St' from "St Clair, Abby" cut at the wrong space)
+    lone = bool(js.LONE_SURNAME.fullmatch((raw or '').strip())) or len(toks) == 3
+    if len(toks) == 3 and toks[-1] == 'st':
+        toks = [toks[1], 'st', toks[0]]
+    for i in range(len(toks) - 1):
+        if len(toks[i + 1]) >= 3 and (toks[i] == 'st' or toks[i] == 'van' and (i or lone)):
+            toks[i:i + 2] = [toks[i] + toks[i + 1]]
+            break
     return toks
 
 
@@ -1365,8 +1374,9 @@ def namesake_cuts(es):
     return sorted(cuts), odd
 
 
-def find_namesakes(groups, ents):
-    """({store id: [cut years]}, runners whose years no cut explains)."""
+def find_namesakes(groups, ents, reviewed=None):
+    """({store id: [cut years]}, runners whose years no cut explains). `reviewed`: {store id: dict(years=[...])},
+    school years where a reviewer found another person of the name to start."""
     table, unexplained = {}, []
     for keys in groups:
         es = [ents[k] for k in keys]
@@ -1384,6 +1394,8 @@ def find_namesakes(groups, ents):
             mine = [c for c in cuts if min(ays) < c <= max(ays)]
             if mine:
                 table[sid] = mine
+    for sid, d in (reviewed or {}).items():
+        table[sid] = sorted({*table.get(sid, []), *d['years']})
     return table, sorted(unexplained)
 
 
@@ -1650,7 +1662,7 @@ def build(rows=None, quiet=False):
     ents, relays = build_entities(rows)
     pairs = candidate_pairs(ents)
     groups, refused = cluster(ents, pairs, decisions)
-    table, unexplained = find_namesakes(groups, ents)
+    table, unexplained = find_namesakes(groups, ents, load_decisions('splits'))
     js.set_namesakes(table, save)
     if table:
         rows = [r if r[7] not in table else r[:7] + (js.split_id(r[7], r[5]),) + r[8:] for r in rows]
@@ -1993,7 +2005,8 @@ def resolver():
 
 def review_import(paths, reviewer):
     """Record reviewer decisions: each file holds
-    {"decisions": [{"pair": "...", "decision": "same|different|unsure", "reason": "..."}]}."""
+    {"decisions": [{"pair": "...", "decision": "same|different|unsure", "reason": "..."}],
+     "splits": [{"id": store id, "years": [first school year of another person of the name, ...], "reason": "..."}]}."""
     try:
         with open(DECISIONS_PATH, encoding='utf-8') as f:
             store = json.load(f)
@@ -2013,6 +2026,10 @@ def review_import(paths, reviewer):
             store['pairs'][pair_key(_fold_key(a), _fold_key(b))] = dict(decision=dec, reason=d.get('reason', ''),
                                                   by=reviewer, date=date.today().isoformat())
             n[dec] += 1
+        for d in got.get('splits', []):
+            store.setdefault('splits', {})[d['id']] = dict(years=sorted(int(y) for y in d['years']), reason=d.get('reason', ''),
+                                                           by=reviewer, date=date.today().isoformat())
+            n['split'] += 1
     with open(DECISIONS_PATH, 'w', encoding='utf-8') as f:
         json.dump(store, f, indent=1, sort_keys=True)
     print(dict(n))

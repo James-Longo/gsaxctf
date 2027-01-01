@@ -1,15 +1,15 @@
 {
 "_meta": {
 "methods_by_rows": {
-"exact/alias": 2169550,
+"exact/alias": 2169553,
 "code": 258258,
 "truncation": 123793,
 "athlete-continuity": 52260,
 "mascot": 28633,
 "bare name + level context": 28543,
-"manual (file rule)": 28064,
+"manual (file rule)": 28065,
 "co-op label": 15457,
-"unresolved": 12538,
+"unresolved": 12537,
 "state-tagged (auto entry)": 9898,
 "spelling (fuzzy)": 3196,
 "file-expansion": 2219,
@@ -18,7 +18,7 @@
 "later-hs": 642,
 "ambiguous": 525,
 "co-op label -> host (co-op not active)": 183,
-"blank": 171,
+"blank": 168,
 "company": 145
 },
 "methods_by_strings": {
@@ -754,10 +754,10 @@
 "how": "exact/alias"
 },
 "Windham": {
-"rows": 14263,
+"rows": 14266,
 "seasons": {
 "Indoor": 5801,
-"Outdoor": 6508,
+"Outdoor": 6511,
 "XC": 1954
 },
 "years": [
@@ -768,7 +768,7 @@
 "method": "exact",
 "by_id": {
 "me-hs-windham": 12993,
-"me-ms-windham": 1240,
+"me-ms-windham": 1243,
 "None": 30
 },
 "context_dependent": true,
@@ -10415,11 +10415,26 @@
 },
 "how": "exact/alias"
 },
-"B": {
+"John Bapst Memorial HS": {
 "rows": 742,
 "seasons": {
+"Outdoor": 424,
+"Indoor": 304,
+"XC": 14
+},
+"years": [
+2003,
+2020
+],
+"id": "me-hs-john-bapst",
+"method": "exact",
+"how": "exact/alias"
+},
+"B": {
+"rows": 741,
+"seasons": {
 "Indoor": 16,
-"Outdoor": 317,
+"Outdoor": 316,
 "XC": 409
 },
 "years": [
@@ -10436,27 +10451,12 @@
 "me-hs-brunswick": 33,
 "me-ms-buckfield": 27,
 "me-hs-bangor": 26,
-"None": 21,
+"None": 20,
 "me-hs-buckfield": 5
 },
 "context_dependent": true,
-"unresolved_rows": 21,
+"unresolved_rows": 20,
 "how": "manual (file rule)"
-},
-"John Bapst Memorial HS": {
-"rows": 742,
-"seasons": {
-"Outdoor": 424,
-"Indoor": 304,
-"XC": 14
-},
-"years": [
-2003,
-2020
-],
-"id": "me-hs-john-bapst",
-"method": "exact",
-"how": "exact/alias"
 },
 "MASSABESIC": {
 "rows": 741,
@@ -18750,29 +18750,6 @@
 "method": "unresolved",
 "how": "unresolved"
 },
-"": {
-"rows": 218,
-"seasons": {
-"XC": 193,
-"Indoor": 3,
-"Outdoor": 22
-},
-"years": [
-2003,
-2024
-],
-"id": "me-hs-ellsworth",
-"method": "athlete-continuity",
-"by_id": {
-"None": 171,
-"me-hs-ellsworth": 29,
-"me-hs-scarborough": 11,
-"me-hs-gray-ng": 7
-},
-"context_dependent": true,
-"unresolved_rows": 171,
-"how": "athlete-continuity"
-},
 "Tel": {
 "rows": 218,
 "seasons": {
@@ -18907,6 +18884,32 @@
 "Outdoor": "me-hs-washington-academy"
 },
 "how": "mascot"
+},
+"": {
+"rows": 215,
+"seasons": {
+"XC": 193,
+"Indoor": 3,
+"Outdoor": 19
+},
+"years": [
+2003,
+2024
+],
+"id": "me-hs-ellsworth",
+"method": "athlete-continuity",
+"by_id": {
+"None": 168,
+"me-hs-ellsworth": 29,
+"me-hs-scarborough": 11,
+"me-hs-gray-ng": 7
+},
+"context_dependent": true,
+"unresolved_rows": 168,
+"by_season": {
+"Outdoor": "me-hs-scarborough"
+},
+"how": "athlete-continuity"
 },
 "Unatt NE": {
 "rows": 215,
@@ -20238,6 +20241,30 @@
 "method": "code+season-words",
 "how": "code"
 },
+"SM": {
+"rows": 183,
+"seasons": {
+"Outdoor": 183
+},
+"years": [
+2013,
+2019
+],
+"id": "me-hs-spruce-mountain",
+"method": "manual (file rule)",
+"by_id": {
+"me-hs-spruce-mountain": 119,
+"me-ms-spruce-mountain": 64
+},
+"context_dependent": true,
+"flags": [
+"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 10/13)",
+"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 12/13)",
+"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 13/16)",
+"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 15/16)"
+],
+"how": "manual (file rule)"
+},
 "Gould": {
 "rows": 182,
 "seasons": {
@@ -20256,30 +20283,6 @@
 },
 "context_dependent": true,
 "how": "exact/alias"
-},
-"SM": {
-"rows": 182,
-"seasons": {
-"Outdoor": 182
-},
-"years": [
-2013,
-2019
-],
-"id": "me-hs-spruce-mountain",
-"method": "manual (file rule)",
-"by_id": {
-"me-hs-spruce-mountain": 118,
-"me-ms-spruce-mountain": 64
-},
-"context_dependent": true,
-"flags": [
-"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 10/13)",
-"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 12/13)",
-"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 13/16)",
-"athletes disagree with file rule (me-ms-spruce-mountain -> me-hs-spruce-mountain, 15/16)"
-],
-"how": "manual (file rule)"
 },
 "Appleton Vil": {
 "rows": 182,
@@ -226512,13 +226515,7 @@
 "me-hs-mssm": 21
 }
 },
-"Lincoln": {
-"id": "oos-auto-ri-lincoln",
-"held": {
-"oos-auto-ri-lincoln": 66,
-"me-hs-lincoln-academy": 15
-}
-},
+"Lincoln": "oos-auto-ri-lincoln",
 "Lincoln Academy": "me-hs-lincoln-academy",
 "Lincoln Middle School": "me-ms-lincoln-portland",
 "Lincolnville Central School": "me-ms-lincolnville",

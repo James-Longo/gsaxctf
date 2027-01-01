@@ -64,10 +64,20 @@ def slugify_athlete(name: str, team: str) -> str:
     return re.sub(r'-+', '-', raw).strip('-')
 
 
+# a two-word surname printed with no first name. "Van" is a first name too (Van Connor), so its surnames are listed.
+# ui/src/utils.js storeAthleteId holds the same rule.
+LONE_SURNAME = re.compile(r"st(?:\.\s*|[\s-]+)[a-z'-]+|van[\s-]+(?:baars|bars|boars|clief|dam|dessel|dette|dintel|dyke|eeuwen|etten|hoars|"
+                          r"hoogenstyn|loenen|rotz|vliet)", re.I)
+# "K St Charles", "D Van Clief": an initial and a surname, as "K StCharles" is
+INITIAL_SURNAME = re.compile(r"[a-z]\.?\s+(?:st(?:\.\s*|\s+)|van\s+)[a-z'-]+", re.I)
+
+
 @_memo
 def is_short_name(name: str) -> bool:
-    """A printed name of one surname ("Inhorn") or an initial and a surname
-    ("J Smith", "Smith, J.")."""
+    """A printed name of one surname ("Inhorn", "St. Pierre") or an initial and a
+    surname ("J Smith", "Smith, J.")."""
+    if LONE_SURNAME.fullmatch((name or '').strip()) or INITIAL_SURNAME.fullmatch((name or '').strip()):
+        return True
     # (a hyphenated surname is one word: "Blackwell-Orr" alone is a surname-only name)
     toks = re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)*", (name or '').replace("'", ''))
     if len(toks) == 1:

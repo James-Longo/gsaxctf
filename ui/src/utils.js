@@ -275,14 +275,17 @@ const slugifyAthlete = (name, team) => {
   const raw = `${name.toLowerCase()}--${team.toLowerCase()}`
   return raw.replace(/[^a-zA-Z0-9_]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '')
 }
+// ("St. Pierre" alone is a surname; json_store.py LONE_SURNAME)
+const LONE_SURNAME = /^(?:st(?:\.\s*|[\s-]+)[a-z'-]+|van[\s-]+(?:baars|bars|boars|clief|dam|dessel|dette|dintel|dyke|eeuwen|etten|hoars|hoogenstyn|loenen|rotz|vliet))$/i
+const INITIAL_SURNAME = /^[a-z]\.?\s+(?:st(?:\.\s*|\s+)|van\s+)[a-z'-]+$/i
 export function storeAthleteId(name, team, year, season, event, namesakes) {
   const id = slugifyAthlete(name, team)
   const schoolYear = Number(year) + (season === 'XC' ? 1 : 0)
   const cuts = (namesakes?.[id] || []).filter(c => c <= schoolYear)
   if (cuts.length) return `${id}--from-${Math.max(...cuts)}`
   const toks = (name || '').replace(/'/g, '').match(/[A-Za-z]+(?:-[A-Za-z]+)*/g) || []
-  const short = toks.length === 1 ? toks[0].length >= 2
-    : toks.length === 2 && ((toks[0].length === 1) !== (toks[1].length === 1))
+  const short = LONE_SURNAME.test((name || '').trim()) || INITIAL_SURNAME.test((name || '').trim()) || (toks.length === 1 ? toks[0].length >= 2
+    : toks.length === 2 && ((toks[0].length === 1) !== (toks[1].length === 1)))
   if (!short || /relay/i.test(event || '')) return id
   const g = (event || '').split(' ')[0]
   return `${id}--${year}-${String(season).toLowerCase()}` + (g === 'Boys' || g === 'Girls' ? `-${g[0].toLowerCase()}` : '')

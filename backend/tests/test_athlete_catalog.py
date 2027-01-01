@@ -601,6 +601,26 @@ def test_a_long_career_nothing_explains_is_reported_not_cut():
     assert table == {} and stuck == ['me-hs-madison|Boys|kevin smith']
 
 
+def test_a_two_word_surname_is_one_token():
+    """'St. Pierre' alone is a surname, and 'Luke StPierre' is 'Luke St. Pierre'."""
+    assert ac.clean_name('St. Pierre') == ac.clean_name('StPierre') == ['stpierre']
+    assert ac.clean_name('Luke St. Pierre') == ac.clean_name('Luke StPierre') == ['luke', 'stpierre']
+    assert ac.clean_name('Van Dintel') == ['vandintel'] and ac.clean_name('Van Connor') == ['van', 'connor']
+    assert ac.clean_name('Amy Van Dyke') == ['amy', 'vandyke']
+    assert ac.clean_name('Van Lonkhuyzen Ben') == ['vanlonkhuyzen', 'ben']
+    assert ac.clean_name('Clair Abby St') == ac.clean_name('Abby St. Clair') == ['abby', 'stclair']
+
+
+def test_a_reviewed_split_cuts_where_the_years_alone_prove_nothing():
+    # Mark Kelly of Elan: a senior in 2005, one race walk in 2010
+    rows = _career('Mark Kelly', [2003, 2004], 11) + _career('Mark Kelly', [2005])
+    ents, _ = ac.build_entities(rows)
+    groups, _ = ac.cluster(ents, ac.candidate_pairs(ents), {})
+    sid = 'mark-kelly-me-hs-madison'
+    assert ac.find_namesakes(groups, ents)[0] == {}
+    assert ac.find_namesakes(groups, ents, {sid: {'years': [2006]}})[0] == {sid: [2006]}
+
+
 def test_the_two_people_of_a_name_stay_apart_and_keep_their_spellings():
     from backend import json_store as js
     old = js.namesakes()
