@@ -12,7 +12,7 @@ years, about 70% of the rare names are one athlete, few of the common ones. So a
     no event in common, so marks say nothing);
   - or, with no grades to compare, the name is rare and events and marks fit very well, or the schools
     share runners;
-  - or the name is very rare: of about 270 such pairs that do print both classes none is two or more
+  - or the name is very rare: of about 300 such pairs that do print both classes none is two or more
     classes apart (strangers would be, half the time), so marks and events are not asked.
 
 Events and marks are scored by weights fitted on careers whose answer is known (held out, a score of 3 passes
