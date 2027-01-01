@@ -1292,9 +1292,16 @@ def _years(es):
 def _too_long(es):
     """More school years on one team than one person can have. Rows of a middle-schooler filed under
     the high school, or a high-schooler's under the middle school, stretch a career (Luke Staires of
-    Fryeburg: grade 5 in 2018, grade 12 in 2025), so the limit is grade 5 to 12, or 4 to 12."""
+    Fryeburg: grade 5 in 2018, grade 12 in 2025), so the limit is grade 5 to 12, or 4 to 12 with a
+    middle school in it when the printed grades name a class those years fit."""
     ays = _years(es)
-    return bool(ays) and ays[-1] - ays[0] + 1 > (9 if es[0]['unit'].startswith('me-ms-') else 8)
+    if not ays:
+        return False
+    n = ays[-1] - ays[0] + 1
+    if n == 9 and any(e['unit'].startswith('me-ms-') for e in es):
+        # (Rose O'Brien: Lincolnville's first meet in grade 4, a senior at Camden Hills)
+        return not (es[0]['unit'].startswith('me-ms-') or _clear_class(es, ays[0], ays[-1]) == ays[-1])
+    return n > 8
 
 
 def _class_votes(es, lo, hi):
@@ -1588,6 +1595,13 @@ def link_across_schools(groups, ents, debug=None, first=None):
         for a, b in zip(c, c[1:]):
             if info[a]['unit'] != info[b]['unit']:
                 routes[(info[a]['unit'], info[b]['unit'])].add(info[a]['name'])
+    if first is None:
+        # (a runner a ruling already placed at both schools took the route too)
+        for keys in groups:
+            units = sorted({ents[k]['unit'] for k in keys})
+            for u, v in itertools.permutations(units, 2):
+                if u.startswith('me-ms-') and v.startswith('me-hs-'):
+                    routes[(u, v)].add(max((' '.join(ents[k]['toks']) for k in keys), key=len))
 
     def town(u):
         return (schools.get(u) or {}).get('town')
@@ -1661,11 +1675,14 @@ def link_to_feeder_school(groups, ents, feeds, decisions):
         for e in es:
             sex[e['g']] += e['n']
             grads.update(e['grads'])
-        if not names or bool(ms) == bool(hs):
+        if not names or not ms and not hs:
             continue
+        # (a page a ruling joined over both levels takes the runner's other middle school like a high-school
+        # page, by its high-school years: Lucy O'Brien, Lincolnville and the Camden-Rockport team)
+        own = [e for e in es if e['unit'] in hs] or es
         top = grads.most_common(1)
         info[i] = dict(ms=ms, hs=hs, names=names, g=sex.most_common(1)[0][0], keys=keys,
-                       lo=min(a for e in es for a in e['ays']), hi=max(a for e in es for a in e['ays']),
+                       lo=min(a for e in own for a in e['ays']), hi=max(a for e in own for a in e['ays']),
                        races=set().union(*(e['races'] for e in es)),
                        grad=top[0][0] if top and top[0][1] >= .7 * sum(grads.values()) else None, clear=not top or top[0][1] >= .7 * sum(grads.values()))
         for n in names:
@@ -1678,13 +1695,21 @@ def link_to_feeder_school(groups, ents, feeds, decisions):
         return any(v in feeds.get(u, ()) or (town(u) and town(u) == town(v)) for u in a['ms'] for v in b['hs'])
 
     def in_time(a, b):
-        return 0 <= b['lo'] - a['hi'] <= CHAIN_GAP and b['hi'] - a['lo'] <= CHAIN_SPAN
+        return 0 <= b['lo'] - a['hi'] <= CHAIN_GAP and b['hi'] - a['lo'] <= CHAIN_SPAN or b['lo'] < a['hi'] and one_class(a, b)
+
+    def one_class(a, b):
+        # (an eighth grader's one meet for the high school, or a freshman's row under the old school:
+        # Lucas Demarco of Mt Blue. Two children of one name, class and town would meet in a race)
+        return bool(a['clear'] and b['clear'] and a['grad'] and a['grad'] == b['grad'] and a['lo'] < b['hi']
+                    and b['hi'] - a['lo'] <= CHAIN_SPAN and not a['races'] & b['races'])
 
     def fits(a, b):
         if not (a['clear'] and b['clear']) or a['grad'] and b['grad'] and abs(a['grad'] - b['grad']) > 1:
             return False
         if any(decisions.get(pair_key(x, y), {}).get('decision') in ('different', 'unsure') for x in a['keys'] for y in b['keys']):
             return False
+        if b['lo'] <= a['hi'] and one_class(a, b):
+            return True
         printed = {a['grad'], b['grad']} - {None}
         if printed:
             return any(y - 7 <= a['lo'] and a['hi'] <= y - 4 and y - 3 <= b['lo'] and b['hi'] <= y for y in printed)
@@ -1694,7 +1719,7 @@ def link_to_feeder_school(groups, ents, feeds, decisions):
         return sorted({j for n in x['names'] for j in by_name.get((n, x['g'], high), ())})
     joins = []
     for i, a in info.items():
-        if not a['ms'] or a['g'] not in ('Boys', 'Girls'):
+        if a['hs'] or a['g'] not in ('Boys', 'Girls'):
             continue
         at = [j for j in of(a, True) if near(a, info[j]) and in_time(a, info[j]) and fits(a, info[j])]
         if len(at) != 1:

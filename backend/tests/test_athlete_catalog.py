@@ -653,6 +653,34 @@ def test_a_middle_school_runner_joins_the_school_it_feeds_whoever_else_has_the_n
     assert _to_feeder(ms[:2] + (None,) + ms[3:], ('Abbey Morgan', [2013], None, 'me-hs-marshwood')) == []
 
 
+def test_a_stray_row_under_the_other_school_does_not_keep_a_runner_apart():
+    joined = [('me-ms-marshwood', 'me-hs-marshwood')]
+    eighth = ('Lucas Demarco', [2024, 2025], 7, 'me-ms-marshwood')     # falls of grade 7 and 8
+    high = [r[:11] + ('High ' + r[11],) + r[12:] for r in _career('Lucas Demarco', [2025, 2026, 2027], 8, 'me-hs-marshwood')]
+    ents, _ = ac.build_entities(_career(*eighth) + high)
+    groups = [[k] for k in sorted(ents)]
+
+    def got(dec=None):
+        return sorted((groups[i][0].split('|')[0], groups[j][0].split('|')[0])
+                      for i, j, _ in ac.link_to_feeder_school(groups, ents, {'me-ms-marshwood': {'me-hs-marshwood'}}, dec or {}))
+    assert got() == joined
+    assert got({ac.pair_key(*[g[0] for g in groups]): dict(decision='different')}) == []
+    assert _to_feeder(eighth, ('Lucas Demarco', [2025, 2026], 8, 'me-hs-marshwood')) == []      # both in one race
+    assert _to_feeder(eighth, ('Lucas Demarco', [2025, 2026], 11, 'me-hs-marshwood')) == []     # another class
+
+
+def test_a_page_a_ruling_joined_takes_the_other_middle_school():
+    own, team = ('Lucy Brien', [2017, 2018], 7, 'me-ms-lincolnville'), ('Lucy Brien', [2018], 8, 'me-ms-camden')
+    rows = [r for x in (own, ('Lucy Brien', [2019, 2020], 9, 'me-hs-camden')) for r in _career(*x)]
+    rows += [r[:11] + ('Team ' + r[11],) + r[12:] for r in _career(*team)]
+    ents, _ = ac.build_entities(rows)
+    k = {u: next(x for x in ents if x.startswith(u)) for u in ('me-ms-lincolnville', 'me-ms-camden', 'me-hs-camden')}
+    feeds = {u: {'me-hs-camden'} for u in ('me-ms-lincolnville', 'me-ms-camden')}
+    groups = [[k['me-ms-camden'], k['me-hs-camden']], [k['me-ms-lincolnville']]]
+    assert [x[:2] for x in ac.link_to_feeder_school(groups, ents, feeds, {})] == [(1, 0)]
+    assert ac.link_to_feeder_school([groups[0], groups[1]], ents, {}, {}) == []
+
+
 def test_a_childs_own_school_and_its_combined_team_both_lead_to_the_high_school():
     def joined(meet):
         rows = _career('Nora Hubbell', [2009, 2010], 7, 'me-ms-conners') + _career('Nora Hubbell', [2011], 9, 'me-hs-mdi')
@@ -662,6 +690,18 @@ def test_a_childs_own_school_and_its_combined_team_both_lead_to_the_high_school(
         return len(ac.link_to_feeder_school([[k] for k in sorted(ents)], ents, {'me-ms-conners': {'me-hs-mdi'}, 'me-ms-island': {'me-hs-mdi'}}, {}))
     assert joined('Island Meet') == 2
     assert joined('Meet 2010') == 0     # both in one race: two runners
+
+
+def test_grade_4_to_12_is_one_career_when_the_class_fits():
+    def long(first_hs_grade):
+        rows = _career("Rose O'Brien", [2013, 2014, 2017], None, 'me-ms-lincolnville')
+        rows += _career("Rose O'Brien", [2018, 2019, 2020, 2021], first_hs_grade, 'me-hs-camden-hills')
+        ents, _ = ac.build_entities(rows)
+        es = sorted(ents.values(), key=lambda e: e['unit'])     # the high school first
+        return ac._too_long(es)
+    assert not long(9)
+    assert long(8)        # printed class of 2022: grade 3 in the first meet
+    assert long(None)     # no class named
 
 
 def test_a_later_ruling_on_one_part_of_a_split_name_beats_the_older_one_on_the_name():
