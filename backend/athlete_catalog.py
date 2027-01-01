@@ -1639,6 +1639,73 @@ def link_across_schools(groups, ents, debug=None, first=None):
     return out, sum(len(c) - 1 for c in joined)
 
 
+def link_to_feeder_school(groups, ents, feeds, decisions):
+    """Pairs of group indexes: a middle-school page and the one high-school page of that name at the school
+    it feeds (or in its town), whoever else in the state has the name: Abbey Morgan, Mt. Ararat MS and then
+    Mt. Ararat HS, and another elsewhere. link_across_schools asks that nobody else has it.
+    The years must be grades 5-8 and 9-12 of one class, or with no grade printed at most two years apart; two
+    printed classes may be one year apart (a misprint, or a roster a year old); and there must be one high-school
+    page that fits. Several middle-school pages that fit it are one runner's if they never met in a race: a child
+    runs for Conners Emerson and for the island's combined team.
+    Of 699 such pairs that print both classes (2027-01-01) 3% are two or more classes apart, nearly all of them
+    rare names with a wrong grade; at schools the middle school does not feed it is 15%."""
+    from backend import school_catalog as sc
+    schools = sc._load()[0]['schools']
+    info, by_name = {}, collections.defaultdict(list)
+    for i, keys in enumerate(groups):
+        es = [ents[k] for k in keys]
+        units = {e['unit'] for e in es}
+        ms, hs = ({u for u in units if u.startswith(p)} for p in ('me-ms-', 'me-hs-'))
+        names = {' '.join(e['toks']) for e in es if len(e['toks']) >= 2 and all(len(t) >= 2 for t in e['toks']) and not _short_form(e)}
+        sex, grads = collections.Counter(), collections.Counter()
+        for e in es:
+            sex[e['g']] += e['n']
+            grads.update(e['grads'])
+        if not names or bool(ms) == bool(hs):
+            continue
+        top = grads.most_common(1)
+        info[i] = dict(ms=ms, hs=hs, names=names, g=sex.most_common(1)[0][0], keys=keys,
+                       lo=min(a for e in es for a in e['ays']), hi=max(a for e in es for a in e['ays']),
+                       races=set().union(*(e['races'] for e in es)),
+                       grad=top[0][0] if top and top[0][1] >= .7 * sum(grads.values()) else None, clear=not top or top[0][1] >= .7 * sum(grads.values()))
+        for n in names:
+            by_name[(n, info[i]['g'], bool(hs))].append(i)
+
+    def town(u):
+        return (schools.get(u) or {}).get('town')
+
+    def near(a, b):
+        return any(v in feeds.get(u, ()) or (town(u) and town(u) == town(v)) for u in a['ms'] for v in b['hs'])
+
+    def in_time(a, b):
+        return 0 <= b['lo'] - a['hi'] <= CHAIN_GAP and b['hi'] - a['lo'] <= CHAIN_SPAN
+
+    def fits(a, b):
+        if not (a['clear'] and b['clear']) or a['grad'] and b['grad'] and abs(a['grad'] - b['grad']) > 1:
+            return False
+        if any(decisions.get(pair_key(x, y), {}).get('decision') in ('different', 'unsure') for x in a['keys'] for y in b['keys']):
+            return False
+        printed = {a['grad'], b['grad']} - {None}
+        if printed:
+            return any(y - 7 <= a['lo'] and a['hi'] <= y - 4 and y - 3 <= b['lo'] and b['hi'] <= y for y in printed)
+        return 1 <= b['lo'] - a['hi'] <= 2
+
+    def of(x, high):
+        return sorted({j for n in x['names'] for j in by_name.get((n, x['g'], high), ())})
+    joins = []
+    for i, a in info.items():
+        if not a['ms'] or a['g'] not in ('Boys', 'Girls'):
+            continue
+        at = [j for j in of(a, True) if near(a, info[j]) and in_time(a, info[j]) and fits(a, info[j])]
+        if len(at) != 1:
+            continue
+        b = info[at[0]]
+        others = [info[j] for j in of(b, False) if j != i and near(info[j], b) and in_time(info[j], b)]
+        if all(fits(x, b) and not x['races'] & a['races'] and abs((x['grad'] or a['grad'] or 0) - (a['grad'] or x['grad'] or 0)) <= 1 for x in others):
+            joins.append((i, at[0], sorted(a['names'])[0]))
+    return joins
+
+
 def link_schools(groups, ents, rows, decisions):
     """All changes of school: the moves the data supports; lone changes of high school, by name, class, events
     and marks (transfers.py, which takes no evidence from the routes); teams two schools share, and changes
@@ -1656,9 +1723,24 @@ def link_schools(groups, ents, rows, decisions):
     moved += [o for _, _, o in pairs]
     groups = transfers.merge(groups, pairs)
     groups, more = link_across_schools(groups, ents, first=first)
+    home = link_to_feeder_school(groups, ents, first['feeds'], decisions)
+    groups = transfers.merge(groups, home)
+    more += len(home)
     at = {k: i for i, ks in enumerate(groups) for k in ks}
     waiting, doubles = ([o for o in L if at[o['keys'][0]] != at[o['keys'][1]]] for L in (waiting, doubles))
     return groups, n + more, moved, waiting, doubles
+
+
+def home_team(es):
+    """The team a runner is listed under: the high school with most rows, else a middle school, else a shared team."""
+    def level(e):
+        return 2 if e['unit'].startswith('me-hs-') else 0 if e['unit'].startswith('coop-') else 1
+    top = max(map(level, es))
+    teams = collections.Counter()
+    for e in es:
+        if level(e) == top:
+            teams.update(e['teams'])
+    return min(teams, key=lambda t: (-teams[t], t))
 
 
 def build(rows=None, quiet=False):
@@ -1723,7 +1805,7 @@ def build(rows=None, quiet=False):
                 other=sorted(r for e in es if e['g'] != gender for r in e['races'])[:20]))
         a = dict(id=cid, name=whole_first(display_name(names, first_freq, name_meets)), gender=gender, unit=es[0]['unit'],
                  class_of=grads.most_common(1)[0][0] if grads else None,
-                 primary_team=teams.most_common(1)[0][0], teams=sorted(teams),
+                 primary_team=home_team(es), teams=sorted(teams),
                  sports=sorted(seasons), rows=sum(e['n'] for e in es),
                  years=[min(min(e['years']) for e in es), max(max(e['years']) for e in es)])
         class_years, issue = settle_class(cid, grads, es, class_decisions)

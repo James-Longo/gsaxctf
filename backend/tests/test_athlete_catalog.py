@@ -621,6 +621,49 @@ def test_a_reviewed_split_cuts_where_the_years_alone_prove_nothing():
     assert ac.find_namesakes(groups, ents, {sid: {'years': [2006]}})[0] == {sid: [2006]}
 
 
+def test_a_runner_is_listed_under_the_high_school():
+    rows = _career('Abby Jones', [2008, 2009, 2010], 6, 'me-ms-marshwood', 'Marshwood Middle School') + \
+        _career('Abby Jones', [2011], 9, 'me-hs-marshwood', 'Marshwood High School') + \
+        _career('Abby Jones', [2012, 2013], 10, 'coop-it-marshwood-noble', 'Shared')
+    es = list(ac.build_entities(rows)[0].values())
+    assert ac.home_team(es) == 'Marshwood High School'
+    assert ac.home_team([e for e in es if 'hs' not in e['unit'].split('-')]) == 'Marshwood Middle School'
+
+
+def _to_feeder(*careers):
+    """Which of the careers (name, years, first grade, unit) join, Marshwood MS feeding Marshwood HS."""
+    rows = [r for name, years, grade, unit in careers for r in _career(name, years, grade, unit)]
+    ents, _ = ac.build_entities(rows)
+    groups = [[k] for k in sorted(ents)]
+    got = ac.link_to_feeder_school(groups, ents, {'me-ms-marshwood': {'me-hs-marshwood'}}, {})
+    return sorted((groups[i][0].split('|')[0], groups[j][0].split('|')[0]) for i, j, _ in got)
+
+
+def test_a_middle_school_runner_joins_the_school_it_feeds_whoever_else_has_the_name():
+    ms, hs = ('Abbey Morgan', [2009, 2010], 7, 'me-ms-marshwood'), ('Abbey Morgan', [2011, 2012], 9, 'me-hs-marshwood')
+    other = ('Abbey Morgan', [2011, 2012], 9, 'me-hs-madison')
+    assert _to_feeder(('Abbey Morgan', [2009, 2010], 6, 'me-ms-marshwood'), hs) == [('me-ms-marshwood', 'me-hs-marshwood')]     # a year off
+    assert _to_feeder(('Abbey Morgan', [2009, 2010], 5, 'me-ms-marshwood'), hs) == []
+    joined = [('me-ms-marshwood', 'me-hs-marshwood')]
+    assert _to_feeder(ms, hs, other) == joined
+    assert _to_feeder(ms, other) == []
+    assert _to_feeder(ms, ('Abbey Morgan', [2011], 11, 'me-hs-marshwood')) == []     # another class
+    assert _to_feeder(ms, ('Abbey Morgan', [2014, 2015], None, 'me-hs-marshwood')) == []     # after that class
+    assert _to_feeder(ms[:2] + (None,) + ms[3:], ('Abbey Morgan', [2011], None, 'me-hs-marshwood')) == joined
+    assert _to_feeder(ms[:2] + (None,) + ms[3:], ('Abbey Morgan', [2013], None, 'me-hs-marshwood')) == []
+
+
+def test_a_childs_own_school_and_its_combined_team_both_lead_to_the_high_school():
+    def joined(meet):
+        rows = _career('Nora Hubbell', [2009, 2010], 7, 'me-ms-conners') + _career('Nora Hubbell', [2011], 9, 'me-hs-mdi')
+        r = _career('Nora Hubbell', [2010], None, 'me-ms-island')[0]
+        rows.append(r[:11] + (meet,) + r[12:])
+        ents, _ = ac.build_entities(rows)
+        return len(ac.link_to_feeder_school([[k] for k in sorted(ents)], ents, {'me-ms-conners': {'me-hs-mdi'}, 'me-ms-island': {'me-hs-mdi'}}, {}))
+    assert joined('Island Meet') == 2
+    assert joined('Meet 2010') == 0     # both in one race: two runners
+
+
 def test_a_later_ruling_on_one_part_of_a_split_name_beats_the_older_one_on_the_name():
     u = 'me-hs-madison|Boys|'
     rows = _career('Josh Jones', [2007], 9) + _career('Joshua Jones', [2013], 12)
