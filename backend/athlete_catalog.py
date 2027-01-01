@@ -1096,6 +1096,31 @@ def settle_class(cid, grads, es, decisions):
     return [year], None
 
 
+def outdated(decided, pairs, ents):
+    """'different' rulings that later 'same' rulings contradict: 'Sullivan' 2010 was no Connan Sullivan until
+    Connan was found to be Conor, and that 'Sullivan' Conor. Both steps from one name to the other must be newer
+    than the ruling. For a ruling on a short name one of them may instead be two full names the rule joins by
+    itself (Rob and Robert Smith)."""
+    same = collections.defaultdict(dict)
+    for a, b, dec, day in decided:
+        if dec == 'same':
+            same[a][b] = same[b][a] = max(day, same[a].get(b, ''))
+    auto = collections.defaultdict(set)
+    for p in pairs:
+        if p['label'] == 'auto' and not _short_form(ents[p['a']]) and not _short_form(ents[p['b']]):
+            auto[p['a']].add(p['b'])
+            auto[p['b']].add(p['a'])
+    out = set()
+    for a, b, dec, day in decided:
+        if dec != 'different':
+            continue
+        new = [{x for x, d in same[k].items() if d > day} for k in (a, b)]
+        if new[0] & new[1] or ((_short_form(ents[a]) or _short_form(ents[b]))
+                               and (new[0] & auto[b] or new[1] & auto[a])):
+            out.add(pair_key(a, b))
+    return out
+
+
 def cluster(ents, pairs, decisions):
     """Union-find over auto pairs and reviewed 'same' decisions. A union is
     refused when it would put two entities that ran the same race, or that a
@@ -1138,9 +1163,10 @@ def cluster(ents, pairs, decisions):
                             continue
                     elif not (sa <= sb or sb <= sa):
                         continue
-                decided.append((a, b, dec))
-    for a, b, dec in decided:
-        if dec == 'different':
+                decided.append((a, b, dec, d.get('date') or ''))
+    stale = outdated(decided, pairs, ents)
+    for a, b, dec, _ in decided:
+        if dec == 'different' and pair_key(a, b) not in stale:
             different[a].add(b)
             different[b].add(a)
     for k0, ks in parts_of.items():
@@ -1209,7 +1235,8 @@ def cluster(ents, pairs, decisions):
             if ents[ks[0]]['toks'] == ents[k]['toks'] and ents[ks[0]]['g'] == ents[k]['g']:
                 union(ks[0], k, 'store id')
 
-    for a, b, dec in decided:
+    # (newest first: where two cannot both hold, 'Griffin' 2006 as Travis and as Sean, the later one does)
+    for a, b, dec, _ in sorted(decided, key=lambda d: d[3], reverse=True):
         if dec == 'same':
             union(a, b, 'reviewed')
     auto = [p for p in pairs if p['label'] == 'auto'

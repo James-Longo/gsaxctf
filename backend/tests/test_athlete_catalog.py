@@ -659,6 +659,32 @@ def test_rulings_on_two_printings_of_one_name():
     assert said('Bryan Cronin', 'different', 'same') == ['different']
 
 
+def test_an_old_ruling_gives_way_to_later_ones_that_contradict_it():
+    rows = [_row('Conor Sullivan', 2010, 'm1', '11:00'), _row('Connan Sullivan', 2010, 'm2', '15:00'),
+            _row('Sullivan', 2010, 'm3', '11:10')]
+    ents, _ = ac.build_entities(rows)
+    conor, connan, bare = (next(k for k in ents if n in k) for n in ('|conor s', '|connan s', '|sullivan'))
+
+    def groups(day):
+        dec = {ac.pair_key(connan, bare): dict(decision='different', date=day),
+               ac.pair_key(conor, connan): dict(decision='same', date='2026-12-31'),
+               ac.pair_key(conor, bare): dict(decision='same', date='2026-12-31')}
+        return ac.cluster(ents, ac.candidate_pairs(ents), dec)[0]
+    assert len(groups('2026-10-19')) == 1
+    assert len(groups('2026-12-31')) == 2      # of one day: 'different' still holds
+
+
+def test_the_later_of_two_rulings_that_cannot_both_hold_wins():
+    rows = [_row('Sean Griffin', 2006, 'm1', '11:00'), _row('Travis Griffin', 2006, 'm1', '9:00'),
+            _row('Griffin', 2006, 'm3', '9:05')]
+    ents, _ = ac.build_entities(rows)
+    sean, travis, bare = (next(k for k in ents if n in k) for n in ('|sean', '|travis', '|griffin'))
+    for new, old in ((sean, travis), (travis, sean)):
+        dec = {ac.pair_key(old, bare): dict(decision='same', date='2026-10-16'),
+               ac.pair_key(new, bare): dict(decision='same', date='2026-12-31')}
+        assert _together(ac.cluster(ents, ac.candidate_pairs(ents), dec)[0], new, bare)
+
+
 def test_a_ruling_reaches_a_name_printed_only_in_a_relay():
     # John Bapst 2007: Margaret Lammert, one relay leg and no event of her own, is Molly Lammert
     u = UNIT + '|Girls|'
